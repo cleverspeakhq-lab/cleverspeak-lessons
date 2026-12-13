@@ -32,6 +32,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* ---------- student stage ---------- */
 #studentView{position:fixed;inset:0;background:var(--n2);display:grid;place-items:center;overflow:hidden}
+#reopen{position:fixed;right:8px;bottom:8px;z-index:50;min-height:0;width:28px;height:28px;padding:0;border-radius:8px;background:rgba(255,255,255,.18);color:rgba(255,255,255,.7);font:700 13px Nunito,system-ui,sans-serif;opacity:.35}
+#reopen:hover,#reopen:focus-visible{opacity:1;background:#fff;color:var(--navy)}
 .stageWrap{width:1600px;height:900px;transform-origin:center;flex:none;position:relative}
 .stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#bfe2ff,#e9f6ff 62%,#fff 62.2%,#fff);font-family:Fredoka,sans-serif;border-radius:6px}
 .stage .top{position:absolute;left:0;right:0;top:0;height:84px;background:linear-gradient(90deg,var(--n1),var(--n2));display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#fff;z-index:5}
@@ -187,6 +189,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
   <div class="stageWrap" id="stageWrap">
     <div class="stage" id="stage"></div>
   </div>
+  <button id="reopen" hidden title="Bring back the teacher panel (or press T)" aria-label="Bring back the teacher panel">T</button>
 </section>
 
 <section id="teacherView" hidden></section>
@@ -221,9 +224,17 @@ const LINES={
   bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},
 };
 const LINE_ORDER=['hi','hello','name','iam','how','fine','ok','good','great','thanks','bye','seeyou'];
-// Recorded voice files: drop MP3s into audio/ named <character>_<line>.mp3 (for example audio/isla_hi.mp3)
-// and list them here. Anything not listed uses the browser's voice.
+// Recorded voice files: upload MP3s into the audio/ folder named <character>_<line>.mp3
+// (for example audio/isla_hi.mp3). They are found automatically; any line without a file uses the browser's voice.
+// See AUDIO.md in the repository for the full list of names.
 const RECORDED={};
+(function findRecordings(){
+  if(location.protocol==='file:')return;
+  for(const c of Object.keys(CH))for(const k of Object.keys(LINES)){
+    const url='audio/'+c+'_'+k+'.mp3';
+    fetch(url,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok)RECORDED[c+'_'+k]=url;}).catch(()=>{});
+  }
+})();
 const EXPR_LABEL={neutral:'Neutral',happy:'Happy',thinking:'Thinking',surprised:'Surprised',sad:'Sad'};
 
 const SLIDES=[
@@ -294,8 +305,8 @@ function speakLine(c,k,muted){
   return new Promise(res=>{
     let done=false;const end=()=>{if(done)return;done=true;res();};
     if(muted){setTimeout(end,400+words*380);return;}
-    const file=RECORDED[c+'_'+k];
-    if(file){try{curAudio=new Audio(file);curAudio.onended=end;curAudio.onerror=end;curAudio.play().catch(end);setTimeout(end,8000);return;}catch(e){}}
+    const tts=()=>{
+    if(tok!==speakToken)return end();
     if(!synth){setTimeout(end,400+words*380);return;}
     try{
       const u=new SpeechSynthesisUtterance(text);const v=voiceFor(c);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';
@@ -303,6 +314,12 @@ function speakLine(c,k,muted){
       u.onend=end;u.onerror=end;synth.speak(u);
       setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
     }catch(e){setTimeout(end,400+words*380);}
+    };
+    const file=RECORDED[c+'_'+k];
+    if(file){try{let failed=false;const fail=()=>{if(failed||done)return;failed=true;curAudio=null;tts();};
+      const a=new Audio(file);curAudio=a;a.onended=end;a.onerror=fail;
+      a.play().catch(fail);setTimeout(()=>{if(tok===speakToken&&curAudio===a&&a.paused)end();},15000);return;}catch(e){}}
+    tts();
   });
 }
 
@@ -665,13 +682,13 @@ function bindTeacher(host){
 let teacherSeen=false;
 function show(id){for(const s of ['pick','studentView','teacherView'])document.getElementById(s).hidden=s!==id;}
 function startStudent(){
-  role='student';show('studentView');
+  role='student';show('studentView');setTimeout(syncReopen,0);
   const ro=new ResizeObserver(fitStage);ro.observe(document.getElementById('studentView'));fitStage();
   renderStage();blinkLoop();
   const ping=()=>send({k:'here',ready:activated});
   stage.addEventListener('click',()=>{if(!activated){activated=true;try{if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u);}}catch(e){}renderStage();ping();}});
   handlers.push(m=>{
-    if(m.from==='teacher'&&!teacherSeen){teacherSeen=true;const g=document.getElementById('gateConn');if(g)g.textContent='Teacher panel connected';}
+    if(m.from==='teacher'&&!teacherSeen){teacherSeen=true;syncReopen();const g=document.getElementById('gateConn');if(g)g.textContent='Teacher panel connected';}
     if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide)stopSpeech();renderStage();}
     if(m.k==='ev'){stageEvent(m.e,S.sound!=='teacher');}
     if(m.k==='who')ping();
@@ -684,7 +701,7 @@ function startTeacher(){
 function route(){
   const h=(location.hash||'').slice(1);
   if(role)return;
-  if(h==='student')startStudent();else if(h==='teacher')startTeacher();else show('pick');
+  if(h==='student'){startStudent();syncReopen();}else if(h==='teacher')startTeacher();else show('pick');
 }
 let canPiP=false;try{canPiP=window.top===window.self&&'documentPictureInPicture' in window;}catch(e){}
 async function openPiP(){
@@ -698,7 +715,8 @@ async function openPiP(){
     w.document.body.style.background='#eef2f9';
     tv=host;TD=w.document;TW=w;
     if(!teacherOn){teacherOn=true;bindTeacher(tv);startTeacherCore();}else{bindTeacher(tv);drawTeacher();}
-    w.addEventListener('pagehide',()=>{pipWin=null;tv=document.getElementById('teacherView');TD=document;TW=window;});
+    w.addEventListener('pagehide',()=>{pipWin=null;tv=document.getElementById('teacherView');TD=document;TW=window;syncReopen();});
+    syncReopen();
     return true;
   }catch(e){return false;}
 }
@@ -716,10 +734,16 @@ try{if(window.top===window.self)document.getElementById('tabLink').href=location
 if(canPiP){const f=document.getElementById('pipBtn');if(f)f.hidden=false;const l=document.getElementById('tabLink');if(l)l.querySelector('b').textContent='Or: teacher panel in a new tab ↗';}
 document.getElementById('pick').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-role]');if(!b)return;
-  if(b.dataset.role==='pip'){localLoop=true;const ok=await openPiP();if(!ok){localLoop=false;return;}startStudent();return;}
+  if(b.dataset.role==='pip'){localLoop=true;const ok=await openPiP();if(!ok){localLoop=false;return;}startStudent();syncReopen();return;}
   try{location.hash='student';}catch(_){}if(!role)startStudent();});
-// Teacher presses T on the student screen to bring a closed floating panel back
-addEventListener('keydown',e=>{if(localLoop&&!pipWin&&(e.key==='t'||e.key==='T'))openPiP();});
+// Teacher presses T (or the small corner button) on the student screen to bring a closed floating panel back.
+// Lesson state lives in this window, so nothing is lost when the panel closes.
+function syncReopen(){const b=document.getElementById('reopen');if(b)b.hidden=!(canPiP&&role==='student'&&!pipWin&&(localLoop||!teacherSeen));}
+async function reopenPanel(){if(!canPiP||pipWin||role!=='student'||!(localLoop||!teacherSeen))return;
+  const was=localLoop;localLoop=true;const ok=await openPiP();if(!ok)localLoop=was;syncReopen();}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.matches&&e.target.matches('input,textarea,select'))return;
+  if(e.key==='t'||e.key==='T')reopenPanel();});
+document.getElementById('reopen').addEventListener('click',e=>{e.stopPropagation();reopenPanel();});
 addEventListener('hashchange',route);
 route();
 }
