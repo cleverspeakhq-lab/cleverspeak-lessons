@@ -195,6 +195,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 
 <section id="teacherView" hidden></section>
 
+<script src="../shared/pen.js"></script>
 <script>
 {
 /* =================== DATA =================== */
@@ -465,7 +466,7 @@ async function stageEvent(e,playSound){
 
 /* =================== TEACHER =================== */
 let lastStudentSeen=0,studentReady=false,lessonStart=null,lessonAcc=0,slideStart=Date.now(),waitStart=null,lastLine=null,visited=new Set([0]),showAssess=false,doneStep={};
-let assess={},notes='';
+let assess={},notes='',penOn=false;
 try{const d=JSON.parse(localStorage.getItem('cleverspeak-b1u1l1-teacher')||'{}');if(d.name)S.name=d.name;assess=d.assess||{};notes=d.notes||'';}catch(e){}
 function saveT(){try{localStorage.setItem('cleverspeak-b1u1l1-teacher',JSON.stringify({name:S.name,assess,notes}));}catch(e){}}
 let tv=document.getElementById('teacherView'),TD=document,TW=window,pipWin=null,localLoop=false;
@@ -558,6 +559,7 @@ function drawTeacher(){
     <span class="sp"></span>
     <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
     <div class="clock"><span id="tClock">0:00</span><button id="tClockBtn">${lessonStart?'Pause':'Start'}</button></div>
+    <button class="tb${penOn?' on':''}" id="tPen" title="Draw on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}
     <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
     <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
   </div>
@@ -592,7 +594,7 @@ function drawTeacher(){
       <select id="tSound"><option value="student"${S.sound==='student'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
     </details>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
-    <p class="note">Keys: → next slide, ← back, Esc stops sound.</p>
+    <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen.</p>
   </div>`;
   const y=TW.scrollY;tv.innerHTML=html;TW.scrollTo(0,y);
   tick();
@@ -626,6 +628,8 @@ function teacherClick(ev){
   if(b.id==='tClockBtn'){if(lessonStart){lessonAcc+=Date.now()-lessonStart;lessonStart=null;}else lessonStart=Date.now();b.textContent=lessonStart?'Pause':'Start';return;}
   if(b.id==='tAssess'){showAssess=!showAssess;drawTeacher();if(showAssess)TW.scrollTo(0,0);return;}
   if(b.id==='tAssess2'){{const a=TD.getElementById('assess');if(a)a.scrollIntoView({behavior:'smooth'});}return;}
+  if(b.id==='tPen'){send({k:'pen',cmd:'toggle'});return;}
+  if(b.id==='tPenClear'){send({k:'pen',cmd:'clear'});return;}
   if(b.id==='tCopy'){copySummary();return;}
   if(b.id==='tClear'){assess={};notes='';S.name='';saveT();pushState();drawTeacher();return;}
 }
@@ -677,6 +681,7 @@ function bindTeacher(host){
   TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
     if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp')goSlide(S.slide-1);
+    if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)send({k:'pen',cmd:'toggle'});
     if(e.key==='Escape')stopSpeechAll();});
 }
 
@@ -687,11 +692,13 @@ function startStudent(){
   role='student';show('studentView');setTimeout(syncReopen,0);
   const ro=new ResizeObserver(fitStage);ro.observe(document.getElementById('studentView'));fitStage();
   renderStage();blinkLoop();
+  if(window.CSPen){CSPen.attach(document.getElementById('stageWrap'),1600,900);CSPen.page(S.slide);CSPen.onChange=on=>send({k:'penstate',on});}
   const ping=()=>send({k:'here',ready:activated});
   stage.addEventListener('click',()=>{if(!activated){activated=true;try{if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u);}}catch(e){}renderStage();ping();}});
   handlers.push(m=>{
     if(m.from==='teacher'&&!teacherSeen){teacherSeen=true;syncReopen();const g=document.getElementById('gateConn');if(g)g.textContent='Teacher panel connected';}
-    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide)stopSpeech();renderStage();}
+    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide)stopSpeech();renderStage();if(window.CSPen)CSPen.page(S.slide);}
+    if(m.k==='pen'&&window.CSPen)CSPen.command(m.cmd);
     if(m.k==='ev'){stageEvent(m.e,S.sound!=='teacher');}
     if(m.k==='who')ping();
   });
@@ -729,6 +736,7 @@ function startTeacherCore(){
     if(m.k==='hello'){pushState();}
     if(m.k==='here'){const was=lastStudentSeen;lastStudentSeen=Date.now();studentReady=m.ready;if(!was)pushState();}
     if(m.k==='done'){gotDone(m);}
+    if(m.k==='penstate'){penOn=!!m.on;drawTeacher();}
   });
   send({k:'who'});pushState();setInterval(tick,500);
 }
@@ -743,7 +751,7 @@ document.getElementById('pick').addEventListener('click',async e=>{
 function syncReopen(){const b=document.getElementById('reopen');if(b)b.hidden=!(canPiP&&role==='student'&&!pipWin&&(localLoop||!teacherSeen));}
 async function reopenPanel(){if(!canPiP||pipWin||role!=='student'||!(localLoop||!teacherSeen))return;
   const was=localLoop;localLoop=true;const ok=await openPiP();if(!ok)localLoop=was;syncReopen();}
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.matches&&e.target.matches('input,textarea,select'))return;
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.isContentEditable||(e.target.matches&&e.target.matches('input,textarea,select')))return;
   if(e.key==='t'||e.key==='T')reopenPanel();});
 document.getElementById('reopen').addEventListener('click',e=>{e.stopPropagation();reopenPanel();});
 addEventListener('hashchange',route);
