@@ -579,3 +579,888 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Is it a chair? | `zoe_isit_chair.mp3` |
 | No, it isn't a chair. | `zoe_noisnt_chair.mp3` |
 | Find the chair. | `zoe_find_chair.mp3` |
+
+## Book 1 Unit 2
+
+Unit 2 lessons also have a **Narrator** (word cards and the story), in American English, with no character on screen. Narrator files start with `narr_`.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 2 Lesson 1: Art Supplies (b1u2l1/audio/)
+
+### Isla
+
+| Line | File name |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Look! We're making art today. | `isla_lookart.mp3` |
+| What can you see? | `isla_whatsee.mp3` |
+| I can see paint. | `isla_iseepaint.mp3` |
+| What's this? | `isla_whatsthis.mp3` |
+| Your turn. Ask me. | `isla_yourturn.mp3` |
+| I need paper to draw. | `isla_needpaper.mp3` |
+| I want blue paint. | `isla_wantblue.mp3` |
+| What do you need? | `isla_whatneed.mp3` |
+| What do you want? | `isla_whatwant.mp3` |
+| Here you are. | `isla_hereyou.mp3` |
+| Good choice! | `isla_goodchoice.mp3` |
+| Let's get ready to make a picture. What do you need? | `isla_readypic.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Which one is paint? | `isla_which_paint.mp3` |
+| This is paint. | `isla_this_paint.mp3` |
+| Yes, I need paint. | `isla_need_paint.mp3` |
+| I want paint. | `isla_want_paint.mp3` |
+| Why do you want paint? | `isla_why_paint.mp3` |
+| What will you use the paint for? | `isla_use_paint.mp3` |
+| Paint or glue? | `isla_or_paint.mp3` |
+| Which one is paper? | `isla_which_paper.mp3` |
+| This is paper. | `isla_this_paper.mp3` |
+| Yes, I need paper. | `isla_need_paper.mp3` |
+| I want paper. | `isla_want_paper.mp3` |
+| Why do you want paper? | `isla_why_paper.mp3` |
+| What will you use the paper for? | `isla_use_paper.mp3` |
+| Paper or tape? | `isla_or_paper.mp3` |
+| Which one is chalk? | `isla_which_chalk.mp3` |
+| This is chalk. | `isla_this_chalk.mp3` |
+| Yes, I need chalk. | `isla_need_chalk.mp3` |
+| I want chalk. | `isla_want_chalk.mp3` |
+| Why do you want chalk? | `isla_why_chalk.mp3` |
+| What will you use the chalk for? | `isla_use_chalk.mp3` |
+| Chalk or yarn? | `isla_or_chalk.mp3` |
+| Which one is yarn? | `isla_which_yarn.mp3` |
+| This is yarn. | `isla_this_yarn.mp3` |
+| Yes, I need yarn. | `isla_need_yarn.mp3` |
+| I want yarn. | `isla_want_yarn.mp3` |
+| Why do you want yarn? | `isla_why_yarn.mp3` |
+| What will you use the yarn for? | `isla_use_yarn.mp3` |
+| Yarn or chalk? | `isla_or_yarn.mp3` |
+| Which one is glue? | `isla_which_glue.mp3` |
+| This is glue. | `isla_this_glue.mp3` |
+| Yes, I need glue. | `isla_need_glue.mp3` |
+| I want glue. | `isla_want_glue.mp3` |
+| Why do you want glue? | `isla_why_glue.mp3` |
+| What will you use the glue for? | `isla_use_glue.mp3` |
+| Glue or paint? | `isla_or_glue.mp3` |
+| Which one is tape? | `isla_which_tape.mp3` |
+| This is tape. | `isla_this_tape.mp3` |
+| Yes, I need tape. | `isla_need_tape.mp3` |
+| I want tape. | `isla_want_tape.mp3` |
+| Why do you want tape? | `isla_why_tape.mp3` |
+| What will you use the tape for? | `isla_use_tape.mp3` |
+| Tape or paper? | `isla_or_tape.mp3` |
+
+### Alex
+
+| Line | File name |
+|---|---|
+| Hi! * | `alex_hi.mp3` |
+| Hello! * | `alex_hello.mp3` |
+| Look! We're making art today. | `alex_lookart.mp3` |
+| What can you see? | `alex_whatsee.mp3` |
+| I can see paint. | `alex_iseepaint.mp3` |
+| What's this? | `alex_whatsthis.mp3` |
+| Your turn. Ask me. | `alex_yourturn.mp3` |
+| I need paper to draw. | `alex_needpaper.mp3` |
+| I want blue paint. | `alex_wantblue.mp3` |
+| What do you need? | `alex_whatneed.mp3` |
+| What do you want? | `alex_whatwant.mp3` |
+| Here you are. | `alex_hereyou.mp3` |
+| Good choice! | `alex_goodchoice.mp3` |
+| Let's get ready to make a picture. What do you need? | `alex_readypic.mp3` |
+| Look what you can do! | `alex_lookwhat.mp3` |
+| Goodbye! * | `alex_bye.mp3` |
+| See you next time! * | `alex_seeyou.mp3` |
+| Which one is paint? | `alex_which_paint.mp3` |
+| This is paint. | `alex_this_paint.mp3` |
+| Yes, I need paint. | `alex_need_paint.mp3` |
+| I want paint. | `alex_want_paint.mp3` |
+| Why do you want paint? | `alex_why_paint.mp3` |
+| What will you use the paint for? | `alex_use_paint.mp3` |
+| Paint or glue? | `alex_or_paint.mp3` |
+| Which one is paper? | `alex_which_paper.mp3` |
+| This is paper. | `alex_this_paper.mp3` |
+| Yes, I need paper. | `alex_need_paper.mp3` |
+| I want paper. | `alex_want_paper.mp3` |
+| Why do you want paper? | `alex_why_paper.mp3` |
+| What will you use the paper for? | `alex_use_paper.mp3` |
+| Paper or tape? | `alex_or_paper.mp3` |
+| Which one is chalk? | `alex_which_chalk.mp3` |
+| This is chalk. | `alex_this_chalk.mp3` |
+| Yes, I need chalk. | `alex_need_chalk.mp3` |
+| I want chalk. | `alex_want_chalk.mp3` |
+| Why do you want chalk? | `alex_why_chalk.mp3` |
+| What will you use the chalk for? | `alex_use_chalk.mp3` |
+| Chalk or yarn? | `alex_or_chalk.mp3` |
+| Which one is yarn? | `alex_which_yarn.mp3` |
+| This is yarn. | `alex_this_yarn.mp3` |
+| Yes, I need yarn. | `alex_need_yarn.mp3` |
+| I want yarn. | `alex_want_yarn.mp3` |
+| Why do you want yarn? | `alex_why_yarn.mp3` |
+| What will you use the yarn for? | `alex_use_yarn.mp3` |
+| Yarn or chalk? | `alex_or_yarn.mp3` |
+| Which one is glue? | `alex_which_glue.mp3` |
+| This is glue. | `alex_this_glue.mp3` |
+| Yes, I need glue. | `alex_need_glue.mp3` |
+| I want glue. | `alex_want_glue.mp3` |
+| Why do you want glue? | `alex_why_glue.mp3` |
+| What will you use the glue for? | `alex_use_glue.mp3` |
+| Glue or paint? | `alex_or_glue.mp3` |
+| Which one is tape? | `alex_which_tape.mp3` |
+| This is tape. | `alex_this_tape.mp3` |
+| Yes, I need tape. | `alex_need_tape.mp3` |
+| I want tape. | `alex_want_tape.mp3` |
+| Why do you want tape? | `alex_why_tape.mp3` |
+| What will you use the tape for? | `alex_use_tape.mp3` |
+| Tape or paper? | `alex_or_tape.mp3` |
+
+### Leo
+
+| Line | File name |
+|---|---|
+| Hi! * | `leo_hi.mp3` |
+| Hello! * | `leo_hello.mp3` |
+| Look! We're making art today. | `leo_lookart.mp3` |
+| What can you see? | `leo_whatsee.mp3` |
+| I can see paint. | `leo_iseepaint.mp3` |
+| What's this? | `leo_whatsthis.mp3` |
+| Your turn. Ask me. | `leo_yourturn.mp3` |
+| I need paper to draw. | `leo_needpaper.mp3` |
+| I want blue paint. | `leo_wantblue.mp3` |
+| What do you need? | `leo_whatneed.mp3` |
+| What do you want? | `leo_whatwant.mp3` |
+| Here you are. | `leo_hereyou.mp3` |
+| Good choice! | `leo_goodchoice.mp3` |
+| Let's get ready to make a picture. What do you need? | `leo_readypic.mp3` |
+| Look what you can do! | `leo_lookwhat.mp3` |
+| Goodbye! * | `leo_bye.mp3` |
+| See you next time! * | `leo_seeyou.mp3` |
+| Which one is paint? | `leo_which_paint.mp3` |
+| This is paint. | `leo_this_paint.mp3` |
+| Yes, I need paint. | `leo_need_paint.mp3` |
+| I want paint. | `leo_want_paint.mp3` |
+| Why do you want paint? | `leo_why_paint.mp3` |
+| What will you use the paint for? | `leo_use_paint.mp3` |
+| Paint or glue? | `leo_or_paint.mp3` |
+| Which one is paper? | `leo_which_paper.mp3` |
+| This is paper. | `leo_this_paper.mp3` |
+| Yes, I need paper. | `leo_need_paper.mp3` |
+| I want paper. | `leo_want_paper.mp3` |
+| Why do you want paper? | `leo_why_paper.mp3` |
+| What will you use the paper for? | `leo_use_paper.mp3` |
+| Paper or tape? | `leo_or_paper.mp3` |
+| Which one is chalk? | `leo_which_chalk.mp3` |
+| This is chalk. | `leo_this_chalk.mp3` |
+| Yes, I need chalk. | `leo_need_chalk.mp3` |
+| I want chalk. | `leo_want_chalk.mp3` |
+| Why do you want chalk? | `leo_why_chalk.mp3` |
+| What will you use the chalk for? | `leo_use_chalk.mp3` |
+| Chalk or yarn? | `leo_or_chalk.mp3` |
+| Which one is yarn? | `leo_which_yarn.mp3` |
+| This is yarn. | `leo_this_yarn.mp3` |
+| Yes, I need yarn. | `leo_need_yarn.mp3` |
+| I want yarn. | `leo_want_yarn.mp3` |
+| Why do you want yarn? | `leo_why_yarn.mp3` |
+| What will you use the yarn for? | `leo_use_yarn.mp3` |
+| Yarn or chalk? | `leo_or_yarn.mp3` |
+| Which one is glue? | `leo_which_glue.mp3` |
+| This is glue. | `leo_this_glue.mp3` |
+| Yes, I need glue. | `leo_need_glue.mp3` |
+| I want glue. | `leo_want_glue.mp3` |
+| Why do you want glue? | `leo_why_glue.mp3` |
+| What will you use the glue for? | `leo_use_glue.mp3` |
+| Glue or paint? | `leo_or_glue.mp3` |
+| Which one is tape? | `leo_which_tape.mp3` |
+| This is tape. | `leo_this_tape.mp3` |
+| Yes, I need tape. | `leo_need_tape.mp3` |
+| I want tape. | `leo_want_tape.mp3` |
+| Why do you want tape? | `leo_why_tape.mp3` |
+| What will you use the tape for? | `leo_use_tape.mp3` |
+| Tape or paper? | `leo_or_tape.mp3` |
+
+### Zoe
+
+| Line | File name |
+|---|---|
+| Hi! * | `zoe_hi.mp3` |
+| Hello! * | `zoe_hello.mp3` |
+| Look! We're making art today. | `zoe_lookart.mp3` |
+| What can you see? | `zoe_whatsee.mp3` |
+| I can see paint. | `zoe_iseepaint.mp3` |
+| What's this? | `zoe_whatsthis.mp3` |
+| Your turn. Ask me. | `zoe_yourturn.mp3` |
+| I need paper to draw. | `zoe_needpaper.mp3` |
+| I want blue paint. | `zoe_wantblue.mp3` |
+| What do you need? | `zoe_whatneed.mp3` |
+| What do you want? | `zoe_whatwant.mp3` |
+| Here you are. | `zoe_hereyou.mp3` |
+| Good choice! | `zoe_goodchoice.mp3` |
+| Let's get ready to make a picture. What do you need? | `zoe_readypic.mp3` |
+| Look what you can do! | `zoe_lookwhat.mp3` |
+| Goodbye! * | `zoe_bye.mp3` |
+| See you next time! * | `zoe_seeyou.mp3` |
+| Which one is paint? | `zoe_which_paint.mp3` |
+| This is paint. | `zoe_this_paint.mp3` |
+| Yes, I need paint. | `zoe_need_paint.mp3` |
+| I want paint. | `zoe_want_paint.mp3` |
+| Why do you want paint? | `zoe_why_paint.mp3` |
+| What will you use the paint for? | `zoe_use_paint.mp3` |
+| Paint or glue? | `zoe_or_paint.mp3` |
+| Which one is paper? | `zoe_which_paper.mp3` |
+| This is paper. | `zoe_this_paper.mp3` |
+| Yes, I need paper. | `zoe_need_paper.mp3` |
+| I want paper. | `zoe_want_paper.mp3` |
+| Why do you want paper? | `zoe_why_paper.mp3` |
+| What will you use the paper for? | `zoe_use_paper.mp3` |
+| Paper or tape? | `zoe_or_paper.mp3` |
+| Which one is chalk? | `zoe_which_chalk.mp3` |
+| This is chalk. | `zoe_this_chalk.mp3` |
+| Yes, I need chalk. | `zoe_need_chalk.mp3` |
+| I want chalk. | `zoe_want_chalk.mp3` |
+| Why do you want chalk? | `zoe_why_chalk.mp3` |
+| What will you use the chalk for? | `zoe_use_chalk.mp3` |
+| Chalk or yarn? | `zoe_or_chalk.mp3` |
+| Which one is yarn? | `zoe_which_yarn.mp3` |
+| This is yarn. | `zoe_this_yarn.mp3` |
+| Yes, I need yarn. | `zoe_need_yarn.mp3` |
+| I want yarn. | `zoe_want_yarn.mp3` |
+| Why do you want yarn? | `zoe_why_yarn.mp3` |
+| What will you use the yarn for? | `zoe_use_yarn.mp3` |
+| Yarn or chalk? | `zoe_or_yarn.mp3` |
+| Which one is glue? | `zoe_which_glue.mp3` |
+| This is glue. | `zoe_this_glue.mp3` |
+| Yes, I need glue. | `zoe_need_glue.mp3` |
+| I want glue. | `zoe_want_glue.mp3` |
+| Why do you want glue? | `zoe_why_glue.mp3` |
+| What will you use the glue for? | `zoe_use_glue.mp3` |
+| Glue or paint? | `zoe_or_glue.mp3` |
+| Which one is tape? | `zoe_which_tape.mp3` |
+| This is tape. | `zoe_this_tape.mp3` |
+| Yes, I need tape. | `zoe_need_tape.mp3` |
+| I want tape. | `zoe_want_tape.mp3` |
+| Why do you want tape? | `zoe_why_tape.mp3` |
+| What will you use the tape for? | `zoe_use_tape.mp3` |
+| Tape or paper? | `zoe_or_tape.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| paint | `narr_w_paint.mp3` |
+| paper | `narr_w_paper.mp3` |
+| chalk | `narr_w_chalk.mp3` |
+| yarn | `narr_w_yarn.mp3` |
+| glue | `narr_w_glue.mp3` |
+| tape | `narr_w_tape.mp3` |
+
+## Unit 2 Lesson 2: Colors (b1u2l2/audio/)
+
+### Isla
+
+| Line | File name |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Look at all these colors! | `isla_lookcolors.mp3` |
+| What colors can you see? | `isla_whatcolors.mp3` |
+| What color is it? | `isla_whatcolor.mp3` |
+| Your turn. Ask me. | `isla_yourturn.mp3` |
+| Listen and click! | `isla_listen.mp3` |
+| Listen again. | `isla_again.mp3` |
+| What color do you want? | `isla_whatwant.mp3` |
+| Great choice! | `isla_greatchoice.mp3` |
+| I like it! | `isla_likeit.mp3` |
+| Why? | `isla_why.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Where is red? | `isla_where_red.mp3` |
+| It's red. | `isla_its_red.mp3` |
+| Yes, it is red. | `isla_yes_red.mp3` |
+| Do you like red? | `isla_like_red.mp3` |
+| I want red. | `isla_want_red.mp3` |
+| Where is yellow? | `isla_where_yellow.mp3` |
+| It's yellow. | `isla_its_yellow.mp3` |
+| Yes, it is yellow. | `isla_yes_yellow.mp3` |
+| Do you like yellow? | `isla_like_yellow.mp3` |
+| I want yellow. | `isla_want_yellow.mp3` |
+| Where is blue? | `isla_where_blue.mp3` |
+| It's blue. | `isla_its_blue.mp3` |
+| Yes, it is blue. | `isla_yes_blue.mp3` |
+| Do you like blue? | `isla_like_blue.mp3` |
+| I want blue. | `isla_want_blue.mp3` |
+| Where is white? | `isla_where_white.mp3` |
+| It's white. | `isla_its_white.mp3` |
+| Yes, it is white. | `isla_yes_white.mp3` |
+| Do you like white? | `isla_like_white.mp3` |
+| I want white. | `isla_want_white.mp3` |
+| Where is black? | `isla_where_black.mp3` |
+| It's black. | `isla_its_black.mp3` |
+| Yes, it is black. | `isla_yes_black.mp3` |
+| Do you like black? | `isla_like_black.mp3` |
+| I want black. | `isla_want_black.mp3` |
+| My pencil is red. | `isla_my_pencil.mp3` |
+| The pencil is red. | `isla_the_pencil.mp3` |
+| My bag is blue. | `isla_my_bag.mp3` |
+| The bag is blue. | `isla_the_bag.mp3` |
+| My crayon is yellow. | `isla_my_crayon.mp3` |
+| The crayon is yellow. | `isla_the_crayon.mp3` |
+| My marker is black. | `isla_my_marker.mp3` |
+| The marker is black. | `isla_the_marker.mp3` |
+| My paper is white. | `isla_my_paper.mp3` |
+| The paper is white. | `isla_the_paper.mp3` |
+
+### Alex
+
+| Line | File name |
+|---|---|
+| Hi! * | `alex_hi.mp3` |
+| Hello! * | `alex_hello.mp3` |
+| Look at all these colors! | `alex_lookcolors.mp3` |
+| What colors can you see? | `alex_whatcolors.mp3` |
+| What color is it? | `alex_whatcolor.mp3` |
+| Your turn. Ask me. | `alex_yourturn.mp3` |
+| Listen and click! | `alex_listen.mp3` |
+| Listen again. | `alex_again.mp3` |
+| What color do you want? | `alex_whatwant.mp3` |
+| Great choice! | `alex_greatchoice.mp3` |
+| I like it! | `alex_likeit.mp3` |
+| Why? | `alex_why.mp3` |
+| Look what you can do! | `alex_lookwhat.mp3` |
+| Goodbye! * | `alex_bye.mp3` |
+| See you next time! * | `alex_seeyou.mp3` |
+| Where is red? | `alex_where_red.mp3` |
+| It's red. | `alex_its_red.mp3` |
+| Yes, it is red. | `alex_yes_red.mp3` |
+| Do you like red? | `alex_like_red.mp3` |
+| I want red. | `alex_want_red.mp3` |
+| Where is yellow? | `alex_where_yellow.mp3` |
+| It's yellow. | `alex_its_yellow.mp3` |
+| Yes, it is yellow. | `alex_yes_yellow.mp3` |
+| Do you like yellow? | `alex_like_yellow.mp3` |
+| I want yellow. | `alex_want_yellow.mp3` |
+| Where is blue? | `alex_where_blue.mp3` |
+| It's blue. | `alex_its_blue.mp3` |
+| Yes, it is blue. | `alex_yes_blue.mp3` |
+| Do you like blue? | `alex_like_blue.mp3` |
+| I want blue. | `alex_want_blue.mp3` |
+| Where is white? | `alex_where_white.mp3` |
+| It's white. | `alex_its_white.mp3` |
+| Yes, it is white. | `alex_yes_white.mp3` |
+| Do you like white? | `alex_like_white.mp3` |
+| I want white. | `alex_want_white.mp3` |
+| Where is black? | `alex_where_black.mp3` |
+| It's black. | `alex_its_black.mp3` |
+| Yes, it is black. | `alex_yes_black.mp3` |
+| Do you like black? | `alex_like_black.mp3` |
+| I want black. | `alex_want_black.mp3` |
+| My pencil is red. | `alex_my_pencil.mp3` |
+| The pencil is red. | `alex_the_pencil.mp3` |
+| My bag is blue. | `alex_my_bag.mp3` |
+| The bag is blue. | `alex_the_bag.mp3` |
+| My crayon is yellow. | `alex_my_crayon.mp3` |
+| The crayon is yellow. | `alex_the_crayon.mp3` |
+| My marker is black. | `alex_my_marker.mp3` |
+| The marker is black. | `alex_the_marker.mp3` |
+| My paper is white. | `alex_my_paper.mp3` |
+| The paper is white. | `alex_the_paper.mp3` |
+
+### Leo
+
+| Line | File name |
+|---|---|
+| Hi! * | `leo_hi.mp3` |
+| Hello! * | `leo_hello.mp3` |
+| Look at all these colors! | `leo_lookcolors.mp3` |
+| What colors can you see? | `leo_whatcolors.mp3` |
+| What color is it? | `leo_whatcolor.mp3` |
+| Your turn. Ask me. | `leo_yourturn.mp3` |
+| Listen and click! | `leo_listen.mp3` |
+| Listen again. | `leo_again.mp3` |
+| What color do you want? | `leo_whatwant.mp3` |
+| Great choice! | `leo_greatchoice.mp3` |
+| I like it! | `leo_likeit.mp3` |
+| Why? | `leo_why.mp3` |
+| Look what you can do! | `leo_lookwhat.mp3` |
+| Goodbye! * | `leo_bye.mp3` |
+| See you next time! * | `leo_seeyou.mp3` |
+| Where is red? | `leo_where_red.mp3` |
+| It's red. | `leo_its_red.mp3` |
+| Yes, it is red. | `leo_yes_red.mp3` |
+| Do you like red? | `leo_like_red.mp3` |
+| I want red. | `leo_want_red.mp3` |
+| Where is yellow? | `leo_where_yellow.mp3` |
+| It's yellow. | `leo_its_yellow.mp3` |
+| Yes, it is yellow. | `leo_yes_yellow.mp3` |
+| Do you like yellow? | `leo_like_yellow.mp3` |
+| I want yellow. | `leo_want_yellow.mp3` |
+| Where is blue? | `leo_where_blue.mp3` |
+| It's blue. | `leo_its_blue.mp3` |
+| Yes, it is blue. | `leo_yes_blue.mp3` |
+| Do you like blue? | `leo_like_blue.mp3` |
+| I want blue. | `leo_want_blue.mp3` |
+| Where is white? | `leo_where_white.mp3` |
+| It's white. | `leo_its_white.mp3` |
+| Yes, it is white. | `leo_yes_white.mp3` |
+| Do you like white? | `leo_like_white.mp3` |
+| I want white. | `leo_want_white.mp3` |
+| Where is black? | `leo_where_black.mp3` |
+| It's black. | `leo_its_black.mp3` |
+| Yes, it is black. | `leo_yes_black.mp3` |
+| Do you like black? | `leo_like_black.mp3` |
+| I want black. | `leo_want_black.mp3` |
+| My pencil is red. | `leo_my_pencil.mp3` |
+| The pencil is red. | `leo_the_pencil.mp3` |
+| My bag is blue. | `leo_my_bag.mp3` |
+| The bag is blue. | `leo_the_bag.mp3` |
+| My crayon is yellow. | `leo_my_crayon.mp3` |
+| The crayon is yellow. | `leo_the_crayon.mp3` |
+| My marker is black. | `leo_my_marker.mp3` |
+| The marker is black. | `leo_the_marker.mp3` |
+| My paper is white. | `leo_my_paper.mp3` |
+| The paper is white. | `leo_the_paper.mp3` |
+
+### Zoe
+
+| Line | File name |
+|---|---|
+| Hi! * | `zoe_hi.mp3` |
+| Hello! * | `zoe_hello.mp3` |
+| Look at all these colors! | `zoe_lookcolors.mp3` |
+| What colors can you see? | `zoe_whatcolors.mp3` |
+| What color is it? | `zoe_whatcolor.mp3` |
+| Your turn. Ask me. | `zoe_yourturn.mp3` |
+| Listen and click! | `zoe_listen.mp3` |
+| Listen again. | `zoe_again.mp3` |
+| What color do you want? | `zoe_whatwant.mp3` |
+| Great choice! | `zoe_greatchoice.mp3` |
+| I like it! | `zoe_likeit.mp3` |
+| Why? | `zoe_why.mp3` |
+| Look what you can do! | `zoe_lookwhat.mp3` |
+| Goodbye! * | `zoe_bye.mp3` |
+| See you next time! * | `zoe_seeyou.mp3` |
+| Where is red? | `zoe_where_red.mp3` |
+| It's red. | `zoe_its_red.mp3` |
+| Yes, it is red. | `zoe_yes_red.mp3` |
+| Do you like red? | `zoe_like_red.mp3` |
+| I want red. | `zoe_want_red.mp3` |
+| Where is yellow? | `zoe_where_yellow.mp3` |
+| It's yellow. | `zoe_its_yellow.mp3` |
+| Yes, it is yellow. | `zoe_yes_yellow.mp3` |
+| Do you like yellow? | `zoe_like_yellow.mp3` |
+| I want yellow. | `zoe_want_yellow.mp3` |
+| Where is blue? | `zoe_where_blue.mp3` |
+| It's blue. | `zoe_its_blue.mp3` |
+| Yes, it is blue. | `zoe_yes_blue.mp3` |
+| Do you like blue? | `zoe_like_blue.mp3` |
+| I want blue. | `zoe_want_blue.mp3` |
+| Where is white? | `zoe_where_white.mp3` |
+| It's white. | `zoe_its_white.mp3` |
+| Yes, it is white. | `zoe_yes_white.mp3` |
+| Do you like white? | `zoe_like_white.mp3` |
+| I want white. | `zoe_want_white.mp3` |
+| Where is black? | `zoe_where_black.mp3` |
+| It's black. | `zoe_its_black.mp3` |
+| Yes, it is black. | `zoe_yes_black.mp3` |
+| Do you like black? | `zoe_like_black.mp3` |
+| I want black. | `zoe_want_black.mp3` |
+| My pencil is red. | `zoe_my_pencil.mp3` |
+| The pencil is red. | `zoe_the_pencil.mp3` |
+| My bag is blue. | `zoe_my_bag.mp3` |
+| The bag is blue. | `zoe_the_bag.mp3` |
+| My crayon is yellow. | `zoe_my_crayon.mp3` |
+| The crayon is yellow. | `zoe_the_crayon.mp3` |
+| My marker is black. | `zoe_my_marker.mp3` |
+| The marker is black. | `zoe_the_marker.mp3` |
+| My paper is white. | `zoe_my_paper.mp3` |
+| The paper is white. | `zoe_the_paper.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| red | `narr_w_red.mp3` |
+| yellow | `narr_w_yellow.mp3` |
+| blue | `narr_w_blue.mp3` |
+| white | `narr_w_white.mp3` |
+| black | `narr_w_black.mp3` |
+
+## Unit 2 Lesson 3: The Blue Paint (b1u2l3/audio/)
+
+### Isla
+
+| Line | File name |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| This is my paint. | `isla_mypaint.mp3` |
+| This is my paint, too! | `isla_mypainttoo.mp3` |
+| Hey! | `isla_hey.mp3` |
+| Let's share. | `isla_letsshare.mp3` |
+| OK. | `isla_ok.mp3` |
+| Look! | `isla_look.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Can I use it? | `isla_canuse.mp3` |
+| Your turn! | `isla_yourturn.mp3` |
+| Let's make a picture together. | `isla_makepic.mp3` |
+| What color do you want? | `isla_whatcolor.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+
+### Alex
+
+| Line | File name |
+|---|---|
+| Hi! * | `alex_hi.mp3` |
+| Hello! * | `alex_hello.mp3` |
+| This is my paint. | `alex_mypaint.mp3` |
+| This is my paint, too! | `alex_mypainttoo.mp3` |
+| Hey! | `alex_hey.mp3` |
+| Let's share. | `alex_letsshare.mp3` |
+| OK. | `alex_ok.mp3` |
+| Look! | `alex_look.mp3` |
+| Cool! | `alex_cool.mp3` |
+| Can I use it? | `alex_canuse.mp3` |
+| Your turn! | `alex_yourturn.mp3` |
+| Let's make a picture together. | `alex_makepic.mp3` |
+| What color do you want? | `alex_whatcolor.mp3` |
+| Look what you can do! | `alex_lookwhat.mp3` |
+| Goodbye! * | `alex_bye.mp3` |
+| See you next time! * | `alex_seeyou.mp3` |
+
+### Leo
+
+| Line | File name |
+|---|---|
+| Hi! * | `leo_hi.mp3` |
+| Hello! * | `leo_hello.mp3` |
+| This is my paint. | `leo_mypaint.mp3` |
+| This is my paint, too! | `leo_mypainttoo.mp3` |
+| Hey! | `leo_hey.mp3` |
+| Let's share. | `leo_letsshare.mp3` |
+| OK. | `leo_ok.mp3` |
+| Look! | `leo_look.mp3` |
+| Cool! | `leo_cool.mp3` |
+| Can I use it? | `leo_canuse.mp3` |
+| Your turn! | `leo_yourturn.mp3` |
+| Let's make a picture together. | `leo_makepic.mp3` |
+| What color do you want? | `leo_whatcolor.mp3` |
+| Look what you can do! | `leo_lookwhat.mp3` |
+| Goodbye! * | `leo_bye.mp3` |
+| See you next time! * | `leo_seeyou.mp3` |
+
+### Zoe
+
+| Line | File name |
+|---|---|
+| Hi! * | `zoe_hi.mp3` |
+| Hello! * | `zoe_hello.mp3` |
+| This is my paint. | `zoe_mypaint.mp3` |
+| This is my paint, too! | `zoe_mypainttoo.mp3` |
+| Hey! | `zoe_hey.mp3` |
+| Let's share. | `zoe_letsshare.mp3` |
+| OK. | `zoe_ok.mp3` |
+| Look! | `zoe_look.mp3` |
+| Cool! | `zoe_cool.mp3` |
+| Can I use it? | `zoe_canuse.mp3` |
+| Your turn! | `zoe_yourturn.mp3` |
+| Let's make a picture together. | `zoe_makepic.mp3` |
+| What color do you want? | `zoe_whatcolor.mp3` |
+| Look what you can do! | `zoe_lookwhat.mp3` |
+| Goodbye! * | `zoe_bye.mp3` |
+| See you next time! * | `zoe_seeyou.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What are they doing? | `narr_n_doing.mp3` |
+| They are making pictures. They both want to use the paint. | `narr_n_making.mp3` |
+| Can they share? | `narr_n_canshare.mp3` |
+| These are the paints. They can share. | `narr_n_paints.mp3` |
+| What does he have? | `narr_n_whathave.mp3` |
+| What can you say? | `narr_n_whatsay.mp3` |
+| Which picture do you like? | `narr_n_whichlike.mp3` |
+| Alex and Isla are painting. | `narr_s1.mp3` |
+| They both want the blue paint. | `narr_s2.mp3` |
+| They share the blue paint. | `narr_s3.mp3` |
+| They finish their pictures. | `narr_s4.mp3` |
+| What happened first? | `narr_n_first.mp3` |
+| What did they do next? | `narr_n_next.mp3` |
+| First, paint or pictures? | `narr_n_firstpp.mp3` |
+| paint | `narr_w_paint.mp3` |
+| blue | `narr_w_blue.mp3` |
+| red | `narr_w_red.mp3` |
+| black | `narr_w_black.mp3` |
+| paper | `narr_w_paper.mp3` |
+| Find blue. | `narr_find_blue.mp3` |
+| Find red. | `narr_find_red.mp3` |
+| Find black. | `narr_find_black.mp3` |
+
+## Unit 2 Lesson 4: Colors and Mixing (b1u2l4/audio/)
+
+### Isla
+
+| Line | File name |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| What colors can you see? | `isla_whatcolorssee.mp3` |
+| What do you think will happen if we mix them? | `isla_whathappen.mp3` |
+| What makes green? | `isla_whatmakesgreen.mp3` |
+| Blue and yellow. | `isla_bandy.mp3` |
+| What color do they make? | `isla_whatmake.mp3` |
+| What color is it? * | `isla_whatcolor.mp3` |
+| Your turn. Ask me. * | `isla_yourturn.mp3` |
+| Spin the wheel! | `isla_spin.mp3` |
+| What colors do you see? | `isla_whatsee.mp3` |
+| What do you think they make? | `isla_whatthink.mp3` |
+| What do you think? | `isla_whatthink2.mp3` |
+| Tell me your color recipe. | `isla_recipe.mp3` |
+| Do you like that color? | `isla_likecolor.mp3` |
+| Tell me a new color. | `isla_newcolor.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Nice idea! | `isla_nice.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Where is red? | `isla_where_red.mp3` |
+| It's red. * | `isla_its_red.mp3` |
+| I think it's red. | `isla_think_red.mp3` |
+| Where is yellow? | `isla_where_yellow.mp3` |
+| It's yellow. * | `isla_its_yellow.mp3` |
+| I think it's yellow. | `isla_think_yellow.mp3` |
+| Where is blue? | `isla_where_blue.mp3` |
+| It's blue. * | `isla_its_blue.mp3` |
+| I think it's blue. | `isla_think_blue.mp3` |
+| Where is white? | `isla_where_white.mp3` |
+| It's white. * | `isla_its_white.mp3` |
+| I think it's white. | `isla_think_white.mp3` |
+| Where is black? | `isla_where_black.mp3` |
+| It's black. * | `isla_its_black.mp3` |
+| I think it's black. | `isla_think_black.mp3` |
+| Where is green? | `isla_where_green.mp3` |
+| It's green. | `isla_its_green.mp3` |
+| I think it's green. | `isla_think_green.mp3` |
+| Where is purple? | `isla_where_purple.mp3` |
+| It's purple. | `isla_its_purple.mp3` |
+| I think it's purple. | `isla_think_purple.mp3` |
+| Where is orange? | `isla_where_orange.mp3` |
+| It's orange. | `isla_its_orange.mp3` |
+| I think it's orange. | `isla_think_orange.mp3` |
+| Where is pink? | `isla_where_pink.mp3` |
+| It's pink. | `isla_its_pink.mp3` |
+| I think it's pink. | `isla_think_pink.mp3` |
+| Where is gray? | `isla_where_gray.mp3` |
+| It's gray. | `isla_its_gray.mp3` |
+| I think it's gray. | `isla_think_gray.mp3` |
+| Where is brown? | `isla_where_brown.mp3` |
+| It's brown. | `isla_its_brown.mp3` |
+| I think it's brown. | `isla_think_brown.mp3` |
+| Blue and yellow make green. | `isla_make_by.mp3` |
+| Red and yellow make orange. | `isla_make_ry.mp3` |
+| Red and blue make purple. | `isla_make_rb.mp3` |
+
+### Alex
+
+| Line | File name |
+|---|---|
+| Hi! * | `alex_hi.mp3` |
+| Hello! * | `alex_hello.mp3` |
+| What colors can you see? | `alex_whatcolorssee.mp3` |
+| What do you think will happen if we mix them? | `alex_whathappen.mp3` |
+| What makes green? | `alex_whatmakesgreen.mp3` |
+| Blue and yellow. | `alex_bandy.mp3` |
+| What color do they make? | `alex_whatmake.mp3` |
+| What color is it? * | `alex_whatcolor.mp3` |
+| Your turn. Ask me. * | `alex_yourturn.mp3` |
+| Spin the wheel! | `alex_spin.mp3` |
+| What colors do you see? | `alex_whatsee.mp3` |
+| What do you think they make? | `alex_whatthink.mp3` |
+| What do you think? | `alex_whatthink2.mp3` |
+| Tell me your color recipe. | `alex_recipe.mp3` |
+| Do you like that color? | `alex_likecolor.mp3` |
+| Tell me a new color. | `alex_newcolor.mp3` |
+| Wow! | `alex_wow.mp3` |
+| Nice idea! | `alex_nice.mp3` |
+| Look what you can do! | `alex_lookwhat.mp3` |
+| Goodbye! * | `alex_bye.mp3` |
+| See you next time! * | `alex_seeyou.mp3` |
+| Where is red? | `alex_where_red.mp3` |
+| It's red. * | `alex_its_red.mp3` |
+| I think it's red. | `alex_think_red.mp3` |
+| Where is yellow? | `alex_where_yellow.mp3` |
+| It's yellow. * | `alex_its_yellow.mp3` |
+| I think it's yellow. | `alex_think_yellow.mp3` |
+| Where is blue? | `alex_where_blue.mp3` |
+| It's blue. * | `alex_its_blue.mp3` |
+| I think it's blue. | `alex_think_blue.mp3` |
+| Where is white? | `alex_where_white.mp3` |
+| It's white. * | `alex_its_white.mp3` |
+| I think it's white. | `alex_think_white.mp3` |
+| Where is black? | `alex_where_black.mp3` |
+| It's black. * | `alex_its_black.mp3` |
+| I think it's black. | `alex_think_black.mp3` |
+| Where is green? | `alex_where_green.mp3` |
+| It's green. | `alex_its_green.mp3` |
+| I think it's green. | `alex_think_green.mp3` |
+| Where is purple? | `alex_where_purple.mp3` |
+| It's purple. | `alex_its_purple.mp3` |
+| I think it's purple. | `alex_think_purple.mp3` |
+| Where is orange? | `alex_where_orange.mp3` |
+| It's orange. | `alex_its_orange.mp3` |
+| I think it's orange. | `alex_think_orange.mp3` |
+| Where is pink? | `alex_where_pink.mp3` |
+| It's pink. | `alex_its_pink.mp3` |
+| I think it's pink. | `alex_think_pink.mp3` |
+| Where is gray? | `alex_where_gray.mp3` |
+| It's gray. | `alex_its_gray.mp3` |
+| I think it's gray. | `alex_think_gray.mp3` |
+| Where is brown? | `alex_where_brown.mp3` |
+| It's brown. | `alex_its_brown.mp3` |
+| I think it's brown. | `alex_think_brown.mp3` |
+| Blue and yellow make green. | `alex_make_by.mp3` |
+| Red and yellow make orange. | `alex_make_ry.mp3` |
+| Red and blue make purple. | `alex_make_rb.mp3` |
+
+### Leo
+
+| Line | File name |
+|---|---|
+| Hi! * | `leo_hi.mp3` |
+| Hello! * | `leo_hello.mp3` |
+| What colors can you see? | `leo_whatcolorssee.mp3` |
+| What do you think will happen if we mix them? | `leo_whathappen.mp3` |
+| What makes green? | `leo_whatmakesgreen.mp3` |
+| Blue and yellow. | `leo_bandy.mp3` |
+| What color do they make? | `leo_whatmake.mp3` |
+| What color is it? * | `leo_whatcolor.mp3` |
+| Your turn. Ask me. * | `leo_yourturn.mp3` |
+| Spin the wheel! | `leo_spin.mp3` |
+| What colors do you see? | `leo_whatsee.mp3` |
+| What do you think they make? | `leo_whatthink.mp3` |
+| What do you think? | `leo_whatthink2.mp3` |
+| Tell me your color recipe. | `leo_recipe.mp3` |
+| Do you like that color? | `leo_likecolor.mp3` |
+| Tell me a new color. | `leo_newcolor.mp3` |
+| Wow! | `leo_wow.mp3` |
+| Nice idea! | `leo_nice.mp3` |
+| Look what you can do! | `leo_lookwhat.mp3` |
+| Goodbye! * | `leo_bye.mp3` |
+| See you next time! * | `leo_seeyou.mp3` |
+| Where is red? | `leo_where_red.mp3` |
+| It's red. * | `leo_its_red.mp3` |
+| I think it's red. | `leo_think_red.mp3` |
+| Where is yellow? | `leo_where_yellow.mp3` |
+| It's yellow. * | `leo_its_yellow.mp3` |
+| I think it's yellow. | `leo_think_yellow.mp3` |
+| Where is blue? | `leo_where_blue.mp3` |
+| It's blue. * | `leo_its_blue.mp3` |
+| I think it's blue. | `leo_think_blue.mp3` |
+| Where is white? | `leo_where_white.mp3` |
+| It's white. * | `leo_its_white.mp3` |
+| I think it's white. | `leo_think_white.mp3` |
+| Where is black? | `leo_where_black.mp3` |
+| It's black. * | `leo_its_black.mp3` |
+| I think it's black. | `leo_think_black.mp3` |
+| Where is green? | `leo_where_green.mp3` |
+| It's green. | `leo_its_green.mp3` |
+| I think it's green. | `leo_think_green.mp3` |
+| Where is purple? | `leo_where_purple.mp3` |
+| It's purple. | `leo_its_purple.mp3` |
+| I think it's purple. | `leo_think_purple.mp3` |
+| Where is orange? | `leo_where_orange.mp3` |
+| It's orange. | `leo_its_orange.mp3` |
+| I think it's orange. | `leo_think_orange.mp3` |
+| Where is pink? | `leo_where_pink.mp3` |
+| It's pink. | `leo_its_pink.mp3` |
+| I think it's pink. | `leo_think_pink.mp3` |
+| Where is gray? | `leo_where_gray.mp3` |
+| It's gray. | `leo_its_gray.mp3` |
+| I think it's gray. | `leo_think_gray.mp3` |
+| Where is brown? | `leo_where_brown.mp3` |
+| It's brown. | `leo_its_brown.mp3` |
+| I think it's brown. | `leo_think_brown.mp3` |
+| Blue and yellow make green. | `leo_make_by.mp3` |
+| Red and yellow make orange. | `leo_make_ry.mp3` |
+| Red and blue make purple. | `leo_make_rb.mp3` |
+
+### Zoe
+
+| Line | File name |
+|---|---|
+| Hi! * | `zoe_hi.mp3` |
+| Hello! * | `zoe_hello.mp3` |
+| What colors can you see? | `zoe_whatcolorssee.mp3` |
+| What do you think will happen if we mix them? | `zoe_whathappen.mp3` |
+| What makes green? | `zoe_whatmakesgreen.mp3` |
+| Blue and yellow. | `zoe_bandy.mp3` |
+| What color do they make? | `zoe_whatmake.mp3` |
+| What color is it? * | `zoe_whatcolor.mp3` |
+| Your turn. Ask me. * | `zoe_yourturn.mp3` |
+| Spin the wheel! | `zoe_spin.mp3` |
+| What colors do you see? | `zoe_whatsee.mp3` |
+| What do you think they make? | `zoe_whatthink.mp3` |
+| What do you think? | `zoe_whatthink2.mp3` |
+| Tell me your color recipe. | `zoe_recipe.mp3` |
+| Do you like that color? | `zoe_likecolor.mp3` |
+| Tell me a new color. | `zoe_newcolor.mp3` |
+| Wow! | `zoe_wow.mp3` |
+| Nice idea! | `zoe_nice.mp3` |
+| Look what you can do! | `zoe_lookwhat.mp3` |
+| Goodbye! * | `zoe_bye.mp3` |
+| See you next time! * | `zoe_seeyou.mp3` |
+| Where is red? | `zoe_where_red.mp3` |
+| It's red. * | `zoe_its_red.mp3` |
+| I think it's red. | `zoe_think_red.mp3` |
+| Where is yellow? | `zoe_where_yellow.mp3` |
+| It's yellow. * | `zoe_its_yellow.mp3` |
+| I think it's yellow. | `zoe_think_yellow.mp3` |
+| Where is blue? | `zoe_where_blue.mp3` |
+| It's blue. * | `zoe_its_blue.mp3` |
+| I think it's blue. | `zoe_think_blue.mp3` |
+| Where is white? | `zoe_where_white.mp3` |
+| It's white. * | `zoe_its_white.mp3` |
+| I think it's white. | `zoe_think_white.mp3` |
+| Where is black? | `zoe_where_black.mp3` |
+| It's black. * | `zoe_its_black.mp3` |
+| I think it's black. | `zoe_think_black.mp3` |
+| Where is green? | `zoe_where_green.mp3` |
+| It's green. | `zoe_its_green.mp3` |
+| I think it's green. | `zoe_think_green.mp3` |
+| Where is purple? | `zoe_where_purple.mp3` |
+| It's purple. | `zoe_its_purple.mp3` |
+| I think it's purple. | `zoe_think_purple.mp3` |
+| Where is orange? | `zoe_where_orange.mp3` |
+| It's orange. | `zoe_its_orange.mp3` |
+| I think it's orange. | `zoe_think_orange.mp3` |
+| Where is pink? | `zoe_where_pink.mp3` |
+| It's pink. | `zoe_its_pink.mp3` |
+| I think it's pink. | `zoe_think_pink.mp3` |
+| Where is gray? | `zoe_where_gray.mp3` |
+| It's gray. | `zoe_its_gray.mp3` |
+| I think it's gray. | `zoe_think_gray.mp3` |
+| Where is brown? | `zoe_where_brown.mp3` |
+| It's brown. | `zoe_its_brown.mp3` |
+| I think it's brown. | `zoe_think_brown.mp3` |
+| Blue and yellow make green. | `zoe_make_by.mp3` |
+| Red and yellow make orange. | `zoe_make_ry.mp3` |
+| Red and blue make purple. | `zoe_make_rb.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| red * | `narr_w_red.mp3` |
+| yellow * | `narr_w_yellow.mp3` |
+| blue * | `narr_w_blue.mp3` |
+| white * | `narr_w_white.mp3` |
+| black * | `narr_w_black.mp3` |
+| green | `narr_w_green.mp3` |
+| purple | `narr_w_purple.mp3` |
+| orange | `narr_w_orange.mp3` |
+| pink | `narr_w_pink.mp3` |
+| gray | `narr_w_gray.mp3` |
+| brown | `narr_w_brown.mp3` |

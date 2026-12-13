@@ -1,0 +1,27 @@
+
+</head>
+<body>
+<script>window.addEventListener('error',function(){if(document.getElementById('oops'))return;var d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#16223F;font:16px sans-serif;padding:12px 16px;text-align:center';d.textContent='Something did not load in this browser. Please open the lesson in Google Chrome or Microsoft Edge on a computer.';document.body.appendChild(d);});</script>
+
+<section id="pick" hidden>
+  <div class="box">
+    <h1>%%TITLE%%</h1>
+    <p>Book 1 · Unit 2 · Lesson %%NUM%% · 25 minutes</p>
+    <div class="roles">
+      <button class="role main" data-role="pip" id="pipBtn" hidden style="grid-column:1/-1"><b>Start lesson with a floating teacher panel</b><span>A small panel floats on top of everything. Move it anywhere. It is not shown when you share this window.</span></button>
+      <a class="role" id="tabLink" href="https://cleverspeakhq-lab.github.io/cleverspeak-lessons/%%ID%%/#teacher" target="_blank" rel="noopener"><b>1. Open teacher panel ↗</b><span>Opens in a new tab. Drag that tab out into its own window and keep it on your side.</span></a>
+      <button class="role main" data-role="student"><b>2. Start student screen</b><span>This window becomes the screen you share with the student.</span></button>
+    </div>
+    <p class="small">Share only the student window, with its sound. The teacher panel never appears on it. If step 1 opens nothing, open this lesson's link in a new window and add <b>#teacher</b> to the end of the address.</p>
+  </div>
+</section>
+
+<section id="studentView" hidden>
+  <div class="stageWrap" id="stageWrap">
+    <div class="stage" id="stage"></div>
+  </div>
+  <button id="reopen" hidden title="Bring back the teacher panel (or press T)" aria-label="Bring back the teacher panel">T</button>
+</section>
+
+<section id="teacherView" hidden></section>
+
