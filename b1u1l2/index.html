@@ -210,18 +210,18 @@ const CH={
   isla:{name:'Isla',H:302,hf:.94,thumb:'isla_happy',
     base:{rig:true,w:205,h:356,fx:114.4,bot:329,s:1},
     poses:{wave:{src:'isla_wave',w:208,h:353,fx:109.2,bot:352,s:.8608,label:'Wave'}},
-    busts:['happy','talking','thinking','surprised','sad'],voice:{pitch:1.35,rate:.85,want:/female|libby|sonia|serena|kate|martha|amy|samantha|karen|zira|aria|jenny/i,lang:/en-GB/i}},
+    busts:['happy','sad','tired','excited','surprised','ok'],voice:{pitch:1.35,rate:.85,want:/female|libby|sonia|serena|kate|martha|amy|samantha|karen|zira|aria|jenny/i,lang:/en-GB/i}},
   alex:{name:'Alex',H:816,hf:1,thumb:'alex_front',
-    base:{src:'alex_front',w:556,h:820,fx:286.6,bot:817,s:1},poses:{},busts:[],
+    base:{src:'alex_front',w:556,h:820,fx:286.6,bot:817,s:1},poses:{},busts:['happy','sad','tired','excited','surprised','ok'],
     voice:{pitch:1.25,rate:.95,want:/male|david|guy|ryan|daniel|alex|fred|mark|christopher|eric/i,lang:/en-(US|CA)/i}},
   leo:{name:'Leo',H:817,hf:1,thumb:'leo_front',
     base:{src:'leo_front',w:508,h:820,fx:278.4,bot:818,s:1},
-    poses:{book:{src:'leo_book',w:518,h:820,fx:261.9,bot:813,s:1,label:'Book pose'}},busts:[],
+    poses:{book:{src:'leo_book',w:518,h:820,fx:261.9,bot:813,s:1,label:'Book pose'}},busts:['happy','sad','tired','excited','surprised','ok'],
     voice:{pitch:1.0,rate:.82,want:/male|ryan|george|daniel|thomas|oliver|arthur|guy/i,lang:/en-GB/i}},
   zoe:{name:'Zoe',H:365,hf:1,thumb:'zoe_happy',
     base:{src:'zoe_front',w:185,h:373,fx:99.8,bot:368,s:1},
     poses:{wave:{src:'zoe_wave',w:200,h:335,fx:88.3,bot:328,s:1,label:'Wave'}},
-    busts:['happy','talking','thinking','surprised','sad'],voice:{pitch:1.5,rate:.92,want:/female|libby|sonia|serena|samantha|zira|aria|jenny|kate|hazel|susan/i,lang:/en-(GB|US)/i}},
+    busts:['happy','sad','tired','excited','surprised','ok'],voice:{pitch:1.5,rate:.92,want:/female|libby|sonia|serena|samantha|zira|aria|jenny|kate|hazel|susan/i,lang:/en-(GB|US)/i}},
 };
 const ORDER=['isla','alex','leo','zoe'];
 // q = a question, r = a meaningful answer. The panel starts a "wait for the student" timer after both.
@@ -253,9 +253,11 @@ const SHARED_L1=['hi','hello','name','how','fine','ok','good','great','thanks','
       .then(rs=>{const ok=rs.filter(Boolean);if(ok.length)RECORDED[c+'_'+k]=ok;});
   }
 })();
-const EXPR_LABEL={neutral:'Neutral',happy:'Happy',talking:'Big smile',thinking:'Thinking',surprised:'Surprised',sad:'Sad'};
-// Closest approved face art for each feeling (only Isla and Zoe have face art). No "tired" art exists yet.
-const FEEL_FACE={happy:'happy',sad:'sad',tired:'neutral',excited:'talking',fine:'neutral',ok:'thinking',good:'happy',great:'talking',bedtime:'neutral',birthday:'talking',thatsgreat:'happy'};
+const EXPR_LABEL={neutral:'Neutral',happy:'Happy',sad:'Sad',tired:'Tired',excited:'Excited',surprised:'Surprised',ok:'OK'};
+// Full-body face variants for every character, made from each character's own approved art (temporary, see FUTURE-ASSETS.md).
+const EXPR_DIR='../shared/expressions/';
+// The face each line shows. Neutral = the character's normal smiling art.
+const FEEL_FACE={happy:'happy',sad:'sad',tired:'tired',excited:'excited',fine:'neutral',ok:'ok',good:'happy',great:'excited',bedtime:'tired',birthday:'excited',thatsgreat:'happy',ohsad:'sad',sorry:'sad',ohtired:'ok',areyouok:'ok',tellme:'ok'};
 
 // br = "If the child…" response branches shown on the panel. Use [name] for the student's name.
 const SLIDES=[
@@ -264,9 +266,9 @@ const SLIDES=[
  {n:1,title:'Welcome back',min:2,slots:1,say:'"Hi! It\'s good to see you. What\'s your name?" Then: "Let\'s remember. How are you?"',does:'Greets Isla, says their name, tries "I\'m fine."',
   br:[['Says only their name','"Hi, [name]! I\'m happy to see you." Continue.'],['Says "I forgot"','"That\'s okay. I\'m Isla. What\'s your name?" Model only if needed.'],['Says "I\'m fine."','"Great. You remember!" Move on, no drilling.']],
   tips:['A quick reminder, not the whole Lesson 1 again.']},
- {n:2,title:'How can we feel?',min:3,slots:1,say:'"Look at Alex. Alex is happy. Can you say happy?"',does:'Points first, then says the word.',
+ {n:2,title:'How do you feel?',min:3,slots:1,say:'"Look at Alex. Alex is happy. Can you say happy?"',does:'Points first, then says the word.',
   br:[['Says the word','"Yes, happy! What makes Alex happy?" Accept an idea or a gesture.'],['Says another word','"Let\'s look at the face. Alex has a big smile. Happy." Try again, no "wrong".'],['Unsure','Give two spoken choices, then model the word.']],
-  tips:['Accept pointing first, then invite speech.','Alex has no sad or tired face art. Switch to Isla or Zoe for a sad face, or just act it out.']},
+  tips:['Accept pointing first, then invite speech.','Any character works: each one shows all four faces.']},
  {n:3,title:'Answering the question',min:4,slots:1,say:'Zoe asks. You model: "I\'m happy." "I\'m tired." "I\'m fine." Then: "How are you today?"',does:'Chooses an answer and says it.',
   br:[['"happy"','"I\'m happy. Nice! What about you?"'],['"fine"','"I\'m fine. That\'s a good answer too."'],['"I\'m good" / "I\'m great"','Accept it: "You\'re great! That\'s a good answer too." (No card needed.)'],['"I don\'t know"','"That\'s okay. Are you happy, tired, or somewhere in between?" Don\'t force it.'],['Something else','Acknowledge, then connect: "Oh, you played outside. Are you tired now?"']],
   tips:['A single word is fine first. Then gently expand.','Every card is a good answer. Highlight only what the student said.']},
@@ -275,7 +277,7 @@ const SLIDES=[
   tips:['Pick Leo\'s answer below. Wait after he answers.','"What about you?" is an extra, not a must.']},
  {n:5,title:'Game: Feeling Switch',min:5,slots:1,say:'"Listen to Alex!"',does:'Reacts: "You\'re happy!" / "That\'s great!" / "Oh, you\'re tired." Then answers round 3.',
   br:[['Says "Good!"','"Yes, that\'s friendly. Can you tell me, \'That\'s great!\'?"'],['Repeats only the feeling','"You\'re happy. I heard you! Can you add \'That\'s great\'?"'],['Gives a different feeling','"You feel tired, and Alex feels happy. That\'s okay. We can feel differently."'],['Alex says "I\'m sad."','Any kind reaction counts: "Oh, you\'re sad." "I\'m sorry." "Are you OK?" "Do you want to tell me?"'],['Quiet','Show one or two reactions on screen. Let them choose aloud.']],
-  tips:['No right or wrong for the student\'s own feeling.','Reward listening and a reaction that fits, not repeating or picking a card.','Use "More rounds" for sad, excited or great. For sad, switch to Isla or Zoe (Alex has no sad face yet).']},
+  tips:['No right or wrong for the student\'s own feeling.','Reward listening and a reaction that fits, not repeating or picking a card.','Use "More rounds" for sad, excited or great.']},
  {n:6,title:'Challenge: How are you today?',min:4,slots:1,say:'Very little. Let the character and the student talk.',does:'Answers, asks "How are you?", reacts.',
   br:[['"I\'m happy."','"What made you happy today?" If no answer, accept and go on.'],['"I\'m sad."','"I\'m sorry you\'re feeling sad. Would you like to tell me about it, or should we talk about something fun?" Respect the choice.'],['Asks "How are you?"','Pick a feeling below for the character, so the child can react.'],['Only answers','A gesture or a tiny cue to ask back. Cue card only if needed.']],
   tips:['No fixed script: pick any line below.','Ask "Why?" only if the student already gave a reason.','Goal: at least one question and one answer from the student.']},
@@ -376,11 +378,12 @@ function makeFig0(c,x,y,h,opt={}){
   const P={};
   for(const [n,p] of Object.entries(C.poses)){const i=img(p.src,'pose');placePose(i,p,k,W,h);br.appendChild(i);P[n]=i;}
   let bust=null;
-  if(C.busts.length){bust=document.createElement('div');bust.className='bust';const d=h*.62;bust.style.cssText=`width:${d}px;height:${d}px;bottom:${h*.22}px`;br.appendChild(bust);}
+  const ex=document.createElement('div');ex.className='exprset';ex.style.cssText='position:absolute;inset:0';br.appendChild(ex);const X={};
+  for(const e of C.busts){const i=new Image();i.src=EXPR_DIR+c+'_'+e+'.png';i.alt='';i.draggable=false;i.className='lay';placePose(i,C.base,k,W,h);ex.appendChild(i);X[e]=i;}
   const F={c,el:f,L,P,bust,mouth:'m_closed',pose:null,expr:'neutral',flap:null};
   F.setMouth=m=>{if(!F.L.base)return;m=m||'m_closed';F.L[F.mouth].classList.remove('on');F.mouth=m;F.L[m].classList.add('on');};
-  F.setPose=n=>{F.pose=n;for(const [k2,i] of Object.entries(P))i.classList.toggle('on',k2===n);bs.style.opacity=(n||F.expr!=='neutral')?0:1;};
-  F.setExpr=e=>{if(!bust)return;F.expr=e;if(e==='neutral'){bust.classList.remove('on');}else{bust.innerHTML='';bust.appendChild(img(c+'_'+e));bust.classList.add('on');}bs.style.opacity=(F.pose||e!=='neutral')?0:1;};
+  F.setPose=n=>{F.pose=n;for(const [k2,i] of Object.entries(P))i.classList.toggle('on',k2===n);bs.style.opacity=(n||F.expr!=='neutral')?0:1;ex.style.opacity=n?0:1;};
+  F.setExpr=e=>{if(!X[e])e='neutral';F.expr=e;for(const [k2,i] of Object.entries(X))i.classList.toggle('on',k2===e);bs.style.opacity=(F.pose||e!=='neutral')?0:1;ex.style.opacity=F.pose?0:1;};
   stage.appendChild(f);figs[c]=F;
   F.setExpr(S.expr[c]||'neutral');
   return F;
@@ -455,7 +458,7 @@ function renderStage(){
       makeFig(cast[0],420,150,580);
       add(youBox(S.showName&&nm?T(nm):'You'));
     }else if(sl.n===2){
-      add(`<div class="title" style="left:560px;text-align:left">How can we feel?</div>`);
+      add(`<div class="title" style="left:560px;text-align:left">How do you feel?</div>`);
       makeFig(cast[0],330,150,560);
       FEEL.forEach((k,i)=>{const on=S.feel===k,cx=on&&S.ctx;
         add(`<div class="card${on?' hl':''}" style="left:${640+(i%2)*440}px;top:${230+Math.floor(i/2)*300}px;width:400px;height:260px">${cx?CTX[S.ctx]:face(k)}${k}${cx?`<span class="sub">${S.ctx==='bedtime'?"It's bedtime.":"It's my birthday!"}</span>`:''}</div>`);});
@@ -503,7 +506,7 @@ async function stageEvent(e,playSound){
     send({k:'done',line:e.k,c:e.c});
   }else if(e.t==='wave'){
     if(!F)return;
-    if(F.bust&&F.expr!=='neutral')F.setExpr('neutral');
+    if(F.expr!=='neutral')F.setExpr('neutral');
     if(e.pose&&F.P[e.pose]){F.setPose(e.pose);await anim(F.el.querySelector('.mover'),[{transform:'rotate(0)'},{transform:'rotate(-2.5deg)'},{transform:'rotate(2.5deg)'},{transform:'rotate(-2.5deg)'},{transform:'rotate(0)'}],{duration:1500,easing:'ease-in-out'});await wait(e.hold||300);F.setPose(null);}
     else await wiggle(F);
   }else if(e.t==='pose'){if(F)F.setPose(F.pose===e.pose?null:e.pose);}
@@ -555,7 +558,7 @@ function stepsFor(n){
     {l:'Clear the highlight',f:()=>{S.feel=null;S.ctx=null;S.expr[c]='neutral';pushState();}}];
   if(n===3)return[
     {l:`${nm(c)} asks "How are you?"`,q:1,f:()=>{setExprFor(c,'neutral');say(c,'how');}},
-    ...['happy','tired','fine'].map(k=>({l:`You model "I'm ${WORD(k)}." (card lights up)`,f:()=>{S.pick=S.pick===k?null:k;pushState();},on:S.pick===k})),
+    ...['happy','tired','fine'].map(k=>({l:`You model "I'm ${WORD(k)}." (card + ${nm(c)}'s face)`,f:()=>{S.pick=S.pick===k?null:k;S.expr[c]=S.pick?(FEEL_FACE[k]||'neutral'):'neutral';pushState();},on:S.pick===k})),
     {l:`${nm(c)} asks "How are you today?" (or you ask)`,q:1,f:()=>{S.pick=null;setExprFor(c,'neutral');pushState();say(c,'howtoday');}},
     {l:'Highlight what the student said',picks:CHOICES3},
     {l:`Said "I'm good" or "I'm great"? ${nm(c)}: "That's great!"`,f:()=>{S.pick=null;pushState();sayFeel(c,'thatsgreat');},m:'Accept it'}];
@@ -676,7 +679,7 @@ function teacherClick(ev){
   if(d.nav){goSlide(S.slide+ +d.nav);return;}
   if(d.char){setActive(d.char);return;}
   if(d.expr){S.expr[S.active]=d.expr;pushState();drawTeacher();return;}
-  if(d.say){say(S.active,d.say);drawTeacher();return;}
+  if(d.say){const k=d.say;if(LINES[k].r||FEEL_FACE[k])sayFeel(S.active,k);else{if(LINES[k].q)setExprFor(S.active,'neutral');say(S.active,k);}drawTeacher();return;}
   if(d.rsay){const c=stageCast()[0],k=d.rsay;if(d.game!==undefined){S.round=4;S.feel=k;S.reacts=[];pushState();}
     if(LINES[k].r)sayFeel(c,k);else{if(LINES[k].q)setExprFor(c,'neutral');say(c,k);}drawTeacher();return;}
   if(d.wave!==undefined){if(S.expr[S.active]!=='neutral'){S.expr[S.active]='neutral';pushState();}wave(S.active);drawTeacher();return;}
