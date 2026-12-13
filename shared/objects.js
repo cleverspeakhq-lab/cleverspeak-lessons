@@ -1,7 +1,8 @@
 /* Cleverspeak classroom objects (shared by every lesson).
    Simple original drawings in the house style: flat colours, #1A1A1A outline, rounded shapes.
    Use: CSObj.svg('pencil') returns an <svg> string (200 x 200 view box). CSObj.room() returns the classroom backdrop
-   (1600 x 816, sits under the 84 px top bar). CSObj.word(k) = "pencil", CSObj.a(k) = "a pencil" / "an eraser".
+   (1600 x 816, sits under the 84 px top bar). Colour drawings: CSObj.svg('crayon','','#E53935') (crayon, pencil, marker, bag, balloon, pot, blob, sheet).
+   CSObj.word(k) = "pencil", CSObj.a(k) = "a pencil" / "an eraser".
    Keep this file ES2017 (older Safari). */
 (function(){
   var O='#1A1A1A',SW=5;
@@ -55,8 +56,55 @@
     magnifier:'<path d="M126 126l46 46" stroke="'+O+'" stroke-width="26" stroke-linecap="round"/><path d="M126 126l46 46" stroke="#EF8A68" stroke-width="15" stroke-linecap="round"/>'+
       '<circle cx="86" cy="86" r="54" fill="#DFF0FF" '+st+' stroke-width="9"/><path d="M58 70a34 34 0 0 1 26-22" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>'
   };
-  var WORDS={pen:'pen',pencil:'pencil',eraser:'eraser',ruler:'ruler',notebook:'notebook',desk:'desk',chair:'chair',bag:'bag',box:'box'};
-  function svg(k,extra){return '<svg viewBox="0 0 200 200" aria-hidden="true"'+(extra?' '+extra:'')+'>'+(ART[k]||'')+'</svg>';}
+  var WORDS={paint:'paint',paper:'paper',chalk:'chalk',yarn:'yarn',glue:'glue',tape:'tape',crayon:'crayon',marker:'marker',balloon:'balloon',pot:'paint',pen:'pen',pencil:'pencil',eraser:'eraser',ruler:'ruler',notebook:'notebook',desk:'desk',chair:'chair',bag:'bag',box:'box'};
+  // Unit 2 (Art Class): art supplies, plus drawings that take a colour (CSObj.svg('crayon','', '#E53935')).
+  function jar(x,y,c,w){w=w||46;return '<rect x="'+x+'" y="'+(y+10)+'" width="'+w+'" height="'+(w*1.1)+'" rx="10" fill="#FDF1EA" '+st+'/>'+
+    '<rect x="'+(x+5)+'" y="'+(y+26)+'" width="'+(w-10)+'" height="'+(w*1.1-22)+'" rx="6" fill="'+c+'"/>'+
+    '<rect x="'+(x-4)+'" y="'+y+'" width="'+(w+8)+'" height="16" rx="6" fill="'+c+'" '+st+'/>';}
+  ART.paint='<g transform="rotate(-4 100 100)">'+jar(22,74,'#E53935',50)+jar(80,58,'#2467C9',50)+jar(136,80,'#FFC83D',46)+
+    '<g transform="rotate(28 120 60)"><rect x="112" y="8" width="12" height="74" rx="5" fill="#C98B4E" '+st+'/><path d="M110 80h16l-2 14q-6 12-12 0z" fill="#2467C9" '+st+'/></g></g>';
+  ART.paper='<g transform="rotate(8 100 100)"><rect x="40" y="30" width="122" height="150" rx="6" fill="#EEF2F9" '+st+'/></g>'+
+    '<g transform="rotate(-6 100 100)"><rect x="38" y="24" width="122" height="150" rx="6" fill="#fff" '+st+'/>'+
+    '<path d="M60 60h78M60 84h78M60 108h56" stroke="#DDE5F3" stroke-width="5" stroke-linecap="round"/></g>';
+  function stick(x,y,c,r){return '<g transform="rotate('+r+' '+x+' '+y+')"><rect x="'+(x-60)+'" y="'+(y-13)+'" width="120" height="26" rx="13" fill="'+c+'" '+st+'/>'+
+    '<ellipse cx="'+(x+52)+'" cy="'+y+'" rx="7" ry="11" fill="#fff" opacity=".55"/></g>';}
+  ART.chalk=stick(96,70,'#FFFFFF',-16)+stick(104,108,'#FD8AA6',-16)+stick(98,146,'#FFE58A',-16)+
+    '<path d="M150 178q12-4 24 0" stroke="#C9CED6" stroke-width="6" stroke-linecap="round" fill="none"/>';
+  ART.yarn='<path d="M150 150q30 10 26 30t-30 12" fill="none" stroke="#E5533A" stroke-width="7" stroke-linecap="round"/>'+
+    '<circle cx="96" cy="100" r="66" fill="#EF6A4E" '+st+'/>'+
+    '<path d="M44 74q52 10 92-30M36 104q64 8 116-38M44 138q60 0 112-56M66 160q50-10 88-58" fill="none" stroke="#B83A22" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M60 52q20 50 8 108M92 36q24 60 4 128" fill="none" stroke="#FF9C85" stroke-width="5" stroke-linecap="round"/>';
+  ART.glue='<g transform="rotate(10 100 100)"><path d="M86 18l14-8 14 8v26H86z" fill="#FF8C1A" '+st+'/><rect x="78" y="42" width="44" height="22" rx="6" fill="#FF8C1A" '+st+'/>'+
+    '<rect x="56" y="62" width="88" height="124" rx="18" fill="#fff" '+st+'/><rect x="56" y="96" width="88" height="52" fill="#2467C9" '+st+'/>'+
+    '<path d="M76 122h48" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>';
+  ART.tape='<path d="M92 166h96v-30H92z" fill="#F2C14E" '+st+'/><path d="M176 136l12 6-12 6 12 6-12 6 12 6" fill="none" stroke="'+O+'" stroke-width="4" stroke-linejoin="round"/>'+
+    '<circle cx="92" cy="100" r="70" fill="#F2C14E" '+st+'/><circle cx="92" cy="100" r="60" fill="none" stroke="#D9A21E" stroke-width="5"/>'+
+    '<circle cx="92" cy="100" r="30" fill="#FFF8F1" '+st+'/><path d="M50 58a58 58 0 0 1 36-18" stroke="#FFE7A3" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  ART.brush='<g transform="rotate(-38 100 100)"><rect x="24" y="90" width="108" height="20" rx="9" fill="#C98B4E" '+st+'/><rect x="128" y="86" width="24" height="28" fill="#C9CED6" '+st+'/>'+
+    '<path d="M150 86q34 4 38 14q-4 10-38 14z" fill="#2467C9" '+st+'/></g>';
+  var TINT={
+    pot:function(c){return jar(48,40,c,104);},
+    crayon:function(c){return '<g transform="rotate(-32 100 100)"><rect x="22" y="80" width="132" height="40" rx="8" fill="'+c+'" '+st+'/>'+
+      '<rect x="50" y="80" width="76" height="40" fill="#FDF1EA" '+st+'/><path d="M60 92h56M60 108h56" stroke="'+c+'" stroke-width="5"/>'+
+      '<path d="M154 84l34 16-34 16z" fill="'+c+'" '+st+'/></g>';},
+    pencil:function(c){return '<g transform="rotate(-32 100 100)"><rect x="14" y="86" width="22" height="28" rx="8" fill="#FD8AA6" '+st+'/>'+
+      '<rect x="32" y="85" width="16" height="30" fill="#C9CED6" '+st+'/><rect x="46" y="85" width="102" height="30" fill="'+c+'" '+st+'/>'+
+      '<path d="M148 85l36 15-36 15z" fill="#F4C99A" '+st+'/><path d="M172 95l12 5-12 5z" fill="'+c+'"/></g>';},
+    marker:function(c){return '<g transform="rotate(-32 100 100)"><rect x="34" y="78" width="110" height="44" rx="12" fill="'+c+'" '+st+'/>'+
+      '<rect x="60" y="90" width="56" height="20" rx="5" fill="#fff" '+st+'/><path d="M144 86h22l18 14-18 14h-22z" fill="'+c+'" '+st+'/>'+
+      '<rect x="14" y="80" width="26" height="40" rx="10" fill="'+c+'" '+st+'/></g>';},
+    bag:function(c){return '<path d="M70 62c0-30 60-30 60 0" fill="none" stroke="'+O+'" stroke-width="13" stroke-linecap="round"/>'+
+      '<path d="M70 62c0-30 60-30 60 0" fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M34 72h132l-10 108a10 10 0 0 1-10 9H54a10 10 0 0 1-10-9z" fill="'+c+'" '+st+'/>'+
+      '<rect x="74" y="112" width="52" height="40" rx="8" fill="'+c+'" '+st+'/><path d="M34 72h132" '+st+'/>';},
+    balloon:function(c){return '<path d="M100 150q-14 20 6 30t-4 18" fill="none" stroke="'+O+'" stroke-width="4" stroke-linecap="round"/>'+
+      '<ellipse cx="100" cy="80" rx="56" ry="66" fill="'+c+'" '+st+'/><path d="M92 146h16l-8 8z" fill="'+c+'" '+st+'/>'+
+      '<path d="M72 50q10-16 26-18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/>';},
+    blob:function(c){return '<path d="M100 22c22 0 30 22 48 26s34 26 22 46 4 40-16 54-34 30-56 26-42 6-58-14-24-38-10-58 6-46 26-58 22-22 44-22z" fill="'+c+'" '+st+'/>'+
+      '<path d="M70 62q10-12 24-14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".45"/>';},
+    sheet:function(c){return '<g transform="rotate(-6 100 100)"><rect x="40" y="24" width="120" height="152" rx="6" fill="'+(c||'#fff')+'" '+st+'/></g>';}
+  };
+  function svg(k,extra,col){var a=(TINT[k]&&(col||!ART[k]))?TINT[k](col||'#FFC83D'):(ART[k]||'');return '<svg viewBox="0 0 200 200" aria-hidden="true"'+(extra?' '+extra:'')+'>'+a+'</svg>';}
   function a(k){var w=WORDS[k]||k;return (/^[aeiou]/.test(w)?'an ':'a ')+w;}
   // Classroom backdrop: wall, green board, window, clock, wooden floor. No words anywhere.
   function room(){

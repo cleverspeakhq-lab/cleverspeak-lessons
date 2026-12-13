@@ -15,7 +15,14 @@ Same spec as the locked characters: transparent PNG, one file per expression, id
 | Scene | classroom background in the character art style | simple drawn classroom (shared/objects.js) | Lessons 3 and 4 |
 | Objects | pen, pencil, eraser, ruler, notebook, desk, chair, bag, mystery box in the character art style | simple flat drawings (shared/objects.js) | Lessons 3 and 4 |
 
+| Alex, Leo, Zoe | holding art supplies (palette and brushes), painting at an easel (Isla already has both) | Isla uses her approved art-supplies and painting poses; the others stand next to the drawn objects | Unit 2 Lessons 1 and 3 |
+| Alex | holding a paint pot, and showing a finished picture | paint pot drawn next to him, picture shown on a card | Unit 2 Lesson 3 (story) |
+| Isla, Alex | story moments: both reaching for the paint, sharing the paint, showing pictures ("Look!" "Cool!") | front poses with the matching face (surprised, happy, excited) | Unit 2 Lesson 3 (story) |
+| Scene | art table / art room background in the character art style | classroom backdrop + simple table (shared/objects.js) | Unit 2 Lesson 1 |
+| Objects | paint, paper, chalk, yarn, glue, tape, paint pot, crayon, marker, balloon, brush in the character art style | simple flat drawings in shared/objects.js (colour can be changed in code) | Unit 2 |
+
 Isla's pointing pose (from her approved sheet) is used from Lesson 3 on: `b1u1l1/assets/isla_point.png`.
+Isla's art-supplies and painting poses (from her approved sheet) are used in Unit 2: `b1u1l1/assets/isla_art.png`, `b1u1l1/assets/isla_paint.png`.
 
 To swap in final art: keep the same canvas size and position as `b1u1l1/assets/<name>_front.png` (Isla: `isla_base.png`), any resolution, same file names in `shared/expressions/`.
 
