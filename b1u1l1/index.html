@@ -170,6 +170,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 </style>
 </head>
 <body>
+<script>window.addEventListener('error',function(){if(document.getElementById('oops'))return;var d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#16223F;font:16px sans-serif;padding:12px 16px;text-align:center';d.textContent='Something did not load in this browser. Please open the lesson in Google Chrome or Microsoft Edge on a computer.';document.body.appendChild(d);});</script>
 
 <section id="pick" hidden>
   <div class="box">
@@ -229,7 +230,8 @@ const LINE_ORDER=['hi','hello','name','iam','how','fine','ok','good','great','th
 // See AUDIO.md in the repository for the full list of names.
 const RECORDED={};
 (function findRecordings(){
-  if(location.protocol==='file:')return;
+  if(location.protocol==='file:'){ // offline copy: try each file, a missing one falls back to the browser voice
+    for(const c of Object.keys(CH))for(const k of Object.keys(LINES))RECORDED[c+'_'+k]='audio/'+c+'_'+k+'.mp3';return;}
   for(const c of Object.keys(CH))for(const k of Object.keys(LINES)){
     const url='audio/'+c+'_'+k+'.mp3';
     fetch(url,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok)RECORDED[c+'_'+k]=url;}).catch(()=>{});
@@ -623,7 +625,7 @@ function teacherClick(ev){
   if(d.hint!==undefined){S.hint=d.hint||null;pushState();drawTeacher();return;}
   if(b.id==='tClockBtn'){if(lessonStart){lessonAcc+=Date.now()-lessonStart;lessonStart=null;}else lessonStart=Date.now();b.textContent=lessonStart?'Pause':'Start';return;}
   if(b.id==='tAssess'){showAssess=!showAssess;drawTeacher();if(showAssess)TW.scrollTo(0,0);return;}
-  if(b.id==='tAssess2'){TD.getElementById('assess')?.scrollIntoView({behavior:'smooth'});return;}
+  if(b.id==='tAssess2'){{const a=TD.getElementById('assess');if(a)a.scrollIntoView({behavior:'smooth'});}return;}
   if(b.id==='tCopy'){copySummary();return;}
   if(b.id==='tClear'){assess={};notes='';S.name='';saveT();pushState();drawTeacher();return;}
 }
