@@ -232,10 +232,11 @@ const LINES={
   happy:{t:"I'm happy!",r:1},sad:{t:"I'm sad.",r:1},tired:{t:"I'm tired.",r:1},excited:{t:"I'm excited!",r:1},
   fine:{t:"I'm fine.",r:1},ok:{t:"I'm OK.",say:"I'm okay.",r:1},good:{t:"I'm good.",r:1},great:{t:"I'm great!",r:1},
   bedtime:{t:"It's bedtime. I'm tired.",r:1},birthday:{t:"It's my birthday. I'm excited!",r:1},
-  thatsgreat:{t:"That's great!"},ohtired:{t:"Oh, you're tired."},thanks:{t:'Thank you.'},
+  thatsgreat:{t:"That's great!"},ohtired:{t:"Oh, you're tired."},
+  ohsad:{t:"Oh, you're sad."},sorry:{t:"I'm sorry."},areyouok:{t:'Are you OK?',say:'Are you okay?',q:1},tellme:{t:'Do you want to tell me?',q:1},thanks:{t:'Thank you.'},
   bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},
 };
-const LINE_ORDER=['hi','helloiam','how','howtoday','whatyou','why','happy','sad','tired','excited','fine','ok','good','great','thatsgreat','ohtired','thanks','bye','seeyou'];
+const LINE_ORDER=['hi','helloiam','how','howtoday','whatyou','why','happy','sad','tired','excited','fine','ok','good','great','thatsgreat','ohtired','ohsad','sorry','areyouok','tellme','thanks','bye','seeyou'];
 const FEEL=['happy','sad','tired','excited'],FAMILIAR=['fine','ok','good','great'];
 // Recorded voice files: upload MP3s into this lesson's audio/ folder named <character>_<line>.mp3
 // (for example audio/isla_happy.mp3). They are found automatically; any line without a file uses the browser's voice.
@@ -254,7 +255,7 @@ const SHARED_L1=['hi','hello','name','how','fine','ok','good','great','thanks','
 })();
 const EXPR_LABEL={neutral:'Neutral',happy:'Happy',talking:'Big smile',thinking:'Thinking',surprised:'Surprised',sad:'Sad'};
 // Closest approved face art for each feeling (only Isla and Zoe have face art). No "tired" art exists yet.
-const FEEL_FACE={happy:'happy',sad:'sad',tired:'neutral',excited:'talking',fine:'neutral',ok:'thinking',good:'happy',great:'talking',bedtime:'neutral',birthday:'talking'};
+const FEEL_FACE={happy:'happy',sad:'sad',tired:'neutral',excited:'talking',fine:'neutral',ok:'thinking',good:'happy',great:'talking',bedtime:'neutral',birthday:'talking',thatsgreat:'happy'};
 
 // br = "If the child…" response branches shown on the panel. Use [name] for the student's name.
 const SLIDES=[
@@ -267,14 +268,14 @@ const SLIDES=[
   br:[['Says the word','"Yes, happy! What makes Alex happy?" Accept an idea or a gesture.'],['Says another word','"Let\'s look at the face. Alex has a big smile. Happy." Try again, no "wrong".'],['Unsure','Give two spoken choices, then model the word.']],
   tips:['Accept pointing first, then invite speech.','Alex has no sad or tired face art. Switch to Isla or Zoe for a sad face, or just act it out.']},
  {n:3,title:'Answering the question',min:4,slots:1,say:'Zoe asks. You model: "I\'m happy." "I\'m tired." "I\'m fine." Then: "How are you today?"',does:'Chooses an answer and says it.',
-  br:[['"happy"','"I\'m happy. Nice! What about you?"'],['"fine"','"I\'m fine. That\'s a good answer too."'],['"I don\'t know"','"That\'s okay. Are you happy, tired, or somewhere in between?" Don\'t force it.'],['Something else','Acknowledge, then connect: "Oh, you played outside. Are you tired now?"']],
+  br:[['"happy"','"I\'m happy. Nice! What about you?"'],['"fine"','"I\'m fine. That\'s a good answer too."'],['"I\'m good" / "I\'m great"','Accept it: "You\'re great! That\'s a good answer too." (No card needed.)'],['"I don\'t know"','"That\'s okay. Are you happy, tired, or somewhere in between?" Don\'t force it.'],['Something else','Acknowledge, then connect: "Oh, you played outside. Are you tired now?"']],
   tips:['A single word is fine first. Then gently expand.','Every card is a good answer. Highlight only what the student said.']},
  {n:4,title:'Ask me too',min:4,slots:1,say:'"I\'m excited today. What about you?" Then: "Ask me: How are you?"',does:'Asks "How are you?" and reacts to Leo.',
   br:[['Asks by themselves','Answer naturally: "I\'m good, thanks for asking!"'],['Repeats with help','"That\'s it. You asked me!" Then answer.'],['Doesn\'t ask','Point to Leo. Model only the first word: "How…"'],['After Leo says "I\'m tired."','"Oh, you\'re tired. Let\'s have a quiet moment."']],
   tips:['Pick Leo\'s answer below. Wait after he answers.','"What about you?" is an extra, not a must.']},
  {n:5,title:'Game: Feeling Switch',min:5,slots:1,say:'"Listen to Alex!"',does:'Reacts: "You\'re happy!" / "That\'s great!" / "Oh, you\'re tired." Then answers round 3.',
-  br:[['Says "Good!"','"Yes, that\'s friendly. Can you tell me, \'That\'s great!\'?"'],['Repeats only the feeling','"You\'re happy. I heard you! Can you add \'That\'s great\'?"'],['Gives a different feeling','"You feel tired, and Alex feels happy. That\'s okay. We can feel differently."'],['Quiet','Show two reactions on screen. Let them choose aloud.']],
-  tips:['No right or wrong for the student\'s own feeling.','Stars are for listening and speaking, never for clicking.']},
+  br:[['Says "Good!"','"Yes, that\'s friendly. Can you tell me, \'That\'s great!\'?"'],['Repeats only the feeling','"You\'re happy. I heard you! Can you add \'That\'s great\'?"'],['Gives a different feeling','"You feel tired, and Alex feels happy. That\'s okay. We can feel differently."'],['Alex says "I\'m sad."','Any kind reaction counts: "Oh, you\'re sad." "I\'m sorry." "Are you OK?" "Do you want to tell me?"'],['Quiet','Show one or two reactions on screen. Let them choose aloud.']],
+  tips:['No right or wrong for the student\'s own feeling.','Reward listening and a reaction that fits, not repeating or picking a card.','Use "More rounds" for sad, excited or great. For sad, switch to Isla or Zoe (Alex has no sad face yet).']},
  {n:6,title:'Challenge: How are you today?',min:4,slots:1,say:'Very little. Let the character and the student talk.',does:'Answers, asks "How are you?", reacts.',
   br:[['"I\'m happy."','"What made you happy today?" If no answer, accept and go on.'],['"I\'m sad."','"I\'m sorry you\'re feeling sad. Would you like to tell me about it, or should we talk about something fun?" Respect the choice.'],['Asks "How are you?"','Pick a feeling below for the character, so the child can react.'],['Only answers','A gesture or a tiny cue to ask back. Cue card only if needed.']],
   tips:['No fixed script: pick any line below.','Ask "Why?" only if the student already gave a reason.','Goal: at least one question and one answer from the student.']},
@@ -292,7 +293,7 @@ const GUIDE=[['"I\'m happy."','"That\'s lovely. What made you happy?"'],['"I\'m 
 const defaultState=()=>({slide:0,name:'',active:'isla',
   cast:{0:['isla','alex','leo','zoe'],1:['isla'],2:['alex'],3:['zoe'],4:['leo'],5:['alex'],6:['isla'],7:['zoe'],8:['isla','alex','leo','zoe']},
   expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},
-  showName:false,choices:true,pick:null,youPrompt:null,round:1,hint:null,feel:null,ctx:null,react:false,sound:'student'});
+  showName:false,choices:true,pick:null,youPrompt:null,round:1,hint:null,feel:null,ctx:null,reacts:[],sound:'student'});
 let S=defaultState();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const seen=new Set();
@@ -428,13 +429,14 @@ const CTX={
  birthday:'<svg class="face" viewBox="0 0 100 100"><rect x="18" y="50" width="64" height="36" rx="6" fill="#FD648A" stroke="#16223F" stroke-width="4"/><path d="M18 62q8 8 16 0t16 0 16 0 16 0" stroke="#FDF1EA" stroke-width="5" fill="none"/><rect x="34" y="30" width="6" height="20" fill="#8EC5F0"/><rect x="60" y="30" width="6" height="20" fill="#8EC5F0"/><path d="M37 18q5 6 0 10q-5-4 0-10zM63 18q5 6 0 10q-5-4 0-10z" fill="#FFC83D"/></svg>'};
 const WORD=k=>k==='ok'?'OK':k;
 function youBox(nmTxt,extra){return `<div class="you" style="left:880px;top:200px;width:480px;height:520px"><svg viewBox="0 0 100 100" fill="none" stroke="#2C4A85" stroke-width="6"><circle cx="50" cy="34" r="18"/><path d="M16 92c4-22 18-32 34-32s30 10 34 32"/></svg>${nmTxt}</div>`+(extra?`<div class="card" style="left:880px;top:745px;width:480px;height:110px;font-size:46px"><span>${extra}</span></div>`:'');}
-function reactionsFor(f){if(!f)return["That's great!"];if(f==='tired'||f==='sad')return[`Oh, you're ${f}.`];if(FEEL.includes(f))return[`You're ${f}!`,"That's great!"];return["That's great!"];}
+// Possible reactions the teacher can put on screen in the game. Any kind, fitting reaction counts, not one fixed phrase.
+function reactionsFor(f){if(!f)return["That's great!"];if(f==='sad')return["Oh, you're sad.","I'm sorry.","Are you OK?","Do you want to tell me?"];if(f==='tired')return["Oh, you're tired."];if(FEEL.includes(f))return[`You're ${f}!`,"That's great!"];return["That's great!"];}
 const CHOICES3=['happy','sad','tired','excited','fine','ok'];
 
 function renderStage(){
   const sl=SLIDES[S.slide],cast=S.cast[sl.n];
   const fkey=JSON.stringify([S.slide,cast]);
-  const key=JSON.stringify([fkey,S.name,S.showName,S.choices,S.pick,S.youPrompt,S.round,S.hint,S.feel,S.ctx,S.react,activated]);
+  const key=JSON.stringify([fkey,S.name,S.showName,S.choices,S.pick,S.youPrompt,S.round,S.hint,S.feel,S.ctx,S.reacts.join('|'),activated]);
   const figsToo=fkey!==builtFKey;
   if(key!==builtKey){
     builtKey=key;
@@ -470,7 +472,7 @@ function renderStage(){
       makeFig(cast[0],420,150,600);
       add(`<div class="rule"><div class="round">${S.round>3?'Bonus round':'Round '+S.round}</div>
         <div class="row"><span class="pill">${S.round===3?'Listen and answer!':'Listen!'}</span></div>
-        ${S.react&&S.round!==3?reactionsFor(S.feel).map(r=>`<div class="row"><span class="pill c">${T(r)}</span></div>`).join(''):''}</div>`);
+        ${S.reacts.length&&S.round!==3?S.reacts.map(r=>`<div class="row"><span class="pill c">${T(r)}</span></div>`).join(''):''}</div>`);
     }else if(sl.n===6){
       makeFig(cast[0],800,150,640,{tag:false});
       if(S.hint)add(`<div class="card hl" style="left:1130px;top:200px;width:360px;height:110px;font-size:44px">${T(LINES[S.hint].t)}</div>`);
@@ -555,7 +557,8 @@ function stepsFor(n){
     {l:`${nm(c)} asks "How are you?"`,q:1,f:()=>{setExprFor(c,'neutral');say(c,'how');}},
     ...['happy','tired','fine'].map(k=>({l:`You model "I'm ${WORD(k)}." (card lights up)`,f:()=>{S.pick=S.pick===k?null:k;pushState();},on:S.pick===k})),
     {l:`${nm(c)} asks "How are you today?" (or you ask)`,q:1,f:()=>{S.pick=null;setExprFor(c,'neutral');pushState();say(c,'howtoday');}},
-    {l:'Highlight what the student said',picks:CHOICES3}];
+    {l:'Highlight what the student said',picks:CHOICES3},
+    {l:`Said "I'm good" or "I'm great"? ${nm(c)}: "That's great!"`,f:()=>{S.pick=null;pushState();sayFeel(c,'thatsgreat');},m:'Accept it'}];
   if(n===4)return[
     {l:`Cue card "How…?" (only if they don't ask)`,f:()=>{S.youPrompt=S.youPrompt==='how'?null:'how';pushState();},on:S.youPrompt==='how'},
     {l:`${nm(c)} answers "I'm tired."`,f:()=>sayFeel(c,'tired'),m:'Then pause'},
@@ -563,12 +566,12 @@ function stepsFor(n){
     {l:`Extra: ${nm(c)} asks "What about you?"`,q:1,f:()=>{setExprFor(c,'neutral');say(c,'whatyou');}},
     {l:`${nm(c)}: "Thank you."`,f:()=>say(c,'thanks')}];
   if(n===5)return[
-    {l:`Round 1: ${nm(c)} "I'm happy!"`,f:()=>{S.round=1;S.feel='happy';S.react=false;pushState();sayFeel(c,'happy');},on:S.round===1,m:'"You\'re happy!"'},
-    {l:`Round 2: ${nm(c)} "I'm tired."`,f:()=>{S.round=2;S.feel='tired';S.react=false;pushState();sayFeel(c,'tired');},on:S.round===2,m:'"Oh, you\'re tired."'},
-    {l:`Round 3: ${nm(c)} asks "How are you?"`,q:1,f:()=>{S.round=3;S.react=false;setExprFor(c,'neutral');pushState();say(c,'how');},on:S.round===3,m:'Own answer'},
+    {l:`Round 1: ${nm(c)} "I'm happy!"`,f:()=>{S.round=1;S.feel='happy';S.reacts=[];pushState();sayFeel(c,'happy');},on:S.round===1,m:'"You\'re happy!"'},
+    {l:`Round 2: ${nm(c)} "I'm tired."`,f:()=>{S.round=2;S.feel='tired';S.reacts=[];pushState();sayFeel(c,'tired');},on:S.round===2,m:'"Oh, you\'re tired."'},
+    {l:`Round 3: ${nm(c)} asks "How are you?"`,q:1,f:()=>{S.round=3;S.reacts=[];setExprFor(c,'neutral');pushState();say(c,'how');},on:S.round===3,m:'Own answer'},
     {l:`More rounds: ${nm(c)} says`,row:[...FEEL,'great'],game:1},
-    {l:'If quiet: show the reaction choices on screen',f:()=>{S.react=!S.react;pushState();},on:S.react},
-    {l:'★ Stars for speaking',f:()=>fire({t:'celebrate'})}];
+    {l:'If quiet: show a reaction on screen (pick what fits the child)',reacts:1},
+    {l:'★ Stars for listening and a fitting reaction',f:()=>fire({t:'celebrate'})}];
   if(n===6)return[
     {l:`${nm(c)}: "Hi! How are you today?"`,q:1,f:()=>{setExprFor(c,'neutral');wave(c);say(c,'hitoday');}},
     {l:`When asked, ${nm(c)} answers`,row:['excited','happy','tired','sad','fine','good','great']},
@@ -595,6 +598,7 @@ function drawTeacher(){
   if(sl.slots===2)who=`<div class="row"><span class="lbl" style="margin:0">Characters</span><select data-slot="0" aria-label="Left character">${opts(cast[0])}</select><select data-slot="1" aria-label="Right character">${opts(cast[1])}</select></div>`;
   else if(sl.slots===1)who=`<div class="row"><span class="lbl" style="margin:0">Character</span><select data-one aria-label="Character">${opts(cast[0])}</select></div>`;
   const stepHtml=STEPS.map((s,i)=>s.picks?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.picks.map(k=>`<button class="btn${S.pick===k?' on':''}" data-pick="${k}">${T(LINES[k].t)}</button>`).join('')}<button class="btn" data-pick="">Clear</button></div>`
+     :s.reacts?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${reactionsFor(S.feel).map(r=>`<button class="btn${S.reacts.includes(r)?' on':''}" data-react="${T(r)}">${T(r)}</button>`).join('')}${S.reacts.length?'<button class="btn" data-react="">Hide</button>':''}</div>`
      :s.row?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.row.map(k=>`<button class="btn${LINES[k].q?' q':''}${s.game&&S.feel===k&&S.round>3?' on':''}" data-rsay="${k}"${s.game?' data-game':''}>${T(LINES[k].t)}</button>`).join('')}</div>`
      :`<button class="step${s.q?' q':''}${s.on?' on':''}${doneStep[S.slide+':'+i]?' did':''}" data-step="${i}"><i>${i+1}</i>${T(s.l)}${s.m?`<small>${T(s.m)}</small>`:''}</button>`).join('');
   const extraToggles=n===3?`<label class="toggle"><input type="checkbox" data-k="choices"${S.choices?' checked':''}> Show the answer cards</label>`
@@ -673,7 +677,7 @@ function teacherClick(ev){
   if(d.char){setActive(d.char);return;}
   if(d.expr){S.expr[S.active]=d.expr;pushState();drawTeacher();return;}
   if(d.say){say(S.active,d.say);drawTeacher();return;}
-  if(d.rsay){const c=stageCast()[0],k=d.rsay;if(d.game!==undefined){S.round=4;S.feel=k;S.react=false;pushState();}
+  if(d.rsay){const c=stageCast()[0],k=d.rsay;if(d.game!==undefined){S.round=4;S.feel=k;S.reacts=[];pushState();}
     if(LINES[k].r)sayFeel(c,k);else{if(LINES[k].q)setExprFor(c,'neutral');say(c,k);}drawTeacher();return;}
   if(d.wave!==undefined){if(S.expr[S.active]!=='neutral'){S.expr[S.active]='neutral';pushState();}wave(S.active);drawTeacher();return;}
   if(d.pose){fire({t:'pose',c:S.active,pose:d.pose});return;}
@@ -681,6 +685,7 @@ function teacherClick(ev){
   if(d.replay!==undefined&&lastLine){say(lastLine.c,lastLine.k);return;}
   if(d.stop!==undefined){stopSpeechAll();waitStart=null;tick();return;}
   if(d.celebrate!==undefined){fire({t:'celebrate'});return;}
+  if(d.react!==undefined){const r=d.react;S.reacts=!r?[]:S.reacts.includes(r)?S.reacts.filter(x=>x!==r):S.reacts.concat([r]);pushState();drawTeacher();return;}
   if(d.pick!==undefined){S.pick=d.pick||null;pushState();drawTeacher();return;}
   if(d.hint!==undefined){S.hint=d.hint||null;pushState();drawTeacher();return;}
   if(b.id==='tClockBtn'){if(lessonStart){lessonAcc+=Date.now()-lessonStart;lessonStart=null;}else lessonStart=Date.now();b.textContent=lessonStart?'Pause':'Start';return;}
@@ -708,7 +713,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
 function seqTokBusy(){return doneWaiters.length>0;}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];S.pick=null;S.youPrompt=null;S.hint=null;S.showName=false;S.round=1;S.feel=null;S.ctx=null;S.react=false;for(const c of ORDER)S.expr[c]='neutral';lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];S.pick=null;S.youPrompt=null;S.hint=null;S.showName=false;S.round=1;S.feel=null;S.ctx=null;S.reacts=[];for(const c of ORDER)S.expr[c]='neutral';lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

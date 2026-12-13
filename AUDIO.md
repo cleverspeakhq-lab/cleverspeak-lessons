@@ -115,6 +115,10 @@ Lines marked * are the same as Lesson 1: if you already recorded them for Lesson
 | It's my birthday. I'm excited! | `isla_birthday.mp3` |
 | That's great! | `isla_thatsgreat.mp3` |
 | Oh, you're tired. | `isla_ohtired.mp3` |
+| Oh, you're sad. | `isla_ohsad.mp3` |
+| I'm sorry. | `isla_sorry.mp3` |
+| Are you OK? | `isla_areyouok.mp3` |
+| Do you want to tell me? | `isla_tellme.mp3` |
 | Thank you. * | `isla_thanks.mp3` |
 | Goodbye! * | `isla_bye.mp3` |
 | See you next time! * | `isla_seeyou.mp3` |
@@ -144,6 +148,10 @@ Lines marked * are the same as Lesson 1: if you already recorded them for Lesson
 | It's my birthday. I'm excited! | `alex_birthday.mp3` |
 | That's great! | `alex_thatsgreat.mp3` |
 | Oh, you're tired. | `alex_ohtired.mp3` |
+| Oh, you're sad. | `alex_ohsad.mp3` |
+| I'm sorry. | `alex_sorry.mp3` |
+| Are you OK? | `alex_areyouok.mp3` |
+| Do you want to tell me? | `alex_tellme.mp3` |
 | Thank you. * | `alex_thanks.mp3` |
 | Goodbye! * | `alex_bye.mp3` |
 | See you next time! * | `alex_seeyou.mp3` |
@@ -173,6 +181,10 @@ Lines marked * are the same as Lesson 1: if you already recorded them for Lesson
 | It's my birthday. I'm excited! | `leo_birthday.mp3` |
 | That's great! | `leo_thatsgreat.mp3` |
 | Oh, you're tired. | `leo_ohtired.mp3` |
+| Oh, you're sad. | `leo_ohsad.mp3` |
+| I'm sorry. | `leo_sorry.mp3` |
+| Are you OK? | `leo_areyouok.mp3` |
+| Do you want to tell me? | `leo_tellme.mp3` |
 | Thank you. * | `leo_thanks.mp3` |
 | Goodbye! * | `leo_bye.mp3` |
 | See you next time! * | `leo_seeyou.mp3` |
@@ -202,6 +214,10 @@ Lines marked * are the same as Lesson 1: if you already recorded them for Lesson
 | It's my birthday. I'm excited! | `zoe_birthday.mp3` |
 | That's great! | `zoe_thatsgreat.mp3` |
 | Oh, you're tired. | `zoe_ohtired.mp3` |
+| Oh, you're sad. | `zoe_ohsad.mp3` |
+| I'm sorry. | `zoe_sorry.mp3` |
+| Are you OK? | `zoe_areyouok.mp3` |
+| Do you want to tell me? | `zoe_tellme.mp3` |
 | Thank you. * | `zoe_thanks.mp3` |
 | Goodbye! * | `zoe_bye.mp3` |
 | See you next time! * | `zoe_seeyou.mp3` |
