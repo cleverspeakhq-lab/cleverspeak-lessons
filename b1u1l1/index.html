@@ -712,7 +712,7 @@ function startTeacherCore(){
   });
   send({k:'who'});pushState();setInterval(tick,500);
 }
-if(canPiP){try{document.getElementById('tabLink').href=location.href.split('#')[0]+'#teacher';}catch(e){}}
+try{if(window.top===window.self)document.getElementById('tabLink').href=location.href.split('#')[0]+'#teacher';}catch(e){}
 if(canPiP){const f=document.getElementById('pipBtn');if(f)f.hidden=false;const l=document.getElementById('tabLink');if(l)l.querySelector('b').textContent='Or: teacher panel in a new tab ↗';}
 document.getElementById('pick').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-role]');if(!b)return;
