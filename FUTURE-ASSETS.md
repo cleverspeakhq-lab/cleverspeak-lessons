@@ -9,6 +9,13 @@ Same spec as the locked characters: transparent PNG, one file per expression, id
 | Alex | wave pose, mouth shapes for lip sync | wiggle animation | Lesson 1 |
 | Leo | wave pose, mouth shapes for lip sync | wiggle animation | Lesson 1 |
 | Isla, Zoe | thinking face on the full body (bust art exists) | bust art (Lesson 1 only) | Lesson 1 |
+| All four | holding a small object (pen, pencil, eraser, ruler, notebook) | object card shown next to the character | Lessons 3 and 4 |
+| Alex, Leo, Zoe | pointing pose (Isla already has one) | magnifier icon over the object | Lesson 4 |
+| All four | searching / looking pose (hand over eyes, or with a magnifier) | magnifier icon | Lesson 4 |
+| Scene | classroom background in the character art style | simple drawn classroom (shared/objects.js) | Lessons 3 and 4 |
+| Objects | pen, pencil, eraser, ruler, notebook, desk, chair, bag, mystery box in the character art style | simple flat drawings (shared/objects.js) | Lessons 3 and 4 |
+
+Isla's pointing pose (from her approved sheet) is used from Lesson 3 on: `b1u1l1/assets/isla_point.png`.
 
 To swap in final art: keep the same canvas size and position as `b1u1l1/assets/<name>_front.png` (Isla: `isla_base.png`), any resolution, same file names in `shared/expressions/`.
 
