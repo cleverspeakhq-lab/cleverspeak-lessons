@@ -396,7 +396,7 @@ const SLIDES=[
  {n:1,title:'What happens when colors mix?',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:1,
   say:'"What colors can you see?" Then: "What do you think will happen if we mix them?" Accept any guess, even "I don\'t know."',does:'Names blue and yellow, then guesses (or picks one of two).',goal:'Names the two colors and tries a guess. It doesn\'t need to be right.',
   br:[['Guesses green','"Let\'s see!" Mix. "Blue and yellow make green!"'],['Guesses another color','"Maybe! Let\'s see." Mix. No "wrong".'],['"I don\'t know"','That\'s a real answer. Offer two choices, or just mix.'],['Names only one color','"Yes, blue! And this one?"']],
-  tips:['Mix only after they guess.','"I think…" only if it helps.']},
+  tips:['The child guesses first. Then you can model "I think it\'s green." Then mix.','We want their own prediction, not repetition.']},
  {n:2,title:'Six more colors',stage:'Stage 2 · Vocabulary · 4 min',min:4,slots:1,
   say:'Play and say each: "Green." "Can you say it?" Then mix them up: "Where is pink?"',does:'Listens, repeats, finds each new color.',goal:'Says or finds at least four of the six (aim for all six).',
   br:[['Says it','"Yes, purple!" Next one.'],['Mixes up two','"That\'s pink. This is purple." Light up both.'],['No answer','Play it again and say it together.'],['Says a Lesson 2 color','"Yes, that\'s blue too!" Don\'t reteach the first five.']],
@@ -552,8 +552,8 @@ function stepsFor(n,c,N){
   if(n===1)return[
     {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayLine(c,'whatcolorssee')},
     {l:`${N} asks "What do you think will happen if we mix them?"`,q:1,f:()=>sayLine(c,'whathappen')},
-    {l:'Model "I think…" (only if useful)',row:['think_green'],m:'Optional'},
     {l:'Support: two choices (green or purple)',f:()=>set({choice:S.choice?null:two('green','purple')}),on:!!S.choice},
+    {l:'After THEIR guess: model "I think it\'s green."',row:['think_green'],m:'Before the mix'},
     {l:'They guessed? Mix the paint!',f:()=>{set({mixed:S.mixed?null:uid(),choice:null});if(!S.mixed)return;fire({t:'celebrate'});setExprFor(c,'surprised');},on:!!S.mixed},
     {l:`${N}: "Blue and yellow make green."`,f:()=>sayLine(c,'make_by')}];
   if(n===2){if(S.mode==='cards')return[
@@ -583,6 +583,7 @@ function stepsFor(n,c,N){
     {l:'Spin (random), or choose the mix',btns:[{t:'🎡 Spin',hot:1,f:()=>doSpin()}].concat(MIXK.map(k=>({t:`${MIX[k][0]} + ${MIX[k][1]}`,on:S.combo===k,f:()=>doSpin(k)})))},
     {l:`${N} asks`,row:['whatsee','whatthink']},
     m?{l:'Support',btns:[{t:'"I think ___." card',on:S.think,f:()=>set({think:!S.think})},{t:'Two choices',on:!!S.choice,f:()=>set({choice:S.choice?null:shuffle2(m[2],MIX[MIXK[(MIXK.indexOf(S.combo)+1)%3]][2])})}]}:{l:'Support (spin first)',note:''},
+    m?{l:`After THEIR guess: model "I think it's ${m[2]}."`,row:['think_'+m[2]],m:'Optional, before the mix'}:{l:'Model a guess (spin first)',note:''},
     m?{l:`They guessed? Show the mix (${m[2]})`,f:()=>{set({mixed:S.mixed?null:uid(),choice:null,think:false});if(!S.mixed)return;fire({t:'celebrate'});},on:!!S.mixed}:{l:'Show the mix (spin first)',note:''},
     m?{l:`${N}: "${sent(m[0],m[1],m[2])}"`,f:()=>sayLine(c,'make_'+S.combo)}:{l:'(the sentence appears after a spin)',note:''},
     {l:'Skip this one / clear',f:()=>set({combo:null,mixed:null,choice:null,think:false})}];}

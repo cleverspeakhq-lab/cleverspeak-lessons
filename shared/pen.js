@@ -78,7 +78,16 @@
     b.addEventListener('click',function(e){e.stopPropagation();fn();});return b;}
   function syncBar(){if(!bar)return;bar.hidden=!P.on;tog.classList.toggle('on',P.on);if(wrap)wrap.classList.toggle('cspen-on',P.on);
     var bs=bar.querySelectorAll('button[data-t]');for(var i=0;i<bs.length;i++){var b=bs[i];b.classList.toggle('on',b.dataset.t==='pen'?((P.tool==='pen'||P.tool==='text')&&b.dataset.c===P.color):b.dataset.t===P.tool);}
-    if(cv)cv.style.cursor=P.on&&P.tool==='text'?'text':'';}
+    if(cv)cv.style.cursor=P.on?cursorFor(P.tool,P.color):'';}
+  // While the pen is on, the mouse pointer becomes the tool itself (pen in its colour, highlighter, eraser, text), so it is clear the pen is working.
+  function cursorFor(tool,color){
+    var body,hot='3 29';
+    if(tool==='hl')body="<path d='M4 28l3-8L22 5l5 5L12 25z' fill='#FFF' stroke='#FFF' stroke-width='4' stroke-linejoin='round'/><path d='M4 28l3-8L22 5l5 5L12 25z' fill='"+HL+"' stroke='#1A1A1A' stroke-width='1.6' stroke-linejoin='round'/><path d='M4 28l3-8 5 5z' fill='#E0A400' stroke='#1A1A1A' stroke-width='1.2'/>";
+    else if(tool==='eraser'){body="<path d='M4 21l11-11 8 8-7 7H8z' fill='#FFF' stroke='#FFF' stroke-width='4' stroke-linejoin='round'/><path d='M4 21l11-11 8 8-7 7H8z' fill='#FD8AA6' stroke='#1A1A1A' stroke-width='1.6' stroke-linejoin='round'/><path d='M15 10l8 8' stroke='#1A1A1A' stroke-width='1.6'/>";hot='8 24';}
+    else if(tool==='text')return 'text';
+    else body="<path d='M3 29l2-7L22 5l5 5L10 27z' fill='#FFF' stroke='#FFF' stroke-width='4' stroke-linejoin='round'/><path d='M3 29l2-7L22 5l5 5L10 27z' fill='"+(color||'#EF8A68')+"' stroke='#1A1A1A' stroke-width='1.6' stroke-linejoin='round'/><path d='M5 22l5 5' stroke='#1A1A1A' stroke-width='1.4'/><path d='M3 29l1.2-4.2 3 3z' fill='#1A1A1A'/><path d='M19 8l5 5' stroke='#1A1A1A' stroke-width='1.4'/>";
+    return 'url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>"+body+"</svg>")+'") '+hot+', crosshair';
+  }
   function set(on){P.on=!!on;drawing=null;syncBar();if(P.onChange)P.onChange(P.on);}
   function buildBar(){
     bar=document.createElement('div');bar.className='cspen-bar';bar.hidden=true;
