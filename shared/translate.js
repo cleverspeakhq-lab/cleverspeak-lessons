@@ -1,0 +1,179 @@
+/* Cleverspeak lesson translate (shared by every lesson).
+   The teacher types English in the teacher panel, sees it translated, and shows English + translation together
+   as one caption on the student screen. The caption clears when the slide changes.
+   Translation: Chrome's built-in translator first (free, on the teacher's computer, no account),
+   else the free MyMemory web service (about 5,000 characters a day per computer).
+   Teacher side: CSTrans.button() and CSTrans.panel() return HTML for the panel, CSTrans.bind(host, send, getWin) wires it,
+   CSTrans.keepFocus(doc, fn) re-renders without losing the cursor in a text box.
+   Student side: CSTrans.attachStudent(stageWrap), CSTrans.receive(msg) for {k:'trans'}, CSTrans.page() on slide change.
+   Keep this file ES2017 (older Safari). */
+(function(){
+  var LANGS=[
+    {k:'zh-Hant',name:'Traditional Chinese',chrome:'zh-Hant',mm:'zh-TW'},
+    {k:'zh-Hans',name:'Simplified Chinese',chrome:'zh',mm:'zh-CN'},
+    {k:'ja',name:'Japanese',chrome:'ja',mm:'ja'},
+    {k:'ko',name:'Korean',chrome:'ko',mm:'ko'},
+    {k:'vi',name:'Vietnamese',chrome:'vi',mm:'vi'}
+  ];
+  var FONT='Fredoka,Nunito,"Noto Sans TC","Noto Sans SC","Noto Sans JP","Noto Sans KR","PingFang TC","PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Microsoft JhengHei","Microsoft YaHei","Yu Gothic","Malgun Gothic",system-ui,sans-serif';
+  var css=
+   /* student caption, in 1600x900 stage pixels */
+   '.cstr-cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:1420px;z-index:14;background:#fff;border:6px solid #16223F;border-radius:30px;padding:16px 32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center;box-shadow:0 10px 0 rgba(22,34,63,.18);animation:cstrpop .25s ease-out;pointer-events:none}'+
+   '.cstr-cap[hidden]{display:none!important}'+
+   '.cstr-cap .k{font:800 20px/1 Nunito,system-ui,sans-serif;color:#fff;background:#16223F;border-radius:999px;padding:8px 16px;text-align:center;white-space:nowrap}'+
+   '.cstr-cap .k.t{background:#EF8A68}'+
+   '.cstr-cap .en,.cstr-cap .tx{font:700 50px/1.2 '+FONT+';color:#16223F}'+
+   '.cstr-cap .tx{color:#b4532f}'+
+   '.cstr-cap hr{grid-column:1/-1;margin:0;border:0;border-top:3px dashed #cdd8ee}'+
+   '@keyframes cstrpop{from{opacity:0;transform:translate(-50%,14px)}}'+
+   '@media(prefers-reduced-motion:reduce){.cstr-cap{animation:none}}'+
+   /* teacher panel */
+   '.cstr{padding:10px 16px 12px;max-width:860px;margin:0 auto;display:grid;gap:8px}'+
+   '.cstr-in{background:#fff7f3;border:2px solid #f6d3c6;border-radius:14px;padding:10px;display:grid;gap:8px}'+
+   '.cstr .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}'+
+   '.cstr select,.cstr input{font:600 16px Nunito,system-ui,sans-serif;border:2px solid #cdd8ee;border-radius:10px;min-height:44px;padding:0 10px;background:#fff;color:#16223F}'+
+   '.cstr input{flex:1;width:100%}'+
+   '.cstr .via{font:700 12px Nunito,system-ui,sans-serif;color:#5b6785}'+
+   '.cstr .out{min-height:44px;padding:8px 12px;border-radius:10px;background:#fff;border:2px dashed #f2b8a3;font:600 19px/1.3 '+FONT+';color:#b4532f}'+
+   '.cstr .out.empty{color:#8b95ad;font:500 15px Nunito,system-ui,sans-serif}'+
+   '.cstr .out.err{color:#991b1b;font:600 15px Nunito,system-ui,sans-serif}'+
+   '.cstr .chips{display:flex;gap:6px;flex-wrap:wrap}'+
+   '.cstr .chips button{min-height:34px;font-size:13px;background:#fde7de;color:#8a3a1d;border-radius:999px;padding:0 12px}';
+  var st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);
+
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function langOf(k){for(var i=0;i<LANGS.length;i++)if(LANGS[i].k===k)return LANGS[i];return LANGS[0];}
+
+  /* ---------- translating ---------- */
+  var chromeTr={},chromeBad={},memo={};
+  function timeout(ms){return new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},ms);});}
+  async function viaChrome(text,L,win){
+    var TR=(win&&win.Translator)||window.Translator;
+    if(!TR||chromeBad[L.k]>Date.now())return null;
+    try{
+      if(!chromeTr[L.k]){
+        var a=await Promise.race([TR.availability({sourceLanguage:'en',targetLanguage:L.chrome}),timeout(2500)]);
+        if(a==='unavailable'){chromeBad[L.k]=Date.now()+864e5;return null;}
+        chromeTr[L.k]=TR.create({sourceLanguage:'en',targetLanguage:L.chrome});
+        chromeTr[L.k].catch(function(){chromeTr[L.k]=null;chromeBad[L.k]=Date.now()+15000;});
+      }
+      var t=await Promise.race([chromeTr[L.k],timeout(5000)]);
+      return await t.translate(text);
+    }catch(e){chromeBad[L.k]=Date.now()+60000;return null;}
+  }
+  async function viaWeb(text,L){
+    var r=await fetch('https://api.mymemory.translated.net/get?langpair=en%7C'+L.mm+'&q='+encodeURIComponent(text));
+    var j=await r.json();var out=j&&j.responseData&&j.responseData.translatedText;
+    if(String(j.responseStatus)!=='200'||!out||/MYMEMORY WARNING/i.test(out))throw new Error(out||'failed');
+    var d=document.createElement('textarea');d.innerHTML=out;return d.value;
+  }
+  async function translate(text,k,win){
+    var L=langOf(k),key=k+'\u0001'+text;
+    if(memo[key])return memo[key];
+    var t=await viaChrome(text,L,win),via='Chrome';
+    if(t==null){t=await viaWeb(text,L);via='MyMemory (online)';}
+    return (memo[key]={text:t,via:via});
+  }
+
+  /* ---------- teacher side ---------- */
+  var T={open:false,lang:store('cs-trans-lang')||LANGS[0].k,en:'',out:'',via:'',err:'',busy:false,recent:[]};
+  try{T.recent=JSON.parse(store('cs-trans-recent')||'[]').slice(0,6);}catch(e){}
+  if(!LANGS.some(function(l){return l.k===T.lang;}))T.lang=LANGS[0].k;
+  var sendFn=null,getWin=null,reqNo=0,deb=null;
+
+  function button(){return '<button class="tb'+(T.open?' on':'')+'" id="tTrans" title="Type English, show it with a translation on the student screen">Translate</button>';}
+  function outHtml(){
+    if(T.err)return '<div class="out err" id="trOut">'+esc(T.err)+'</div>';
+    if(!T.en.trim())return '<div class="out empty" id="trOut">Type in English. The translation shows here.</div>';
+    if(!T.out)return '<div class="out empty" id="trOut">Translating…</div>';
+    return '<div class="out" id="trOut">'+esc(T.out)+'</div>';
+  }
+  function panel(){
+    if(!T.open)return '';
+    return '<div class="cstr"><div class="cstr-in">'+
+      '<div class="r"><select id="trLang" aria-label="Student\'s language">'+LANGS.map(function(l){return '<option value="'+l.k+'"'+(l.k===T.lang?' selected':'')+'>English → '+l.name+'</option>';}).join('')+'</select>'+
+      '<span class="via" id="trVia">'+(T.via?'Translated by '+esc(T.via):'Free translation')+'</span></div>'+
+      '<input id="trEn" value="'+esc(T.en)+'" placeholder="Type in English, then press Enter" aria-label="English text" autocomplete="off" maxlength="300">'+
+      outHtml()+
+      '<div class="r"><button class="btn hot" id="trShow">Show on student screen</button><button class="btn" id="trHide">Hide</button></div>'+
+      (T.recent.length?'<div class="chips">'+T.recent.map(function(p,i){return '<button data-trp="'+i+'" title="Show again">'+esc(p)+'</button>';}).join('')+'</div>':'')+
+    '</div></div>';
+  }
+  function paintOut(doc){
+    var o=doc.getElementById('trOut');if(!o)return;
+    var tmp=doc.createElement('div');tmp.innerHTML=outHtml();o.replaceWith(tmp.firstChild);
+    var v=doc.getElementById('trVia');if(v)v.textContent=T.via?'Translated by '+T.via:'Free translation';
+  }
+  async function run(doc){
+    var text=T.en.trim(),my=++reqNo;
+    if(!text){T.out='';T.err='';T.busy=false;paintOut(doc);return null;}
+    T.busy=true;T.err='';paintOut(doc);
+    try{
+      var r=await translate(text,T.lang,getWin&&getWin());
+      if(my!==reqNo)return null;
+      T.out=r.text;T.via=r.via;T.busy=false;paintOut(doc);return r.text;
+    }catch(e){
+      if(my!==reqNo)return null;
+      T.busy=false;T.out='';T.err='Translation is not available right now. Check the internet, or use Chrome for the built-in translator.';paintOut(doc);return null;
+    }
+  }
+  async function showNow(doc){
+    clearTimeout(deb);
+    var en=T.en.trim();if(!en)return;
+    var tx=await run(doc);if(tx==null||T.en.trim()!==en)return;
+    sendFn&&sendFn({k:'trans',cmd:'show',en:en,tx:tx,lang:langOf(T.lang).name});
+    T.recent=[en].concat(T.recent.filter(function(p){return p!==en;})).slice(0,6);store('cs-trans-recent',JSON.stringify(T.recent));
+  }
+  function bind(host,send,win){
+    sendFn=send;getWin=win;
+    host.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('button');if(!b)return;var doc=b.ownerDocument;
+      if(b.id==='tTrans'){T.open=!T.open;b.classList.toggle('on',T.open);
+        var box=doc.querySelector('.cstr');
+        if(T.open&&!box){var tmp=doc.createElement('div');tmp.innerHTML=panel();var anchor=doc.getElementById('trAnchor');if(anchor)anchor.appendChild(tmp.firstChild);var i=doc.getElementById('trEn');if(i)i.focus();}
+        if(!T.open&&box)box.remove();
+        return;}
+      if(b.id==='trShow'){showNow(doc);return;}
+      if(b.id==='trHide'){sendFn&&sendFn({k:'trans',cmd:'hide'});return;}
+      if(b.dataset.trp!==undefined){var p=T.recent[+b.dataset.trp];if(!p)return;T.en=p;var i2=doc.getElementById('trEn');if(i2)i2.value=p;showNow(doc);return;}
+    });
+    host.addEventListener('input',function(e){
+      if(e.target.id!=='trEn')return;var doc=e.target.ownerDocument;T.en=e.target.value;T.out='';T.via='';
+      clearTimeout(deb);deb=setTimeout(function(){run(doc);},450);paintOut(doc);
+    });
+    host.addEventListener('change',function(e){
+      if(e.target.id!=='trLang')return;T.lang=e.target.value;store('cs-trans-lang',T.lang);T.out='';T.via='';run(e.target.ownerDocument);
+    });
+    host.addEventListener('keydown',function(e){
+      if(e.target.id==='trEn'&&e.key==='Enter'){e.preventDefault();showNow(e.target.ownerDocument);}
+    });
+  }
+  /* Re-render the panel without losing the cursor in a text box */
+  function keepFocus(doc,fn){
+    var a=doc.activeElement,id=a&&a.id&&a.matches&&a.matches('input,textarea')?a.id:null,s=null,en=null;
+    if(id){try{s=a.selectionStart;en=a.selectionEnd;}catch(e){}}
+    fn();
+    if(id){var n=doc.getElementById(id);if(n){n.focus();try{if(s!=null)n.setSelectionRange(s,en);}catch(e){}}}
+  }
+
+  /* ---------- student side ---------- */
+  var cap=null;
+  function attachStudent(wrap){
+    if(cap||!wrap)return;
+    cap=document.createElement('div');cap.className='cstr-cap';cap.hidden=true;cap.setAttribute('aria-live','polite');
+    cap.innerHTML='<span class="k">English</span><span class="en"></span><hr><span class="k t"></span><span class="tx"></span>';
+    wrap.appendChild(cap);
+  }
+  function receive(m){
+    if(!cap||!m)return;
+    if(m.cmd==='hide'){cap.hidden=true;return;}
+    if(m.cmd==='show'){
+      cap.querySelector('.en').textContent=m.en||'';cap.querySelector('.tx').textContent=m.tx||'';cap.querySelector('.k.t').textContent=m.lang||'';
+      cap.hidden=false;cap.style.animation='none';void cap.offsetWidth;cap.style.animation='';
+    }
+  }
+  function page(){if(cap)cap.hidden=true;}
+
+  window.CSTrans={LANGS:LANGS,button:button,panel:panel,bind:bind,keepFocus:keepFocus,attachStudent:attachStudent,receive:receive,page:page,translate:translate};
+})();

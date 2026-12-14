@@ -88,7 +88,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* ---------- teacher panel ---------- */
 #teacherView{min-height:100%;background:#eef2f9;font-size:17px}
-.tbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff}
 .tbar img{height:30px}
 .tbar .sp{margin-right:auto}
 .conn{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
@@ -186,6 +186,18 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 .counter{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
 .counter b{font:700 22px Fredoka,system-ui,sans-serif;min-width:24px;text-align:center}
 .counter button{min-height:36px;padding:0 12px}
+/* pinned top of the teacher panel + per-slide timer (2026-12-14) */
+.tstick{position:sticky;top:0;z-index:10;background:#eef2f9;box-shadow:0 6px 12px -8px rgba(22,34,63,.35)}
+.clock{display:grid;gap:0;line-height:1.05}
+.clock b{font:700 22px Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clock b.over{color:#ffb39a}
+.clock small{font:600 12px Nunito,system-ui,sans-serif;color:#cfdaf3}
+.tstick .dots{padding-top:10px}
+.snav{display:flex;gap:10px;align-items:center;padding:8px 16px 10px;max-width:860px;margin:0 auto}
+.snav button{min-height:44px;border-radius:12px}
+.snav .prev{background:#e3ebf9;color:var(--navy);flex:none}
+.snav span{font:700 17px Fredoka,system-ui,sans-serif;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.snav .next{flex:none;max-width:60%;background:var(--coral);color:#fff;font:700 16px Fredoka,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){
  #teacherView{font-size:15px}
  .tbar{padding:8px 10px;gap:6px}.tbar img{display:none}.tbar .sp{display:none}
@@ -316,6 +328,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 
 <script src="../shared/objects.js"></script>
 <script src="../shared/pen.js"></script>
+<script src="../shared/translate.js"></script>
 <script>
 {
 /* =================== SHARED DATA (Unit 2) =================== */
@@ -410,19 +423,19 @@ const SLIDES=[
   say:'Alex: "Let\'s share." Wait. Isla: "OK." Then you, with a real object: "Let\'s share." (child: "OK.") Swap: the child says "Let\'s share."',does:'Says "OK." Then tries "Let\'s share."',goal:'Says "OK." as an answer and tries "Let\'s share." in the swap.',
   br:[['Says "OK."','Share the object for real. "Thank you!"'],['Nods only','"OK!" (thumbs up). Invite them to say it.'],['Says "Let\'s share."','"OK!" Hand it over. Celebrate.'],['Says "No!"','Smile, it\'s honest: "No? OK, my turn later." Try again with a fun object.']],
   tips:['Press each line separately. The child needs time before the answer appears.','Use any safe object near you: a pen, a toy, a book.']},
- {n:5,title:'Story: The Blue Paint',stage:'Stage 5 · Game: animated storybook · 5 min',min:5,slots:0,
+ {n:5,title:'Story: The Blue Paint',stage:'Stage 5 · Game: animated storybook · 4 min',min:4,slots:0,
   say:'Play each picture. Pause before the last one: "What can you say?" Model "Look!" and "Cool!" Then: "Which picture do you like?"',does:'Listens, answers at the pauses, says "Look!" or "Cool!"',goal:'Uses at least one reaction phrase in the right moment.',
   br:[['Says "Look!" or "Cool!"','React with real joy: "Cool! I like it too!"'],['Says "I like…" or a color','"Yes, the blue one! Cool!" Accept it.'],['No answer','Model "Cool!" with a thumbs up. Invite it once.']],
   tips:['Narration plays only when you press it. The words light up as they are spoken.','One picture at a time. Before the last picture, stop and ask.']},
- {n:6,title:'Story check: what happened?',stage:'Stage 5 · Game: story sequencing · 4 min',min:4,slots:1,
+ {n:6,title:'Story check: what happened?',stage:'Stage 5 · Game: story sequencing · 5 min',min:5,slots:1,
   say:'"What happened first?" Help them put the pictures in order. After each one: "What did they say?" If needed: "First, paint or pictures?"',does:'Puts the three pictures in order and says a phrase for two of them.',goal:'Puts the story in order and tells two moments aloud.',
   br:[['Says a story line','"Yes! \'Let\'s share.\'" Next picture.'],['Orders but says nothing','Point to one: "What did Alex say?" Model if needed.'],['Wrong order','"Hmm, first Alex has the paint." Check together, no "wrong".'],['One word ("paint")','"Yes! This is my paint." Move on.']],
-  tips:['The child can drag the pictures, or tell you and you place them.','Full sentences are not needed.']},
- {n:7,title:'Challenge: Make something together',stage:'Stage 6 · Communication challenge · 5 min',min:5,slots:1,
+  tips:['Keep it simple: three pictures, a short phrase for each.','The child can drag the pictures, or tell you and you place them.','Full sentences are not needed.']},
+ {n:7,title:'Challenge: Make something together',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
   say:'"Let\'s make a picture together." Take turns: "Let\'s share." (wait for "OK.") They show their part: "Look!" You: "Cool!" "What color do you want?"',does:'Takes two turns, answers "OK.", makes or accepts a request, says "Look!" or "Cool!"',goal:'A short shared exchange with at least two of: Let\'s share, OK, Look!, Cool!',
   br:[['Uses a phrase','React for real and take your turn.'],['Says "Can I use it?"','Wonderful! "Yes, here you are!" (optional extra, not assessed)'],['Just clicks','"Look! What color is it?" Ask for words before your turn.'],['No answer','Light up the "OK." card as a cue.']],
-  tips:['No script and no score. Follow the child.','The cards at the bottom are small reminders. Light one up only if needed.']},
- {n:8,title:'Look what you can do!',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
+  tips:['Don\'t skip this one: it is the most important part of the lesson.','No script and no score. Follow the child.','The cards at the bottom are small reminders. Light one up only if needed.']},
+ {n:8,title:'Look what you can do!',stage:'Quick wrap-up · not timed (the 25 minutes end with the challenge)',min:0,slots:1,
   say:'"You shared! You said OK! You said Look! and Cool!" One last time: "Let\'s share." (child: "OK.")',does:'Answers "OK." and hears what they did well.',goal:'Celebrate. Record the assessment below.',
   br:[['Says it alone','"You said that by yourself!"'],['Needs help','One short model, then celebrate.']],
   tips:['"Can I use it?" is an extra. Don\'t assess it.']},
@@ -894,20 +907,24 @@ function drawTeacher(){
       <div class="row"><button class="btn hot" id="tCopy">Copy summary</button><button class="btn" id="tClear">Clear for next student</button><span class="note" id="tCopyMsg"></span></div>
     </div>`;
   const html=`
+  <div class="tstick">
   <div class="tbar">
     <img src="${A}logo-white.png" alt="Cleverspeak">
     <span class="sp"></span>
     <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
-    <div class="clock"><span id="tClock">0:00</span><button id="tClockBtn">${lessonStart?'Pause':'Start'}</button></div>
-    <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}
+    <div class="clock" title="Time on this slide. It restarts on every slide."><b id="tClock">0:00</b><small id="tLesson">this slide</small></div>
+    <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}${window.CSTrans?CSTrans.button():''}
     <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
     <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
   </div>
   <div class="dots">${SLIDES.map((s,i)=>`<button class="${i===S.slide?'on':visited.has(i)?'done':''}" data-slide="${i}" title="${T(s.title)}">${i===LAST?'★':i===0?'▶':s.n}</button>`).join('')}</div>
+  <div class="snav"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''} aria-label="Back">←</button><span>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</span>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:''}</div>
+  <div id="trAnchor">${window.CSTrans?CSTrans.panel():''}</div>
+  </div>
   <div class="tmain">
     ${showAssess&&n<RECAP_SLIDE?assessHtml:''}
     <div class="card2">
-      <div class="shead"><h1>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</h1><span class="tm" id="tSlide"></span></div>
+      <div class="shead"><h1>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</h1></div>
       ${sl.stage?`<p class="stg">${T(sl.stage)}</p>`:''}
       <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd>${sl.goal?`<dt>Goal</dt><dd style="font-size:18px">${T(sl.goal)}</dd>`:''}</dl>
       ${who}
@@ -939,15 +956,16 @@ function drawTeacher(){
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
   </div>`;
-  const y=TW.scrollY;tv.innerHTML=html;TW.scrollTo(0,y);
+  const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;TW.scrollTo(0,y);
   tick();
 }
 const openMore={tips:false,ctl:false,guide:false};
 function tick(){
   const now=Date.now();const el=q=>TD.getElementById(q);
-  if(el('tClock'))el('tClock').textContent=fmt(lessonAcc+(lessonStart?now-lessonStart:0));
   const sl=SLIDES[S.slide],st=now-slideStart;
-  if(el('tSlide')){el('tSlide').textContent=sl.min?fmt(st)+' / '+sl.min+':00':fmt(st);el('tSlide').classList.toggle('over',!!sl.min&&st>sl.min*60000);}
+  if(!lessonStart&&!lessonAcc&&S.slide>0)lessonStart=now;
+  if(el('tClock')){el('tClock').textContent=sl.min?fmt(st)+' / '+sl.min+':00':fmt(st);el('tClock').classList.toggle('over',!!sl.min&&st>sl.min*60000);}
+  if(el('tLesson'))el('tLesson').textContent='this slide · lesson '+fmt(lessonAcc+(lessonStart?now-lessonStart:0));
   if(el('tConn')){const ok=now-lastStudentSeen<5000;const c=el('tConn');c.className='conn'+(ok?(studentReady?' ok':''):' bad');
     c.querySelector('span').textContent=ok?(studentReady?'Student screen ready':'Click the student screen once'):'No student screen';}
   if(el('tWait')){el('tWait').hidden=!waitStart;if(waitStart)el('tWaitT').textContent=fmt(now-waitStart);}
@@ -1003,6 +1021,7 @@ function copySummary(){
   try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied.',()=>{msg.textContent='Copy was blocked here.';});}catch(e){msg.textContent='Copy was blocked here.';}
 }
 function bindTeacher(host){
+  if(window.CSTrans)CSTrans.bind(host,send,()=>TW);
   host.addEventListener('click',teacherClick);
   host.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.more)openMore[d.dataset.more]=d.open;},true);
   host.addEventListener('input',e=>{
@@ -1034,12 +1053,14 @@ function startStudent(){
   const ro=new ResizeObserver(fitStage);ro.observe(document.getElementById('studentView'));fitStage();
   renderStage();blinkLoop();studentInput();
   if(window.CSPen){CSPen.attach(document.getElementById('stageWrap'),1600,900);CSPen.page(S.slide);CSPen.onChange=on=>send({k:'penstate',on});}
+  if(window.CSTrans)CSTrans.attachStudent(document.getElementById('stageWrap'));
   const ping=()=>send({k:'here',ready:activated});
   stage.addEventListener('click',()=>{if(!activated){activated=true;noClick=true;setTimeout(()=>{noClick=false;},60);try{if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u);}}catch(e){}renderStage();ping();}},true);
   handlers.push(m=>{
     if(m.from==='teacher'&&!teacherSeen){teacherSeen=true;syncReopen();const g=document.getElementById('gateConn');if(g)g.textContent='Teacher panel connected';}
-    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide)stopSpeech();renderStage();if(window.CSPen)CSPen.page(S.slide);}
+    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide){stopSpeech();if(window.CSTrans)CSTrans.page();}renderStage();if(window.CSPen)CSPen.page(S.slide);}
     if(m.k==='pen'&&window.CSPen)CSPen.command(m.cmd);
+    if(m.k==='trans'&&window.CSTrans)CSTrans.receive(m);
     if(m.k==='ev'){stageEvent(m.e,S.sound!=='teacher');}
     if(m.k==='who')ping();
   });

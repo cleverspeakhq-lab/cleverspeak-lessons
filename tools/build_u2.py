@@ -12,7 +12,7 @@ for f in sorted(os.listdir(U)):
     search=re.search(r"//\s*SEARCH:\s*(.+)",src).group(1).strip()
     rep=lambda s:s.replace('%%TITLE%%',title).replace('%%NUM%%',num).replace('%%ID%%',lid).replace('%%SEARCH%%',search.replace('"','&quot;'))
     html=(rep(rd('head.html'))+rd('extra.css')+'</style>'+rep(rd('body.html'))+
-      '<script src="../shared/objects.js"></script>\n<script src="../shared/pen.js"></script>\n<script>\n{\n'+
+      '<script src="../shared/objects.js"></script>\n<script src="../shared/pen.js"></script>\n<script src="../shared/translate.js"></script>\n<script>\n{\n'+
       rd('prelude.js')+'\n/* =================== THIS LESSON =================== */\n'+src+'\n'+rd('engine.js')+'}\n</script>\n</body>\n</html>\n')
     os.makedirs(os.path.join(R,lid,'audio'),exist_ok=True)
     open(os.path.join(R,lid,'index.html'),'w',encoding='utf-8').write(html)

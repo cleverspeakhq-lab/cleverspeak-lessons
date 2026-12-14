@@ -324,20 +324,24 @@ function drawTeacher(){
       <div class="row"><button class="btn hot" id="tCopy">Copy summary</button><button class="btn" id="tClear">Clear for next student</button><span class="note" id="tCopyMsg"></span></div>
     </div>`;
   const html=`
+  <div class="tstick">
   <div class="tbar">
     <img src="${A}logo-white.png" alt="Cleverspeak">
     <span class="sp"></span>
     <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
-    <div class="clock"><span id="tClock">0:00</span><button id="tClockBtn">${lessonStart?'Pause':'Start'}</button></div>
-    <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}
+    <div class="clock" title="Time on this slide. It restarts on every slide."><b id="tClock">0:00</b><small id="tLesson">this slide</small></div>
+    <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}${window.CSTrans?CSTrans.button():''}
     <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
     <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
   </div>
   <div class="dots">${SLIDES.map((s,i)=>`<button class="${i===S.slide?'on':visited.has(i)?'done':''}" data-slide="${i}" title="${T(s.title)}">${i===LAST?'★':i===0?'▶':s.n}</button>`).join('')}</div>
+  <div class="snav"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''} aria-label="Back">←</button><span>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</span>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:''}</div>
+  <div id="trAnchor">${window.CSTrans?CSTrans.panel():''}</div>
+  </div>
   <div class="tmain">
     ${showAssess&&n<RECAP_SLIDE?assessHtml:''}
     <div class="card2">
-      <div class="shead"><h1>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</h1><span class="tm" id="tSlide"></span></div>
+      <div class="shead"><h1>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</h1></div>
       ${sl.stage?`<p class="stg">${T(sl.stage)}</p>`:''}
       <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd>${sl.goal?`<dt>Goal</dt><dd style="font-size:18px">${T(sl.goal)}</dd>`:''}</dl>
       ${who}
@@ -369,15 +373,16 @@ function drawTeacher(){
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
   </div>`;
-  const y=TW.scrollY;tv.innerHTML=html;TW.scrollTo(0,y);
+  const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;TW.scrollTo(0,y);
   tick();
 }
 const openMore={tips:false,ctl:false,guide:false};
 function tick(){
   const now=Date.now();const el=q=>TD.getElementById(q);
-  if(el('tClock'))el('tClock').textContent=fmt(lessonAcc+(lessonStart?now-lessonStart:0));
   const sl=SLIDES[S.slide],st=now-slideStart;
-  if(el('tSlide')){el('tSlide').textContent=sl.min?fmt(st)+' / '+sl.min+':00':fmt(st);el('tSlide').classList.toggle('over',!!sl.min&&st>sl.min*60000);}
+  if(!lessonStart&&!lessonAcc&&S.slide>0)lessonStart=now;
+  if(el('tClock')){el('tClock').textContent=sl.min?fmt(st)+' / '+sl.min+':00':fmt(st);el('tClock').classList.toggle('over',!!sl.min&&st>sl.min*60000);}
+  if(el('tLesson'))el('tLesson').textContent='this slide · lesson '+fmt(lessonAcc+(lessonStart?now-lessonStart:0));
   if(el('tConn')){const ok=now-lastStudentSeen<5000;const c=el('tConn');c.className='conn'+(ok?(studentReady?' ok':''):' bad');
     c.querySelector('span').textContent=ok?(studentReady?'Student screen ready':'Click the student screen once'):'No student screen';}
   if(el('tWait')){el('tWait').hidden=!waitStart;if(waitStart)el('tWaitT').textContent=fmt(now-waitStart);}
@@ -433,6 +438,7 @@ function copySummary(){
   try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied.',()=>{msg.textContent='Copy was blocked here.';});}catch(e){msg.textContent='Copy was blocked here.';}
 }
 function bindTeacher(host){
+  if(window.CSTrans)CSTrans.bind(host,send,()=>TW);
   host.addEventListener('click',teacherClick);
   host.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.more)openMore[d.dataset.more]=d.open;},true);
   host.addEventListener('input',e=>{
@@ -464,12 +470,14 @@ function startStudent(){
   const ro=new ResizeObserver(fitStage);ro.observe(document.getElementById('studentView'));fitStage();
   renderStage();blinkLoop();studentInput();
   if(window.CSPen){CSPen.attach(document.getElementById('stageWrap'),1600,900);CSPen.page(S.slide);CSPen.onChange=on=>send({k:'penstate',on});}
+  if(window.CSTrans)CSTrans.attachStudent(document.getElementById('stageWrap'));
   const ping=()=>send({k:'here',ready:activated});
   stage.addEventListener('click',()=>{if(!activated){activated=true;noClick=true;setTimeout(()=>{noClick=false;},60);try{if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u);}}catch(e){}renderStage();ping();}},true);
   handlers.push(m=>{
     if(m.from==='teacher'&&!teacherSeen){teacherSeen=true;syncReopen();const g=document.getElementById('gateConn');if(g)g.textContent='Teacher panel connected';}
-    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide)stopSpeech();renderStage();if(window.CSPen)CSPen.page(S.slide);}
+    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide){stopSpeech();if(window.CSTrans)CSTrans.page();}renderStage();if(window.CSPen)CSPen.page(S.slide);}
     if(m.k==='pen'&&window.CSPen)CSPen.command(m.cmd);
+    if(m.k==='trans'&&window.CSTrans)CSTrans.receive(m);
     if(m.k==='ev'){stageEvent(m.e,S.sound!=='teacher');}
     if(m.k==='who')ping();
   });
