@@ -2793,6 +2793,13 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Giraffes can walk. | `narr_m_s_giraffe_walk.mp3` |
 | Giraffes can't walk. | `narr_m_n_giraffe_walk.mp3` |
 
+## Book 1 Unit 7
+
+Unit 7 lessons have a **Narrator** (body, face and routine words, clues, prompts and the Lesson 3 story) in American English, with no character on screen. Narrator files start with `narr_`.
+Character lines can be said by any of the four friends. Record them for the friend shown on that slide (file `<friend>_<line>.mp3`, for example `isla_whatsthis.mp3`). Any line without a file uses the browser voice.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 7 Lesson 1: My Body Can Move (b1u7l1/audio/)
 ## Book 1 Unit 8
 
 Unit 8 lessons have a **Narrator** (words, sound clues, situations and the story) in American English, with no character on screen. Narrator files start with `narr_`.
@@ -2810,11 +2817,65 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Goodbye! * | `isla_bye.mp3` |
 | See you next time! * | `isla_seeyou.mp3` |
 | Look what you can do! | `isla_lookwhat.mp3` |
+| What's this? | `isla_whatsthis.mp3` |
+| What are these? | `isla_whatsthese.mp3` |
+| Look! | `isla_look.mp3` |
+| It's Science Day! | `isla_sciday.mp3` |
+| OK! | `isla_ok.mp3` |
+| Look at me! | `isla_lookme.mp3` |
 | Look! | `isla_look.mp3` |
 | Wow! | `isla_wow.mp3` |
 | Cool! | `isla_cool.mp3` |
 | Great! | `isla_great.mp3` |
 | Me too! | `isla_metoo.mp3` |
+| This is my arm. | `isla_is_arm.mp3` |
+| My arm! Look! | `isla_my_arm.mp3` |
+| Simon says: wave your arm! | `isla_ss_arm.mp3` |
+| Wave your arm! | `isla_tr_arm.mp3` |
+| This is my hand. | `isla_is_hand.mp3` |
+| My hand! Look! | `isla_my_hand.mp3` |
+| Simon says: shake your hand! | `isla_ss_hand.mp3` |
+| Shake your hand! | `isla_tr_hand.mp3` |
+| This is my finger. | `isla_is_finger.mp3` |
+| My finger! Look! | `isla_my_finger.mp3` |
+| Simon says: wiggle your finger! | `isla_ss_finger.mp3` |
+| Wiggle your finger! | `isla_tr_finger.mp3` |
+| This is my leg. | `isla_is_leg.mp3` |
+| My leg! Look! | `isla_my_leg.mp3` |
+| Simon says: move your leg! | `isla_ss_leg.mp3` |
+| Move your leg! | `isla_tr_leg.mp3` |
+| This is my foot. | `isla_is_foot.mp3` |
+| My foot! Look! | `isla_my_foot.mp3` |
+| Simon says: tap your foot! | `isla_ss_foot.mp3` |
+| Tap your foot! | `isla_tr_foot.mp3` |
+| This is my toe. | `isla_is_toe.mp3` |
+| My toe! Look! | `isla_my_toe.mp3` |
+| Simon says: wiggle your toe! | `isla_ss_toe.mp3` |
+| Wiggle your toe! | `isla_tr_toe.mp3` |
+| These are my arms. | `isla_is_arms.mp3` |
+| My arms! Look! | `isla_my_arms.mp3` |
+| Simon says: wave your arms! | `isla_ss_arms.mp3` |
+| Wave your arms! | `isla_tr_arms.mp3` |
+| These are my hands. | `isla_is_hands.mp3` |
+| My hands! Look! | `isla_my_hands.mp3` |
+| Simon says: shake your hands! | `isla_ss_hands.mp3` |
+| Shake your hands! | `isla_tr_hands.mp3` |
+| These are my fingers. | `isla_is_fingers.mp3` |
+| My fingers! Look! | `isla_my_fingers.mp3` |
+| Simon says: wiggle your fingers! | `isla_ss_fingers.mp3` |
+| Wiggle your fingers! | `isla_tr_fingers.mp3` |
+| These are my legs. | `isla_is_legs.mp3` |
+| My legs! Look! | `isla_my_legs.mp3` |
+| Simon says: move your legs! | `isla_ss_legs.mp3` |
+| Move your legs! | `isla_tr_legs.mp3` |
+| These are my feet. | `isla_is_feet.mp3` |
+| My feet! Look! | `isla_my_feet.mp3` |
+| Simon says: tap your feet! | `isla_ss_feet.mp3` |
+| Tap your feet! | `isla_tr_feet.mp3` |
+| These are my toes. | `isla_is_toes.mp3` |
+| My toes! Look! | `isla_my_toes.mp3` |
+| Simon says: wiggle your toes! | `isla_ss_toes.mp3` |
+| Wiggle your toes! | `isla_tr_toes.mp3` |
 | Look! It's a big teddy bear! | `isla_look_big.mp3` |
 | And this one? It's small! | `isla_this_small.mp3` |
 | Wow! It's big! | `isla_wow_big.mp3` |
@@ -2837,6 +2898,57 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Line | File name |
 |---|---|
 | What can you see? | `narr_n_see.mp3` |
+| What do you think it is? | `narr_n_guess.mp3` |
+| What's this? | `narr_n_whatsthis.mp3` |
+| What are these? | `narr_n_whatsthese.mp3` |
+| Say it first! | `narr_n_first.mp3` |
+| Simon didn't say! Freeze! | `narr_n_freeze.mp3` |
+| Tell me how to move! | `narr_n_tell.mp3` |
+| Which one? | `narr_n_which.mp3` |
+| arm | `narr_w_arm.mp3` |
+| This is my arm. | `narr_m_is_arm.mp3` |
+| Wave your arm! | `narr_mv_arm.mp3` |
+| hand | `narr_w_hand.mp3` |
+| This is my hand. | `narr_m_is_hand.mp3` |
+| Shake your hand! | `narr_mv_hand.mp3` |
+| finger | `narr_w_finger.mp3` |
+| This is my finger. | `narr_m_is_finger.mp3` |
+| Wiggle your finger! | `narr_mv_finger.mp3` |
+| leg | `narr_w_leg.mp3` |
+| This is my leg. | `narr_m_is_leg.mp3` |
+| Move your leg! | `narr_mv_leg.mp3` |
+| foot | `narr_w_foot.mp3` |
+| This is my foot. | `narr_m_is_foot.mp3` |
+| Tap your foot! | `narr_mv_foot.mp3` |
+| toe | `narr_w_toe.mp3` |
+| This is my toe. | `narr_m_is_toe.mp3` |
+| Wiggle your toe! | `narr_mv_toe.mp3` |
+| arms | `narr_w_arms.mp3` |
+| These are my arms. | `narr_m_is_arms.mp3` |
+| Wave your arms! | `narr_mv_arms.mp3` |
+| hands | `narr_w_hands.mp3` |
+| These are my hands. | `narr_m_is_hands.mp3` |
+| Shake your hands! | `narr_mv_hands.mp3` |
+| fingers | `narr_w_fingers.mp3` |
+| These are my fingers. | `narr_m_is_fingers.mp3` |
+| Wiggle your fingers! | `narr_mv_fingers.mp3` |
+| legs | `narr_w_legs.mp3` |
+| These are my legs. | `narr_m_is_legs.mp3` |
+| Move your legs! | `narr_mv_legs.mp3` |
+| feet | `narr_w_feet.mp3` |
+| These are my feet. | `narr_m_is_feet.mp3` |
+| Tap your feet! | `narr_mv_feet.mp3` |
+| toes | `narr_w_toes.mp3` |
+| These are my toes. | `narr_m_is_toes.mp3` |
+| Wiggle your toes! | `narr_mv_toes.mp3` |
+| Find the arm. | `narr_find_arm.mp3` |
+| Find the hand. | `narr_find_hand.mp3` |
+| Find the finger. | `narr_find_finger.mp3` |
+| Find the leg. | `narr_find_leg.mp3` |
+| Find the foot. | `narr_find_foot.mp3` |
+| Find the toe. | `narr_find_toe.mp3` |
+
+## Unit 7 Lesson 2: My Face and My Senses (b1u7l2/audio/)
 | What's in the box? | `narr_n_box.mp3` |
 | Tell me about it. | `narr_n_tell.mp3` |
 | Tell me about those. | `narr_n_tellp.mp3` |
@@ -2908,6 +3020,9 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Goodbye! * | `isla_bye.mp3` |
 | See you next time! * | `isla_seeyou.mp3` |
 | Look what you can do! | `isla_lookwhat.mp3` |
+| Look! A face! | `isla_look.mp3` |
+| Silly! | `isla_silly.mp3` |
+| Oops! | `isla_oops.mp3` |
 | Look! | `isla_look.mp3` |
 | Wow! | `isla_wow.mp3` |
 | Cool! | `isla_cool.mp3` |
@@ -2993,6 +3108,18 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Cool! | `isla_cool.mp3` |
 | Great! | `isla_great.mp3` |
 | Me too! | `isla_metoo.mp3` |
+| Is this my eye? | `isla_q_eye.mp3` |
+| This is my eye. | `isla_is_eye.mp3` |
+| Are these my eyes? | `isla_q_eyes.mp3` |
+| These are my eyes. | `isla_is_eyes.mp3` |
+| Is this my nose? | `isla_q_nose.mp3` |
+| This is my nose. | `isla_is_nose.mp3` |
+| Is this my mouth? | `isla_q_mouth.mp3` |
+| This is my mouth. | `isla_is_mouth.mp3` |
+| Is this my ear? | `isla_q_ear.mp3` |
+| This is my ear. | `isla_is_ear.mp3` |
+| Are these my ears? | `isla_q_ears.mp3` |
+| These are my ears. | `isla_is_ears.mp3` |
 | Please be quiet. | `isla_please.mp3` |
 | Alex, please be quiet. | `isla_please_a.mp3` |
 | OK. | `isla_ok.mp3` |
@@ -3012,6 +3139,43 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 
 | Line | File name |
 |---|---|
+| What can you see? | `narr_n_see.mp3` |
+| What do you think it is? | `narr_n_guess.mp3` |
+| What's this? | `narr_n_whatsthis.mp3` |
+| Now you ask me! | `narr_n_ask.mp3` |
+| Let's fix the face! | `narr_n_fix.mp3` |
+| Tell me about the face. | `narr_n_tell.mp3` |
+| Yes or no? | `narr_n_yesno.mp3` |
+| Yes, it is. | `narr_m_yes_s.mp3` |
+| No, it isn't. | `narr_m_no_s.mp3` |
+| Yes, they are. | `narr_m_yes_p.mp3` |
+| No, they aren't. | `narr_m_no_p.mp3` |
+| Is this my eye? | `narr_n_q_eye.mp3` |
+| eye | `narr_w_eye.mp3` |
+| Find the eye. | `narr_find_eye.mp3` |
+| This is my eye. | `narr_m_is_eye.mp3` |
+| Are these my eyes? | `narr_n_q_eyes.mp3` |
+| eyes | `narr_w_eyes.mp3` |
+| Find the eyes. | `narr_find_eyes.mp3` |
+| These are my eyes. | `narr_m_is_eyes.mp3` |
+| Is this my nose? | `narr_n_q_nose.mp3` |
+| nose | `narr_w_nose.mp3` |
+| Find the nose. | `narr_find_nose.mp3` |
+| This is my nose. | `narr_m_is_nose.mp3` |
+| Is this my mouth? | `narr_n_q_mouth.mp3` |
+| mouth | `narr_w_mouth.mp3` |
+| Find the mouth. | `narr_find_mouth.mp3` |
+| This is my mouth. | `narr_m_is_mouth.mp3` |
+| Is this my ear? | `narr_n_q_ear.mp3` |
+| ear | `narr_w_ear.mp3` |
+| Find the ear. | `narr_find_ear.mp3` |
+| This is my ear. | `narr_m_is_ear.mp3` |
+| Are these my ears? | `narr_n_q_ears.mp3` |
+| ears | `narr_w_ears.mp3` |
+| Find the ears. | `narr_find_ears.mp3` |
+| These are my ears. | `narr_m_is_ears.mp3` |
+
+## Unit 7 Lesson 3: Excuse Me, I Can't See (b1u7l3/audio/)
 | Leo is reading a book. Alex has a drum. | `narr_s1.mp3` |
 | Alex plays the drum. Boom, boom! It's noisy. | `narr_s2.mp3` |
 | Leo smiles. He asks Alex kindly. | `narr_s3.mp3` |
@@ -3044,11 +3208,99 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Goodbye! * | `isla_bye.mp3` |
 | See you next time! * | `isla_seeyou.mp3` |
 | Look what you can do! | `isla_lookwhat.mp3` |
+| Excuse me. | `isla_excuse.mp3` |
+| I can't see. | `isla_cantsee.mp3` |
+| Sure. | `isla_sure.mp3` |
+| Thank you. | `isla_thanks.mp3` |
+| Excuse me. I can't see. | `isla_both.mp3` |
+| Yes? | `isla_yes.mp3` |
+| Oh, sorry! Sure. | `isla_sorrysure.mp3` |
+| Sit here! | `isla_sithere.mp3` |
+| Look! Bubbles! | `isla_bubbles.mp3` |
+| Oh no! | `isla_ohno.mp3` |
+| Now I can see! | `isla_nowsee.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| It's Science Day. The friends watch a science show. | `narr_s1.mp3` |
+| Zoe sits behind Alex. She can't see the show. | `narr_s2.mp3` |
+| Zoe asks Alex. She is polite. | `narr_s3.mp3` |
+| Alex moves. Now Zoe can see! | `narr_s4.mp3` |
+| Leo has a big poster. Isla can't see. | `narr_s5.mp3` |
+| What can you see? | `narr_n_see.mp3` |
+| Can Zoe see? | `narr_n_cansee.mp3` |
+| What can you say? | `narr_n_whatsay.mp3` |
+| What's this? | `narr_n_whatsthis.mp3` |
+| What are these? | `narr_n_whatsthese.mp3` |
+| Say it with me! | `narr_n_say2.mp3` |
+| Sure. | `narr_n_sure.mp3` |
+| Thank you. | `narr_n_thanks.mp3` |
+| You're welcome! | `narr_n_welcome.mp3` |
+| Excuse me. | `narr_p_excuse.mp3` |
+| I can't see. | `narr_p_cantsee.mp3` |
+| Sure. | `narr_p_sure.mp3` |
+| Thank you. | `narr_p_thanks.mp3` |
+| Excuse me. I can't see. | `narr_p_both.mp3` |
+| eyes | `narr_w_eyes.mp3` |
+| Point to your eyes! | `narr_pt_eyes.mp3` |
+| These are my eyes. | `narr_m_is_eyes.mp3` |
+| ears | `narr_w_ears.mp3` |
+| Point to your ears! | `narr_pt_ears.mp3` |
+| These are my ears. | `narr_m_is_ears.mp3` |
+| nose | `narr_w_nose.mp3` |
+| Point to your nose! | `narr_pt_nose.mp3` |
+| This is my nose. | `narr_m_is_nose.mp3` |
+| mouth | `narr_w_mouth.mp3` |
+| Point to your mouth! | `narr_pt_mouth.mp3` |
+| This is my mouth. | `narr_m_is_mouth.mp3` |
+| hands | `narr_w_hands.mp3` |
+| Point to your hands! | `narr_pt_hands.mp3` |
+| These are my hands. | `narr_m_is_hands.mp3` |
+| feet | `narr_w_feet.mp3` |
+| Point to your feet! | `narr_pt_feet.mp3` |
+| These are my feet. | `narr_m_is_feet.mp3` |
+| arms | `narr_w_arms.mp3` |
+| Point to your arms! | `narr_pt_arms.mp3` |
+| These are my arms. | `narr_m_is_arms.mp3` |
+| toes | `narr_w_toes.mp3` |
+| Point to your toes! | `narr_pt_toes.mp3` |
+| These are my toes. | `narr_m_is_toes.mp3` |
+
+## Unit 7 Lesson 4: Healthy Habits (b1u7l4/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Good morning! | `isla_goodmorning.mp3` |
+| What do you do in the morning? | `isla_whatmorning.mp3` |
+| What do you do at bedtime? | `isla_whatbed.mp3` |
+| What can you do? | `isla_whatcan.mp3` |
+| All by myself! | `isla_myself.mp3` |
 | Look! | `isla_look.mp3` |
 | Wow! | `isla_wow.mp3` |
 | Cool! | `isla_cool.mp3` |
 | Great! | `isla_great.mp3` |
 | Me too! | `isla_metoo.mp3` |
+| I wash my face. | `isla_i_wash_face.mp3` |
+| I can wash my face! | `isla_can_wash_face.mp3` |
+| I wash my hands. | `isla_i_wash_hands.mp3` |
+| I can wash my hands! | `isla_can_wash_hands.mp3` |
+| I brush my hair. | `isla_i_brush_hair.mp3` |
+| I can brush my hair! | `isla_can_brush_hair.mp3` |
+| I brush my teeth. | `isla_i_brush_teeth.mp3` |
+| I can brush my teeth! | `isla_can_brush_teeth.mp3` |
 | That's my ride! | `isla_myride.mp3` |
 | Hmm. Let's look again! | `isla_again.mp3` |
 | Let's go! | `isla_letsgo.mp3` |
@@ -3076,6 +3328,31 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Line | File name |
 |---|---|
 | What can you see? | `narr_n_see.mp3` |
+| What does Isla do? | `narr_n_guess.mp3` |
+| What do you do? | `narr_n_whatdo.mp3` |
+| What can you do? | `narr_n_whatcan.mp3` |
+| Say it first! | `narr_n_first.mp3` |
+| Good morning! | `narr_n_morning.mp3` |
+| It's bedtime! | `narr_n_bedtime.mp3` |
+| Tell me about your morning. | `narr_n_tell.mp3` |
+| Tell me about your bedtime. | `narr_n_tellbed.mp3` |
+| What next? | `narr_n_next.mp3` |
+| wash my face | `narr_w_wash_face.mp3` |
+| Find: wash my face. | `narr_find_wash_face.mp3` |
+| I wash my face. | `narr_m_i_wash_face.mp3` |
+| I can wash my face. | `narr_m_can_wash_face.mp3` |
+| wash my hands | `narr_w_wash_hands.mp3` |
+| Find: wash my hands. | `narr_find_wash_hands.mp3` |
+| I wash my hands. | `narr_m_i_wash_hands.mp3` |
+| I can wash my hands. | `narr_m_can_wash_hands.mp3` |
+| brush my hair | `narr_w_brush_hair.mp3` |
+| Find: brush my hair. | `narr_find_brush_hair.mp3` |
+| I brush my hair. | `narr_m_i_brush_hair.mp3` |
+| I can brush my hair. | `narr_m_can_brush_hair.mp3` |
+| brush my teeth | `narr_w_brush_teeth.mp3` |
+| Find: brush my teeth. | `narr_find_brush_teeth.mp3` |
+| I brush my teeth. | `narr_m_i_brush_teeth.mp3` |
+| I can brush my teeth. | `narr_m_can_brush_teeth.mp3` |
 | How do we get there? | `narr_n_how.mp3` |
 | Ask me! | `narr_n_ask.mp3` |
 | Where do you want to go? | `narr_n_where.mp3` |
