@@ -61,3 +61,19 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | All four | story moments: Leo looking at penguins, Isla looking back worried, Leo asking the zookeeper, the friends together again | front poses with matching faces (surprised / OK / sad / happy) | Unit 6 Lesson 3 (story) |
 | Gestures | Where are you?, I don't know (shrug), Excuse me (hand up), I'm sorry (hand on heart), That's OK (thumbs up), Wait, Look | simple icons in `tools/u6/prelude.js` | Unit 6 Lesson 3 |
 | Lost and found | desk / counter in the character art style | a drawn panel with bag, ball, kite, doll (shared/objects.js) | Unit 6 Lesson 3 |
+
+## Book 1 Unit 7 (Science Day)
+
+| Who / what | Needed | Temporary art now | Where |
+|---|---|---|---|
+| Body poster | a friendly child figure for a "body poster" (front view, barefoot, hands open so fingers and toes show), with each part on its own layer (arms, hands, fingers, legs, feet, toes, eyes, nose, mouth, ears) so parts can glow and move | flat drawing in `tools/u7/prelude.js` (`bodySvg()`), parts glow coral and move with CSS | Unit 7 Lessons 1, 2, 3 |
+| Body cards | arm, hand, finger, leg, foot, toe, eye, nose, mouth, ear (one and two of each) in the character art style | crops of the body poster with the part glowing (`partSvg('hands')`) | Unit 7 Lessons 1, 2, 3 |
+| Face puzzle | loose face parts (eyes, nose, mouth, ears, one eye, one ear) for Funny Face Fix | simple drawings (`loose('eyes')`) | Unit 7 Lesson 2 |
+| All four | face close-ups with the face parts marked (to point at eye, nose, mouth, ear) | the "OK" face picture in a round window with rings at measured points (`FM` in prelude.js) | Unit 7 Lesson 2 |
+| All four | a short-sleeve / barefoot pose doing moves (wave arms, shake hands, wiggle fingers, tap feet) | the body poster moves instead | Unit 7 Lesson 1 |
+| Scene | Science Day classroom: science table, flask with bubbles, magnifier | the approved classroom backdrop + drawn table, flask (bubbles animate), magnifier | Unit 7 Lessons 1-3 |
+| Story | Zoe behind Alex at the science show, Zoe asking, Alex moving; Leo holding a big poster in front of Isla | front poses with matching faces (OK / sad / happy), drawn poster on an easel | Unit 7 Lesson 3 |
+| Gestures | Excuse me (hand up), I can't see (eye and a wall), Sure (thumbs up), Thank you (heart) | simple icons (`SCI.svg('g_excuse')`) | Unit 7 Lesson 3 |
+| Things in the way | big plant, big box, poster on an easel | simple drawings | Unit 7 Lesson 3 |
+| Routines | a child washing their face, washing their hands, brushing their hair, brushing their teeth (or each friend doing them) | simple drawings of a generic child (`SCI.svg('brush_teeth')`) | Unit 7 Lesson 4 |
+| Bathroom | bathroom background (sink, mirror, towel, window with sun or moon); soap, towel, toothbrush, hairbrush | drawn backdrop (`bathBg()`) and simple objects | Unit 7 Lesson 4 |
