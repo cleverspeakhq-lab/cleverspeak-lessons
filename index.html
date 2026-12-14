@@ -2,21 +2,32 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleverspeak lessons</title><link rel="icon" href="b1u1l1/assets/mark.png"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
-<style>body{margin:0;min-height:100vh;background:linear-gradient(160deg,#2C4A85,#0E1838);color:#fff;font:17px Nunito,system-ui,sans-serif;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-main{width:min(640px,100%);display:grid;gap:20px}img{width:300px;max-width:80%}h1{font:700 34px Fredoka,system-ui,sans-serif;margin:0}
-a{display:block;background:#fff;color:#16223F;text-decoration:none;border-radius:18px;padding:18px 20px;font:700 22px Fredoka,system-ui,sans-serif}a span{display:block;font:500 15px Nunito,system-ui,sans-serif;color:#5b6785}</style></head>
-<body><main><img src="b1u1l1/assets/logo-white.png" alt="Cleverspeak, speak your future"><h1>Lessons</h1>
+<style>body{margin:0;min-height:100vh;background:linear-gradient(160deg,#2C4A85,#0E1838);color:#fff;font:17px Nunito,system-ui,sans-serif;display:grid;justify-items:center;padding:24px;box-sizing:border-box}
+main{width:min(760px,100%);display:grid;gap:20px}.logo{width:300px;max-width:80%}h1{font:700 34px Fredoka,system-ui,sans-serif;margin:0}
+.book{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;background:rgba(255,255,255,.08);border-radius:24px;padding:20px}
+.book img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.book h2{font:700 30px Fredoka,system-ui,sans-serif;margin:0 0 6px}
+.book p{margin:4px 0;color:#d5def2}.tag{display:inline-block;background:#FDBF1C;color:#16223F;font:700 15px Fredoka,system-ui,sans-serif;border-radius:99px;padding:4px 12px;margin-bottom:8px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.jump a{display:inline-block;background:rgba(255,255,255,.16);color:#fff;font:700 15px Fredoka,system-ui,sans-serif;padding:6px 12px;border-radius:99px}
+h3{font:700 26px Fredoka,system-ui,sans-serif;margin:10px 0 0}.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+a{text-decoration:none}.lessons a{display:block;background:#fff;color:#16223F;border-radius:18px;padding:16px 18px;font:700 21px Fredoka,system-ui,sans-serif}.lessons a span{display:block;font:500 15px Nunito,system-ui,sans-serif;color:#5b6785}
+@media(max-width:560px){.lessons{grid-template-columns:1fr}.book{grid-template-columns:1fr;justify-items:center;text-align:center}.book img{width:200px}.jump{justify-content:center}}</style></head>
+<body><main><img class="logo" src="b1u1l1/assets/logo-white.png" alt="Cleverspeak, speak your future"><h1>Lessons</h1>
+<section class="book" id="book1"><img src="shared/books/book1-cover.jpg" alt="Book 1 cover: My First English Adventures">
+<div><span class="tag">Book 1 · Beginner</span><h2>My First English Adventures</h2><p>4 units · 16 lessons · 25 minutes each</p>
+<div class="jump"><a href="#u1">Unit 1</a><a href="#u2">Unit 2</a><a href="#u3">Unit 3</a><a href="#u4">Unit 4</a><!--U4JUMP--></div></div></section>
+<h3 id="u1">Unit 1 · My Class</h3><div class="lessons">
 <a href="b1u1l1/">Let's Meet!<span>Book 1 · Unit 1 · Lesson 1</span></a>
 <a href="b1u1l2/">How Are You?<span>Book 1 · Unit 1 · Lesson 2</span></a>
 <a href="b1u1l3/">What's in My Classroom?<span>Book 1 · Unit 1 · Lesson 3</span></a>
-<a href="b1u1l4/">Let's Find It!<span>Book 1 · Unit 1 · Lesson 4</span></a>
-<h1 style="font-size:26px;margin-top:8px">Unit 2 · Art Class</h1>
+<a href="b1u1l4/">Let's Find It!<span>Book 1 · Unit 1 · Lesson 4</span></a></div>
+<h3 id="u2">Unit 2 · Art Class</h3><div class="lessons">
 <a href="b1u2l1/">Art Supplies<span>Book 1 · Unit 2 · Lesson 1</span></a>
 <a href="b1u2l2/">Colors<span>Book 1 · Unit 2 · Lesson 2</span></a>
 <a href="b1u2l3/">The Blue Paint<span>Book 1 · Unit 2 · Lesson 3</span></a>
-<a href="b1u2l4/">Colors and Mixing<span>Book 1 · Unit 2 · Lesson 4</span></a>
-<h1 style="font-size:26px;margin-top:8px">Unit 3 · Birthday Party</h1>
+<a href="b1u2l4/">Colors and Mixing<span>Book 1 · Unit 2 · Lesson 4</span></a></div>
+<h3 id="u3">Unit 3 · Birthday Party</h3><div class="lessons">
 <a href="b1u3l1/">Birthday Numbers<span>Book 1 · Unit 3 · Lesson 1</span></a>
 <a href="b1u3l2/">Toy Time<span>Book 1 · Unit 3 · Lesson 2</span></a>
 <a href="b1u3l3/">Let's Play Together<span>Book 1 · Unit 3 · Lesson 3</span></a>
-<a href="b1u3l4/">My Toy Collection<span>Book 1 · Unit 3 · Lesson 4</span></a></main></body></html>
+<a href="b1u3l4/">My Toy Collection<span>Book 1 · Unit 3 · Lesson 4</span></a></div>
+<h3 id="u4">Unit 4 · Home</h3><p style="margin:0;color:#d5def2">Coming soon: My Family, Food I Like, Here You Are!, Food at Home.</p><!--U4--></main></body></html>
