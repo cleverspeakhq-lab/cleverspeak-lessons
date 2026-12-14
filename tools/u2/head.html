@@ -88,7 +88,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* ---------- teacher panel ---------- */
 #teacherView{min-height:100%;background:#eef2f9;font-size:17px}
-.tbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff}
 .tbar img{height:30px}
 .tbar .sp{margin-right:auto}
 .conn{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
@@ -186,6 +186,18 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 .counter{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
 .counter b{font:700 22px Fredoka,system-ui,sans-serif;min-width:24px;text-align:center}
 .counter button{min-height:36px;padding:0 12px}
+/* pinned top of the teacher panel + per-slide timer (2026-12-14) */
+.tstick{position:sticky;top:0;z-index:10;background:#eef2f9;box-shadow:0 6px 12px -8px rgba(22,34,63,.35)}
+.clock{display:grid;gap:0;line-height:1.05}
+.clock b{font:700 22px Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clock b.over{color:#ffb39a}
+.clock small{font:600 12px Nunito,system-ui,sans-serif;color:#cfdaf3}
+.tstick .dots{padding-top:10px}
+.snav{display:flex;gap:10px;align-items:center;padding:8px 16px 10px;max-width:860px;margin:0 auto}
+.snav button{min-height:44px;border-radius:12px}
+.snav .prev{background:#e3ebf9;color:var(--navy);flex:none}
+.snav span{font:700 17px Fredoka,system-ui,sans-serif;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.snav .next{flex:none;max-width:60%;background:var(--coral);color:#fff;font:700 16px Fredoka,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){
  #teacherView{font-size:15px}
  .tbar{padding:8px 10px;gap:6px}.tbar img{display:none}.tbar .sp{display:none}
