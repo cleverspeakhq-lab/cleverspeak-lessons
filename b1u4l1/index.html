@@ -556,7 +556,7 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['zoe'],3:['alex'],4:['leo'],5:['isla'],6:['zoe'],7:['alex'],8:['isla','alex','leo','zoe']};
 const OWNERS=['you','isla','alex','leo','zoe'];
-const STATE0=()=>({wfam:'leo',dfam:pick(ORDER),clue:null,res:null,said:[],fr:0,pair:['mother','father'],who:'mother',wfr:0,
+const STATE0=()=>({quiz:0,rv:0,wfam:'leo',dfam:pick(ORDER),clue:null,res:null,said:[],fr:0,pair:['mother','father'],who:'mother',wfr:0,
   pos:shuffle(FAM),open:null,found:[],dclue:null,mine:[],owner:'you',intro:[],rp:['mother','father'],rfr:0});
 
 const SLIDES=[
@@ -567,7 +567,7 @@ const SLIDES=[
   br:[['Says "Isla"','"Yes! Isla is at home."'],['Says "mom" or "grandma"','"Yes! Mother. Grandmother."'],['Points','Light up that person and play the word.'],['No answer','Light up one person at a time.']],
   tips:['Don\'t teach yet. Just meet the people.']},
  {n:2,title:'Family words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each word. Then mix it up: "Find the grandfather." The child finds the person and says the word.',does:'Listens, finds the person and names them.',goal:'Recognizes and says the six family words.',
+  say:'Play each word (words show). Then mix it up: "Find the grandfather." The words hide, so the child must listen. They find the person and say the word.',does:'Listens, finds the person and names them.',goal:'Recognizes and says the six family words.',
   br:[['Finds it and says it','"Yes! Grandfather!" Next clue.'],['Finds it, says nothing','"Who\'s this?" Wait for the word.'],['Finds the wrong one','"That\'s the father. Find the grandfather."'],['Says "grandpa" / "mom"','"Yes! Grandfather." Accept it and model.']],
   tips:['Families are all different. These are just pictures.']},
  {n:3,title:'This is my…',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
@@ -633,7 +633,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(photo('isla',200,150,960,{hl:S.hl,act:1,tl:"Isla's family"}));
   }else if(n===2){
     makeFig(cast[0],1420,150,420);
-    FAM.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.res===k?' ok':''}" id="c_${k}" style="left:${70+(i%3)*400}px;top:${130+Math.floor(i/3)*330}px;width:360px;height:300px;font-size:40px" data-act="c:${k}">${personArt(k,cast[0])}<span>${k}</span></div>`));
+    FAM.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.res===k?' ok':''}" id="c_${k}" style="left:${70+(i%3)*400}px;top:${130+Math.floor(i/3)*330}px;width:360px;height:300px;font-size:40px" data-act="c:${k}">${personArt(k,cast[0])}${!S.quiz||(S.res===k&&S.rv)?`<span>${k}</span>`:''}</div>`));
     if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
   }else if(n===3){
     makeFig(cast[0],230,150,470);
@@ -685,11 +685,13 @@ function stepsFor0(n,c,N){
     {l:`${N}: "This is my mother." / "This is my father."`,btns:PARENTS.map(k=>({t:`my ${k}`,f:()=>{set({hl:k});sayLine(c,'this_'+k);}}))},
     {l:'Lights off',f:()=>set({hl:null})}];
   if(n===2)return[
-    {l:'Play a word (lights it up)',btns:FAM.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k,clue:null});word('w_'+k);}}))},
-    {l:'Mix it up: "Find the …"',btns:[{t:'Random',hot:1,f:()=>{const k=pick(FAM.filter(x=>x!==S.res));set({clue:k,res:null,hl:null});word('find_'+k);}}].concat(FAM.map(k=>({t:k,on:S.clue===k,q:1,f:()=>{set({clue:k,res:null,hl:null});word('find_'+k);}})))},
+    {l:'Play a word (lights it up)',btns:FAM.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k,clue:null,quiz:0});word('w_'+k);}}))},
+    {l:'Mix it up: "Find the …"',btns:[{t:'Random',hot:1,f:()=>{const k=pick(FAM.filter(x=>x!==S.res));set({clue:k,res:null,hl:null,quiz:1,rv:0});word('find_'+k);}}].concat(FAM.map(k=>({t:k,on:S.clue===k,q:1,f:()=>{set({clue:k,res:null,hl:null,quiz:1,rv:0});word('find_'+k);}})))},
     {l:S.clue?`Waiting: the clue is "${S.clue}"`:S.res?`Found: ${S.res} ✓ Now they say it`:'Give a clue',note:S.res?'"Who\'s this?" Wait for the word.':'Wrong taps shake. Replay the clue if needed.'},
     {l:'"Who\'s this?"',q:1,f:()=>word('n_whosthis')},
-    {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}}];
+    {l:'They said it ✓ show the word',f:()=>{if(S.res){set({rv:1});word('w_'+S.res);}}},
+    {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}},
+    {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
   if(n===3)return[
     {l:`${N} models (lights up the person)`,btns:PARENTS.map(k=>({t:`my ${k}`,on:S.hl===k&&!S.fr,f:()=>{set({hl:k,fr:0});sayLine(c,'this_'+k);}}))},
     {l:'Child\'s turn: two pictures to choose from + "This is my ___."',f:()=>{set({pair:shuffle(PARENTS),fr:1,hl:null});}},
