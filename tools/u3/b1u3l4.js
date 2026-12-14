@@ -1,0 +1,199 @@
+// SEARCH: An interactive online English lesson for young children: a toy collection (game, marble, puzzle, card), I have one game. I have two cards. How many marbles?, numbers 1 to 12, a toy box reveal, a board game race where a spoken sentence earns the move, a show-me-your-collection challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+const LESSON={id:'b1u3l4',title:"My Toy Collection",num:4};
+const ITEMS=['game','marble','puzzle','card'];
+const ICOL={game:null,marble:'#2467C9',puzzle:'#29965C',card:'#EF8A68'};
+const ic=(k,i)=>k==='marble'?['#2467C9','#E53935','#29965C','#FFC83D','#8E44AD'][(i||0)%5]:ICOL[k];
+const LINES={
+  hi:{t:'Hi!'},hello:{t:'Hello!'},bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},lookwhat:{t:'Look what you can do!',f:'excited'},
+  whathave:{t:'What do you have?',q:1},wow:{t:'Wow!',f:'surprised'},cool:{t:'Cool!',f:'excited'},great:{t:'Great!',f:'happy'},metoo:{t:'Me too!',f:'excited'},
+  yourturn:{t:"It's your turn.",f:'happy'},
+  // narrator (American English)
+  n_see:{t:'What can you see?',q:1,who:'narr'},n_count:{t:"Let's count!",who:'narr'},n_roll:{t:'Roll the dice!',who:'narr'},
+  n_tell:{t:'Tell me about your collection.',q:1,who:'narr'},
+};
+ITEMS.forEach(k=>{
+  LINES['w_'+k]={t:k,who:'narr'};LINES['find_'+k]={t:`Find the ${k}.`,q:1,who:'narr'};LINES['hm_'+k]={t:`How many ${k}s?`,q:1};
+  for(let n=1;n<=12;n++)LINES[`ih_${n}_${k}`]={t:`I have ${qty(n,k)}.`,r:1,f:'happy'};
+});
+['ball','car'].forEach(k=>{LINES['w_'+k]={t:k,who:'narr'};});
+const LINE_ORDER=['hello','whathave','hm_card','ih_2_card','ih_1_game','wow','cool','great','metoo','yourturn','lookwhat','bye','seeyou'];
+const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
+const STORY_SLIDE=-1;
+const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['zoe'],3:['alex'],4:['isla','alex'],5:['leo'],6:['zoe'],7:['alex'],8:['isla','alex','leo','zoe']};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const randColl=(lo,hi)=>{const o={};ITEMS.forEach(k=>o[k]=rnd(lo,hi));return o;};
+const makeBoard=()=>{const b=[];for(let i=0;i<10;i++)b.push({k:ITEMS[i%4],n:rnd(1,4)});return shuffle(b);};
+// Board path: 12 places (0 start, 11 finish), two rows.
+const SQ=Array.from({length:12},(_,i)=>i<6?{x:70+i*205,y:160}:{x:70+(11-i)*205,y:430});
+const STATE0=()=>({open:false,hl:null,clue:null,res:null,item:'game',n:2,fr:0,mine:{k:'card',n:1},coll:randColl(1,8),ask:null,
+  board:makeBoard(),pos:{s:0,t:0},turn:'you',roll:null,rolls:0,ghost:null,mycol:{},tcoll:randColl(1,6),lids:{},rc:{a:'marble',an:3,b:'card',bn:2},rfr:0,rq:null});
+
+const SLIDES=[
+ {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
+  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+ {n:1,title:'Collection reveal',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
+  say:'Open the toy box. "What can you see?" Accept familiar words (ball, car). Then introduce: game, marble, puzzle, card.',does:'Names what they know or points.',goal:'Curious about the box. Hears the four new words.',
+  br:[['Says "ball" or "car"','"Yes, a ball! And look, marbles!"'],['Points to a new thing','Play the word: "A puzzle!"'],['No answer','Light up one item at a time and play its word.']],
+  tips:['Don\'t drill yet. Just meet the words.']},
+ {n:2,title:'New words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
+  say:'Play each word. Then give a spoken clue: "Find the marble." The child finds it and says the word.',does:'Finds the item from a spoken clue and names it.',goal:'Recognizes and names game, marble, puzzle, card.',
+  br:[['Finds it','"Yes! A marble!" Next clue.'],['Finds the wrong one','"That\'s a card. Find the marble." Replay.'],['Says the word first','Great! Let them give you a clue too.'],['No answer','Play the word and point together.']],
+  tips:['Keep it quick and clear. One clue at a time.']},
+ {n:3,title:'I have…',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
+  say:'Alex: "I have one game." "I have two games." Then show the child\'s collection: "What do you have?" Invite "I have ___."',does:'Describes the collection: "I have two cards."',goal:'Says "I have one ___." and "I have two ___s."',
+  br:[['Says "Two cards."','"Yes! I have two cards." Show the frame.'],['Says "I have two card."','"I have two cards! Great!" Move on.'],['Says "I have two cards."','Celebrate. New collection.'],['No answer','Count together, then give the frame.']],
+  tips:['Model one and two naturally. No grammar talk.']},
+ {n:4,title:'Ask and answer',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:2,
+  say:'Isla: "How many cards?" Alex: "I have four cards." Then the child asks Alex. Then Alex asks the child.',does:'Asks "How many ___?" and answers by counting.',goal:'Asks and answers "How many ___?"',
+  br:[['Asks "How many cards?"','Alex answers at once. Praise the question.'],['Says "How many?"','"How many cards?" Show the frame.'],['Answers "Four."','"Four cards! Yes!"'],['No answer','Show the question frame, point to the box.']],
+  tips:['The question frame is there if needed. Fade it out.']},
+ {n:5,title:'Collection Race',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
+  say:'Take turns. Roll the dice. Look at the picture where you will land. Say "I have three marbles." The sentence earns the move.',does:'Rolls, counts the picture and says a full sentence to move.',goal:'Says "I have ___." with the right number and plural.',
+  rules:'Rule: a spoken sentence earns the move.',
+  br:[['Says the full sentence','Move! "Great! It\'s my turn."'],['Says "Three marbles."','"I have three marbles!" Let them try once, then move.'],['Counts wrong','Count together, then move.'],['No answer','Model it once, they repeat, move.']],
+  tips:['You play too. Model the sentence on your turns.','The dice only shows 1 to 3 so the game lasts.']},
+ {n:6,title:'Show Me Your Collection',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+  say:'The child builds a collection and presents it: "I have…" You ask "How many…?" Then they ask about YOUR hidden collection. Open a box only when they ask.',does:'Presents their collection and asks about yours.',goal:'Describes two groups and asks one "How many ___?" question.',
+  br:[['Presents with "I have…"','"Wow! How many marbles?"'],['Asks "How many cards?"','Open your cards box and answer: "I have five cards."'],['Only taps','"Tell me about your collection."'],['Asks "What do you have?"','Great! Answer it.']],
+  tips:['Your boxes stay closed until the child asks. That is the reason to ask.','Their collection can be any size up to 12 of each.']},
+ {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
+  say:'"Tell me about this collection." Then one last question: "How many ___?" Praise naming, counting, describing and asking.',does:'Describes the collection and answers a final question.',goal:'Celebrate. Record the assessment below.',
+  br:[['Does it alone','"You described it all by yourself!"'],['Needs help','One model, then celebrate.']],
+  tips:['Praise something specific: "You asked me how many cards I have!"']},
+ {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
+  tips:['Finish the assessment if you didn\'t on the last slide.']},
+];
+const SKILLS=['Names game, marble, puzzle, card','Says "I have one ___." / "I have two ___s."','Answers "How many ___?" about a collection','Asks "How many ___?"','Describes two groups in their own collection'];
+const WORD_LIST=['game','marble','puzzle','card','I have ___.','How many ___?'];
+const GUIDE=GUIDE_U3;
+const RECAP=[{k:'toybox',t:'Showed a collection'},{k:'marble',t:'Said "I have…"'},{k:'ask',t:'Asked "How many?"'}];
+const RECAP_STEPS=(c,N)=>[
+  {l:'"Tell me about your collection."',q:1,f:()=>{set({rfr:1});word('n_tell');}},
+  {l:'Model it',btns:[[S.rc.a,S.rc.an],[S.rc.b,S.rc.bn]].map(([k,n])=>({t:`I have ${qty(n,k)}.`,f:()=>sayLine(c,`ih_${n}_${k}`)}))},
+  {l:`${N} asks the final question`,btns:[S.rc.a,S.rc.b].map(k=>({t:`How many ${k}s?`,q:1,f:()=>{set({rfr:2,rq:k});sayLine(c,'hm_'+k);}}))},
+  {l:'New collection',f:()=>{const [a,b]=shuffle(ITEMS);set({rc:{a,an:rnd(1,6),b,bn:rnd(1,6)},rfr:0});}}];
+
+/* ---------- student screen ---------- */
+function itemGroup(k,n,x,y,w,h,o){o=o||{};const per=o.per||Math.min(n,k==='marble'?6:4),rows=Math.ceil(n/per),s=Math.min(w/per,h/rows)*.92;let out='';
+  for(let i=0;i<n;i++){const r=Math.floor(i/per),cI=i%per,inRow=Math.min(per,n-r*per);
+    out+=`<div class="gi${o.pop&&fresh(o.pop+'_'+i)?' pop':''}" style="left:${x+w/2-inRow*s/2+cI*s}px;top:${y+h/2-rows*s/2+r*s}px;width:${s}px;height:${s}px"${o.attr?' '+o.attr:''}>${CSObj.svg(k,'',ic(k,i))}</div>`;}
+  return out;}
+function iCard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${o.ok?' ok':''}${o.dim?' dim':''}" id="${o.id||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${o.fs||48}px"${o.attr?' '+o.attr:''}>${CSObj.svg(k,'',ic(k))}${o.lab===false?'':`<span>${k}</span>`}</div>`;}
+function pawn(who,p,ghost){const s=SQ[p],off=who==='s'?0:70;
+  return `<div class="pawn${ghost?' ghost':''}" style="left:${s.x+4+off}px;top:${s.y-40}px;background:${who==='s'?'#EF8A68':'#2C4A85'}">${who==='s'?`<div style="position:absolute;inset:8px">${STAR}</div>`:'<b style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 34px Fredoka,system-ui,sans-serif">T</b>'}</div>`;}
+function recapStage(add,makeFig,cast,nm){
+  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
+  makeFig(cast[0],230,150,470);
+  add(`<div class="tray" style="left:440px;top:200px;width:820px;height:400px"></div>`);
+  add(itemGroup(S.rc.a,S.rc.an,460,215,780,180,{pop:'ra'+S.rc.a+S.rc.an}));add(itemGroup(S.rc.b,S.rc.bn,460,405,780,180,{pop:'rb'+S.rc.b+S.rc.bn}));
+  if(S.rfr===1)add(cFrame(`I have ${GAP}.`,640,{q:1,left:440,w:1300}));
+  if(S.rfr===2&&S.rq)add(cFrame(`How many ${S.rq}s?`,640,{q:1,left:440,w:1300}));
+  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,1380,160+i*200,120,{card:1,h:120,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});
+}
+const SPILL=[['game',560,470,190],['marble',820,190,90],['marble',900,240,80],['marble',780,260,80],['puzzle',1040,420,150],['puzzle',1180,500,120],['card',1180,200,130],['card',1290,250,130],['ball',480,240,120],['car',1300,470,170]];
+function renderSlide(n,add,makeFig,cast,nm){
+  if(n===1){
+    makeFig(cast[0],240,150,480);
+    add(objHtml('toybox',S.open?760:620,S.open?400:230,S.open?260:400,{attr:'id="tbox" data-act="box"',z:2}));
+    if(S.open)SPILL.forEach(([k,x,y,w],i)=>add(`<div class="gi${fresh('sp'+i)?' pop':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;cursor:pointer;animation-delay:${i*.08}s${S.hl===k?';filter:drop-shadow(0 0 10px #EF8A68) drop-shadow(0 0 4px #EF8A68)':''}" data-act="i:${k}">${CSObj.svg(k,'',ic(k,i))}</div>`));
+  }else if(n===2){
+    makeFig(cast[0],200,150,460);
+    ITEMS.forEach((k,i)=>add(iCard(k,410+i*290,200,260,340,{id:'c_'+k,hl:S.hl===k,ok:S.res===k,attr:`data-act="c:${k}"`})));
+    if(S.clue)add(`<div class="idea" style="left:700px;top:600px;font-size:40px">Listen and find it!</div>`);
+  }else if(n===3){
+    makeFig(cast[0],230,150,470);
+    add(`<div class="tray" style="left:450px;top:160px;width:560px;height:420px"><div class="tl">${CH[cast[0]].name}</div></div>`);
+    add(itemGroup(S.item,S.n,470,180,520,380,{pop:'a'+S.item+S.n}));
+    add(`<div class="tray hl" style="left:1070px;top:160px;width:480px;height:420px"><div class="tl">${T(nm||'You')}</div></div>`);
+    add(itemGroup(S.mine.k,S.mine.n,1090,180,440,380,{pop:'m'+S.mine.k+S.mine.n}));
+    if(S.fr)add(cFrame(S.fr===1?`I have ${GAP}.`:`I have ${qty(S.mine.n,S.mine.k)}.`,700,{a:S.fr===2}));
+  }else if(n===4){
+    makeFig(cast[0],200,150,440);makeFig(cast[1],1400,150,440);
+    ITEMS.forEach((k,i)=>{const x=400+(i%2)*410,y=130+Math.floor(i/2)*270;
+      add(`<div class="tray${S.ask===k?' hl':''}" style="left:${x}px;top:${y}px;width:380px;height:240px"></div>`+itemGroup(k,S.coll[k],x+10,y+10,360,220));});
+    if(S.fr)add(cFrame(S.fr===1?`How many ${GAP}?`:`How many ${S.ask||'card'}s?`,690,{q:1}));
+  }else if(n===5){
+    makeFig(cast[0],1470,150,300,{tag:false});
+    add(turnHtml(60,670));
+    SQ.forEach((s,i)=>{const hl=S.ghost===i;
+      if(i===0)add(`<div class="sq start" style="left:${s.x}px;top:${s.y}px">START</div>`);
+      else if(i===11)add(`<div class="sq finish" style="left:${s.x}px;top:${s.y}px">${STAR.replace('<svg','<svg style="width:90px;height:90px"')}</div>`);
+      else{const b=S.board[i-1];add(`<div class="sq${hl?' hl':''}" style="left:${s.x}px;top:${s.y}px"><span class="no">${i}</span></div>`+itemGroup(b.k,b.n,s.x+12,s.y+18,126,120,{per:2}));}});
+    add(pawn('t',S.pos.t));add(pawn('s',S.pos.s));
+    if(S.ghost!=null)add(pawn(S.turn==='you'?'s':'t',S.ghost,1));
+    add(`<div class="die${S.roll&&fresh('roll'+S.rolls)?' roll':''}" style="left:735px;top:650px" data-act="roll">${S.roll||'?'}</div>`);
+    if(S.ghost!=null){const b=S.board[S.ghost-1];if(b)add(cFrame(`I have ${GAP}.`,795,{q:1,fs:46}));}
+  }else if(n===6){
+    add(`<div class="tray" style="left:50px;top:140px;width:760px;height:520px"><div class="tl">${T(nm?nm+'\'s collection':'My collection')}</div></div>`);
+    ITEMS.forEach((k,i)=>{const c=S.mycol[k]||0;
+      if(c)add(itemGroup(k,c,80,150+i*126,Math.min(620,c*112),120,{per:c,attr:`data-act="rm:${k}"`}));
+      if(c)add(`<div class="cnt" style="left:725px;top:${180+i*126}px">${c}</div>`);
+      add(iCard(k,70+i*185,680,165,120,{lab:false,attr:`data-act="add:${k}"`}));});
+    add(`<div class="title" style="left:860px;right:40px;top:100px;font-size:40px">Teacher's collection</div>`);
+    ITEMS.forEach((k,i)=>{const x=860+(i%2)*355,y=160+Math.floor(i/2)*300,op=!!S.lids[k];
+      add(`<div class="comp" style="left:${x}px;top:${y}px;width:330px;height:270px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
+      if(op){add(itemGroup(k,S.tcoll[k],x+12,y+12,306,246,{per:k==='marble'?4:3,pop:'t'+k}));add(`<div class="cnt" style="left:${x+250}px;top:${y+200}px">${S.tcoll[k]}</div>`);}
+      else add(`<div style="position:absolute;left:${x+110}px;top:${y+180}px;width:110px;height:80px;z-index:5;opacity:.9">${CSObj.svg(k,'',ic(k))}</div>`);});
+  }
+}
+function afterRender(n){}
+
+/* ---------- teacher panel ---------- */
+function addMy(k,d){const m=Object.assign({},S.mycol);m[k]=Math.max(0,Math.min(12,(m[k]||0)+d));set({mycol:m});}
+function rollDie(){if(S.ghost!=null)return;const who=S.turn==='you'?'s':'t';const r=rnd(1,3);const g=Math.min(11,S.pos[who]+r);set({roll:r,rolls:S.rolls+1,ghost:g});}
+function earnMove(){if(S.ghost==null)return;const who=S.turn==='you'?'s':'t';const pos=Object.assign({},S.pos);pos[who]=S.ghost;
+  const fin=S.ghost===11;set({pos,ghost:null,turn:fin?S.turn:(S.turn==='you'?'me':'you')});if(fin)fire({t:'celebrate'});}
+function onAct(a){
+  const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
+  if(n===1&&t==='box'&&!S.open)set({open:true});
+  if(n===1&&t==='i'){set({hl:k});word('w_'+k);}
+  if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
+  if(n===5&&t==='roll'&&S.turn==='you')rollDie();
+  if(n===6){if(t==='add')addMy(k,1);if(t==='rm')addMy(k,-1);}
+}
+function onDone(m){}
+function stepsFor(n,c,N){
+  const cast=stageCast();
+  if(n===1)return[
+    {l:'Open the toy box (or the child taps it)',f:()=>set({open:true}),on:S.open},
+    {l:'You ask "What can you see?"',q:1,f:()=>word('n_see'),m:'Accept ball, car, anything'},
+    {l:'Play a word (lights it up)',btns:ITEMS.concat(['ball','car']).map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
+    {l:`${N} reacts`,row:['wow','cool']},
+    {l:'Close the box',f:()=>set({open:false,hl:null})}];
+  if(n===2){const left=ITEMS;return[
+    {l:'Play a word (lights it up)',btns:ITEMS.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k,clue:null});word('w_'+k);}}))},
+    {l:'Spoken clue: "Find the …"',btns:[{t:'Random',hot:1,f:()=>{const k=pick(ITEMS.filter(x=>x!==S.res));set({clue:k,res:null,hl:null});word('find_'+k);}}].concat(left.map(k=>({t:k,on:S.clue===k,q:1,f:()=>{set({clue:k,res:null,hl:null});word('find_'+k);}})))},
+    {l:S.clue?`Waiting: the clue is "${S.clue}"`:S.res?`Found: ${S.res} ✓ Ask them to say it`:'Give a clue',note:S.res?'"What is it?" Wait for the word.':'Wrong taps shake. Replay the clue if needed.'},
+    {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}}];}
+  if(n===3)return[
+    {l:`${N}: "I have ${qty(S.n,S.item)}."`,f:()=>sayLine(c,`ih_${S.n}_${S.item}`)},
+    {l:`${N}'s collection`,btns:ITEMS.map(k=>({t:k,on:S.item===k,f:()=>set({item:k})})).concat([1,2].map(x=>({t:String(x),on:S.n===x,f:()=>set({n:x})})))},
+    {l:`${N} asks the child: "What do you have?"`,q:1,f:()=>{set({fr:Math.max(1,S.fr)});sayLine(c,'whathave');}},
+    {l:'Frame for the child',btns:[{t:'Hide',on:!S.fr,f:()=>set({fr:0})},{t:'"I have ___."',on:S.fr===1,f:()=>set({fr:1})},{t:`"I have ${qty(S.mine.n,S.mine.k)}."`,on:S.fr===2,f:()=>set({fr:2})}]},
+    {l:'New collection for the child',btns:[{t:'Random',hot:1,f:()=>set({mine:{k:pick(ITEMS),n:rnd(1,2)},fr:0})}].concat(ITEMS.map(k=>({t:k,f:()=>set({mine:{k,n:S.mine.n},fr:0})}))).concat([1,2].map(x=>({t:String(x),on:S.mine.n===x,f:()=>set({mine:{k:S.mine.k,n:x},fr:0})})))},
+    {l:`${N} reacts`,row:['great','cool']}];
+  if(n===4){const [a,b]=cast;return[
+    {l:`${nm(a)} asks "How many …?"`,btns:ITEMS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({ask:k});sayLine(a,'hm_'+k);}}))},
+    {l:`${nm(b)} answers "I have …"`,btns:ITEMS.map(k=>({t:`${S.coll[k]} ${pl(S.coll[k],k)}`,on:S.ask===k,f:()=>{set({ask:k});sayLine(b,`ih_${S.coll[k]}_${k}`);}}))},
+    {l:'Now the child asks. Question frame (if needed)',btns:[{t:'Hide',on:!S.fr,f:()=>set({fr:0})},{t:'"How many ___?"',on:S.fr===1,f:()=>set({fr:1})},{t:'Full question',on:S.fr===2,f:()=>set({fr:2})}]},
+    {l:`${nm(b)} asks the child to count`,btns:ITEMS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({ask:k});sayLine(b,'hm_'+k);}}))},
+    {l:'"Let\'s count!"',f:()=>word('n_count')},
+    {l:'New collection',f:()=>set({coll:randColl(1,8),ask:null})}];}
+  if(n===5){const who=S.turn==='you'?'child':'you';const g=S.ghost!=null?S.board[S.ghost-1]:null;return[
+    {l:'Whose turn?',btns:[{t:'Your turn (child)',on:S.turn==='you',f:()=>set({turn:'you',ghost:null})},{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me',ghost:null})}]},
+    {l:`Roll the dice (${who})`,f:rollDie,m:S.turn==='you'?'Or the child taps the dice':''},
+    {l:g?`Landing on: ${qty(g.n,g.k)}`:(S.ghost===11?'Landing on: FINISH':'Roll first'),note:g?`Wait for "I have ${qty(g.n,g.k)}."`:'A spoken sentence earns the move.'},
+    {l:'Sentence said ✓ Move!',f:earnMove},
+    ...(g?[{l:`${N} models it`,f:()=>sayLine(c,`ih_${g.n}_${g.k}`)}]:[]),
+    {l:`${N}: "It's your turn."`,f:()=>sayLine(c,'yourturn')},
+    {l:'New game',f:()=>set({board:makeBoard(),pos:{s:0,t:0},ghost:null,roll:null,turn:'you'})}];}
+  if(n===6)return[
+    {l:'"Tell me about your collection."',q:1,f:()=>word('n_tell')},
+    {l:'Add or take away for the child (if they ask)',btns:ITEMS.map(k=>({t:`+ ${k}`,f:()=>addMy(k,1)})).concat(ITEMS.map(k=>({t:`− ${k}`,f:()=>addMy(k,-1)})))},
+    {l:`Their collection: ${ITEMS.filter(k=>S.mycol[k]).map(k=>qty(S.mycol[k],k)).join(', ')||'empty'}`,note:'Ask "How many …?" about what they chose.'},
+    {l:'They asked about yours: open that box',btns:ITEMS.map(k=>({t:`${k}s (${S.tcoll[k]})`,on:!!S.lids[k],f:()=>{const l=Object.assign({},S.lids);l[k]=!l[k];set({lids:l});}}))},
+    {l:'Your hidden collection (change it)',btns:[{t:'Mix new numbers',f:()=>set({tcoll:randColl(1,6),lids:{}})}]},
+    {l:'Start again',f:()=>set({mycol:{},lids:{}})}];
+  return[];
+}

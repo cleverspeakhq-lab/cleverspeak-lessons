@@ -21,6 +21,13 @@ Same spec as the locked characters: transparent PNG, one file per expression, id
 | Scene | art table / art room background in the character art style | classroom backdrop + simple table (shared/objects.js) | Unit 2 Lesson 1 |
 | Objects | paint, paper, chalk, yarn, glue, tape, paint pot, crayon, marker, balloon, brush in the character art style | simple flat drawings in shared/objects.js (colour can be changed in code) | Unit 2 |
 
+| Scene | birthday party background (balloons, bunting) in the character art style | sky backdrop + drawn bunting and number balloons (shared/objects.js balloon) | Unit 3 Lesson 1 |
+| Toys | doll, ball, car, kite, game, marble, puzzle, card, toy box, basket, star token, building block in the character art style | simple flat drawings in shared/objects.js (`CSObj.svg('kite')`, colour can be changed in code) | Unit 3 |
+| All four | holding a toy (ball, kite, toy box) | toy drawn next to the character | Unit 3 Lessons 2 and 4 |
+| Leo, Zoe | story moments: both reaching for the ball, passing the ball, throwing it into the basket, cheering | front poses with the matching face (surprised, happy, excited) and a ball that flies into the basket | Unit 3 Lesson 3 (story) |
+| All four | gestures for turn-taking: open hand ("It's your turn."), hand on chest ("It's my turn."), thumbs up ("Good job!") | simple icons on the phrase cards; the teacher does the gesture | Unit 3 Lesson 3 |
+| Scene | toy shop shelves; board game path | drawn shelves and squares | Unit 3 Lessons 2 and 4 |
+
 Isla's pointing pose (from her approved sheet) is used from Lesson 3 on: `b1u1l1/assets/isla_point.png`.
 Isla's art-supplies and painting poses (from her approved sheet) are used in Unit 2: `b1u1l1/assets/isla_art.png`, `b1u1l1/assets/isla_paint.png`.
 
