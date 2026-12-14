@@ -160,7 +160,9 @@
     s+='<ellipse cx="100" cy="86" rx="'+(o.kid?40:42)+'" ry="'+(o.kid?44:48)+'" fill="'+sk+'" '+st+'/>';
     s+='<circle cx="58" cy="90" r="9" fill="'+sk+'" '+st+'/><circle cx="142" cy="90" r="9" fill="'+sk+'" '+st+'/>';
     // front hair
-    s+='<path d="'+o.top+'" fill="'+hr+'" '+st+'/>';
+    if(o.curls){[[62,84,15],[60,64,15],[70,46,15],[86,36,15],[104,33,15],[121,38,15],[134,50,15],[140,68,15],[140,88,15],[84,52,10],[100,48,10],[116,52,10]].forEach(function(c){s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+hr+'" stroke="'+O+'" stroke-width="4"/>';});}
+    else if(o.bald){s+='<path d="M64 92q-10-6-6-26M136 92q10-6 6-26" stroke="'+hr+'" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M64 92q-10-6-6-26M136 92q10-6 6-26" stroke="'+O+'" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><path d="M80 52q20-10 40 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>';}
+    else s+='<path d="'+o.top+'" fill="'+hr+'" '+st+'/>';
     // face
     var ey=o.kid?90:88;
     s+='<circle cx="84" cy="'+ey+'" r="5.5" fill="'+O+'"/><circle cx="116" cy="'+ey+'" r="5.5" fill="'+O+'"/>';
@@ -172,6 +174,7 @@
     if(o.lines)s+='<path d="M66 '+(ey+2)+'l-6 -3M66 '+(ey+8)+'l-7 0M134 '+(ey+2)+'l6 -3M134 '+(ey+8)+'l7 0" stroke="#B7703F" stroke-width="2.5" stroke-linecap="round"/>';
     if(o.glasses)s+='<circle cx="84" cy="'+ey+'" r="14" fill="#fff" fill-opacity=".25" stroke="'+o.glasses+'" stroke-width="5"/><circle cx="116" cy="'+ey+'" r="14" fill="#fff" fill-opacity=".25" stroke="'+o.glasses+'" stroke-width="5"/><path d="M98 '+ey+'h4" stroke="'+o.glasses+'" stroke-width="5"/>';
     if(o.beard)s+='<path d="M62 100q4 42 38 42t38-42q-10 18-38 18t-38-18z" fill="'+o.beard+'" '+st+'/><path d="M86 '+(ey+22)+'q14 10 28 0" stroke="'+O+'" stroke-width="4.5" fill="#fff" stroke-linecap="round"/>';
+    if(o.mustache)s+='<path d="M86 '+(ey+16)+'q7-6 14-1q7-5 14 1q-3 5-14 3q-11 2-14-3z" fill="'+o.mustache+'" stroke="'+O+'" stroke-width="3" stroke-linejoin="round"/>';
     if(o.ear)s+='<circle cx="58" cy="104" r="5" fill="'+o.ear+'" stroke="'+O+'" stroke-width="3"/><circle cx="142" cy="104" r="5" fill="'+o.ear+'" stroke="'+O+'" stroke-width="3"/>';
     if(o.bow)s+='<path d="M120 40l26-14v28zM120 40l-2 0" fill="'+o.bow+'" '+st+'/><circle cx="120" cy="40" r="7" fill="'+o.bow+'" '+st+'/>';
     if(o.necklace)s+='<path d="M76 146q24 22 48 0" stroke="'+o.necklace+'" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>';
@@ -182,8 +185,8 @@
     father:{hair:'#2A1A12',shirt:'#2467C9',top:'M58 78q2-42 42-44q40 2 42 44q-10-18-30-20q-20 10-54 20z',beard:null},
     brother:{hair:'#2A1A12',shirt:'#EF8A68',kid:1,top:'M60 80q-2-44 40-46q42 2 40 46l-10-14-10 10-8-14-12 12-10-14-10 12-10-10z'},
     sister:{hair:'#3B2418',shirt:'#8E44AD',collar:'#E8CFEF',kid:1,pig:1,top:'M60 84q0-48 40-50q40 2 40 50q-20-26-40-24q-20-2-40 24z',bow:'#FFC83D'},
-    grandmother:{hair:'#D7D9DE',shirt:'#E5533A',bun:1,brow:'#8C8C8C',lines:1,glasses:'#8B5A2B',top:'M58 86q-4-48 42-50q46 2 42 50q-10-26-42-28q-32 2-42 28z',necklace:'#fff'},
-    grandfather:{hair:'#D7D9DE',shirt:'#8B5A2B',collar:'#FDF1EA',brow:'#8C8C8C',lines:1,beard:'#D7D9DE',top:'M58 84q-2-22 8-30q10 6 34 4q24 2 34-4q10 8 8 30q-4-14-10-16q-32 6-64 0q-6 2-10 16z'}
+    grandmother:{hair:'#E3E5EA',shirt:'#FF8FB8',collar:'#FDF1EA',curls:1,brow:'#8C8C8C',lines:1,glasses:'#8B5A2B',top:'M60 80q-2-44 40-46q42 2 40 46q-12-20-40-20q-28 0-40 20z',necklace:'#fff'},
+    grandfather:{hair:'#E3E5EA',shirt:'#2C8C99',collar:'#FDF1EA',sides:1,brow:'#8C8C8C',lines:1,glasses:'#3A3A3A',mustache:'#E3E5EA',top:'M62 70q4-30 38-32q34 2 38 32q-14-12-38-12q-24 0-38 12z',bald:1}
   };
   Object.keys(FAMILY).forEach(function(k){ART[k]=person(FAMILY[k]);WORDS[k]=k;});
   // Foods
