@@ -48,3 +48,16 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | Objects | kite in pieces (kite, bows, tail, string), ladder, stick, net, toy car, gesture icon for "help" | simple flat drawings in tools/u5/prelude.js | Unit 5 Lesson 3 |
 | Creatures | turtle, frog, spider, ant in the character art style (friendly faces) | simple flat drawings in tools/u5/prelude.js | Unit 5 Lesson 4 |
 | All four | looking through binoculars / a magnifier | binocular spotlight and magnifier icon | Unit 5 Lessons 1 and 4 |
+
+## Book 1 Unit 6 (The Zoo)
+
+| Who / what | Needed | Temporary art now | Where |
+|---|---|---|---|
+| Animals | monkey, elephant, tiger, bear, kangaroo, penguin, snake, giraffe, lion, zebra in the character art style (side view facing right, plus front if possible) | simple flat drawings in `tools/u6/prelude.js` (`ZOO.svg('lion')`) | Unit 6 |
+| Animals moving | each animal running, hopping, swimming, walking (or a short loop) | the same drawing bounces / slides with a CSS animation; "can't" = head shake | Unit 6 Lesson 4 |
+| Places | tree, rock, water (pool), box, bench in the character art style | simple flat drawings in `tools/u6/prelude.js` | Unit 6 Lesson 2 |
+| Scene | zoo background (fence, path, trees, hills) in the character art style | drawn zoo backdrop (`zooBg()` in `tools/u6/prelude.js`) | Unit 6 |
+| Zookeeper | a friendly zookeeper (adult, uniform and cap), neutral pose and pointing / helping pose | simple flat bust (`ZOO.svg('keeper')`) | Unit 6 Lesson 3 |
+| All four | story moments: Leo looking at penguins, Isla looking back worried, Leo asking the zookeeper, the friends together again | front poses with matching faces (surprised / OK / sad / happy) | Unit 6 Lesson 3 (story) |
+| Gestures | Where are you?, I don't know (shrug), Excuse me (hand up), I'm sorry (hand on heart), That's OK (thumbs up), Wait, Look | simple icons in `tools/u6/prelude.js` | Unit 6 Lesson 3 |
+| Lost and found | desk / counter in the character art style | a drawn panel with bag, ball, kite, doll (shared/objects.js) | Unit 6 Lesson 3 |
