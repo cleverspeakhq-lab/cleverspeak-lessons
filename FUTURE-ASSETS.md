@@ -29,7 +29,7 @@ Same spec as the locked characters: transparent PNG, one file per expression, id
 | Scene | toy shop shelves; board game path | drawn shelves and squares | Unit 3 Lessons 2 and 4 |
 
 | Scene | home / living room and dining table background in the character art style | simple drawn home backdrop (`CSObj.home()`) and table (shared/objects.js) | Unit 4 |
-| People | family portraits (mother, father, brother, sister, grandmother, grandfather) in the character art style; ideally more than one family, so families don't all look the same | simple flat portraits in shared/objects.js (`CSObj.svg('grandmother')`) | Unit 4 Lesson 1 |
+| People | DONE for parents: official family art (each friend with their mother and father) in `shared/families/` (`<friend>_family.jpg`, `<friend>_mother.png`, `<friend>_father.png`, cut from Marc's "Four Families" sheet). STILL NEEDED: brother, sister, grandmother, grandfather in the character art style (and whether any friend has siblings or grandparents) | simple flat portraits in shared/objects.js (`CSObj.svg('grandmother')`); also used for the child's own pretend picture | Unit 4 Lesson 1 |
 | Food | juice, chicken, fish, ice cream, cookie, pizza, rice, cake, bread, plate, food cover in the character art style | simple flat drawings in shared/objects.js | Unit 4 Lessons 2 to 4 |
 | All four | holding out an object ("Here you are."), taking it ("Thank you."), eating a cookie | front poses with the matching face; the cookie moves between them | Unit 4 Lesson 3 (story) |
 | Zoe, Alex | story moments: cookie falling, Zoe helping, eating together | front poses with surprised / sad / happy faces | Unit 4 Lesson 3 (story) |

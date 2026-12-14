@@ -16,14 +16,14 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['zoe'],3:['alex'],4:['leo'],5:['isla'],6:['zoe'],7:['alex'],8:['isla','alex','leo','zoe']};
 const OWNERS=['you','isla','alex','leo','zoe'];
-const STATE0=()=>({hl:null,clue:null,res:null,said:[],fr:0,pair:['mother','father'],who:'grandmother',wfr:0,
-  pos:shuffle(FAM),open:null,found:[],dclue:null,mine:[],owner:'you',intro:[],rp:['sister','grandfather'],rfr:0});
+const STATE0=()=>({wfam:'leo',dfam:pick(ORDER),clue:null,res:null,said:[],fr:0,pair:['mother','father'],who:'mother',wfr:0,
+  pos:shuffle(FAM),open:null,found:[],dclue:null,mine:[],owner:'you',intro:[],rp:['mother','father'],rfr:0});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Welcome home',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"Who can you see?" Accept pointing, names or short answers. Talk about the picture and the characters.',does:'Points, names a person or a friend.',goal:'Curious about the family picture.',
+  say:'Isla\'s family photo. "Who can you see?" Accept pointing, names or short answers. Isla can say "This is my mother."',does:'Points, names a person or a friend.',goal:'Curious about the family picture.',
   br:[['Says "Isla"','"Yes! Isla is at home."'],['Says "mom" or "grandma"','"Yes! Mother. Grandmother."'],['Points','Light up that person and play the word.'],['No answer','Light up one person at a time.']],
   tips:['Don\'t teach yet. Just meet the people.']},
  {n:2,title:'Family words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
@@ -31,11 +31,11 @@ const SLIDES=[
   br:[['Finds it and says it','"Yes! Grandfather!" Next clue.'],['Finds it, says nothing','"Who\'s this?" Wait for the word.'],['Finds the wrong one','"That\'s the father. Find the grandfather."'],['Says "grandpa" / "mom"','"Yes! Grandfather." Accept it and model.']],
   tips:['Families are all different. These are just pictures.']},
  {n:3,title:'This is my…',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Alex shows his picture: "This is my mother." Model two. Then the child completes the sentence with a picture choice: "This is my ___."',does:'Chooses a picture and says "This is my ___."',goal:'Hears and says "This is my ___."',
+  say:'Alex shows his family: "This is my mother." "This is my father." Then the child completes the sentence with a picture choice: "This is my ___."',does:'Chooses a picture and says "This is my ___."',goal:'Hears and says "This is my ___."',
   br:[['Says "Mother."','"This is my mother!" Show the full frame.'],['Says the full sentence','Celebrate. New pair.'],['Taps a picture only','"This is my…?" Wait.'],['No answer','Model once with the frame, then offer the choice again.']],
   tips:['Model two examples only, then hand it over.']},
  {n:4,title:"Who's this?",stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'One person appears. Leo: "Who\'s this?" The child answers. Then swap: the child asks "Who\'s this?" and Leo answers.',does:'Answers, then asks "Who\'s this?"',goal:'Asks and answers "Who\'s this?"',
+  say:'A parent appears. Leo: "Who\'s this?" The child answers. Then swap: the child asks and Leo answers. Switch to another friend\'s family to keep it fresh.',does:'Answers, then asks "Who\'s this?"',goal:'Asks and answers "Who\'s this?"',
   br:[['Says "Grandma."','"Yes, this is my grandmother!" Accept it, model the target.'],['Says "This is grandmother."','"Yes! This is my grandmother."'],['Asks "Who\'s this?"','Leo answers at once. Praise the question.'],['No answer','Show the frame. Give two choices.']],
   tips:['Take both roles. Accept natural wording while you model.']},
  {n:5,title:'Family Picture Detective',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
@@ -62,7 +62,7 @@ const RECAP_STEPS=(c,N)=>[
   {l:`${N} points: "Who's this?"`,btns:S.rp.map(k=>({t:k,q:1,f:()=>{set({hl:k,rfr:1});sayLine(c,'whosthis');}}))},
   {l:'Frame',btns:[{t:'Hide',on:!S.rfr,f:()=>set({rfr:0})},{t:'"This is my ___."',on:S.rfr===1,f:()=>set({rfr:1})},{t:'"Who\'s this?"',on:S.rfr===2,f:()=>set({rfr:2,hl:null})}]},
   {l:'Child asks you: show the question frame',f:()=>set({rfr:2,hl:null})},
-  {l:'New two people',f:()=>set({rp:shuffle(FAM).slice(0,2),hl:null,rfr:0})}];
+  {l:'Swap the two',f:()=>set({rp:S.rp.slice().reverse(),hl:null,rfr:0})}];
 
 /* ---------- student screen ---------- */
 function recapStage(add,makeFig,cast,nm){
@@ -70,7 +70,7 @@ function recapStage(add,makeFig,cast,nm){
   add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
   makeFig(cast[0],230,150,470);
   add(`<div class="fframe" style="left:460px;top:200px;width:780px;height:400px"><div class="in"></div></div>`);
-  S.rp.forEach((k,i)=>add(pp(k,520+i*370,240,300,{hl:S.hl===k,attr:`data-act="p:${k}"`})));
+  S.rp.forEach((k,i)=>add(pp(k,520+i*370,240,300,{fam:cast[0],hl:S.hl===k,attr:`data-act="p:${k}"`})));
   if(S.rfr===1)add(cFrame(`This is my ${GAP}.`,650,{q:1,left:460,w:1300}));
   if(S.rfr===2)add(cFrame("Who's this?",650,{q:1,left:460,w:1300}));
   recapBadges(add);
@@ -81,7 +81,7 @@ function house(add){
   add(`<svg style="position:absolute;left:260px;top:90px;width:900px;height:720px;z-index:2" viewBox="0 0 900 720"><path d="M40 220L450 20l410 200z" fill="#E5533A" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/><rect x="70" y="210" width="760" height="500" fill="#FFE8B0" stroke="#1A1A1A" stroke-width="8"/><circle cx="450" cy="150" r="40" fill="#BFE2FF" stroke="#1A1A1A" stroke-width="6"/></svg>`);
   WIN.forEach((w,i)=>{const k=S.pos[i],open=S.open===i||S.found.includes(k);
     add(`<div style="position:absolute;left:${w.x}px;top:${w.y}px;width:200px;height:190px;z-index:3;background:#BFE2FF;border:6px solid #1A1A1A;border-radius:14px;overflow:hidden;cursor:pointer" data-act="w:${i}" id="w_${i}">
-      ${open?`<div style="position:absolute;left:20px;top:8px;width:160px;height:160px${S.found.includes(k)?';filter:drop-shadow(0 0 10px #29965C)':''}">${CSObj.svg(k)}</div>`:''}
+      ${open?`<div class="pp" style="left:20px;top:8px;width:160px;height:160px${S.found.includes(k)?';filter:drop-shadow(0 0 10px #29965C)':''}">${personArt(k,S.dfam)}</div>`:''}
       <div style="position:absolute;left:0;top:0;bottom:0;width:${open?16:102}px;background:#FF8FB8;border-right:5px solid #1A1A1A;transition:width .6s"></div>
       <div style="position:absolute;right:0;top:0;bottom:0;width:${open?16:102}px;background:#FF8FB8;border-left:5px solid #1A1A1A;transition:width .6s"></div></div>`);
     if(S.found.includes(k))add(`<div style="position:absolute;left:${w.x+150}px;top:${w.y-20}px;width:64px;height:64px;z-index:5">${STAR}</div>`);});
@@ -90,20 +90,20 @@ function renderSlide(n,add,makeFig,cast,nm){
   homeBg(add);
   if(n===1){
     makeFig(cast[0],1350,150,480);
-    add(famPicture(260,150,860,560,{hl:S.hl}));
+    add(photo('isla',200,150,960,{hl:S.hl,act:1,tl:"Isla's family"}));
   }else if(n===2){
     makeFig(cast[0],1420,150,420);
-    FAM.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.res===k?' ok':''}" id="c_${k}" style="left:${70+(i%3)*400}px;top:${130+Math.floor(i/3)*330}px;width:360px;height:300px;font-size:40px" data-act="c:${k}">${CSObj.svg(k)}<span>${k}</span></div>`));
+    FAM.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.res===k?' ok':''}" id="c_${k}" style="left:${70+(i%3)*400}px;top:${130+Math.floor(i/3)*330}px;width:360px;height:300px;font-size:40px" data-act="c:${k}">${personArt(k,cast[0])}<span>${k}</span></div>`));
     if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
   }else if(n===3){
     makeFig(cast[0],230,150,470);
-    add(famPicture(450,140,700,450,{hl:S.hl,tl:CH[cast[0]].name+"'s picture"}));
+    add(photo(cast[0],450,150,740,{hl:S.fr===1?null:S.hl,act:1,tl:CH[cast[0]].name+"'s family"}));
     if(S.fr){add(cFrame(S.fr===2&&S.hl?`This is my ${S.hl}.`:`This is my ${GAP}.`,620,{a:S.fr===2,left:450,w:1200}));
-      if(S.fr===1)S.pair.forEach((k,i)=>add(`<div class="pcard" style="left:${1200+i*190}px;top:300px;width:170px;height:210px;font-size:24px" data-act="ch:${k}">${CSObj.svg(k)}<span>${k}</span></div>`));}
+      if(S.fr===1)S.pair.forEach((k,i)=>add(`<div class="pcard" style="left:${1220+i*180}px;top:180px;width:170px;height:220px;font-size:26px" data-act="ch:${k}">${personArt(k,cast[0])}<span>${k}</span></div>`));}
   }else if(n===4){
     makeFig(cast[0],1330,150,480);
     add(`<div class="fframe" style="left:420px;top:150px;width:520px;height:470px"><div class="in"></div></div>`);
-    add(pp(S.who,500,210,360,{pop:'who'+S.who+S.slide}));
+    add(pp(S.who,500,210,360,{fam:cast[0],pop:'who'+S.who+cast[0]+S.slide}));
     if(S.wfr===1)add(cFrame("Who's this?",680,{q:1,left:420,w:1000}));
     if(S.wfr===2)add(cFrame(`This is my ${S.who}.`,680,{a:1,left:420,w:1000}));
   }else if(n===5){
@@ -115,9 +115,10 @@ function renderSlide(n,add,makeFig,cast,nm){
     makeFig(cast[0],1450,150,420);
     const own=S.owner==='you'?(nm?nm+"'s picture":'My picture'):CH[S.owner].name+"'s picture";
     add(`<div class="fframe" style="left:60px;top:150px;width:1000px;height:500px"><div class="tl">${T(own)}</div><div class="in"></div></div>`);
-    S.mine.forEach((k,i)=>add(pp(k,100+i*235,240,220,{hl:S.hl===k,ok:S.intro.includes(k),pop:'mine'+k,attr:`data-act="rm:${k}"`})));
+    const ff=S.owner==='you'?null:S.owner;
+    S.mine.forEach((k,i)=>add(pp(k,100+i*235,240,220,{fam:ff,hl:S.hl===k,ok:S.intro.includes(k),pop:'mine'+k,attr:`data-act="rm:${k}"`})));
     if(!S.mine.length)add(`<div class="idea" style="left:330px;top:370px">Choose your people!</div>`);
-    FAM.forEach((k,i)=>add(pp(k,70+i*170,690,150,{dim:S.mine.includes(k),attr:`data-act="add:${k}"`})));
+    FAM.forEach((k,i)=>add(pp(k,70+i*170,690,150,{fam:ff,dim:S.mine.includes(k),attr:`data-act="add:${k}"`})));
     if(S.owner!=='you')add(`<div style="position:absolute;left:1080px;top:150px;width:110px;height:110px;border-radius:50%;overflow:hidden;border:5px solid #1A1A1A;background:#fff;z-index:4"><img src="${faceImg(S.owner,'happy')}" style="position:absolute;left:50%;top:4px;height:400%;transform:translateX(-50%)" alt=""></div>`);
   }
 }
@@ -126,9 +127,9 @@ function afterRender(n){}
 /* ---------- teacher panel ---------- */
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
-  if(n===1&&t==='p'){set({hl:k});word('w_'+k);}
+  if(n===1&&t==='p'){set({hl:k});if(k!=='self')word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
-  if(n===3&&t==='p')set({hl:k});
+  if(n===3&&t==='p'&&k!=='self')set({hl:k});
   if(n===3&&t==='ch')set({hl:k});
   if(n===5&&t==='w'){const i=+k;if(!S.found.includes(S.pos[i]))set({open:i});}
   if(n===6){if(t==='add'&&!S.mine.includes(k)&&S.mine.length<4)set({mine:S.mine.concat([k])});if(t==='rm')set({mine:S.mine.filter(x=>x!==k),intro:S.intro.filter(x=>x!==k)});if(t==='p')set({hl:k});}
@@ -140,7 +141,8 @@ function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'You ask "Who can you see?"',q:1,f:()=>word('n_whocan'),m:'Accept names, pointing, anything'},
     {l:`${N}: "Look!"`,f:()=>sayLine(c,'look')},
-    {l:'Light up a person and play the word',btns:FAM.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
+    {l:'Light up a person and play the word',btns:PARENTS.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}})).concat([{t:'Isla',on:S.hl==='self',f:()=>set({hl:'self'})}])},
+    {l:`${N}: "This is my mother." / "This is my father."`,btns:PARENTS.map(k=>({t:`my ${k}`,f:()=>{set({hl:k});sayLine(c,'this_'+k);}}))},
     {l:'Lights off',f:()=>set({hl:null})}];
   if(n===2)return[
     {l:'Play a word (lights it up)',btns:FAM.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k,clue:null});word('w_'+k);}}))},
@@ -149,13 +151,14 @@ function stepsFor0(n,c,N){
     {l:'"Who\'s this?"',q:1,f:()=>word('n_whosthis')},
     {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}}];
   if(n===3)return[
-    {l:`${N} models (lights up the person)`,btns:FAM.map(k=>({t:`my ${k}`,on:S.hl===k&&!S.fr,f:()=>{set({hl:k,fr:0});sayLine(c,'this_'+k);}}))},
-    {l:'Child\'s turn: two pictures to choose from + "This is my ___."',f:()=>{const p=shuffle(FAM).slice(0,2);set({pair:p,fr:1,hl:null});}},
+    {l:`${N} models (lights up the person)`,btns:PARENTS.map(k=>({t:`my ${k}`,on:S.hl===k&&!S.fr,f:()=>{set({hl:k,fr:0});sayLine(c,'this_'+k);}}))},
+    {l:'Child\'s turn: two pictures to choose from + "This is my ___."',f:()=>{set({pair:shuffle(PARENTS),fr:1,hl:null});}},
     {l:'They chose one and said it: show the full sentence',f:()=>{if(!S.hl)set({hl:S.pair[0]});set({fr:2});},m:S.hl?`"This is my ${S.hl}."`:''},
     {l:'Not yet: model once and let them try again',f:()=>{const k=S.hl||S.pair[0];set({hl:k,fr:1});word('m_'+k);}},
     {l:'Hide the frame',f:()=>set({fr:0,hl:null})}];
   if(n===4)return[
-    {l:'Person in the frame',btns:[{t:'Random',hot:1,f:()=>set({who:pick(FAM.filter(k=>k!==S.who)),wfr:0})}].concat(FAM.map(k=>({t:k,on:S.who===k,f:()=>set({who:k,wfr:0})})))},
+    {l:'Whose family? (the friend on screen changes)',btns:ORDER.map(f=>({t:CH[f].name,on:c===f,f:()=>{S.cast[4]=[f];S.active=f;set({wfr:0});drawTeacher();}}))},
+    {l:'Person in the frame',btns:[{t:'Random',hot:1,f:()=>{const f=pick(ORDER);S.cast[4]=[f];S.active=f;set({who:pick(PARENTS),wfr:0});}}].concat(PARENTS.map(k=>({t:k,on:S.who===k,f:()=>set({who:k,wfr:0})})))},
     {l:`${N}: "Who's this?"`,q:1,f:()=>{set({wfr:1});sayLine(c,'whosthis');}},
     {l:`They answered. ${N}: "Yes! This is my ${S.who}."`,f:()=>{set({wfr:2});sayLine(c,'yes_'+S.who);}},
     {l:'Swap: the child asks. Show the question frame',f:()=>set({wfr:1}),on:S.wfr===1},
@@ -168,7 +171,7 @@ function stepsFor0(n,c,N){
     {l:right?'Named it ✓ Star!':'Named it ✓ (close the window, keep looking)',f:()=>{if(o==null)return;if(right){set({found:S.found.concat([o]),open:null,dclue:null});fire({t:'celebrate'});}else set({open:null});},m:'Only words earn the star'},
     {l:'Not yet: model the word, let them try again',f:()=>{if(o)word('m_'+o);}},
     {l:'Replay the clue',f:()=>{if(S.dclue)word('find_'+S.dclue);}},
-    {l:'New game (mix the windows)',f:()=>set({pos:shuffle(FAM),open:null,found:[],dclue:null})}];}
+    {l:'New game (mix the windows, new family)',f:()=>set({pos:shuffle(FAM),open:null,found:[],dclue:null,dfam:pick(ORDER)})}];}
   if(n===6)return[
     {l:'Whose picture? (child chooses)',btns:OWNERS.map(o=>({t:o==='you'?'Child\'s own (pretend is fine)':CH[o].name+"'s",on:S.owner===o,f:()=>set({owner:o})}))},
     {l:'"Tell me about your picture."',q:1,f:()=>word('n_tell')},
