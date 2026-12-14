@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Kite Needs Help Book 1 Unit 5 Lesson 3</title>
+<meta name="claude:search" content="An interactive online English lesson for young children: asking for help (Please help me. Can you help me? Sure. Thank you. You're welcome.), kite and park words, an original story about a kite stuck in a tree, a Windy Day Rescue game where asking for help brings each kite piece back, a park-problem role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#16223F;--n1:#2C4A85;--n2:#0E1838;--coral:#EF8A68;--sky:#8EC5F0;--cream:#FFF8F1;--ink:#16223F;--line:#1A1A1A;--mut:#5b6785}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--n2)}
+button{font:700 15px Nunito,system-ui,sans-serif;cursor:pointer;border-radius:12px;border:2px solid transparent;min-height:44px;padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- role picker ---------- */
+#pick{min-height:100%;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--n1),var(--n2));color:#fff}
+#pick .box{width:min(760px,100%);display:grid;gap:22px}
+#pick img{width:min(340px,70%)}
+#pick h1{font:700 clamp(30px,5vw,46px)/1.05 Fredoka,sans-serif;margin:0}
+#pick p{margin:0;color:#cfdaf3;max-width:62ch}
+#pick .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+#pick .roles .role{text-decoration:none;font:inherit;border:0;cursor:pointer;min-height:120px;text-align:left;padding:18px;background:#fff;color:var(--navy);display:grid;gap:4px;align-content:start;border-radius:18px}
+#pick .roles .role b{font:700 22px Fredoka,sans-serif}
+#pick .roles .role span{font-weight:500;color:var(--mut)}
+#pick .roles .role.main{background:var(--coral);color:#fff}
+#pick .roles .role.main span{color:#fff}
+#pick .small{font-size:14px}
+
+/* ---------- student stage ---------- */
+#studentView{position:fixed;inset:0;background:var(--n2);display:grid;place-items:center;overflow:hidden}
+#reopen{position:fixed;right:8px;bottom:8px;z-index:50;min-height:0;width:28px;height:28px;padding:0;border-radius:8px;background:rgba(255,255,255,.18);color:rgba(255,255,255,.7);font:700 13px Nunito,system-ui,sans-serif;opacity:.35}
+#reopen:hover,#reopen:focus-visible{opacity:1;background:#fff;color:var(--navy)}
+.stageWrap{width:1600px;height:900px;transform-origin:center;flex:none;position:relative}
+.stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#bfe2ff,#e9f6ff 62%,#fff 62.2%,#fff);font-family:Fredoka,sans-serif;border-radius:6px}
+.stage .top{position:absolute;left:0;right:0;top:0;height:84px;background:linear-gradient(90deg,var(--n1),var(--n2));display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#fff;z-index:5}
+.stage .top img{height:52px}
+.stage .top .crumb{font:600 22px Fredoka,system-ui,sans-serif;opacity:.9}
+.floor{position:absolute;left:0;right:0;bottom:0;height:200px;background:#cde9c2;border-top:6px solid #a9d69a}
+.title{position:absolute;left:0;right:0;top:108px;text-align:center;font:700 64px/1 Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3}
+.title small{display:block;font:600 26px Fredoka,system-ui,sans-serif;color:var(--mut);margin-top:10px}
+.fig{position:absolute}
+.fig .mover,.fig .breath{position:absolute;inset:0;transform-origin:50% 100%}
+.fig .breath{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}
+.fig img{position:absolute;pointer-events:none;user-select:none}
+.fig .lay{opacity:0}.fig .lay.on{opacity:1}
+.fig .pose{opacity:0;transition:opacity .12s}.fig .pose.on{opacity:1}
+.fig .bodyset{transition:opacity .12s}
+.fig .bust{position:absolute;left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .2s;background:#fff;border:6px solid var(--navy);border-radius:50%;overflow:hidden;display:grid;place-items:end center}
+.fig .bust.on{opacity:1;transform:translateX(-50%) scale(1)}
+.fig .bust img{position:static;height:92%;width:auto}
+.fig .shadow{position:absolute;left:18%;right:18%;bottom:-10px;height:22px;border-radius:50%;background:rgba(20,60,20,.22)}
+.fig .tag{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);background:#fff;border:4px solid var(--navy);border-radius:999px;padding:2px 22px;font:700 30px Fredoka,system-ui,sans-serif;color:var(--navy);white-space:nowrap}
+.fig.sel .tag{background:var(--coral);border-color:var(--coral);color:#fff}
+.fig.sel .shadow{background:rgba(239,138,104,.55)}
+.fig.dim{filter:saturate(.75) brightness(.97)}
+.bubble{position:absolute;left:50%;bottom:calc(100% + 18px);transform:translateX(-50%) scale(0);transform-origin:50% 100%;background:#fff;border:5px solid var(--line);border-radius:30px;padding:12px 28px;font:700 46px/1.1 Fredoka,system-ui,sans-serif;color:var(--line);white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.6,.5,1);z-index:6}
+.bubble.on{transform:translateX(-50%) scale(1)}
+.bubble.long{white-space:normal;width:440px;font-size:36px;text-align:center;padding:12px 20px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-22px;margin-left:-14px;width:28px;height:28px;background:#fff;border-right:5px solid var(--line);border-bottom:5px solid var(--line);transform:rotate(45deg)}
+.card{position:absolute;background:#fff;border:5px solid var(--navy);border-radius:28px;display:grid;place-items:center;text-align:center;font:700 56px/1.1 Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3;transition:transform .25s,background .2s,box-shadow .2s;box-shadow:0 8px 0 rgba(22,34,63,.18)}
+.card.hl{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.07)}
+.card .sub{display:block;font:600 24px Fredoka,system-ui,sans-serif;color:var(--mut)}
+.card.hl .sub{color:#fff}
+.blank{display:inline-block;min-width:200px;border-bottom:6px solid currentColor;line-height:1;margin:0 6px}
+.face{width:84px;height:84px;display:block;margin:0 auto 6px}
+.you{position:absolute;z-index:2;background:#fff;border:6px dashed var(--n1);border-radius:40px;display:grid;place-items:center;align-content:center;gap:14px;color:var(--n1);font:700 54px Fredoka,system-ui,sans-serif}
+.you svg{width:180px;height:180px}
+.rule{position:absolute;right:90px;top:250px;width:640px;display:grid;gap:22px;z-index:3}
+.rule .row{display:flex;align-items:center;gap:18px;font:700 50px Fredoka,system-ui,sans-serif;color:var(--navy)}
+.rule .row .pill{background:#fff;border:5px solid var(--navy);border-radius:999px;padding:6px 30px}
+.rule .row .pill.c{background:var(--coral);border-color:var(--coral);color:#fff}
+.rule .row.dim{opacity:.35}
+.rule .round{font:700 34px Fredoka,system-ui,sans-serif;color:var(--mut)}
+.spark{position:absolute;pointer-events:none;z-index:9;font:700 60px Fredoka,system-ui,sans-serif;color:#FFC83D;text-shadow:0 3px 0 #c98a00}
+.cover{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 30%,#2C4A85,#0E1838 75%);display:grid;justify-items:center;align-content:start;padding-top:70px;gap:6px;color:#fff;text-align:center}
+.cover img{width:620px}
+.cover h1{margin:8px 0 0;font:700 120px/1 Fredoka,system-ui,sans-serif;color:#fff}
+.cover p{margin:0;font:600 38px Fredoka,system-ui,sans-serif;color:var(--coral)}
+.gate{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(14,24,56,.6);color:#fff;text-align:center;cursor:pointer;align-items:end;padding-bottom:60px}
+.gate div{display:grid;gap:18px;justify-items:center;font:700 54px Fredoka,system-ui,sans-serif}
+.gate .go{background:var(--coral);border-radius:999px;padding:14px 48px}
+.gate small{font:500 26px Nunito;opacity:.8}
+
+/* ---------- teacher panel ---------- */
+#teacherView{min-height:100%;background:#eef2f9;font-size:17px}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff}
+.tbar img{height:30px}
+.tbar .sp{margin-right:auto}
+.conn{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.conn i{width:10px;height:10px;border-radius:50%;background:#f5b041}
+.conn.ok i{background:#4ade80}.conn.bad i{background:#f87171}
+.clock{display:flex;align-items:center;gap:6px;font:700 20px Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clock button,.tbar .tb{min-height:36px;padding:0 12px;background:rgba(255,255,255,.15);color:#fff;font-size:14px}
+.tbar .tb.on{background:var(--coral)}
+.tbar input{font:600 16px Nunito;padding:6px 10px;border-radius:10px;border:0;width:150px}
+.dots{display:flex;gap:6px;padding:12px 16px 0;max-width:860px;margin:0 auto}
+.dots button{flex:1;min-height:40px;padding:0;background:#dde5f3;color:var(--navy);font:700 17px Fredoka,system-ui,sans-serif;border-radius:10px}
+.dots button.on{background:var(--navy);color:#fff}
+.dots button.done{background:#b9cdf0}
+.tmain{max-width:860px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:14px}
+.card2{background:#fff;border-radius:18px;padding:18px;display:grid;gap:14px;box-shadow:0 1px 0 rgba(22,34,63,.08)}
+.shead{display:flex;align-items:baseline;gap:12px}
+.shead h1{margin:0;font:700 28px/1.1 Fredoka,system-ui,sans-serif;color:var(--navy)}
+.shead .tm{margin-left:auto;font:700 18px Fredoka,system-ui,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.shead .tm.over{color:#c2410c}
+.cue{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:baseline}
+.cue dt{font:700 14px Nunito;color:var(--mut)}
+.cue dd{margin:0;font:600 22px/1.3 Fredoka,system-ui,sans-serif;color:var(--navy)}
+.cue dd.st{color:#b4532f}
+.steps{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:12px;text-align:left;background:#f1f5fc;color:var(--navy);min-height:58px;padding:8px 14px;font:600 19px Fredoka,system-ui,sans-serif;border-radius:14px;width:100%}
+.step:hover{background:#e3ebf9}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px Fredoka,system-ui,sans-serif;font-style:normal}
+.step.q i{background:var(--coral)}
+.step.on{background:var(--navy);color:#fff}
+.step small{font:500 14px Nunito;color:var(--mut);margin-left:auto}
+.step.on small{color:#cfdaf3}
+.navrow{display:flex;gap:10px}
+.navrow .next{flex:1;min-height:60px;background:var(--coral);color:#fff;font:700 22px Fredoka,system-ui,sans-serif;border-radius:14px}
+.navrow .prev{min-height:60px;background:#e3ebf9;color:var(--navy);border-radius:14px}
+details{background:#fff;border-radius:18px;padding:4px 18px;box-shadow:0 1px 0 rgba(22,34,63,.08)}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;font:700 17px Fredoka,system-ui,sans-serif;color:var(--navy);min-height:48px;display:flex;align-items:center}
+details ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:#eef2f9;color:var(--navy)}
+.btn:hover{background:#e0e8f7}
+.btn.on{background:var(--navy);color:#fff}
+.btn.q{box-shadow:inset 0 0 0 2px var(--coral)}
+.btn.hot{background:var(--coral);color:#fff}
+.btn.stop{background:#fee2e2;color:#991b1b}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chars button{display:grid;justify-items:center;gap:2px;padding:6px;min-height:84px;background:#eef2f9;color:var(--navy)}
+.chars button img{height:50px;width:auto}
+.chars button.on{background:var(--coral);color:#fff}
+.chars button.onstage{box-shadow:inset 0 0 0 2px var(--n1)}
+.lbl{font:700 13px Nunito;color:var(--mut);margin:4px 0 -4px}
+.note{font-size:14px;color:var(--mut);margin:0}
+.wait{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#fff7ed;color:#9a3412;font:700 18px Fredoka,system-ui,sans-serif}
+.brs{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:8px 12px;border-radius:12px;background:#fff7ed;font-size:16px;line-height:1.35}
+.br b{font:700 15px Nunito,system-ui,sans-serif;color:#9a3412}
+.br span{color:var(--navy);font-weight:600}
+.wait b{font:700 24px Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}
+select{font:600 15px Nunito;padding:8px;border-radius:10px;border:2px solid #cdd8ee;background:#fff;color:var(--navy);min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:10px 6px;border-bottom:1px solid #e5eaf4;text-align:left}
+th{font-size:13px;color:var(--mut)}
+td.c,th.c{text-align:center}
+td input{width:22px;height:22px;accent-color:var(--coral)}
+textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;border-radius:10px;padding:8px}
+.toggle{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;color:var(--navy)}
+.toggle input{width:22px;height:22px;accent-color:var(--coral)}
+/* ---------- classroom objects (Lessons 3+) ---------- */
+.obj{position:absolute;z-index:3;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.obj>svg{width:100%;height:100%;display:block;overflow:visible}
+.obj.ocard{background:#fff;border:5px solid var(--navy);border-radius:28px;box-shadow:0 8px 0 rgba(22,34,63,.18);padding:22px;grid-template-rows:minmax(0,1fr) auto}
+.obj.ocard>svg{width:auto;max-width:100%}
+.obj.hl{transform:scale(1.07)}
+.obj:not(.ocard).hl::before{content:"";position:absolute;inset:-18px;border:8px solid var(--coral);border-radius:50%;animation:ring 1.2s ease-in-out infinite}
+.obj.ocard.hl{border-color:var(--coral);box-shadow:0 0 0 8px var(--coral),0 8px 0 rgba(22,34,63,.18)}
+@keyframes ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.7}}
+.obj.dim{opacity:.3}
+.obj .olab{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);background:#fff;border:5px solid var(--navy);border-radius:999px;padding:2px 26px;font:700 40px Fredoka,system-ui,sans-serif;color:var(--navy);white-space:nowrap;z-index:2}
+.obj.hl .olab,.obj.ocard .olab{background:var(--coral);border-color:var(--coral);color:#fff}
+.obj.pop{animation:popin .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{0%{transform:translateY(90px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.obj.wobble{animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.obj.peek{animation:peek .6s ease-out}
+@keyframes peek{0%{transform:translateY(120px)}100%{transform:none}}
+.room{position:absolute;left:0;top:84px;width:1600px;height:816px;z-index:0}
+.room svg{width:100%;height:100%;display:block}
+.chalk{position:absolute;left:488px;top:150px;width:584px;text-align:center;font:700 60px/1 Fredoka,system-ui,sans-serif;color:#fff;opacity:.92;z-index:1;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.or{position:absolute;z-index:6;font:700 44px Fredoka,system-ui,sans-serif;color:var(--navy);background:#FFC83D;border:5px solid var(--navy);border-radius:999px;padding:0 22px}
+.spot{position:absolute;inset:0;z-index:4;pointer-events:none;transition:background .3s}
+.words{display:flex;flex-wrap:wrap;gap:6px 14px}
+.words label{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--navy)}
+.words input{width:20px;height:20px;accent-color:var(--coral)}
+.counter{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
+.counter b{font:700 22px Fredoka,system-ui,sans-serif;min-width:24px;text-align:center}
+.counter button{min-height:36px;padding:0 12px}
+/* pinned top of the teacher panel + per-slide timer (2026-12-14) */
+.tstick{position:sticky;top:0;z-index:10;background:#eef2f9;box-shadow:0 6px 12px -8px rgba(22,34,63,.35)}
+.clock{display:grid;gap:0;line-height:1.05}
+.clock b{font:700 22px Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clock b.over{color:#ffb39a}
+.clock small{font:600 12px Nunito,system-ui,sans-serif;color:#cfdaf3}
+.tstick .dots{padding-top:10px}
+.snav{display:flex;gap:10px;align-items:center;padding:8px 16px 10px;max-width:860px;margin:0 auto}
+.snav button{min-height:44px;border-radius:12px}
+.snav .prev{background:#e3ebf9;color:var(--navy);flex:none}
+.snav span{font:700 17px Fredoka,system-ui,sans-serif;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.snav .next{flex:none;max-width:60%;background:var(--coral);color:#fff;font:700 16px Fredoka,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){
+ #teacherView{font-size:15px}
+ .tbar{padding:8px 10px;gap:6px}.tbar img{display:none}.tbar .sp{display:none}
+ .tbar input{width:110px;font-size:15px}.clock{font-size:16px}.clock button,.tbar .tb{padding:0 8px;font-size:13px;min-height:32px}
+ .conn{font-size:12px;padding:4px 8px}
+ .dots{padding:8px 10px 0;gap:4px}.dots button{min-height:32px;font-size:14px;border-radius:8px}
+ .tmain{padding:8px 10px 24px;gap:10px}.card2{padding:12px;gap:10px;border-radius:14px}
+ .shead h1{font-size:21px}.shead .tm{font-size:14px}
+ .cue{grid-template-columns:1fr;gap:0}.cue dt{font-size:12px}.cue dd{font-size:18px;margin-bottom:6px}
+ .step{min-height:48px;font-size:16px;padding:6px 10px;gap:8px}.step i{width:28px;height:28px;font-size:14px}.step small{display:none}
+ .navrow .next{min-height:50px;font-size:17px}.navrow .prev{min-height:50px}
+ .br{grid-template-columns:1fr;gap:0;font-size:15px}
+ .chars button{min-height:70px}.chars button img{height:40px}
+ details{padding:2px 12px}
+}
+@media(prefers-reduced-motion:reduce){.fig .breath{animation:none}}
+/* ---------- Unit 2: art class ---------- */
+.obj.drag,[data-drag]{cursor:grab;touch-action:none}
+.dragging{transition:none!important;z-index:30!important;cursor:grabbing;filter:drop-shadow(0 12px 10px rgba(0,0,0,.25))}
+[data-act]{cursor:pointer}
+.tile{position:absolute;z-index:3;background:#fff;border:5px solid var(--navy);border-radius:26px;box-shadow:0 8px 0 rgba(22,34,63,.18);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .2s,border-color .2s,opacity .2s}
+.tile>svg{width:78%;height:78%}
+.tile.word{font:700 50px/1 Fredoka,system-ui,sans-serif;color:var(--navy);background:#FFF8F1}
+.tile.hl{border-color:var(--coral);box-shadow:0 0 0 8px var(--coral),0 8px 0 rgba(22,34,63,.18);transform:scale(1.05)}
+.tile.done{border-color:#29965C;box-shadow:0 0 0 6px #29965C,0 8px 0 rgba(22,34,63,.18)}
+.tile.dim{opacity:.35}
+.tile .tw{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);background:#29965C;color:#fff;border-radius:999px;padding:2px 22px;font:700 36px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.tile.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-14px)}40%{transform:translateX(14px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.spk{position:absolute;z-index:6;width:92px;height:92px;border-radius:50%;background:var(--coral);border:5px solid #fff;box-shadow:0 6px 0 rgba(22,34,63,.2);display:grid;place-items:center;cursor:pointer}
+.spk svg{width:52px;height:52px}
+.fcard{position:absolute;z-index:3;background:#fff;border:6px solid var(--navy);border-radius:36px;box-shadow:0 10px 0 rgba(22,34,63,.18);display:grid;grid-template-rows:minmax(0,1fr) 120px;justify-items:center;padding:26px 26px 0}
+.fcard>svg{width:auto;height:100%;max-width:100%}
+.fcard .lab{align-self:center;font:700 82px/1 Fredoka,system-ui,sans-serif;color:var(--navy);transform-origin:50% 50%}
+.fcard .lab.flip{animation:flipin .5s ease-out}
+@keyframes flipin{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+.fcard .lab.hide{color:transparent;background:repeating-linear-gradient(90deg,#DDE5F3 0 22px,transparent 22px 34px);background-size:100% 10px;background-repeat:no-repeat;background-position:0 80%;min-width:280px}
+.dots5{position:absolute;display:flex;gap:16px;z-index:3}
+.dots5 i{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--navy);display:grid;place-items:center;font:700 16px Fredoka,system-ui,sans-serif;font-style:normal;color:#fff}
+.dots5 i.on{background:var(--coral);border-color:var(--coral)}
+.dots5 i.done{background:#29965C;border-color:#29965C}
+.sw{position:absolute;z-index:3;border-radius:30px;border:6px solid var(--navy);box-shadow:0 8px 0 rgba(22,34,63,.18);display:grid;align-content:end;justify-items:center;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
+.sw.light{border-color:#16223F}
+.sw .swl{background:#fff;border-top:5px solid var(--navy);width:100%;text-align:center;font:700 46px/1.5 Fredoka,system-ui,sans-serif;color:var(--navy);border-radius:0 0 24px 24px}
+.sw.hl{transform:scale(1.08);box-shadow:0 0 0 10px var(--coral),0 8px 0 rgba(22,34,63,.18)}
+.sw.ok{box-shadow:0 0 0 10px #29965C,0 8px 0 rgba(22,34,63,.18)}
+.sw.dim{opacity:.35}
+.sw.shake{animation:shake .5s}
+.frame{position:absolute;z-index:4;font:700 58px/1.15 Fredoka,system-ui,sans-serif;color:var(--navy);background:#fff;border:5px solid var(--navy);border-radius:999px;padding:8px 38px;white-space:nowrap;transition:opacity .2s}
+.frame.q{background:#FFC83D}
+.frame.a{background:var(--coral);border-color:var(--coral);color:#fff}
+.frame.dim{opacity:.25}
+.frame .gap{display:inline-block;min-width:150px;border-bottom:6px solid currentColor;line-height:.9;margin:0 8px}
+.turn{position:absolute;z-index:4;display:flex;gap:12px;font:700 34px Fredoka,system-ui,sans-serif}
+.turn span{background:#fff;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:4px 24px;opacity:.45}
+.turn span.on{background:var(--navy);color:#fff;opacity:1}
+.cap{position:absolute;left:120px;right:120px;bottom:28px;z-index:8;background:#fff;border:5px solid var(--navy);border-radius:28px;padding:14px 30px;text-align:center;font:700 52px/1.2 Fredoka,system-ui,sans-serif;color:var(--navy);min-height:96px}
+.cap .w,.bubble .w{transition:color .12s,background .12s;border-radius:10px;padding:0 3px}
+.cap .w.on,.bubble .w.on{background:#FFC83D;color:var(--navy)}
+.pno{position:absolute;right:40px;top:104px;z-index:6;font:700 30px Fredoka,system-ui,sans-serif;color:var(--mut);background:#fff;border-radius:999px;padding:2px 20px;border:3px solid #DDE5F3}
+.slot{position:absolute;z-index:2;border:6px dashed var(--n1);border-radius:30px;background:rgba(255,255,255,.7);display:grid;place-items:center;font:700 90px Fredoka,system-ui,sans-serif;color:#b9cdf0}
+.slot.hl{border-color:var(--coral);color:var(--coral)}
+.slot.ok{border-style:solid;border-color:#29965C}
+.slot.no{border-style:solid;border-color:#f5b041}
+.scard{position:absolute;z-index:3;background:#fff;border:5px solid var(--navy);border-radius:26px;box-shadow:0 8px 0 rgba(22,34,63,.18);overflow:hidden}
+.scard .mini{position:absolute;inset:0}
+.scard .mini img{position:absolute;bottom:8px;height:78%;width:auto}
+.scard .mini svg{position:absolute}
+.scard .tick{position:absolute;right:10px;top:10px;width:54px;height:54px}
+.bowl{position:absolute;z-index:3}
+.bowl svg{width:100%;height:100%;overflow:visible}
+.mixa{animation:mixa 1.1s ease-in forwards}
+.mixb{animation:mixb 1.1s ease-in forwards}
+@keyframes mixa{0%{transform:none}100%{transform:translate(260px,40px) scale(.4);opacity:0}}
+@keyframes mixb{0%{transform:none}100%{transform:translate(-260px,40px) scale(.4);opacity:0}}
+.swirl{animation:swirl 1.6s ease-out}
+@keyframes swirl{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.chunks{position:absolute;z-index:4;display:flex;gap:18px;left:0;right:0;justify-content:center}
+.chunks span{font:700 60px/1.2 Fredoka,system-ui,sans-serif;background:#fff;border:5px solid var(--navy);border-radius:24px;padding:6px 28px;color:var(--navy)}
+.chunks span.off{color:transparent;border-style:dashed;background:rgba(255,255,255,.6)}
+.chunks span.hl{background:var(--coral);border-color:var(--coral);color:#fff}
+.wheel{position:absolute;z-index:3}
+.wheel .disc{position:absolute;inset:0;transition:transform 3s cubic-bezier(.15,.85,.25,1)}
+.wheel .disc svg{width:100%;height:100%}
+.wheel .ptr{position:absolute;left:50%;top:-34px;margin-left:-30px;width:60px;height:70px;z-index:2}
+.easel{position:absolute;z-index:2}
+.easel svg{width:100%;height:100%;overflow:visible}
+.easel [data-act]:hover{filter:brightness(.96)}
+.area.hl{stroke:#EF8A68;stroke-width:12}
+.pal{position:absolute;z-index:4;display:flex;gap:16px}
+.pal .dab{width:96px;height:96px;border-radius:50%;border:6px solid var(--navy);box-shadow:0 6px 0 rgba(22,34,63,.2);cursor:pointer;transition:transform .2s}
+.pal .dab.on{transform:scale(1.15);box-shadow:0 0 0 8px var(--coral)}
+.chip{position:absolute;z-index:4;font:700 40px Fredoka,system-ui,sans-serif;background:#fff;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:4px 26px;opacity:.55;transition:all .2s}
+.chip.on{opacity:1;background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.08)}
+.idea{position:absolute;z-index:5;font:700 34px Fredoka,system-ui,sans-serif;background:#FFC83D;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:2px 22px;white-space:nowrap}
+.tally{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:#f1f5fc}
+.tally .lbl{margin:0 4px 0 0}
+.tally button{min-height:40px;padding:0 12px;background:#fff;color:var(--navy);border:2px solid #cdd8ee}
+.tally button b{margin-left:6px;font:700 17px Fredoka,system-ui,sans-serif}
+.tally button.ti{border-color:#29965C}.tally button.tp{border-color:#2467C9}.tally button.tm{border-color:var(--coral)}
+.stg{font:700 13px Nunito,system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:-8px 0 0}
+/* ---------- Unit 5: park (shared look copied from Unit 4, plus park things) ---------- */
+.cf{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:5;pointer-events:none}
+.cf .frame{pointer-events:auto}
+.gi{position:absolute;z-index:3}
+.gi svg{width:100%;height:100%;overflow:visible}
+.gi.pop,.pop{animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popin{0%{transform:scale(0)}100%{transform:none}}
+.stars{position:absolute;z-index:6;display:flex;gap:6px}
+.stars i{width:54px;height:54px;opacity:.25;filter:grayscale(1)}
+.stars i.on{opacity:1;filter:none}
+.stars svg{width:100%;height:100%}
+.agec{position:absolute;z-index:5;width:150px;height:150px;border-radius:50%;background:#fff;border:6px solid var(--navy);display:grid;place-items:center;font:700 92px/1 Fredoka,system-ui,sans-serif;color:var(--navy);box-shadow:0 8px 0 rgba(22,34,63,.18);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.agec.q{background:#FFC83D}
+.agec.ok{border-color:#29965C;box-shadow:0 0 0 8px #29965C}
+.agec.on{box-shadow:0 0 0 10px var(--coral);transform:scale(1.08)}
+.agec.shake{animation:shake .5s}
+.nchip{position:absolute;z-index:5;width:120px;height:120px;border-radius:28px;background:#fff;border:5px solid var(--navy);display:grid;place-items:center;font:700 70px/1 Fredoka,system-ui,sans-serif;color:var(--navy);box-shadow:0 7px 0 rgba(22,34,63,.18);cursor:pointer;transition:transform .2s}
+.nchip.on{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.08)}
+.board2{position:absolute;z-index:3;background:#fff;border:6px solid var(--navy);border-radius:30px;box-shadow:0 10px 0 rgba(22,34,63,.18)}
+.brow{position:absolute;left:24px;right:24px;height:140px;display:flex;align-items:center;gap:22px;border-bottom:4px dashed #DDE5F3}
+.brow:last-child{border-bottom:0}
+.brow .ph{width:120px;height:130px;border-radius:20px;background:#EEF2F9;overflow:hidden;position:relative;flex:none}
+.brow .ph img{position:absolute;left:50%;top:6px;height:330%;transform:translateX(-50%)}
+.brow .nmx{font:700 46px Fredoka,system-ui,sans-serif;color:var(--navy);flex:1}
+.brow .agec{position:relative;width:110px;height:110px;font-size:64px;box-shadow:none}
+.pcard{position:absolute;z-index:3;background:#fff;border:6px solid var(--navy);border-radius:30px;box-shadow:0 8px 0 rgba(22,34,63,.18);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:16px 14px 18px;text-align:center;font:700 40px/1.1 Fredoka,system-ui,sans-serif;color:var(--navy);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .2s;cursor:pointer}
+.pcard svg{height:100%;width:auto;max-width:100%}
+.pcard.hl{border-color:var(--coral);box-shadow:0 0 0 9px var(--coral),0 8px 0 rgba(22,34,63,.18);transform:scale(1.05)}
+.pcard.ok{border-color:#29965C;box-shadow:0 0 0 8px #29965C}
+.pcard.dim{opacity:.4}
+.pcard.shake{animation:shake .5s}
+.peek{position:absolute;inset:0;border-radius:24px;overflow:hidden;pointer-events:none}
+.peek .pcov{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(45deg,#2C4A85 0 26px,#24366E 26px 52px);border-bottom:6px solid #1A1A1A;transition:height .6s ease}
+.sil svg{filter:brightness(0) opacity(.85)}
+.shelf{position:absolute;z-index:2;height:24px;background:#C98B4E;border:5px solid #1A1A1A;border-radius:8px}
+.tray{position:absolute;z-index:2;background:rgba(255,255,255,.96);border:6px dashed var(--n1);border-radius:30px}
+.tray .tl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:2px 24px;font:700 34px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.tray.hl{border-color:var(--coral);border-style:solid}
+.token{position:absolute;z-index:8;width:170px;height:170px;transition:left .9s cubic-bezier(.4,1.3,.5,1),top .9s cubic-bezier(.4,1.3,.5,1);cursor:pointer}
+.token svg{width:100%;height:100%}
+.token.want{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.side{position:absolute;z-index:2;top:150px;width:560px;height:540px;border-radius:40px;border:6px solid #DDE5F3;background:rgba(255,255,255,.55)}
+.side.on{border-color:var(--coral);background:rgba(255,240,232,.8)}
+.side .tl{position:absolute;left:50%;top:-28px;transform:translateX(-50%);background:#fff;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:2px 26px;font:700 36px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.side.on .tl{background:var(--coral);border-color:var(--coral);color:#fff}
+.tossb{position:absolute;z-index:7;width:110px;height:110px}
+.tossb svg{width:100%;height:100%}
+.tossb.go{animation:toss 1.1s cubic-bezier(.3,.1,.5,1) forwards}
+@keyframes toss{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(calc(var(--dx)*.5),-260px) rotate(200deg)}100%{transform:translate(var(--dx),var(--dy)) rotate(400deg)}}
+.blk{position:absolute;z-index:3;width:150px;height:90px;border:5px solid #1A1A1A;border-radius:14px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15)}
+.blk.pop{animation:drop .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{0%{transform:translateY(-200px);opacity:0}100%{transform:none;opacity:1}}
+.path{position:absolute;z-index:2}
+.sq{position:absolute;z-index:2;width:150px;height:150px;border-radius:26px;background:#fff;border:5px solid var(--navy);box-shadow:0 6px 0 rgba(22,34,63,.15)}
+.sq.hl{border-color:var(--coral);box-shadow:0 0 0 8px var(--coral)}
+.sq .gi{position:absolute}
+.sq .no{position:absolute;left:8px;top:2px;font:700 26px Fredoka,system-ui,sans-serif;color:var(--mut)}
+.sq.start,.sq.finish{display:grid;place-items:center;font:700 36px Fredoka,system-ui,sans-serif;color:#fff;background:#29965C}
+.sq.finish{background:var(--coral)}
+.pawn{position:absolute;z-index:9;width:76px;height:76px;border-radius:50%;border:6px solid #1A1A1A;transition:left .8s cubic-bezier(.4,1.3,.5,1),top .8s cubic-bezier(.4,1.3,.5,1);overflow:hidden;background:#fff}
+.pawn img{position:absolute;left:50%;top:4px;height:330%;transform:translateX(-50%)}
+.pawn.ghost{opacity:.45;border-style:dashed}
+.die{position:absolute;z-index:6;width:130px;height:130px;border-radius:28px;background:#fff;border:6px solid #1A1A1A;display:grid;place-items:center;font:700 80px Fredoka,system-ui,sans-serif;color:var(--navy);box-shadow:0 8px 0 rgba(22,34,63,.2);cursor:pointer}
+.die.roll{animation:roll .6s ease-out}
+@keyframes roll{0%{transform:rotate(0) scale(.6)}60%{transform:rotate(380deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+.comp{position:absolute;z-index:3;background:#fff;border:5px solid var(--navy);border-radius:24px;overflow:hidden}
+.comp .lid{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#EF8A68 0 24px,#E57A57 24px 48px);display:grid;place-items:center;transition:transform .6s ease;transform-origin:50% 0}
+.comp .lid.open{transform:rotateX(85deg) translateY(-40px);opacity:0}
+.comp .lid b{font:700 70px Fredoka,system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #1A1A1A}
+.cnt{position:absolute;z-index:6;min-width:64px;height:64px;border-radius:999px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 40px Fredoka,system-ui,sans-serif;padding:0 14px}
+.table{position:absolute;z-index:2;height:60px;background:#C98B4E;border:6px solid #1A1A1A;border-radius:18px;box-shadow:inset 0 -12px 0 #A86B34}
+.table::after{content:"";position:absolute;left:30px;right:30px;top:54px;height:140px;background:linear-gradient(90deg,#8B5A2B 0 28px,transparent 28px calc(100% - 28px),#8B5A2B calc(100% - 28px));z-index:-1}
+.cloth{position:absolute;z-index:2;background:repeating-linear-gradient(90deg,#fff 0 40px,#FFD7DF 40px 80px);border:6px solid #1A1A1A;border-radius:20px 20px 30px 30px}
+.dish{position:absolute;z-index:3}
+.dish>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.dish .food{position:absolute;left:18%;top:2%;width:64%;height:64%}
+.dish .food svg{width:100%;height:100%}
+.dish .lidc{position:absolute;left:0;top:-16%;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .5s;cursor:pointer}
+.dish .lidc svg{width:100%;height:100%}
+.dish .lidc.open{transform:translateY(-120%) rotate(-18deg);opacity:0;pointer-events:none}
+.dish.hl>svg{filter:drop-shadow(0 0 0 #EF8A68) drop-shadow(0 0 12px #EF8A68)}
+.dish.shake{animation:shake .5s}
+.fframe{position:absolute;z-index:3;background:#C98B4E;border:6px solid #1A1A1A;border-radius:24px;padding:18px;box-shadow:0 10px 0 rgba(22,34,63,.18)}
+.fframe .in{position:absolute;inset:18px;background:#FFF8E6;border:4px solid #1A1A1A;border-radius:12px;overflow:hidden}
+.fframe .tl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:2px 24px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap;z-index:2}
+.pp{position:absolute;z-index:3;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .2s,opacity .3s}
+.pp svg{width:100%;height:100%;display:block}
+.pp.hl{transform:scale(1.1);filter:drop-shadow(0 0 0 #EF8A68) drop-shadow(0 0 14px #EF8A68);z-index:5}
+.pp.ok{filter:drop-shadow(0 0 14px #29965C)}
+.pp.dim{opacity:.25}
+.pp.hide{opacity:0;pointer-events:none}
+.pp.shake{animation:shake .5s}
+.pp .lab{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:#fff;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:0 16px;font:700 28px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.pp.hl .lab,.pp.ok .lab{background:var(--coral);border-color:var(--coral);color:#fff}
+.pp .q{position:absolute;inset:0;display:grid;place-items:center;background:#2C4A85;border:5px solid #1A1A1A;border-radius:50%;font:700 90px Fredoka,system-ui,sans-serif;color:#fff}
+.pref{position:absolute;z-index:6;width:86px;height:86px}
+.pref svg{width:100%;height:100%}
+.ptray{position:absolute;z-index:2;background:#8EC5F0;border:6px solid #1A1A1A;border-radius:34px;box-shadow:inset 0 0 0 14px #BFE2FF}
+.ptray .tl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:2px 24px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.seat{position:absolute;z-index:2;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.7);border:6px dashed #DDE5F3;display:grid;place-items:end center}
+.seat.on{border-color:var(--coral);border-style:solid;background:rgba(255,240,232,.9)}
+.seat .tl{background:#fff;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:0 20px;font:700 30px Fredoka,system-ui,sans-serif;margin-bottom:-22px;white-space:nowrap}
+.seat.on .tl{background:var(--coral);border-color:var(--coral);color:#fff}
+.seat .ph{position:absolute;left:50%;top:18px;width:150px;height:150px;transform:translateX(-50%);border-radius:50%;overflow:hidden;background:#EEF2F9}
+.seat .ph img{position:absolute;left:50%;top:6px;height:330%;transform:translateX(-50%)}
+.seat .ph svg{width:100%;height:100%}
+.ck{position:absolute;z-index:8;width:130px;height:130px;transition:left .9s cubic-bezier(.4,1.3,.5,1),top .9s cubic-bezier(.4,1.3,.5,1)}
+.ck svg{width:100%;height:100%}
+.ck.ghost{opacity:.4}
+.steps3{position:absolute;z-index:6;display:flex;gap:14px}
+.steps3 span{background:#fff;border:4px solid var(--navy);color:var(--navy);border-radius:999px;padding:4px 22px;font:700 34px Fredoka,system-ui,sans-serif;opacity:.4}
+.steps3 span.on{opacity:1;background:#FFC83D}
+.steps3 span.done{opacity:1;background:#29965C;border-color:#29965C;color:#fff}
+.pp img.photo,.pcard img.photo{width:100%;height:100%;object-fit:contain;display:block}
+.pcard img.photo{height:auto;max-height:100%;width:auto;max-width:100%;border-radius:50%}
+.fphoto{position:absolute;z-index:3;background:#C98B4E;border:6px solid #1A1A1A;border-radius:24px;padding:14px;box-shadow:0 10px 0 rgba(22,34,63,.18)}
+.fphoto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;border:4px solid #1A1A1A}
+.fphoto .tl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:2px 24px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap;z-index:2}
+.hot{position:absolute;z-index:5;border-radius:50%;cursor:pointer;transition:box-shadow .2s}
+.hot.hl{box-shadow:0 0 0 8px #EF8A68,0 0 30px 8px rgba(239,138,104,.6)}
+.hot .lab{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:var(--coral);color:#fff;border-radius:999px;padding:0 18px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap}
+/* ---------- park ---------- */
+.wnd{animation:wnd 3.2s linear infinite}
+@keyframes wnd{0%{transform:translateX(-120px);opacity:0}30%{opacity:.85}100%{transform:translateX(220px);opacity:0}}
+.fdot{position:absolute;z-index:6;border-radius:50%;overflow:hidden;border:5px solid #1A1A1A;background:#fff;cursor:pointer}
+.fdot img{position:absolute;left:50%;top:4px;height:300%;transform:translateX(-50%)}
+.fdot.hl{box-shadow:0 0 0 8px var(--coral)}
+.fog{position:absolute;z-index:6;border-radius:40px;background:repeating-linear-gradient(45deg,#2EA44F 0 30px,#279146 30px 60px);border:6px solid #1A1A1A;display:grid;place-items:center;transition:opacity .7s,transform .7s}
+.fog b{font:700 120px Fredoka,system-ui,sans-serif;color:#fff;text-shadow:0 4px 0 #1A1A1A}
+.fog.open{opacity:0;transform:translateY(-60px) scale(1.1);pointer-events:none}
+.fog.shake{animation:shake .5s}
+.leaves{position:absolute;z-index:6;border-radius:40px;overflow:hidden;border:6px solid #1A1A1A;background:rgba(158,211,106,.55);transition:opacity .8s}
+.leaves.open{opacity:0;pointer-events:none}
+.leaves i{position:absolute;width:110px;height:70px;border-radius:0 100% 0 100%;background:#2EA44F;border:4px solid #1A1A1A}
+.gi.sil svg{filter:brightness(0) opacity(.75)}
+.box5{position:absolute;z-index:3;background:rgba(255,255,255,.92);border:6px solid var(--navy);border-radius:30px;box-shadow:0 10px 0 rgba(22,34,63,.18)}
+.box5 .tl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:2px 24px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.box5.hl{border-color:var(--coral);box-shadow:0 0 0 8px var(--coral)}
+.mark{position:absolute;z-index:7;width:80px;height:80px}
+.mark svg{width:100%;height:100%}
+.binoc{position:absolute;z-index:5;pointer-events:none;border-radius:50%;box-shadow:0 0 0 2000px rgba(22,34,63,.55);border:10px solid #1A1A1A;transition:left .6s,top .6s}
+.goal-go{animation:goal 1.2s cubic-bezier(.3,.1,.5,1)}
+@keyframes goal{0%{transform:none}50%{transform:translate(160px,-140px) rotate(200deg)}100%{transform:translate(300px,-40px) rotate(380deg)}}
+.rope-go svg{animation:ropespin .5s linear 5}
+@keyframes ropespin{0%{transform:scaleY(1)}50%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+.kite-go{animation:kiteup 2.2s ease-out forwards}
+@keyframes kiteup{0%{transform:none}60%{transform:translate(60px,-260px) rotate(-12deg)}100%{transform:translate(40px,-220px) rotate(8deg)}}
+.bike-go{animation:bikego 2s ease-in-out}
+@keyframes bikego{0%{transform:none}50%{transform:translateX(260px)}100%{transform:none}}
+.flop{animation:flop 1.2s ease-in-out}
+@keyframes flop{0%{transform:none}30%{transform:translateY(-60px) rotate(-10deg)}60%{transform:translateY(10px) rotate(14deg)}100%{transform:none}}
+.kpiece{position:absolute;z-index:6;transition:left 1s cubic-bezier(.4,1.3,.5,1),top 1s cubic-bezier(.4,1.3,.5,1),transform 1s;cursor:pointer}
+.kpiece svg{width:100%;height:100%;overflow:visible}
+.kpiece.hl{filter:drop-shadow(0 0 0 #EF8A68) drop-shadow(0 0 14px #EF8A68)}
+.kpiece.wob{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.kbuild{position:absolute;z-index:4}
+.kbuild svg{width:100%;height:100%}
+.pcard .lab2{font-size:inherit}
+.ccard{position:absolute;z-index:3;background:#fff;border:6px solid var(--navy);border-radius:30px;overflow:hidden;box-shadow:0 8px 0 rgba(22,34,63,.18);cursor:pointer}
+.ccard.hl{border-color:var(--coral);box-shadow:0 0 0 9px var(--coral)}
+.ccard .sc{position:absolute;inset:0;background:#BFE2FF}
+.ccard .gr{position:absolute;left:0;right:0;bottom:0;height:42%;background:#9ED36A;border-top:4px solid #1A1A1A}
+.numchip{position:absolute;z-index:7;min-width:90px;height:90px;border-radius:999px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 58px Fredoka,system-ui,sans-serif;padding:0 18px;border:5px solid #fff}
+</style>
+</head>
+<body>
+<script>window.addEventListener('error',function(){if(document.getElementById('oops'))return;var d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#16223F;font:16px sans-serif;padding:12px 16px;text-align:center';d.textContent='Something did not load in this browser. Please open the lesson in Google Chrome or Microsoft Edge on a computer.';document.body.appendChild(d);});</script>
+
+<section id="pick" hidden>
+  <div class="box">
+    <h1>The Kite Needs Help</h1>
+    <p>Book 1 · Unit 5 · Lesson 3 · 25 minutes</p>
+    <div class="roles">
+      <button class="role main" data-role="pip" id="pipBtn" hidden style="grid-column:1/-1"><b>Start lesson with a floating teacher panel</b><span>A small panel floats on top of everything. Move it anywhere. It is not shown when you share this window.</span></button>
+      <a class="role" id="tabLink" href="https://cleverspeakhq-lab.github.io/cleverspeak-lessons/b1u5l3/#teacher" target="_blank" rel="noopener"><b>1. Open teacher panel ↗</b><span>Opens in a new tab. Drag that tab out into its own window and keep it on your side.</span></a>
+      <button class="role main" data-role="student"><b>2. Start student screen</b><span>This window becomes the screen you share with the student.</span></button>
+    </div>
+    <p class="small">Share only the student window, with its sound. The teacher panel never appears on it. If step 1 opens nothing, open this lesson's link in a new window and add <b>#teacher</b> to the end of the address.</p>
+  </div>
+</section>
+
+<section id="studentView" hidden>
+  <div class="stageWrap" id="stageWrap">
+    <div class="stage" id="stage"></div>
+  </div>
+  <button id="reopen" hidden title="Bring back the teacher panel (or press T)" aria-label="Bring back the teacher panel">T</button>
+</section>
+
+<section id="teacherView" hidden></section>
+
+<script src="../shared/objects.js"></script>
+<script src="../shared/pen.js"></script>
+<script src="../shared/translate.js"></script>
+<script>
+{
+/* =================== SHARED DATA (Unit 2) =================== */
+const A='../b1u1l1/assets/'; // character art, shared with Lesson 1
+const EXPR_DIR='../shared/expressions/'; // full-body faces for every character (temporary, see FUTURE-ASSETS.md)
+const FACES=['happy','sad','tired','excited','surprised','ok'];
+// Character rigs. Units are the source image pixels. fx = feet centre x, bot = feet y, s = scale to match base pose.
+const CH={
+  isla:{name:'Isla',H:302,hf:.94,thumb:'isla_happy',
+    base:{rig:true,w:205,h:356,fx:114.4,bot:329,s:1},
+    poses:{wave:{src:'isla_wave',w:208,h:353,fx:109.2,bot:352,s:.8608,label:'Wave'},point:{src:'isla_point',w:229,h:355,fx:109.5,bot:352,s:.8608,label:'Point'},
+      art:{src:'isla_art',w:171,h:299,fx:90,bot:296,s:1.03,label:'Art supplies'},paint:{src:'isla_paint',w:221,h:294,fx:86,bot:291,s:1.045,label:'Painting'}},
+    busts:FACES,voice:{pitch:1.35,rate:.85,want:/female|libby|sonia|serena|kate|martha|amy|samantha|karen|zira|aria|jenny/i,lang:/en-GB/i}},
+  alex:{name:'Alex',H:816,hf:1,thumb:'alex_front',
+    base:{src:'alex_front',w:556,h:820,fx:286.6,bot:817,s:1},poses:{},busts:FACES,
+    voice:{pitch:1.25,rate:.95,want:/male|david|guy|ryan|daniel|alex|fred|mark|christopher|eric/i,lang:/en-(US|CA)/i}},
+  leo:{name:'Leo',H:817,hf:1,thumb:'leo_front',
+    base:{src:'leo_front',w:508,h:820,fx:278.4,bot:818,s:1},
+    poses:{book:{src:'leo_book',w:518,h:820,fx:261.9,bot:813,s:1,label:'Book pose'}},busts:FACES,
+    voice:{pitch:1.0,rate:.82,want:/male|ryan|george|daniel|thomas|oliver|arthur|guy/i,lang:/en-GB/i}},
+  zoe:{name:'Zoe',H:365,hf:1,thumb:'zoe_happy',
+    base:{src:'zoe_front',w:185,h:373,fx:99.8,bot:368,s:1},
+    poses:{wave:{src:'zoe_wave',w:200,h:335,fx:88.3,bot:328,s:1,label:'Wave'}},
+    busts:FACES,voice:{pitch:1.5,rate:.92,want:/female|libby|sonia|serena|samantha|zira|aria|jenny|kate|hazel|susan/i,lang:/en-(GB|US)/i}},
+  // Word and story audio: an American English voice with no character on screen.
+  narr:{name:'Narrator',narr:true,voice:{pitch:1.05,rate:.88,want:/female|samantha|jenny|aria|zira|google us|ava|allison|susan/i,lang:/en-US/i}},
+};
+const ORDER=['isla','alex','leo','zoe'];
+// Paint colours. Solid, no gradients. White always has an outline.
+const COL={red:'#E53935',yellow:'#FFD21F',blue:'#1E6FD9',white:'#FFFFFF',black:'#1A1A1A',green:'#2EA44F',purple:'#8E44AD',orange:'#FF8C1A',pink:'#FF8FB8',gray:'#8C8C8C',brown:'#8B5A2B'};
+const CORE=['red','yellow','blue','white','black'],MORE=['green','purple','orange','pink','gray','brown'];
+const LIGHT=['white','yellow','pink'];
+const W=k=>CSObj.word(k),AN=k=>CSObj.a(k);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function T(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
+const shuffle2=(a,b)=>Math.random()<.5?[a,b]:[b,a];
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+
+/* =================== SHARED DATA (Unit 5: The Park) =================== */
+// All Unit 5 drawings live here (not in shared/objects.js) so the park art stays with this unit.
+const STAR='<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14l25 54 59 7-44 40 12 58-52-30-52 30 12-58-44-40 59-7z" fill="#FFC83D" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/></svg>';
+const NATURE=['flower','tree','rock','river','hill','lake'];   // Lesson 1
+const ACTS=['soccer','rope','kite','bike'];                     // Lesson 2
+const BUGS=['turtle','frog','spider','ant'];                     // Lesson 4
+const NUMW=['zero','one','two','three','four','five'];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pl=(n,w)=>n===1?w:w+'s';
+const qty=(n,w)=>NUMW[n]+' '+pl(n,w); // "two frogs"
+// Words shown and spoken. Actions are the whole phrase ("ride a bike").
+const PW={flower:'flower',tree:'tree',rock:'rock',river:'river',hill:'hill',lake:'lake',soccer:'play soccer',rope:'jump rope',kite:'fly a kite',bike:'ride a bike',
+  turtle:'turtle',frog:'frog',spider:'spider',ant:'ant',kiteobj:'kite',help:'help'};
+const PWD=k=>PW[k]||k;
+const anA=k=>(/^[aeiou]/.test(PWD(k))?'an ':'a ')+PWD(k);
+const O5='#1A1A1A';
+const st5=`stroke="${O5}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+// Park drawings, 200 x 200 view box, house style: flat colours, dark outline, rounded shapes. No words.
+const PARK={
+  flower:`<path d="M100 104v80" stroke="${O5}" stroke-width="12" stroke-linecap="round"/><path d="M100 104v80" stroke="#2EA44F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M100 160q-40-6-48-34q30-2 48 30zM100 150q36-10 46-36q-30 0-46 32z" fill="#7CC35A" ${st5}/>
+    ${[0,72,144,216,288].map(a=>`<ellipse cx="100" cy="58" rx="22" ry="30" transform="rotate(${a} 100 86)" fill="#FF8FB8" ${st5}/>`).join('')}
+    <circle cx="100" cy="86" r="20" fill="#FFC83D" ${st5}/>`,
+  tree:`<rect x="86" y="112" width="28" height="74" rx="6" fill="#A86B34" ${st5}/><path d="M100 150l-18-16M100 138l16-14" stroke="${O5}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M60 126q-40-4-36-40q2-30 32-34q6-34 44-36q38 2 44 36q30 4 32 34q4 36-36 40z" fill="#2EA44F" ${st5}/>
+    <path d="M58 80q4-18 22-20M118 50q14 2 20 14" stroke="#7CC35A" stroke-width="8" fill="none" stroke-linecap="round"/>
+`,
+  rock:`<path d="M24 160q-6-44 26-70q26-36 66-30q46 6 58 52q10 34-8 50z" fill="#9AA3B2" ${st5}/>
+    <path d="M62 100q14-18 34-20M120 120q16 4 24 20" stroke="#C9CED6" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M18 164h168" stroke="${O5}" stroke-width="6" stroke-linecap="round"/><path d="M40 164q6-12 14-2M150 164q6-12 14 0" stroke="#2EA44F" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  river:`<path d="M62 10q-34 50 6 92t-24 88h72q44-48 6-90t28-90z" fill="#3FA2E8" ${st5}/>
+    <path d="M78 46q8 6 16 0M86 106q8 6 16 0M70 158q8 6 16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M20 60l6-12 6 12M150 130l6-12 6 12M28 170l6-12 6 12" stroke="#2EA44F" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="160" cy="56" r="8" fill="#FFC83D" ${st5} stroke-width="3"/>`,
+  hill:`<path d="M6 176q40-130 94-130t94 130z" fill="#5DB84A" ${st5}/><path d="M60 100q20-30 40-34" stroke="#9ED36A" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M100 176q-6-40 10-70q8-16 0-30" stroke="#E8C08A" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M140 150l6-12 6 12M48 160l6-12 6 12" stroke="#2E7D32" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  lake:`<ellipse cx="100" cy="118" rx="94" ry="58" fill="#7CC35A" ${st5}/><ellipse cx="100" cy="118" rx="78" ry="44" fill="#3FA2E8" ${st5}/>
+    <path d="M60 110q10 6 20 0M110 132q10 6 20 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="136" cy="104" rx="16" ry="8" fill="#2EA44F" ${st5} stroke-width="3"/>
+    <path d="M22 96v-34M30 100v-44M38 98v-30" stroke="#2EA44F" stroke-width="5" stroke-linecap="round"/><path d="M30 56v-14" stroke="#8B5A2B" stroke-width="9" stroke-linecap="round"/>`,
+  turtle:`<path d="M40 140l-10 22h22zM118 140l10 22h-22z" fill="#7CC35A" ${st5}/>
+    <path d="M14 140q0-78 68-78t68 78z" fill="#2E8B57" ${st5}/><path d="M42 140l16-46h48l16 46M82 62v32" stroke="#1F6B42" stroke-width="5" fill="none"/>
+    <path d="M10 140h144" stroke="${O5}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M146 126q6-24 26-24q18 0 18 18t-20 18q-14 0-24-12z" fill="#7CC35A" ${st5}/><circle cx="174" cy="114" r="4" fill="${O5}"/><path d="M168 126q6 4 12 0" stroke="${O5}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  frog:`<ellipse cx="100" cy="128" rx="66" ry="46" fill="#5DB84A" ${st5}/>
+    <circle cx="68" cy="72" r="24" fill="#5DB84A" ${st5}/><circle cx="132" cy="72" r="24" fill="#5DB84A" ${st5}/>
+    <circle cx="68" cy="72" r="13" fill="#fff" ${st5} stroke-width="3"/><circle cx="132" cy="72" r="13" fill="#fff" ${st5} stroke-width="3"/><circle cx="70" cy="74" r="6" fill="${O5}"/><circle cx="134" cy="74" r="6" fill="${O5}"/>
+    <path d="M66 118q34 26 68 0" stroke="${O5}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="130" r="8" fill="#FF8FB8"/><circle cx="140" cy="130" r="8" fill="#FF8FB8"/>
+    <path d="M40 168q-14 8-6 16h30M160 168q14 8 6 16h-30" fill="#7CC35A" ${st5}/>`,
+  spider:`<path d="M100 28v44" stroke="${O5}" stroke-width="3"/>
+    ${[-1,1].map(s=>[[-30,-26],[-36,-4],[-36,20],[-26,40]].map(([dx,dy],i)=>`<path d="M${100+s*20} ${112+i*6}q${s*-dx*.6} ${dy-14} ${s*-dx} ${dy}" stroke="${O5}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')).join('')}
+    <ellipse cx="100" cy="128" rx="34" ry="30" fill="#3A3A4A" ${st5}/><circle cx="100" cy="88" r="24" fill="#3A3A4A" ${st5}/>
+    <circle cx="90" cy="86" r="8" fill="#fff"/><circle cx="110" cy="86" r="8" fill="#fff"/><circle cx="91" cy="88" r="4" fill="${O5}"/><circle cx="111" cy="88" r="4" fill="${O5}"/>
+    <path d="M90 100q10 7 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  ant:`<path d="M70 120l-16 30M100 120l0 34M130 120l16 30M70 116l-22-14M130 116l22-14" stroke="${O5}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="150" cy="104" rx="30" ry="24" fill="#B5462E" ${st5}/><ellipse cx="100" cy="112" rx="20" ry="16" fill="#B5462E" ${st5}/><circle cx="56" cy="98" r="22" fill="#B5462E" ${st5}/>
+    <path d="M48 78q-8-26-24-28M60 78q0-26 12-34" stroke="${O5}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="48" cy="94" r="6" fill="#fff"/><circle cx="47" cy="95" r="3" fill="${O5}"/><path d="M40 106q8 5 14 0" stroke="${O5}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  soccer:`<path d="M96 30h96v100H96" fill="none" stroke="${O5}" stroke-width="8" stroke-linejoin="round"/><path d="M110 30v100M126 30v100M142 30v100M158 30v100M174 30v100M96 50h96M96 70h96M96 90h96M96 110h96" stroke="#C9CED6" stroke-width="3"/>
+    <path d="M96 30h96v100H96z" fill="none" stroke="${O5}" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="62" cy="140" r="42" fill="#fff" ${st5}/><path d="M62 124l15 11-6 18h-18l-6-18z" fill="${O5}"/><path d="M62 124v-16M77 135l14-5M71 153l9 13M53 153l-9 13M47 135l-14-5" stroke="${O5}" stroke-width="4"/>
+    <path d="M10 186h180" stroke="#2EA44F" stroke-width="8" stroke-linecap="round"/>`,
+  rope:`<path d="M40 150q-20-150 60-150t60 150" fill="none" stroke="${O5}" stroke-width="10" stroke-linecap="round"/><path d="M40 150q-20-150 60-150t60 150" fill="none" stroke="#FF8FB8" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
+    <rect x="28" y="146" width="24" height="44" rx="10" fill="#FFC83D" ${st5}/><rect x="148" y="146" width="24" height="44" rx="10" fill="#FFC83D" ${st5}/>`,
+  kite:`<path d="M128 92q20 40 0 70t-60 30" fill="none" stroke="${O5}" stroke-width="3"/><rect x="56" y="178" width="26" height="18" rx="6" fill="#C98B4E" ${st5}/>
+    <path d="M128 12l40 44-40 44-40-44z" fill="#E53935" ${st5}/><path d="M128 12v88M88 56h80" stroke="${O5}" stroke-width="4"/><path d="M128 12l40 44h-40z" fill="#FFC83D"/><path d="M128 56v44l-40-44z" fill="#2467C9"/><path d="M128 12l40 44-40 44-40-44z" fill="none" ${st5}/>
+    <path d="M128 100q-14 12 0 22t-4 24" fill="none" stroke="${O5}" stroke-width="3"/><path d="M122 112l-12-4v10zM132 112l12-4v10z" fill="#FFC83D" stroke="${O5}" stroke-width="3" stroke-linejoin="round"/>`,
+  bike:`<circle cx="48" cy="136" r="36" fill="#fff" stroke="${O5}" stroke-width="9"/><circle cx="152" cy="136" r="36" fill="#fff" stroke="${O5}" stroke-width="9"/><circle cx="48" cy="136" r="6" fill="${O5}"/><circle cx="152" cy="136" r="6" fill="${O5}"/>
+    <path d="M48 136l36-56h60l8 56M84 80l20 56l40-56M104 136h0" fill="none" stroke="#2467C9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 136l-22-62" stroke="#2467C9" stroke-width="9" stroke-linecap="round"/><rect x="66" y="64" width="36" height="12" rx="6" fill="${O5}"/>
+    <path d="M144 80l-6-26h22" fill="none" stroke="${O5}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+  help:`<path d="M48 176L92 112" stroke="${O5}" stroke-width="46" stroke-linecap="round"/><path d="M48 176L92 112" stroke="#F4C99A" stroke-width="34" stroke-linecap="round"/>
+    <path d="M154 24L110 88" stroke="${O5}" stroke-width="46" stroke-linecap="round"/><path d="M154 24L110 88" stroke="#C98B4E" stroke-width="34" stroke-linecap="round"/>
+    <ellipse cx="101" cy="100" rx="38" ry="28" transform="rotate(-38 101 100)" fill="#F4C99A" ${st5}/><path d="M86 84l24 24M96 76l24 24" stroke="${O5}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M158 132l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#FFC83D" stroke="${O5}" stroke-width="3" stroke-linejoin="round"/><path d="M40 40l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#FFC83D" stroke="${O5}" stroke-width="3" stroke-linejoin="round" transform="scale(.8) translate(10 10)"/>`,
+  goal:`<path d="M20 40h160v130H20" fill="#fff" fill-opacity=".6" stroke="${O5}" stroke-width="10" stroke-linejoin="round"/><path d="M44 40v130M68 40v130M92 40v130M116 40v130M140 40v130M164 40v130M20 66h160M20 92h160M20 118h160M20 144h160" stroke="#C9CED6" stroke-width="3"/><path d="M20 170V40h160v130" fill="none" stroke="${O5}" stroke-width="10" stroke-linejoin="round"/>`,
+  sball:`<circle cx="100" cy="100" r="70" fill="#fff" ${st5}/><path d="M100 76l24 17-9 28H85l-9-28z" fill="${O5}"/><path d="M100 76V40M124 93l32-10M115 121l20 26M85 121l-20 26M76 93l-32-10" stroke="${O5}" stroke-width="5"/>`,
+  can:`<circle cx="100" cy="100" r="84" fill="#29965C" ${st5}/><path d="M58 102l28 28 56-60" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  cant:`<circle cx="100" cy="100" r="84" fill="#7A8AA6" ${st5}/><path d="M66 66l68 68M134 66l-68 68" stroke="#fff" stroke-width="20" stroke-linecap="round"/>`,
+  net:`<path d="M40 190L110 90" stroke="#8B5A2B" stroke-width="14" stroke-linecap="round"/><path d="M40 190L110 90" stroke="${O5}" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+    <ellipse cx="140" cy="62" rx="46" ry="40" fill="#fff" fill-opacity=".5" stroke="${O5}" stroke-width="7"/><path d="M104 50l70 30M110 80l60-44M120 30l40 66M100 66h80" stroke="#7A8AA6" stroke-width="3"/>`,
+  ladder:`<path d="M60 10l-20 180M140 10l20 180" stroke="#C98B4E" stroke-width="14" stroke-linecap="round"/><path d="M60 10l-20 180M140 10l20 180" stroke="${O5}" stroke-width="3" opacity=".5"/>
+    ${[40,80,120,160].map(y=>`<path d="M${58-y*.11} ${y}h${84+y*.22}" stroke="#A86B34" stroke-width="12" stroke-linecap="round"/>`).join('')}`,
+  stick:`<path d="M20 170L180 40" stroke="#8B5A2B" stroke-width="16" stroke-linecap="round"/><path d="M120 90l20 -36M80 122l-12-30" stroke="#8B5A2B" stroke-width="9" stroke-linecap="round"/><path d="M146 50q14-10 20 2-10 8-20-2z" fill="#7CC35A" ${st5} stroke-width="3"/>`,
+  ball:`<circle cx="100" cy="100" r="70" fill="#E53935" ${st5}/><path d="M34 84q66 34 132 0M34 116q66 34 132 0" fill="none" stroke="#fff" stroke-width="13"/>`,
+  bag:`<path d="M70 62c0-30 60-30 60 0" fill="none" stroke="${O5}" stroke-width="12" stroke-linecap="round"/><path d="M34 72h132l-10 108a10 10 0 0 1-10 9H54a10 10 0 0 1-10-9z" fill="#EF8A68" ${st5}/><path d="M34 72h132v18H34z" fill="#24366E" ${st5}/>`,
+  car:`<path d="M22 130v-26q0-10 10-12l26-4 22-30h54l26 30h14q12 2 14 14v28z" fill="#2467C9" ${st5}/><path d="M86 66h22v26H70zM116 66h18l20 26h-38z" fill="#BFE2FF" ${st5} stroke-width="3"/>
+    <circle cx="58" cy="134" r="20" fill="#3A3A4A" ${st5}/><circle cx="150" cy="134" r="20" fill="#3A3A4A" ${st5}/>`,
+};
+PARK.kiteobj=PARK.kite;
+function PK(k,extra){return `<svg viewBox="0 0 200 200" aria-hidden="true"${extra?' '+extra:''}>${PARK[k]||''}</svg>`;}
+// The Lesson 3 kite in pieces (sail, two bows, tail, string). Drawn in a 300 x 420 box.
+const KP=['sail','bow1','bow2','tail','string'];
+const KPW={sail:'kite',bow1:'bow',bow2:'bow',tail:'tail',string:'string'};
+const KPART={
+  sail:`<path d="M150 20l90 110-90 110-90-110z" fill="#E53935" ${st5}/><path d="M150 20l90 110h-90z" fill="#FFC83D"/><path d="M150 130v110l-90-110z" fill="#2467C9"/><path d="M150 20v220M60 130h180" stroke="${O5}" stroke-width="5"/><path d="M150 20l90 110-90 110-90-110z" fill="none" ${st5} stroke-width="7"/>`,
+  tail:`<path d="M150 240q-30 30 0 60t-10 70" fill="none" stroke="${O5}" stroke-width="5" stroke-linecap="round"/>`,
+  bow1:`<path d="M146 272l-26-10v22zM154 272l26-10v22z" fill="#2EA44F" stroke="${O5}" stroke-width="4" stroke-linejoin="round"/>`,
+  bow2:`<path d="M136 330l-26-10v22zM144 330l26-10v22z" fill="#FF8FB8" stroke="${O5}" stroke-width="4" stroke-linejoin="round"/>`,
+  string:`<path d="M150 130q80 60 60 140t40 130" fill="none" stroke="${O5}" stroke-width="3"/><rect x="230" y="384" width="40" height="28" rx="8" fill="#C98B4E" ${st5}/>`,
+};
+function kiteSvg(have,o){o=o||{};return `<svg viewBox="0 0 300 420" aria-hidden="true">${KP.map(p=>have.includes(p)?KPART[p]:(o.ghost?`<g opacity=".18">${KPART[p]}</g>`:'')).join('')}</svg>`;}
+function pieceSvg(p){const box={sail:'50 10 200 240',tail:'110 230 80 150',bow1:'105 250 90 44',bow2:'95 308 90 44',string:'140 120 140 300'}[p];return `<svg viewBox="${box}" aria-hidden="true">${KPART[p]}</svg>`;}
+// Park backdrop: sky, sun, clouds, grass, a path. No vocabulary things (they are placed on top) and no words.
+function parkBg(add,o){o=o||{};
+  let wind='';if(o.wind)for(let i=0;i<5;i++)wind+=`<path class="wnd" style="animation-delay:${-i*.7}s" d="M${120+i*300} ${120+(i%2)*90}q60-24 120 0t120 0" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/>`;
+  add(`<div class="room"><svg class="roomsvg" viewBox="0 0 1600 816" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="1600" height="816" fill="#BFE2FF"/>${o.sun===false?'':`<circle cx="1480" cy="90" r="54" fill="#FFC83D" stroke="${O5}" stroke-width="5"/>`}
+    <path d="M220 110q10-40 50-36q16-30 52-14q40-6 40 30q30 6 22 30H230q-30-2-10-10z" fill="#fff"/><path d="M820 70q10-30 44-28q16-24 46-10q34-4 34 24q24 6 18 24H830q-24-2-10-10z" fill="#fff"/>
+    ${wind}
+    <path d="M0 400q400-50 800-10t800-10V816H0z" fill="#9ED36A" stroke="${O5}" stroke-width="5"/>
+    <path d="M0 520q500-40 1600 0" stroke="#8CC65A" stroke-width="14" fill="none" opacity=".6"/><path d="M0 660q700-50 1600 0" stroke="#8CC65A" stroke-width="14" fill="none" opacity=".6"/>
+    <path d="M640 816q40-200 300-410" stroke="#E8C08A" stroke-width="70" fill="none" stroke-linecap="round" opacity="${o.path===false?0:1}"/>
+    ${[[90,470],[420,560],[1240,500],[1500,640],[300,760],[1100,770]].map(([x,y])=>`<path d="M${x} ${y}l8-16 8 16 8-14 8 14" stroke="#2EA44F" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
+  </svg></div>`);}
+// A park thing you can tap. o: hl, ok, dim, hide, lab (true = word), id, attr, q (covered), pop, h.
+function pk(k,x,y,w,o){o=o||{};const h=o.h||w;return `<div class="pp${o.hl?' hl':''}${o.ok?' ok':''}${o.dim?' dim':''}${o.hide?' hide':''}${o.pop&&fresh(o.pop)?' pop':''}${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px${o.z?';z-index:'+o.z:''}"${o.attr?' '+o.attr:''}>${o.q?'<div class="q">?</div>':PK(k,o.svgx)}${o.lab?`<span class="lab">${T(o.labt||PWD(k))}</span>`:''}</div>`;}
+// A word card with a picture. Labels hide while a listening game runs (o.nolab).
+function wcard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${o.ok?' ok':''}${o.dim?' dim':''}" id="c_${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${o.fs||40}px"${o.attr?' '+o.attr:` data-act="c:${k}"`}>${PK(k)}${o.nolab?'':`<span>${T(o.labt||PWD(k))}</span>`}</div>`;}
+// n copies of a creature, centred in a box (x,y,w,h). o.sil = dark silhouettes.
+function bugGroup(k,n,x,y,w,h,o){o=o||{};const per=o.per||Math.min(n,3),rows=Math.ceil(n/per),s=Math.min(w/per,h/rows)*.9;let out='';
+  for(let i=0;i<n;i++){const r=Math.floor(i/per),cI=i%per,inRow=Math.min(per,n-r*per);
+    const ix=x+w/2-inRow*s/2+cI*s,iy=y+h/2-rows*s/2+r*s;
+    out+=`<div class="gi${o.sil?' sil':''}${o.pop&&fresh(o.pop+'_'+i)?' pop':''}" style="left:${ix}px;top:${iy}px;width:${s}px;height:${s}px${o.z?';z-index:'+o.z:''}">${PK(k)}</div>`;}
+  return out;}
+// The usual Scene for Lesson 1: where each park feature sits.
+const SPOT={hill:{x:20,y:130,w:440,h:320},tree:{x:440,y:190,w:250,h:340},lake:{x:640,y:440,w:380,h:260},river:{x:1030,y:300,w:200,h:420},rock:{x:210,y:560,w:210,h:190},flower:{x:30,y:470,w:150,h:170}};
+function cFrame(html,y,o){o=o||{};return `<div class="cf" style="top:${y}px${o.left!=null?';justify-content:flex-start;padding-left:'+o.left+'px':''}${o.w?';width:'+o.w+'px;right:auto':''}"><div class="frame${o.q?' q':''}${o.a?' a':''}" style="position:relative${o.fs?';font-size:'+o.fs+'px':''}">${html}</div></div>`;}
+function starsRow(n,x,y,o){o=o||{};let s='';for(let i=0;i<(o.of||n);i++)s+=`<i class="${i<n?'on':''}">${STAR}</i>`;return `<div class="stars" style="left:${x}px;top:${y}px">${s}</div>`;}
+function faceImg(c,e){return EXPR_DIR+c+'_'+(e||'happy')+'.png';}
+function faceDot(c,x,y,s,o){o=o||{};return `<div class="fdot${o.hl?' hl':''}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"${o.attr?' '+o.attr:''}><img src="${faceImg(c,o.e||'happy')}" alt=""></div>`;}
+function recapBadges(add){RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(`<div class="obj ocard${on?' hl pop':' dim'}" style="left:1380px;top:${160+i*200}px;width:120px;height:120px">${PARK[b.k]?PK(b.k):CSObj.svg(b.k)}</div>`);if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});}
+// Teacher response guidance (Jaypee's Unit 5 brief): recast, accept real or pretend, keep it reassuring.
+const GUIDE_U5=[['"Tree."','"I can see a tree!" Recast as a full sentence. Then "What else?"'],['"Bike."','"I can ride a bike!" Model the full phrase. Real or pretend answers are fine.'],['"Help!"','Respond to it ("Sure! I can help."), then model "Please help me."'],['"Three frog."','"Three frogs!" Recast the plural gently, no correction.'],['Silence or unsure','Offer a choice of two, a gesture or a sentence starter. Give wait time.'],['Answers in their own language','Accept the meaning, then model the English once.']];
+// Every activity slide offers the teacher natural reactions (respond to what the child actually says).
+const REACT=['great','cool','wow','metoo'];
+function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}
+
+/* =================== THIS LESSON =================== */
+// SEARCH: An interactive online English lesson for young children: asking for help (Please help me. Can you help me? Sure. Thank you. You're welcome.), kite and park words, an original story about a kite stuck in a tree, a Windy Day Rescue game where asking for help brings each kite piece back, a park-problem role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+const LESSON={id:'b1u5l3',title:"The Kite Needs Help",num:3};
+const WORDS3=['kiteobj','help','tree','rock','lake','flower'];
+const PHR=[['pleasehelp','Please help me.'],['canyouhelp','Can you help me?'],['sure','Sure.'],['thanks','Thank you.'],['welcome',"You're welcome."]];
+const PHT={};PHR.forEach(([k,t])=>{PHT[k]=t;});
+const LINES={
+  hi:{t:'Hi!'},hello:{t:'Hello!'},bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},lookwhat:{t:'Look what you can do!',f:'excited'},
+  pleasehelp:{t:'Please help me!',r:1,f:'sad'},canyouhelp:{t:'Can you help me?',q:1,f:'sad'},sure:{t:'Sure!',f:'happy'},surehelp:{t:'Sure! I can help.',f:'happy'},
+  thanks:{t:'Thank you!',f:'happy'},welcome:{t:"You're welcome!",f:'happy'},
+  ohno:{t:'Oh no! My kite!',f:'sad'},ohno2:{t:'Oh no!',f:'sad'},mykite:{t:'Look! My kite!',f:'excited'},yay:{t:'Yay!',f:'excited'},itsok:{t:"It's OK!",f:'happy'},
+  wow:{t:'Wow!',f:'surprised'},cool:{t:'Cool!',f:'excited'},great:{t:'Great!',f:'happy'},metoo:{t:'Me too!',f:'excited'},
+  // narrator (American English)
+  n_what:{t:'What happened?',q:1,who:'narr'},n_whatsay:{t:'What can she say?',q:1,who:'narr'},n_whatyou:{t:'What can you say?',q:1,who:'narr'},n_who:{t:'Who can help?',q:1,who:'narr'},
+  s1:{t:"It's windy at the park. Zoe flies her kite.",who:'narr'},s2:{t:'Oh no! The kite is in the tree.',who:'narr'},s3:{t:'Leo can help.',who:'narr'},
+  s4:{t:'Leo gets the kite. Zoe is happy.',who:'narr'},s5:{t:"Now Leo's ball is in the lake.",who:'narr'},
+};
+WORDS3.forEach(k=>{LINES['w_'+k]={t:PWD(k),who:'narr'};LINES['find_'+k]={t:`Find the ${PWD(k)}.`,q:1,who:'narr'};});
+LINES.find_help={t:'Find help.',q:1,who:'narr'};
+PHR.forEach(([k,t])=>{LINES['m_'+k]={t,who:'narr'};});
+const LINE_ORDER=['hello','pleasehelp','canyouhelp','sure','surehelp','thanks','welcome','ohno2','itsok','yay','wow','great','lookwhat','bye','seeyou'];
+const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
+const STORY_SLIDE=3;
+const CAST={0:['isla','alex','leo','zoe'],1:['zoe'],2:['leo'],3:['zoe','leo'],4:['isla'],5:['alex'],6:['leo'],7:['zoe'],8:['isla','alex','leo','zoe']};
+const PANELS=[
+  {n:'s1',lines:[['zoe','mykite']]},
+  {n:'s2',lines:[['zoe','ohno'],['zoe','pleasehelp']]},
+  {n:'s3',lines:[['leo','sure']]},
+  {n:'s4',lines:[['zoe','thanks'],['leo','welcome']]},
+  {n:'s5',lines:[['leo','canyouhelp'],['zoe','sure'],['leo','thanks'],['zoe','welcome']]},
+];
+// Park problems. f = where it is, it = what is stuck. Guided practice uses the first three, the challenge the last three.
+const PROB={kite:{f:'tree',it:'kiteobj'},ball:{f:'lake',it:'ball'},bag:{f:'hill',it:'bag'},car:{f:'river',it:'car'},ball2:{f:'tree',it:'ball'},kite2:{f:'rock',it:'kiteobj'}};
+const GUIDED=['kite','ball','bag'],CHAL=['car','ball2','kite2'],TOOLS=['ladder','stick','net'];
+// Dialogue turns: the asker, then the helper.
+const DLG_ASK=[['a','pleasehelp'],['h','sure'],['a','thanks'],['h','welcome']];
+// Windy Day Rescue: where each kite piece blew to.
+const WSPOT={sail:{x:70,y:190,w:150,h:180,on:'tree'},bow1:{x:395,y:560,w:110,h:60,on:'rock'},bow2:{x:110,y:590,w:110,h:60,on:'flower'},tail:{x:650,y:500,w:90,h:150,on:'lake'},string:{x:670,y:200,w:130,h:200,on:'hill'}};
+const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,kitein:'tree',
+  panel:0,
+  gp:'kite',role:'help',said:[],
+  have:[],sel:null,wstate:0,stars:0,
+  cp:null,ctool:null,csolved:false,chelper:'leo',crole:'ask',csaid:[],
+  rp:null,rsaid:[]});
+
+const SLIDES=[
+ {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
+  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+ {n:1,title:'A windy day',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
+  say:'Zoe\'s kite is stuck in the tree. "What happened?" "What can she say?" Accept any idea or language.',does:'Notices the problem, guesses.',goal:'Curious about the problem. Predicts.',
+  br:[['Says "kite" or "tree"','"Yes! The kite is in the tree!"'],['Says "Help!"','"Yes! Zoe needs help!" Great idea.'],['Looks worried','"It\'s OK! Let\'s see." Keep it light.'],['No answer','Zoe: "Oh no! My kite!" Point to the tree.']],
+  tips:['Keep it reassuring. The kite is fine.']},
+ {n:2,title:'Kite and help',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
+  say:'Play kite, help and the park words. Gesture: help = hands up. Then mix it up: "Find the kite." The words hide. They find it and say it.',does:'Listens, finds and names.',goal:'Says kite and help; remembers park words.',
+  br:[['Finds it and says it','"Yes! Kite!" Next.'],['Says "Help me!"','"Yes! Help!" Great.'],['Finds the wrong one','"That\'s the rock. Find the lake."'],['No answer','Play the word. Point together.']],
+  tips:['Park words are review. Quick and fun.']},
+ {n:3,title:'The story',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
+  say:'Play each picture. Pause at picture 2: "What can she say?" Picture 5 shows the other way to ask: "Can you help me?"',does:'Listens, guesses the words, joins in.',goal:'Hears the help exchange in a story.',
+  br:[['Says "Help!"','"Yes! Please help me!" Model it.'],['Joins in a line','Celebrate. Keep the story going.'],['Worried for Zoe','"Leo can help! It\'s OK."'],['No answer','Replay the line, then ask again.']],
+  tips:['Two ways to ask: "Please help me." and "Can you help me?"']},
+ {n:4,title:'Can you help me?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+  say:'A park problem. First the child helps: Isla asks, the child says "Sure!" and "You\'re welcome." Then swap: the child asks Isla for help (they choose how to ask) and says "Thank you."',does:'Answers "Sure!", then asks for help and thanks.',goal:'Uses both roles; chooses how to ask.',
+  br:[['Says "Help!"','"Sure! I can help." Then model "Please help me."'],['Says "OK!"','"Sure!" Accept it. Model once.'],['Says "Thank you"','Isla: "You\'re welcome!" Tick it.'],['No answer','Point to the empty bubble. Model once.']],
+  tips:['Tick each line they say. Empty bubbles show whose turn it is.']},
+ {n:5,title:'Windy Day Rescue',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
+  say:'The wind blew the kite apart. The child points to a piece and asks Alex for help ("Please help me!" or "Can you help me?"). Only then Alex says "Sure!" and the piece comes back.',does:'Asks for help for each piece; says thank you.',goal:'Asks for help politely, every time.',
+  rules:'Rule: ask for help, then the piece comes back.',
+  br:[['Asks for help','Piece comes back! Star.'],['Says only "Help!"','Alex: "Sure! I can help." Then model "Please help me." Star.'],['Says "Thank you!"','Alex: "You\'re welcome!"'],['No answer','Not yet: model "Please help me." Try again.']],
+  tips:['Tapping a piece only picks it.','5 pieces build the kite.']},
+ {n:6,title:'Park Problems',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+  say:'The child chooses a new problem and a friend to ask. They ask, the friend says "Sure!", the child picks how to fix it. Then swap: a friend has a problem and asks the child.',does:'Asks and helps in a new situation.',goal:'Solves a new problem through talk.',
+  br:[['Asks a friend','"Sure!" Let them choose a tool.'],['Chooses a funny tool','It works! Keep it playful.'],['Friend asks them','Wait for "Sure!" Celebrate.'],['Only taps','"What can you say?" Wait.']],
+  tips:['Any tool works. The talk matters, not the fix.']},
+ {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
+  say:'The child asks for help once and says "Thank you." Then Zoe asks them and they answer "Sure!" Praise asking and helping.',does:'Asks, thanks, answers.',goal:'Celebrate. Record the assessment below.',
+  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
+  tips:['Praise being polite and helping.']},
+ {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
+  tips:['Finish the assessment if you didn\'t on the last slide.']},
+];
+const SKILLS=['Says kite and help; names park words','Asks "Please help me." / "Can you help me?"','Answers "Sure."','Says "Thank you." / "You\'re welcome."','Solves a new problem through talk'];
+const WORD_LIST=['kite','help','Please help me.','Can you help me?','Sure.','Thank you.',"You're welcome."];
+const GUIDE=GUIDE_U5;
+const RECAP=[{k:'help',t:'Asked for help'},{k:'can',t:'Said "Sure!"'},{k:'kiteobj',t:'Said "Thank you."'}];
+const RECAP_STEPS=(c,N)=>[
+  {l:'Problem',btns:CHAL.concat(GUIDED).map(p=>({t:`${PWD(PROB[p].it)} / ${PROB[p].f}`,on:S.rp===p,f:()=>set({rp:p,rsaid:[]})}))},
+  {l:'Tick what they say',btns:PHR.map(([k,t])=>({t,on:S.rsaid.includes(k),f:()=>set({rsaid:tog(S.rsaid,k)})}))},
+  {l:`${N} answers`,btns:[{t:'"Sure!"',f:()=>sayLine(c,'sure')},{t:'"You\'re welcome!"',f:()=>sayLine(c,'welcome')}]},
+  {l:`${N} asks them: "Can you help me?"`,q:1,f:()=>sayLine(c,'canyouhelp')}];
+
+/* ---------- student screen ---------- */
+function itemOn(p,x,y,w,h){const P=PROB[p],it=P.it,s=w*.34;const pos={tree:[.5,.18],lake:[.5,.45],hill:[.5,.12],river:[.45,.42],rock:[.55,.18]}[P.f];
+  return `<div style="position:absolute;left:${x+w*pos[0]-s/2}px;top:${y+h*pos[1]}px;width:${s}px;height:${s}px;transform:rotate(${it==='kiteobj'?-14:0}deg)">${PK(it,'style="width:100%;height:100%"')}</div>`;}
+// A park problem in a frame (positions inside are relative to the card). o.solved hides the stuck thing.
+function probCard(p,x,y,w,h,o){o=o||{};const P=PROB[p],fx=w*.18,fy=h*.08,fw=w*.64,fh=h*.86;
+  return `<div class="ccard${o.hl?' hl':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.attr?' '+o.attr:''}><div class="sc"></div><div class="gr"></div>
+  <div style="position:absolute;left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px">${PK(P.f,'style="width:100%;height:100%" preserveAspectRatio="none"')}</div>${o.solved?'':itemOn(p,fx,fy,fw,fh)}</div>`;}
+// The dialogue strip: four turns, the child's turns stay empty until they say them.
+function dlgStrip(turns,kid,said,x,y,names){return turns.map(([w,k],i)=>{const isKid=w===kid,done=!isKid||said.includes(i);
+  const who=isKid?(names.kid):names.other;
+  return `<div class="frame${isKid?(done?' a':' q'):''}" style="left:${x}px;top:${y+i*92}px;font-size:36px;padding:4px 26px"><b style="font-size:24px;opacity:.75;margin-right:10px">${T(who)}</b>${done?T(PHT[k]):GAP}</div>`;}).join('');}
+function recapStage(add,makeFig,cast,nm){
+  parkBg(add,{sun:false});
+  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
+  makeFig(cast[0],230,150,470);
+  if(S.rp)add(probCard(S.rp,460,200,360,300,{}));
+  PHR.forEach(([k,t],i)=>add(`<div class="frame${S.rsaid.includes(k)?' a':''}" style="left:860px;top:${200+i*96}px;font-size:36px;padding:4px 26px">${T(t)}</div>`));
+  recapBadges(add);
+}
+function renderSlide(n,add,makeFig,cast,nm){
+  parkBg(add,{wind:n===1||n===3||n===5,sun:n!==5&&n!==4&&n!==3});
+  if(n===1){
+    makeFig(cast[0],1350,150,480);
+    add(pk('tree',300,150,520,{h:600}));
+    add(`<div class="pp${S.hl==='kite'?' hl':''}" style="left:470px;top:180px;width:200px;height:200px;transform:rotate(-20deg);z-index:4" data-act="kite">${PK('kiteobj')}</div>`);
+  }else if(n===2){
+    makeFig(cast[0],1420,150,420);
+    WORDS3.forEach((k,i)=>add(wcard(k,70+(i%3)*400,130+Math.floor(i/3)*330,360,300,{hl:S.hl===k,ok:S.res===k,nolab:S.quiz&&!(S.res===k&&S.rv)})));
+    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+  }else if(n===3){
+    const P=S.panel;add(`<div class="pno">${P+1} / 5</div>`);
+    makeFig('zoe',300,190,460);makeFig('leo',1300,190,460);
+    if(P<4)add(pk('tree',600,170,400,{h:480}));
+    if(P===0)add(`<div class="pp" style="left:820px;top:110px;width:180px;height:180px;transform:rotate(-14deg)">${PK('kiteobj')}</div>`);
+    if(P===1||P===2)add(`<div class="pp" style="left:720px;top:200px;width:170px;height:170px;transform:rotate(-30deg);z-index:4">${PK('kiteobj')}</div>`);
+    if(P===3)add(`<div class="pp pop" style="left:420px;top:330px;width:170px;height:170px;transform:rotate(-10deg);z-index:4">${PK('kiteobj')}</div>`);
+    if(P===4){add(pk('lake',560,390,480,{h:300}));add(`<div class="pp" style="left:740px;top:460px;width:110px;height:110px;z-index:4">${PK('ball')}</div>`);}
+    add(`<div class="cap" id="cap">${T(LINES[PANELS[P].n].t)}</div>`);
+  }else if(n===4){
+    makeFig(cast[0],1430,150,440);
+    GUIDED.forEach((p,i)=>add(probCard(p,60+i*230,130,210,170,{hl:S.gp===p,attr:`data-act="gp:${p}"`})));
+    add(probCard(S.gp,60,330,500,420,{solved:S.said.includes(2)||S.said.includes(3)}));
+    const kid=S.role==='help'?'h':'a';
+    add(`<div class="idea" style="left:1000px;top:200px;font-size:34px">${S.role==='help'?'You help!':'You ask!'}</div>`);
+    add(dlgStrip(DLG_ASK,kid,S.said,620,330,{kid:nm||'You',other:CH[cast[0]].name}));
+  }else if(n===5){
+    makeFig(cast[0],1450,150,400);
+    add(pk('tree',30,170,240,{h:330}));add(pk('hill',560,170,360,{h:260}));add(pk('lake',480,460,400,{h:260}));add(pk('rock',330,540,220,{h:200}));add(pk('flower',70,520,160,{h:180}));
+    KP.forEach(p=>{if(S.have.includes(p))return;const w=WSPOT[p];add(`<div class="kpiece wob${S.sel===p?' hl':''}" id="kp_${p}" style="left:${w.x}px;top:${w.y}px;width:${w.w}px;height:${w.h}px" data-act="kp:${p}">${pieceSvg(p)}</div>`);});
+    add(`<div class="box5" style="left:960px;top:150px;width:300px;height:560px"><div class="tl">Zoe's kite</div></div>`);
+    add(`<div class="kbuild${fresh('kb'+S.have.length)&&S.have.length?' pop':''}" style="left:980px;top:200px;width:260px;height:480px">${kiteSvg(S.have,{ghost:1})}</div>`);
+    add(starsRow(S.stars,980,730,{of:5}));
+    if(S.sel&&S.wstate===0)add(cFrame(`Please help me! / Can you help me?`,94,{q:1,left:40,w:1300,fs:40}));
+  }else if(n===6){
+    makeFig(cast[0],1460,150,380,{tag:false});
+    CHAL.forEach((p,i)=>add(probCard(p,40+i*200,120,180,140,{hl:S.cp===p,attr:`data-act="cp:${p}"`})));
+    if(S.cp){add(probCard(S.cp,40,300,520,440,{solved:S.csolved}));
+      if(S.csolved)add(`<div class="pp pop" style="left:1180px;top:360px;width:150px;height:150px">${PK(PROB[S.cp].it)}</div>`);
+      TOOLS.forEach((t,i)=>add(pk(t,620+i*190,580,160,{hl:S.ctool===t,attr:`data-act="tool:${t}"`})));}
+    else add(`<div class="idea" style="left:120px;top:420px">Choose a problem!</div>`);
+    add(`<div class="idea" style="left:660px;top:130px;font-size:30px;background:#fff">${S.crole==='ask'?'Who can help?':T(CH[S.chelper].name)+' needs help!'}</div>`);
+    ORDER.forEach((c,i)=>add(faceDot(c,660+i*130,200,110,{hl:S.chelper===c,attr:`data-act="hp:${c}"`})));
+    const kid=S.crole==='ask'?'a':'h';
+    if(S.cp)add(dlgStrip(DLG_ASK,kid,S.csaid,620,330,{kid:nm||'You',other:CH[S.chelper].name}).replace(/top:(\d+)px/g,(m,y)=>'top:'+(330+(+y-330)*.6)+'px').replace(/font-size:36px/g,'font-size:28px'));
+  }
+}
+function afterRender(n){}
+
+/* ---------- teacher panel ---------- */
+let storyTok=0;
+async function playPanel(P){const t=++storyTok;const p=PANELS[P];
+  say('narr',p.n,{cap:1,nb:1});await waitDone('narr',p.n);await wait(400);
+  for(const [c,k] of p.lines){if(t!==storyTok)return;sayLine(c,k,{cap:1});await waitDone(c,k);await wait(650);}}
+function onAct(a){
+  const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
+  if(n===1&&t==='kite'){set({hl:'kite'});word('w_kiteobj');}
+  if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
+  if(n===4&&t==='gp')set({gp:k,said:[]});
+  if(n===5&&t==='kp'&&!S.have.includes(k))set({sel:k,wstate:0});
+  if(n===6&&t==='cp')set({cp:k,ctool:null,csolved:false,csaid:[]});
+  if(n===6&&t==='hp')set({chelper:k});
+  if(n===6&&t==='tool'&&S.cp)set({ctool:k});
+}
+function onDone(m){}
+function stepsFor0(n,c,N){
+  if(n===1)return[
+    {l:'You ask "What happened?"',q:1,f:()=>word('n_what'),m:'Accept any idea'},
+    {l:`${N}: "Oh no! My kite!"`,f:()=>sayLine(c,'ohno')},
+    {l:'"What can she say?"',q:1,f:()=>word('n_whatsay')},
+    {l:'Light up the kite and play the word',f:()=>{set({hl:'kite'});word('w_kiteobj');}},
+    {l:`They said "Help!" → ${N}: "Please help me!"`,f:()=>sayLine(c,'pleasehelp')}];
+  if(n===2)return[
+    {l:'Play a word (lights it up)',btns:WORDS3.map(k=>({t:'▶ '+PWD(k),on:S.hl===k&&!S.quiz,f:()=>{set({hl:k,clue:null,quiz:0});word('w_'+k);}}))},
+    {l:'Mix it up: "Find the …" (words hide)',btns:[{t:'Random',hot:1,f:()=>{const k=pick(WORDS3.filter(x=>x!==S.res));set({clue:k,res:null,hl:null,quiz:1,rv:0});word('find_'+k);}}].concat(WORDS3.map(k=>({t:PWD(k),on:S.clue===k,q:1,f:()=>{set({clue:k,res:null,hl:null,quiz:1,rv:0});word('find_'+k);}})))},
+    {l:S.clue?`Waiting: "${PWD(S.clue)}"`:S.res?`Found: ${PWD(S.res)} ✓ Now they say it`:'Give a clue',note:S.res?'Wait for the word.':'Wrong taps shake. Replay if needed.'},
+    {l:'They said it ✓ show the word',f:()=>{if(S.res){set({rv:1});word('w_'+S.res);}}},
+    {l:'Not yet: play the word, they try again',f:()=>{if(S.res)word('w_'+S.res);}},
+    {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}},
+    {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
+  if(n===3){const P=S.panel,p=PANELS[P];return[
+    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
+    {l:`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
+    ...(P===1?[{l:'PAUSE first: "What can she say?"',q:1,f:()=>word('n_whatsay')}]:[]),
+    ...(P===2?[{l:'"Who can help?"',q:1,f:()=>word('n_who')}]:[]),
+    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))}]:[]),
+    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
+  if(n===4){const kid=S.role==='help'?'h':'a',nxt=DLG_ASK.findIndex((d,i)=>d[0]===kid&&!S.said.includes(i));return[
+    {l:'Problem (or the child taps one)',btns:GUIDED.map(p=>({t:`${PWD(PROB[p].it)} in the ${PROB[p].f}`,on:S.gp===p,f:()=>set({gp:p,said:[]})}))},
+    {l:'Who asks?',btns:[{t:`1. ${N} asks, child helps`,on:S.role==='help',f:()=>set({role:'help',said:[]})},{t:`2. Child asks ${N}`,on:S.role==='ask',f:()=>set({role:'ask',said:[]})}]},
+    ...(S.role==='help'?[
+      {l:`${N} asks`,btns:[{t:'"Please help me!"',q:1,f:()=>sayLine(c,'pleasehelp')},{t:'"Can you help me?"',q:1,f:()=>sayLine(c,'canyouhelp')}]},
+      {l:'Child said "Sure!" ✓',f:()=>{set({said:S.said.concat([1])});sayLine(c,'thanks');},m:`${N} then says "Thank you!"`},
+      {l:'Child said "You\'re welcome!" ✓',f:()=>{set({said:S.said.concat([3])});fire({t:'celebrate'});}}]
+    :[
+      {l:'"What can you say?"',q:1,f:()=>word('n_whatyou')},
+      {l:'Child asked for help ✓',f:()=>{set({said:S.said.concat([0])});sayLine(c,'sure');},m:'Either way of asking is right'},
+      {l:`Child said "Help!" → ${N}: "Sure! I can help."`,f:()=>{sayLine(c,'surehelp');},m:'Then model "Please help me."'},
+      {l:'Child said "Thank you!" ✓',f:()=>{set({said:S.said.concat([2])});sayLine(c,'welcome');fire({t:'celebrate'});}}]),
+    {l:'Not yet: model their line once',f:()=>{if(nxt>=0)word('m_'+DLG_ASK[nxt][1]);},m:nxt>=0?`Plays "${PHT[DLG_ASK[nxt][1]]}"`:'All done'},
+    {l:'Start again',f:()=>set({said:[]})}];}
+  if(n===5){const p=S.sel;return[
+    {l:!p?'The child taps a piece (it only lights up)':S.wstate===0?`Piece: ${KPW[p]} (by the ${WSPOT[p].on}). Waiting for "Please help me!"`:'Back ✓ Next piece',note:p&&S.wstate===0?'Either way of asking is right.':''},
+    {l:`They asked ✓ ${N}: "Sure!" and the piece comes back`,f:()=>{if(!p||S.wstate!==0)return;sayLine(c,'sure');set({have:S.have.concat([p]),sel:null,wstate:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});}},
+    {l:`They said only "Help!" ✓ ${N}: "Sure! I can help."`,f:()=>{if(!p||S.wstate!==0)return;sayLine(c,'surehelp');set({have:S.have.concat([p]),sel:null,wstate:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});},m:'Then model "Please help me."'},
+    {l:`They said "Thank you!" → ${N}: "You're welcome!"`,f:()=>sayLine(c,'welcome')},
+    {l:'Not yet: model it, they try again',btns:[{t:'"Please help me!"',f:()=>word('m_pleasehelp')},{t:'"Can you help me?"',f:()=>word('m_canyouhelp')}]},
+    {l:'Pick a piece for them',btns:KP.filter(x=>!S.have.includes(x)).map(x=>({t:`${KPW[x]} (${WSPOT[x].on})`,on:p===x,f:()=>set({sel:x,wstate:0})}))},
+    {l:'New game (blow it apart again)',f:()=>set({have:[],sel:null,wstate:0,stars:0})}];}
+  if(n===6){const h=S.chelper,kid=S.crole==='ask'?'a':'h';return[
+    {l:'Who has the problem?',btns:[{t:'The child (asks a friend)',on:S.crole==='ask',f:()=>set({crole:'ask',csaid:[],csolved:false,ctool:null})},{t:'A friend (asks the child)',on:S.crole==='help',f:()=>set({crole:'help',csaid:[],csolved:false,ctool:null})}]},
+    {l:'Problem (or the child taps one)',btns:CHAL.map(p=>({t:`${PWD(PROB[p].it)} / ${PROB[p].f}`,on:S.cp===p,f:()=>set({cp:p,csaid:[],csolved:false,ctool:null})}))},
+    {l:'Friend (or the child taps a face)',btns:ORDER.map(x=>({t:CH[x].name,on:h===x,f:()=>set({chelper:x})}))},
+    ...(S.crole==='ask'?[
+      {l:'Child asked ✓ friend: "Sure!"',f:()=>{set({csaid:S.csaid.concat([0])});sayLine(h,'sure');}},
+      {l:'They chose a tool: fix it!',f:()=>{set({csolved:true});fire({t:'celebrate'});},m:S.ctool?`Tool: ${S.ctool}`:'Any tool works'},
+      {l:'Child said "Thank you!" ✓ friend: "You\'re welcome!"',f:()=>{set({csaid:S.csaid.concat([2])});sayLine(h,'welcome');}}]
+    :[
+      {l:'Friend asks',btns:[{t:'"Can you help me?"',q:1,f:()=>sayLine(h,'canyouhelp')},{t:'"Please help me!"',q:1,f:()=>sayLine(h,'pleasehelp')}]},
+      {l:'Child said "Sure!" ✓ (they choose a tool, then fix it)',f:()=>set({csaid:S.csaid.concat([1])})},
+      {l:'Fixed! Friend: "Thank you!"',f:()=>{set({csolved:true});fire({t:'celebrate'});sayLine(h,'thanks');}},
+      {l:'Child said "You\'re welcome!" ✓',f:()=>set({csaid:S.csaid.concat([3])})}]),
+    {l:'Not yet: model their line once',f:()=>{const i=DLG_ASK.findIndex((d,j)=>d[0]===kid&&!S.csaid.includes(j));if(i>=0)word('m_'+DLG_ASK[i][1]);}},
+    {l:'Next problem',f:()=>{const left=CHAL.filter(x=>x!==S.cp);set({cp:pick(left),csaid:[],csolved:false,ctool:null});}}];}
+  return[];
+}
+
+/* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
+const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
+// Recorded voice files: upload MP3s into this lesson's audio/ folder named <character>_<line>.mp3
+// (narrator lines: narr_<line>.mp3). They are found automatically; any line without a file uses the browser's voice.
+// Lines listed in SHARED_FROM also use that lesson's recording if this lesson has none. See AUDIO.md.
+const RECORDED={};
+(function findRecordings(){
+  const off=location.protocol==='file:';
+  for(const c of Object.keys(CH))for(const k of Object.keys(LINES)){
+    if(LINES[k].who&&LINES[k].who!==c)continue;
+    const urls=['audio/'+c+'_'+k+'.mp3'];if(SHARED_FROM[k])urls.push('../'+SHARED_FROM[k]+'/audio/'+c+'_'+k+'.mp3');
+    if(off){RECORDED[c+'_'+k]=urls;continue;} // offline copy: try each file, a missing one falls back to the browser voice
+    Promise.all(urls.map(u=>fetch(u,{method:'HEAD',cache:'no-cache'}).then(r=>r.ok?u:null).catch(()=>null)))
+      .then(rs=>{const ok=rs.filter(Boolean);if(ok.length)RECORDED[c+'_'+k]=ok;});
+  }
+})();
+const EXPR_LABEL={neutral:'Neutral',happy:'Happy',sad:'Sad',tired:'Tired',excited:'Excited',surprised:'Surprised',ok:'OK'};
+
+/* =================== STATE & BUS =================== */
+const defaultState=()=>Object.assign({slide:0,name:'',active:'isla',cast:JSON.parse(JSON.stringify(CAST)),
+  expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},badges:[],sound:'student'},STATE0());
+let S=defaultState();
+const uid=()=>Math.random().toString(36).slice(2,10);
+const seen=new Set();
+let bc=null;try{bc=new BroadcastChannel('cleverspeak-'+LESSON.id);}catch(e){}
+const LSKEY='cleverspeak-'+LESSON.id+'-bus';
+let role=null;const handlers=[];
+function send(msg){
+  msg.id=uid();msg.from=role;seen.add(msg.id);
+  if(localLoop)setTimeout(()=>dispatch(msg,true),0);
+  try{bc&&bc.postMessage(msg);}catch(e){}
+  try{localStorage.setItem(LSKEY,JSON.stringify(msg));}catch(e){}
+}
+function receive(msg){if(!msg||!msg.id||seen.has(msg.id)||msg.from===role)return;seen.add(msg.id);dispatch(msg);}
+function dispatch(msg,local){for(const h of handlers)h(msg,local);}
+if(bc)bc.onmessage=e=>receive(e.data);
+addEventListener('storage',e=>{if(e.key===LSKEY&&e.newValue){try{receive(JSON.parse(e.newValue));}catch(_){}}});
+
+/* =================== SPEECH =================== */
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(synth)voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
+const used={};
+function voiceFor(c){
+  const w=CH[c].voice;if(!voices.length)return null;
+  const taken=Object.entries(used).filter(([k])=>k!==c).map(([,v])=>v); // try to give each voice a different speaker
+  const cands=[v=>w.lang.test(v.lang)&&w.want.test(v.name),v=>w.lang.test(v.lang),v=>w.want.test(v.name),v=>true];
+  for(const f of cands){const v=voices.find(x=>f(x)&&!taken.includes(x.name));if(v){used[c]=v.name;return v;}}
+  return voices[0];
+}
+let curAudio=null,speakToken=0;
+function stopSpeech(){speakToken++;try{synth&&synth.cancel();}catch(e){}if(curAudio){curAudio.pause();curAudio=null;}}
+function lineText(c,k){return LINES[k].t.replace('{c}',CH[c].name);}
+// Plays a line once. Resolves when it ends. hooks.start(msPerWord) and hooks.word(index) drive the word highlight.
+function speakLine(c,k,muted,hooks){
+  stopSpeech();const tok=speakToken;hooks=hooks||{};
+  const text=(LINES[k].say||LINES[k].t).replace('{c}',CH[c].name).replace(/\bIsla\b/g,'Ayla'); // Isla is pronounced "Aylah"
+  const words=text.split(/\s+/).length;
+  return new Promise(res=>{
+    let done=false;const end=()=>{if(done)return;done=true;res();};
+    const est=(380/CH[c].voice.rate);
+    if(muted){if(hooks.start)hooks.start(est);setTimeout(end,400+words*est);return;}
+    const tts=()=>{
+      if(tok!==speakToken)return end();
+      if(!synth){if(hooks.start)hooks.start(est);setTimeout(end,400+words*est);return;}
+      try{
+        const u=new SpeechSynthesisUtterance(text);const v=voiceFor(c);if(v){u.voice=v;u.lang=v.lang;}else u.lang=CH[c].narr?'en-US':'en-GB';
+        u.pitch=CH[c].voice.pitch;u.rate=CH[c].voice.rate;
+        u.onstart=()=>{if(hooks.start)hooks.start(est);};
+        u.onboundary=ev=>{if(hooks.word&&ev.name==='word'){const i=text.slice(0,ev.charIndex).split(/\s+/).filter(Boolean).length;hooks.word(i,true);}};
+        u.onend=end;u.onerror=end;synth.speak(u);
+        setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
+      }catch(e){setTimeout(end,400+words*est);}
+    };
+    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const tryFile=()=>{
+      if(tok!==speakToken)return end();
+      const file=files.shift();if(!file)return tts();
+      try{let failed=false;const fail=()=>{if(failed||done)return;failed=true;curAudio=null;tryFile();};
+        const a=new Audio(file);curAudio=a;a.onended=end;a.onerror=fail;
+        a.onplaying=()=>{if(hooks.start)hooks.start(a.duration&&isFinite(a.duration)?a.duration*1000/words:est);};
+        a.play().catch(fail);setTimeout(()=>{if(tok===speakToken&&curAudio===a&&a.paused)end();},15000);}catch(e){tryFile();}
+    };
+    tryFile();
+  });
+}
+
+/* =================== STUDENT STAGE =================== */
+const stage=document.getElementById('stage');
+const figs={};let builtKey='',builtFKey='',activated=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function img(src,cls){const i=new Image();i.src=A+src+'.png';i.alt='';if(cls)i.className=cls;i.draggable=false;return i;}
+function placePose(el,p,k,W,Hb){const sc=p.s*k;el.style.width=p.w*sc+'px';el.style.left=(W/2-p.fx*sc)+'px';el.style.top=(Hb-p.bot*sc)+'px';}
+function makeFig0(c,x,y,h,opt){
+  opt=opt||{};const C=CH[c];h=h*C.hf;const W=h*.62;const k=h/C.H;
+  const f=document.createElement('div');f.className='fig';f.dataset.c=c;
+  f.style.cssText=`left:${x-W/2}px;bottom:${y}px;width:${W}px;height:${h}px${opt.z?';z-index:'+opt.z:''}`;
+  f.innerHTML='<div class="shadow"></div><div class="mover"><div class="breath"><div class="bodyset"></div></div></div><div class="bubble"></div>'+(opt.tag===false?'':`<div class="tag">${C.name}</div>`);
+  const bs=f.querySelector('.bodyset'),br=f.querySelector('.breath');
+  const L={};
+  if(C.base.rig){
+    for(const n of ['base','eyes_closed','m_closed','m_open','m_O','m_o','m_a','m_b','m_c']){const i=img('isla_'+n,'lay'+(n==='base'||n==='m_closed'?' on':''));placePose(i,C.base,k,W,h);bs.appendChild(i);L[n]=i;}
+  }else{const i=img(C.base.src);placePose(i,C.base,k,W,h);bs.appendChild(i);}
+  const P={};
+  for(const [n,p] of Object.entries(C.poses)){const i=img(p.src,'pose');placePose(i,p,k,W,h);br.appendChild(i);P[n]=i;}
+  const ex=document.createElement('div');ex.className='exprset';ex.style.cssText='position:absolute;inset:0';br.appendChild(ex);const X={};
+  for(const e of C.busts){const i=new Image();i.src=EXPR_DIR+c+'_'+e+'.png';i.alt='';i.draggable=false;i.className='lay';placePose(i,C.base,k,W,h);ex.appendChild(i);X[e]=i;}
+  const F={c,cx:x,el:f,L,P,mouth:'m_closed',pose:null,hold:opt.pose||null,expr:'neutral',flap:null};
+  F.setMouth=m=>{if(!F.L.base)return;m=m||'m_closed';F.L[F.mouth].classList.remove('on');F.mouth=m;F.L[m].classList.add('on');};
+  // A held pose (opt.pose, e.g. Isla painting) shows unless a face or a short pose (wave, point) replaces it.
+  F.apply=()=>{const n=F.pose||(F.expr==='neutral'?F.hold:null);for(const [k2,i] of Object.entries(P))i.classList.toggle('on',k2===n);
+    for(const [k2,i] of Object.entries(X))i.classList.toggle('on',k2===F.expr);bs.style.opacity=(n||F.expr!=='neutral')?0:1;ex.style.opacity=n?0:1;};
+  F.setPose=n=>{F.pose=n;F.apply();};
+  F.setExpr=e=>{if(!X[e])e='neutral';F.expr=e;F.apply();};
+  stage.appendChild(f);figs[c]=F;
+  F.setExpr(S.expr[c]||'neutral');
+  return F;
+}
+function blinkLoop(){setTimeout(()=>{const F=figs.isla;if(F&&F.L.base&&!F.pose&&F.mouth!=='x'){F.L.eyes_closed.classList.add('on');setTimeout(()=>F.L.eyes_closed.classList.remove('on'),130);}blinkLoop();},2200+Math.random()*3000);}
+const MOUTHS=['m_open','m_O','m_o','m_a','m_b','m_c'];
+function talkStart(F){
+  talkStop(F);let n=0;
+  F.flap=setInterval(()=>{n++;F.setMouth(n%4===0?'m_closed':MOUTHS[Math.floor(Math.random()*MOUTHS.length)]);},110);
+  F.talkAnim=F.el.querySelector('.mover').animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(-1.2%) scale(1.01,.99)'},{transform:'translateY(0) scale(1,1)'}],{duration:340,iterations:Infinity,easing:'ease-in-out'});
+}
+function talkStop(F){if(!F)return;clearInterval(F.flap);F.flap=null;F.setMouth(null);if(F.talkAnim){F.talkAnim.cancel();F.talkAnim=null;}}
+function wordsHtml(t){return t.split(/\s+/).map(w=>`<span class="w">${T(w)}</span>`).join(' ');}
+function bubble(F,t,hl){const b=F.el.querySelector('.bubble');if(hl)b.innerHTML=wordsHtml(t);else b.textContent=t;b.classList.toggle('long',t.length>20);b.style.marginLeft='0px';const bw=b.offsetWidth;let sh=0;if(F.cx+bw/2>1590)sh=1590-(F.cx+bw/2);if(F.cx-bw/2<10)sh=10-(F.cx-bw/2);b.style.marginLeft=sh+'px';b.classList.add('on');clearTimeout(F.bt);return b;}
+function hush(F,ms){const b=F.el.querySelector('.bubble');clearTimeout(F.bt);F.bt=setTimeout(()=>b.classList.remove('on'),ms||1800);}
+function anim(el,kf,o){const a=el.animate(kf,o);return Promise.race([a.finished,wait(o.duration+80)]);}
+function wiggle(F){return anim(F.el.querySelector('.mover'),[{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:1200,easing:'ease-in-out'});}
+function hop(F){return anim(F.el.querySelector('.mover'),[{transform:'translateY(0)'},{transform:'translateY(-7%)'},{transform:'translateY(0)'},{transform:'translateY(-3%)'},{transform:'translateY(0)'}],{duration:700,easing:'ease-out'});}
+function sparks(n){
+  n=n||14;
+  for(let i=0;i<n;i++){const e=document.createElement('div');e.className='spark';e.textContent='★';
+    e.style.left=(500+Math.random()*600)+'px';e.style.top=(380+Math.random()*200)+'px';stage.appendChild(e);
+    e.animate([{transform:'scale(0) rotate(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*900}px,${-150-Math.random()*250}px) scale(1.4) rotate(${(Math.random()-.5)*300}deg)`,opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.2,.8,.4,1)'}).finished.then(()=>e.remove());}
+}
+// One-time animations: true the first time an id is seen on this screen.
+const animSeen=new Set();function fresh(id){if(!id||animSeen.has(id))return false;animSeen.add(id);return true;}
+const popped=new Map();let popSeen=new Set(); // objects that already did their pop-in on this slide
+// An object on the stage. o: card, hl, dim, pop, lab, z, cls, col (paint colour), attr (extra attributes such as data-act).
+function objHtml(k,x,y,w,o){
+  o=o||{};const h=o.h||w;let pop=false;
+  if(o.pop){const pos=x+','+y;popSeen.add(pos);const id=k+(o.col||'');if(popped.get(pos)!==id){popped.set(pos,id);pop=true;}}
+  return `<div class="obj${o.card?' ocard':''}${o.hl?' hl':''}${o.dim?' dim':''}${pop?' pop':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px${o.z?';z-index:'+o.z:''}"${o.attr?' '+o.attr:''}>${CSObj.svg(k,'',o.col)}${o.lab?`<div class="olab">${T(o.lab)}</div>`:''}</div>`;
+}
+function pill(t,x,y,w,o){o=o||{};return `<div class="card${o.hl?' hl':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${o.h||110}px;font-size:${o.fs||48}px">${T(t)}</div>`;}
+function frame(html,x,y,o){o=o||{};return `<div class="frame${o.q?' q':''}${o.a?' a':''}${o.dim?' dim':''}" style="left:${x}px;top:${y}px${o.fs?';font-size:'+o.fs+'px':''}">${html}</div>`;}
+const GAP='<span class="gap">&nbsp;</span>';
+function swatch(col,x,y,w,h,o){o=o||{};return `<div class="sw${o.hl?' hl':''}${o.ok?' ok':''}${o.dim?' dim':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${COL[col]}"${o.attr?' '+o.attr:''}>${o.lab?`<div class="swl">${T(col)}</div>`:''}</div>`;}
+function spk(x,y,act){return `<div class="spk" style="left:${x}px;top:${y}px" data-act="${act}" title="Play">${SPK}</div>`;}
+function turnHtml(x,y){return `<div class="turn" style="left:${x}px;top:${y}px"><span class="${S.turn==='me'?'on':''}">Teacher's turn</span><span class="${S.turn==='you'?'on':''}">Your turn</span></div>`;}
+
+function renderStage(){
+  const sl=SLIDES[S.slide],cast=S.cast[sl.n];
+  const fkey=JSON.stringify([S.slide,cast,sl.n===STORY_SLIDE?S.panel:0]);
+  const snap=Object.assign({},S);delete snap.expr;delete snap.active;delete snap.sound;
+  const key=JSON.stringify([fkey,snap,activated]);
+  const figsToo=fkey!==builtFKey;
+  if(key!==builtKey){
+    builtKey=key;
+    if(figsToo){builtFKey=fkey;popped.clear();for(const c in figs){talkStop(figs[c]);delete figs[c];}
+      stage.innerHTML=`<div class="top"><img src="${A}logo-white.png" alt="Cleverspeak"><div class="crumb">Book 1 · Unit 5 · ${T(LESSON.title)}</div></div><div class="floor"></div><div id="ov"></div>`;}
+    const ov=stage.querySelector('#ov');ov.innerHTML='';popSeen=new Set();
+    const add=h=>ov.insertAdjacentHTML('beforeend',h);
+    const makeFig=figsToo?makeFig0:()=>{};
+    const nm=S.name.trim();
+    const n=sl.n;
+    stage.querySelector('.top').style.display=n===0?'none':'';
+    stage.querySelector('.floor').style.display=sl.floor===false?'none':'';
+    if(n===0){
+      add(`<div class="cover"><img src="${A}logo-white.png" alt="Cleverspeak, speak your future"><h1>${T(LESSON.title)}</h1><p>Book 1 · Unit 5 · Lesson ${LESSON.num}</p></div>`);
+      cast.forEach((c,i)=>makeFig(c,260+i*360,40,330,{tag:false}));
+    }else if(n===RECAP_SLIDE&&typeof recapStage==='function'){recapStage(add,makeFig,cast,nm);
+    }else if(n===RECAP_SLIDE){
+      add(`<div class="title" style="left:600px;text-align:left">Look what you can do!</div>`);
+      makeFig(cast[0],300,150,520);
+      RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,620+i*310,240,250,{card:1,h:250,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:${620+i*310}px;top:520px;width:250px;text-align:center;white-space:normal">${T(b.t)}</div>`);});
+    }else if(n===LAST){
+      add(`<div class="title">Great job${nm?', '+T(nm):''}!<small style="font:700 44px Fredoka,system-ui,sans-serif;color:var(--coral);margin-top:14px">See you next time!</small></div>`);
+      cast.forEach((c,i)=>makeFig(c,260+i*360,150,400));
+    }else renderSlide(n,add,makeFig,cast,nm,figsToo);
+    for(const p of [...popped.keys()])if(!popSeen.has(p))popped.delete(p);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(typeof afterRender==='function')afterRender(n);
+  }
+  for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
+}
+function fitStage(){const w=document.getElementById('stageWrap');const host=w.parentElement;const k=Math.min(host.clientWidth/1600,host.clientHeight/900);w.style.transform=`scale(${k})`;w.style.margin=`${(host.clientHeight-900)/2}px ${(host.clientWidth-1600)/2}px`;w.style.position='absolute';w.style.left='0';w.style.top='0';}
+
+async function stageEvent(e,playSound){
+  const F=figs[e.c];
+  if(e.t==='say'){
+    for(const c in figs){talkStop(figs[c]);const b=figs[c].el.querySelector('.bubble');b.classList.remove('on');}
+    const txt=lineText(e.c,e.k);
+    // Word highlight: in a speech bubble, or in the caption bar (#cap) for the narrator.
+    let box=null;
+    if(F&&!e.nb){box=bubble(F,txt,e.cap);talkStart(F);}
+    else if(F){talkStart(F);}
+    if(e.cap&&!F){box=stage.querySelector('#cap');if(box)box.innerHTML=wordsHtml(txt);}
+    if(!e.cap)box=null;
+    const ws=box?[...box.querySelectorAll('.w')]:[];let wi=-1,wt=null,byB=false;
+    const mark=i=>{wi=i;ws.forEach((w,j)=>w.classList.toggle('on',j===i));};
+    const hooks=ws.length?{start:ms=>{mark(0);clearInterval(wt);wt=setInterval(()=>{if(!byB&&wi<ws.length-1)mark(wi+1);},ms);},word:i=>{byB=true;clearInterval(wt);mark(Math.min(i,ws.length-1));}}:null;
+    const posed=e.pose&&F&&F.P[e.pose]&&!F.pose;if(posed)F.setPose(e.pose);
+    await speakLine(e.c,e.k,!playSound,hooks);
+    clearInterval(wt);if(ws.length)mark(-1);
+    if(F){talkStop(F);if(!e.nb)hush(F,e.cap?60000:(LINES[e.k].q?6000:2200));}
+    if(posed)setTimeout(()=>{if(F.pose===e.pose)F.setPose(null);},1400);
+    send({k:'done',line:e.k,c:e.c});
+  }else if(e.t==='wave'){
+    if(!F)return;
+    if(F.expr!=='neutral')F.setExpr('neutral');
+    if(e.pose&&F.P[e.pose]){F.setPose(e.pose);await anim(F.el.querySelector('.mover'),[{transform:'rotate(0)'},{transform:'rotate(-2.5deg)'},{transform:'rotate(2.5deg)'},{transform:'rotate(-2.5deg)'},{transform:'rotate(0)'}],{duration:1500,easing:'ease-in-out'});await wait(e.hold||300);F.setPose(null);}
+    else await wiggle(F);
+  }else if(e.t==='pose'){if(F)F.setPose(F.pose===e.pose?null:e.pose);}
+  else if(e.t==='hop'){if(F)await hop(F);}
+  else if(e.t==='wiggle'){if(F)await wiggle(F);}
+  else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
+  else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on');}}
+  else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
+}
+
+/* ---- the child (or the teacher) can also click and drag on the student screen ---- */
+let drg=null,noClick=false;
+function studentInput(){
+  stage.addEventListener('pointerdown',e=>{
+    if(!activated||e.button>0)return;const el=e.target.closest('[data-drag]');if(!el)return;
+    e.preventDefault();const k=stage.getBoundingClientRect().width/1600;
+    drg={el,id:el.dataset.drag,x:e.clientX,y:e.clientY,k,moved:false};el.classList.add('dragging');
+  });
+  addEventListener('pointermove',e=>{if(!drg)return;const dx=(e.clientX-drg.x)/drg.k,dy=(e.clientY-drg.y)/drg.k;
+    if(Math.abs(dx)+Math.abs(dy)>8)drg.moved=true;drg.el.style.transform=`translate(${dx}px,${dy}px) scale(1.05)`;});
+  addEventListener('pointerup',e=>{if(!drg)return;const d=drg;drg=null;
+    d.el.style.visibility='hidden';const under=document.elementFromPoint(e.clientX,e.clientY);d.el.style.visibility='';
+    d.el.classList.remove('dragging');d.el.style.transform='';
+    if(!d.moved)return;noClick=true;setTimeout(()=>{noClick=false;},60);
+    const tg=under&&under.closest('[data-drop]');send({k:'act',a:{t:'drop',v:d.id,to:tg?tg.dataset.drop:null}});});
+  stage.addEventListener('click',e=>{if(!activated||noClick)return;const el=e.target.closest('[data-act]');if(el)send({k:'act',a:{t:'click',v:el.dataset.act}});});
+}
+
+/* =================== TEACHER =================== */
+let lastStudentSeen=0,studentReady=false,lessonStart=null,lessonAcc=0,slideStart=Date.now(),waitStart=null,lastLine=null,visited=new Set([0]),showAssess=false,doneStep={};
+let assess={},notes='',penOn=false,words={},tally={},rating='';
+const OTHER_IDS=['b1u3l4','b1u3l3','b1u3l2','b1u3l1','b1u2l4','b1u2l3','b1u2l2','b1u2l1','b1u1l4','b1u1l3','b1u1l2','b1u1l1'].filter(x=>x!==LESSON.id);
+try{const d=JSON.parse(localStorage.getItem('cleverspeak-'+LESSON.id+'-teacher')||'{}');
+  if(d.name)S.name=d.name;else{for(const id of OTHER_IDS){const d1=JSON.parse(localStorage.getItem('cleverspeak-'+id+'-teacher')||'{}');if(d1.name){S.name=d1.name;break;}}} /* carry the name over from earlier lessons */
+  assess=d.assess||{};notes=d.notes||'';words=d.words||{};tally=d.tally||{};rating=d.rating||'';}catch(e){}
+function saveT(){try{localStorage.setItem('cleverspeak-'+LESSON.id+'-teacher',JSON.stringify({name:S.name,assess,notes,words,tally,rating}));}catch(e){}}
+let tv=document.getElementById('teacherView'),TD=document,TW=window,pipWin=null,localLoop=false;
+function pushState(){send({k:'state',s:S});}
+function fire(e){e.eid=uid();send({k:'ev',e});if(e.t==='say'){lastLine={c:e.c,k:e.k,o:{nb:e.nb,cap:e.cap}};waitStart=null;}}
+function teacherLocal(e){
+  if(S.sound==='teacher'&&e.t==='say'){speakLine(e.c,e.k).then(()=>{if(LINES[e.k].q||LINES[e.k].r)waitStart=Date.now();});}
+  if(e.t==='stop')stopSpeech();
+}
+function say(c,k,o){const e=Object.assign({t:'say',c,k},o||{});fire(e);teacherLocal(e);}
+function stageCast(){return S.cast[SLIDES[S.slide].n];}
+function setActive(c){
+  const n=SLIDES[S.slide].n,cast=S.cast[n];
+  if(cast.length===1)S.cast[n]=[c];
+  else if(!cast.includes(c)){const i=cast.indexOf(S.active);cast[i<0?0:i]=c;}
+  S.active=c;pushState();drawTeacher();
+}
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+const nm=c=>CH[c].name;
+function wave(c){fire({t:'wave',c,pose:CH[c].poses.wave?'wave':null,hold:900});}
+function setExprFor(c,e){if(CH[c]&&CH[c].busts&&S.expr[c]!==e){S.expr[c]=e;pushState();}}
+function set(o){Object.assign(S,o);pushState();}
+const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
+// A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
+function sayLine(c,k,o){
+  if(c==='narr'){say(c,k,o);return;}
+  setExprFor(c,LINES[k].f||'neutral');
+  if(LINES[k].f==='excited')fire({t:'hop',c});
+  say(c,k,o);
+}
+// A word or story line in the narrator's voice (no speech bubble, no character).
+function word(k){say('narr',k,{nb:1});}
+async function seqLines(c,keys){const t=++seqTok;for(const k of keys){if(t!==seqTok)return;sayLine(c,k);await waitDone(c,k);await wait(250);}}
+let STEPS=[];
+function tallyHtml(){
+  const t=tally[S.slide]||{i:0,p:0,m:0};
+  return `<div class="tally"><span class="lbl">Child said it</span><button class="ti" data-tally="i" title="Without a model or prompt">Independent<b>${t.i}</b></button><button class="tp" data-tally="p" title="After a question, cue, first sound or choice">Prompted<b>${t.p}</b></button><button class="tm" data-tally="m" title="Repeated right after a model">Modeled<b>${t.m}</b></button><button class="btn" data-tally="undo" title="Undo the last tap" style="min-height:40px">↶</button></div>`;
+}
+let tallyLog=[];
+function stepsAll(n){
+  const cast=stageCast(),c=cast[0],N=nm(c);
+  if(n===0)return[{l:'Everyone waves',f:()=>{ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250));}},{l:`Isla says "Hello!" (sound check)`,f:()=>{wave('isla');sayLine('isla','hello');}}];
+  if(n===RECAP_SLIDE)return[
+    {l:'Light up each thing they did, as you say it',btns:RECAP.map((b,i)=>({t:b.t,on:S.badges.includes(i),f:()=>set({badges:tog(S.badges,i)})}))},
+    {l:'Light up all + stars',f:()=>{set({badges:RECAP.map((b,i)=>i)});fire({t:'celebrate'});setExprFor(c,'happy');}},
+    {l:`${N}: "Look what you can do!"`,f:()=>sayLine(c,'lookwhat')},
+    ...RECAP_STEPS(c,N)];
+  if(n===LAST)return[
+    {l:'★ Celebrate: stars and everyone waves',f:()=>{fire({t:'celebrate'});ORDER.forEach((x,i)=>setTimeout(()=>wave(x),300+i*250));}},
+    {l:`${N}: "See you next time!"`,f:()=>{wave(c);sayLine(c,'seeyou');}},
+    {l:'Each friend says "Goodbye!" in turn',f:()=>byes(),m:'Student waves back'}];
+  return stepsFor(n,c,N);
+}
+function drawTeacher(){
+  const sl=SLIDES[S.slide],cast=stageCast();
+  if(!cast.includes(S.active))S.active=cast[0];
+  const C=CH[S.active],n=sl.n;
+  STEPS=stepsAll(n);
+  const opts=sel=>ORDER.map(c=>`<option value="${c}"${c===sel?' selected':''}>${CH[c].name}</option>`).join('');
+  let who='';
+  if(sl.slots===2)who=`<div class="row"><span class="lbl" style="margin:0">Characters</span><select data-slot="0" aria-label="First character">${opts(cast[0])}</select><select data-slot="1" aria-label="Second character">${opts(cast[1])}</select></div>`;
+  else if(sl.slots===1)who=`<div class="row"><span class="lbl" style="margin:0">Character</span><select data-one aria-label="Character">${opts(cast[0])}</select></div>`;
+  const c0=cast[0];
+  const stepHtml=STEPS.map((s,i)=>s.btns?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.btns.map((b,j)=>`<button class="btn${b.on?' on':''}${b.q?' q':''}${b.hot?' hot':''}" data-bt="${i}:${j}"${b.style?` style="${b.style}"`:''}>${T(b.t)}</button>`).join('')}</div>`
+     :s.note!==undefined?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><p class="note" style="padding-left:46px;font:600 18px/1.35 Fredoka,system-ui,sans-serif;color:var(--navy)">${T(s.note)}</p>`
+     :s.row?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.row.map(k=>`<button class="btn${LINES[k].q?' q':''}" data-rsay="${k}" data-rc="${s.c||c0}">${T(lineText(s.c&&s.c!=='narr'?s.c:c0,k))}</button>`).join('')}</div>`
+     :`<button class="step${s.q?' q':''}${s.on?' on':''}" data-step="${i}"><i>${i+1}</i>${T(s.l)}${s.m?`<small>${T(s.m)}</small>`:''}</button>`).join('');
+  const assessHtml=`<div class="card2" id="assess">
+      <div class="shead"><h1 style="font-size:22px">Assessment${S.name.trim()?': '+T(S.name.trim()):''}</h1></div>
+      <table><thead><tr><th>Skill</th><th class="c">Indep&shy;endent</th><th class="c">Prompted</th><th class="c">Modeled</th><th class="c">Not yet</th></tr></thead><tbody>
+      ${SKILLS.map((s,i)=>`<tr><td>${T(s)}</td>${['Independent','Prompted','Modeled','Not yet'].map(v=>`<td class="c"><input type="radio" name="sk${i}" value="${v}"${assess[i]===v?' checked':''} aria-label="${T(s)}: ${v}"></td>`).join('')}</tr>`).join('')}
+      </tbody></table>
+      <p class="lbl">Said without a model</p>
+      <div class="words">${WORD_LIST.map(k=>`<label><input type="checkbox" data-word="${k}"${words[k]?' checked':''}> ${T(k)}</label>`).join('')}</div>
+      <div class="row"><span class="lbl" style="margin:0">Overall</span><select id="tRating" aria-label="Overall rating"><option value="">Choose 1 to 4</option>${['1 Beginning','2 Developing','3 Competent','4 Independent'].map(v=>`<option${rating===v?' selected':''}>${v}</option>`).join('')}</select></div>
+      <textarea id="tNotes" placeholder="Notes">${T(notes)}</textarea>
+      <div class="row"><button class="btn hot" id="tCopy">Copy summary</button><button class="btn" id="tClear">Clear for next student</button><span class="note" id="tCopyMsg"></span></div>
+    </div>`;
+  const html=`
+  <div class="tstick">
+  <div class="tbar">
+    <img src="${A}logo-white.png" alt="Cleverspeak">
+    <span class="sp"></span>
+    <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
+    <div class="clock" title="Time on this slide. It restarts on every slide."><b id="tClock">0:00</b><small id="tLesson">this slide</small></div>
+    <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}${window.CSTrans?CSTrans.button():''}
+    <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
+    <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
+  </div>
+  <div class="dots">${SLIDES.map((s,i)=>`<button class="${i===S.slide?'on':visited.has(i)?'done':''}" data-slide="${i}" title="${T(s.title)}">${i===LAST?'★':i===0?'▶':s.n}</button>`).join('')}</div>
+  <div class="snav"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''} aria-label="Back">←</button><span>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</span>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:''}</div>
+  <div id="trAnchor">${window.CSTrans?CSTrans.panel():''}</div>
+  </div>
+  <div class="tmain">
+    ${showAssess&&n<RECAP_SLIDE?assessHtml:''}
+    <div class="card2">
+      <div class="shead"><h1>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</h1></div>
+      ${sl.stage?`<p class="stg">${T(sl.stage)}</p>`:''}
+      <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd>${sl.goal?`<dt>Goal</dt><dd style="font-size:18px">${T(sl.goal)}</dd>`:''}</dl>
+      ${who}
+      <div class="steps">${stepHtml}</div>
+      ${n>0&&n<LAST?tallyHtml():''}
+      <div class="wait" id="tWait" hidden>Wait for the student to speak <b id="tWaitT">0:00</b></div>
+      <div class="navrow"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''}>← Back</button>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:`<button class="next" id="tAssess2">Lesson finished</button>`}</div>
+    </div>
+    ${sl.br?`<div class="card2 brs"><p class="lbl" style="margin:0">If the child…</p>${sl.br.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1].replace(/\[name\]/g,S.name.trim()||'name'))}</span></div>`).join('')}</div>`:''}
+    ${n>=RECAP_SLIDE?assessHtml:''}
+    <details${openMore.tips?' open':''} data-more="tips"><summary>Tips${sl.stretch?' and stretch':''} for this slide</summary><ul>${sl.tips.map(t=>`<li>${T(t)}</li>`).join('')}${sl.stretch?`<li><b>Stretch (never required):</b> ${T(sl.stretch)}</li>`:''}</ul></details>
+    <details${openMore.guide?' open':''} data-more="guide"><summary>Child says → you respond</summary><div class="brs">${GUIDE.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1])}</span></div>`).join('')}</div><p class="note" style="margin-top:8px">Options, not a script. Listen, react to the meaning, then model, offer a choice or move on.</p></details>
+    <details${openMore.ctl?' open':''} data-more="ctl"><summary>More controls: any character, any line</summary>
+      <div class="chars">${ORDER.map(c=>`<button class="${c===S.active?'on':''} ${cast.includes(c)?'onstage':''}" data-char="${c}"><img src="${A}${CH[c].thumb}.png" alt="">${CH[c].name}</button>`).join('')}</div>
+      <p class="lbl">${C.name} says</p>
+      <div class="row">${LINE_ORDER.filter(k=>!LINES[k].who||LINES[k].who!=='narr').map(k=>`<button class="btn${LINES[k].q?' q':''}" data-say="${k}">${T(lineText(S.active,k))}</button>`).join('')}</div>
+      <p class="lbl">Face</p>
+      <div class="row">${['neutral',...C.busts].map(x=>`<button class="btn${S.expr[S.active]===x?' on':''}" data-expr="${x}">${EXPR_LABEL[x]}</button>`).join('')}</div>
+      <p class="lbl">Actions</p>
+      <div class="row">
+        <button class="btn" data-wave>${C.poses.wave?'Wave':'Wiggle (no wave art yet)'}</button>
+        ${Object.entries(C.poses).filter(([k])=>k!=='wave').map(([k,p])=>`<button class="btn" data-pose="${k}">${p.label}</button>`).join('')}
+        <button class="btn" data-hop>Hop</button>
+        <button class="btn hot" data-celebrate>★ Stars</button>
+      </div>
+      <p class="lbl">Sound plays on</p>
+      <select id="tSound"><option value="student"${S.sound==='student'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
+    </details>
+    <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
+    <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
+  </div>`;
+  const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;TW.scrollTo(0,y);
+  tick();
+}
+const openMore={tips:false,ctl:false,guide:false};
+function tick(){
+  const now=Date.now();const el=q=>TD.getElementById(q);
+  const sl=SLIDES[S.slide],st=now-slideStart;
+  if(!lessonStart&&!lessonAcc&&S.slide>0)lessonStart=now;
+  if(el('tClock')){el('tClock').textContent=sl.min?fmt(st)+' / '+sl.min+':00':fmt(st);el('tClock').classList.toggle('over',!!sl.min&&st>sl.min*60000);}
+  if(el('tLesson'))el('tLesson').textContent='this slide · lesson '+fmt(lessonAcc+(lessonStart?now-lessonStart:0));
+  if(el('tConn')){const ok=now-lastStudentSeen<5000;const c=el('tConn');c.className='conn'+(ok?(studentReady?' ok':''):' bad');
+    c.querySelector('span').textContent=ok?(studentReady?'Student screen ready':'Click the student screen once'):'No student screen';}
+  if(el('tWait')){el('tWait').hidden=!waitStart;if(waitStart)el('tWaitT').textContent=fmt(now-waitStart);}
+}
+function teacherClick(ev){
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.step!==undefined){const s=STEPS[+d.step];if(s&&s.f){doneStep[S.slide+':'+d.step]=1;s.f();drawTeacher();}return;}
+  if(d.slide!==undefined){goSlide(+d.slide);return;}
+  if(d.nav){goSlide(S.slide+ +d.nav);return;}
+  if(d.char){setActive(d.char);return;}
+  if(d.expr){S.expr[S.active]=d.expr;pushState();drawTeacher();return;}
+  if(d.say){sayLine(S.active,d.say);drawTeacher();return;}
+  if(d.rsay){const c=d.rc==='narr'?'narr':stageCast()[0];if(c==='narr')word(d.rsay);else sayLine(d.rc&&CH[d.rc]?d.rc:c,d.rsay);drawTeacher();return;}
+  if(d.bt){const [i,j]=d.bt.split(':').map(Number);const s=STEPS[i];if(s&&s.btns&&s.btns[j]){s.btns[j].f();drawTeacher();}return;}
+  if(d.tally){if(d.tally==='undo'){const l=tallyLog.pop();if(l&&tally[l.s]&&tally[l.s][l.k]>0)tally[l.s][l.k]--;}
+    else{const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[d.tally]++;tallyLog.push({s:S.slide,k:d.tally});}saveT();drawTeacher();return;}
+  if(d.wave!==undefined){if(S.expr[S.active]!=='neutral'){S.expr[S.active]='neutral';pushState();}wave(S.active);drawTeacher();return;}
+  if(d.pose){fire({t:'pose',c:S.active,pose:d.pose});return;}
+  if(d.hop!==undefined){fire({t:'hop',c:S.active});return;}
+  if(d.replay!==undefined&&lastLine){say(lastLine.c,lastLine.k,lastLine.o);return;}
+  if(d.stop!==undefined){stopSpeechAll();waitStart=null;tick();return;}
+  if(d.celebrate!==undefined){fire({t:'celebrate'});return;}
+  if(b.id==='tClockBtn'){if(lessonStart){lessonAcc+=Date.now()-lessonStart;lessonStart=null;}else lessonStart=Date.now();b.textContent=lessonStart?'Pause':'Start';return;}
+  if(b.id==='tAssess'){showAssess=!showAssess;drawTeacher();if(showAssess)TW.scrollTo(0,0);return;}
+  if(b.id==='tAssess2'){const a=TD.getElementById('assess');if(a)a.scrollIntoView({behavior:'smooth'});return;}
+  if(b.id==='tPen'){send({k:'pen',cmd:'toggle'});return;}
+  if(b.id==='tPenClear'){send({k:'pen',cmd:'clear'});return;}
+  if(b.id==='tCopy'){copySummary();return;}
+  if(b.id==='tClear'){assess={};notes='';words={};tally={};rating='';tallyLog=[];S.name='';saveT();pushState();drawTeacher();return;}
+}
+let seqTok=0;
+async function byes(){const t=++seqTok;for(const x of ORDER){if(t!==seqTok)return;S.active=x;wave(x);sayLine(x,'bye');await waitDone(x,'bye');await wait(350);}}
+const doneWaiters=[];
+function waitDone(c,k){return new Promise(r=>{const w={c,k,r};doneWaiters.push(w);setTimeout(()=>{const i=doneWaiters.indexOf(w);if(i>=0){doneWaiters.splice(i,1);r();}},8000);});}
+function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters[i];if(w.c===m.c&&w.k===m.line){doneWaiters.splice(i,1);w.r();}}
+  if(LINES[m.line]&&(LINES[m.line].q||LINES[m.line].r)&&lastLine&&lastLine.k===m.line&&!doneWaiters.length)waitStart=Date.now();
+  if(typeof onDone==='function')onDone(m);}
+function goSlide(i){
+  if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);lastLine=null;waitStart=null;
+  pushState();drawTeacher();TW.scrollTo(0,0);
+}
+function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}
+function copySummary(){
+  const lines=[`Cleverspeak · Book 1 Unit 5 Lesson ${LESSON.num} "${LESSON.title}"`,`Student: ${S.name||'(not entered)'}`,`Date: ${new Date().toLocaleDateString()}`,''];
+  SKILLS.forEach((s,i)=>lines.push(`${s}: ${assess[i]||'not recorded'}`));
+  lines.push('',`Said without a model: ${WORD_LIST.filter(k=>words[k]).join(', ')||'none recorded'}`);
+  if(rating)lines.push(`Overall: ${rating}`);
+  const tl=SLIDES.filter((s,i)=>tally[i]&&(tally[i].i+tally[i].p+tally[i].m)).map(s=>{const t=tally[SLIDES.indexOf(s)];return `  ${s.n}. ${s.title}: independent ${t.i}, prompted ${t.p}, modeled ${t.m}`;});
+  if(tl.length)lines.push('','Spoken answers per slide:',...tl);
+  if(notes.trim())lines.push('','Notes: '+notes.trim());
+  const txt=lines.join('\n');const msg=TD.getElementById('tCopyMsg');
+  try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copied.',()=>{msg.textContent='Copy was blocked here.';});}catch(e){msg.textContent='Copy was blocked here.';}
+}
+function bindTeacher(host){
+  if(window.CSTrans)CSTrans.bind(host,send,()=>TW);
+  host.addEventListener('click',teacherClick);
+  host.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.more)openMore[d.dataset.more]=d.open;},true);
+  host.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.id==='tName'){S.name=t.value;saveT();clearTimeout(t._d);t._d=setTimeout(pushState,250);}
+    if(t.id==='tNotes'){notes=t.value;saveT();}
+  });
+  host.addEventListener('change',e=>{
+    const t=e.target;
+    if(t.type==='radio'){assess[+t.name.slice(2)]=t.value;saveT();}
+    if(t.dataset.word){words[t.dataset.word]=t.checked;saveT();}
+    if(t.id==='tRating'){rating=t.value;saveT();}
+    if(t.dataset.one!==undefined){setActive(t.value);}
+    if(t.dataset.slot!==undefined){const n=SLIDES[S.slide].n,c=S.cast[n].slice();const i=+t.dataset.slot;if(t.value===c[1-i])c[1-i]=c[i];c[i]=t.value;S.cast[n]=c;S.active=t.value;pushState();drawTeacher();}
+    if(t.id==='tSound'){S.sound=t.value;pushState();}
+  });
+  TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')goSlide(S.slide-1);
+    if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)send({k:'pen',cmd:'toggle'});
+    if(e.key==='Escape')stopSpeechAll();});
+}
+
+/* =================== ROLES =================== */
+let teacherSeen=false;
+function show(id){for(const s of ['pick','studentView','teacherView'])document.getElementById(s).hidden=s!==id;}
+function startStudent(){
+  role='student';show('studentView');setTimeout(syncReopen,0);
+  const ro=new ResizeObserver(fitStage);ro.observe(document.getElementById('studentView'));fitStage();
+  renderStage();blinkLoop();studentInput();
+  if(window.CSPen){CSPen.attach(document.getElementById('stageWrap'),1600,900);CSPen.page(S.slide);CSPen.onChange=on=>send({k:'penstate',on});}
+  if(window.CSTrans)CSTrans.attachStudent(document.getElementById('stageWrap'));
+  const ping=()=>send({k:'here',ready:activated});
+  stage.addEventListener('click',()=>{if(!activated){activated=true;noClick=true;setTimeout(()=>{noClick=false;},60);try{if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u);}}catch(e){}renderStage();ping();}},true);
+  handlers.push(m=>{
+    if(m.from==='teacher'&&!teacherSeen){teacherSeen=true;syncReopen();const g=document.getElementById('gateConn');if(g)g.textContent='Teacher panel connected';}
+    if(m.k==='state'){const changedSlide=m.s.slide!==S.slide;S=m.s;if(changedSlide){stopSpeech();if(window.CSTrans)CSTrans.page();}renderStage();if(window.CSPen)CSPen.page(S.slide);}
+    if(m.k==='pen'&&window.CSPen)CSPen.command(m.cmd);
+    if(m.k==='trans'&&window.CSTrans)CSTrans.receive(m);
+    if(m.k==='ev'){stageEvent(m.e,S.sound!=='teacher');}
+    if(m.k==='who')ping();
+  });
+  send({k:'hello'});ping();setInterval(ping,2000);
+}
+function startTeacher(){
+  role='teacher';show('teacherView');document.title="Teacher panel · "+LESSON.title;bindTeacher(tv);teacherOn=true;startTeacherCore();
+}
+function route(){
+  const h=(location.hash||'').slice(1);
+  if(role)return;
+  if(h==='student'){startStudent();syncReopen();}else if(h==='teacher')startTeacher();else show('pick');
+}
+let canPiP=false;try{canPiP=window.top===window.self&&'documentPictureInPicture' in window;}catch(e){}
+async function openPiP(){
+  try{
+    const w=await documentPictureInPicture.requestWindow({width:440,height:720});
+    pipWin=w;
+    const base=w.document.createElement('base');base.href=location.href;w.document.head.appendChild(base);
+    for(const n of document.querySelectorAll('style,link[rel=stylesheet]'))w.document.head.appendChild(n.cloneNode(true));
+    w.document.title="Teacher panel · "+LESSON.title;
+    const host=w.document.createElement('section');host.id='teacherView';w.document.body.appendChild(host);
+    w.document.body.style.background='#eef2f9';
+    tv=host;TD=w.document;TW=w;
+    if(!teacherOn){teacherOn=true;bindTeacher(tv);startTeacherCore();}else{bindTeacher(tv);drawTeacher();}
+    w.addEventListener('pagehide',()=>{pipWin=null;tv=document.getElementById('teacherView');TD=document;TW=window;syncReopen();});
+    syncReopen();
+    return true;
+  }catch(e){return false;}
+}
+let teacherOn=false;
+function startTeacherCore(){
+  drawTeacher();
+  handlers.push(m=>{
+    if(m.k==='hello'){pushState();}
+    if(m.k==='here'){const was=lastStudentSeen;lastStudentSeen=Date.now();studentReady=m.ready;if(!was)pushState();}
+    if(m.k==='done'){gotDone(m);}
+    if(m.k==='act'){onAct(m.a);drawTeacher();}
+    if(m.k==='penstate'){penOn=!!m.on;drawTeacher();}
+  });
+  send({k:'who'});pushState();setInterval(tick,500);
+}
+try{if(window.top===window.self)document.getElementById('tabLink').href=location.href.split('#')[0]+'#teacher';}catch(e){}
+if(canPiP){const f=document.getElementById('pipBtn');if(f)f.hidden=false;const l=document.getElementById('tabLink');if(l)l.querySelector('b').textContent='Or: teacher panel in a new tab ↗';}
+document.getElementById('pick').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-role]');if(!b)return;
+  if(b.dataset.role==='pip'){localLoop=true;const ok=await openPiP();if(!ok){localLoop=false;return;}startStudent();syncReopen();return;}
+  try{location.hash='student';}catch(_){}if(!role)startStudent();});
+// Teacher presses T (or the small corner button) on the student screen to bring a closed floating panel back.
+// Lesson state lives in this window, so nothing is lost when the panel closes.
+function syncReopen(){const b=document.getElementById('reopen');if(b)b.hidden=!(canPiP&&role==='student'&&!pipWin&&(localLoop||!teacherSeen));}
+async function reopenPanel(){if(!canPiP||pipWin||role!=='student'||!(localLoop||!teacherSeen))return;
+  const was=localLoop;localLoop=true;const ok=await openPiP();if(!ok)localLoop=was;syncReopen();}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.isContentEditable||(e.target.matches&&e.target.matches('input,textarea,select')))return;
+  if(e.key==='t'||e.key==='T')reopenPanel();});
+document.getElementById('reopen').addEventListener('click',e=>{e.stopPropagation();reopenPanel();});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
