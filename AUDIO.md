@@ -2035,3 +2035,456 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | This is ice cream. | `narr_m_icecream.mp3` |
 | I like ice cream. | `narr_ml_icecream.mp3` |
 | I don't like ice cream. | `narr_md_icecream.mp3` |
+
+## Book 1 Unit 6
+
+Unit 6 lessons have a **Narrator** (animal and move words, clues, the zookeeper and the story) in American English, with no character on screen. Narrator files start with `narr_`.
+Character lines can be said by any of the four friends. Record them for the friend shown on that slide (file `<friend>_<line>.mp3`, for example `isla_whatsthis.mp3`). Any line without a file uses the browser voice.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 6 Lesson 1: Meet the Zoo Animals (b1u6l1/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What's this? | `isla_whatsthis.mp3` |
+| Look! | `isla_look.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| It's a monkey. | `isla_its_monkey.mp3` |
+| I like monkeys. | `isla_like_monkey.mp3` |
+| Wow! A monkey! | `isla_wow_monkey.mp3` |
+| It's an elephant. | `isla_its_elephant.mp3` |
+| I like elephants. | `isla_like_elephant.mp3` |
+| Wow! An elephant! | `isla_wow_elephant.mp3` |
+| It's a tiger. | `isla_its_tiger.mp3` |
+| I like tigers. | `isla_like_tiger.mp3` |
+| Wow! A tiger! | `isla_wow_tiger.mp3` |
+| It's a bear. | `isla_its_bear.mp3` |
+| I like bears. | `isla_like_bear.mp3` |
+| Wow! A bear! | `isla_wow_bear.mp3` |
+| It's a kangaroo. | `isla_its_kangaroo.mp3` |
+| I like kangaroos. | `isla_like_kangaroo.mp3` |
+| Wow! A kangaroo! | `isla_wow_kangaroo.mp3` |
+| It's a penguin. | `isla_its_penguin.mp3` |
+| I like penguins. | `isla_like_penguin.mp3` |
+| Wow! A penguin! | `isla_wow_penguin.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| What's this? | `narr_n_whatsthis.mp3` |
+| What do you think it is? | `narr_n_guess.mp3` |
+| Which animals do you like? | `narr_n_which.mp3` |
+| Tell me about your zoo. | `narr_n_tell.mp3` |
+| Welcome to the zoo! | `narr_n_welcome.mp3` |
+| monkey | `narr_w_monkey.mp3` |
+| Find the monkey. | `narr_find_monkey.mp3` |
+| It's a monkey. | `narr_m_its_monkey.mp3` |
+| I like monkeys. | `narr_m_like_monkey.mp3` |
+| elephant | `narr_w_elephant.mp3` |
+| Find the elephant. | `narr_find_elephant.mp3` |
+| It's an elephant. | `narr_m_its_elephant.mp3` |
+| I like elephants. | `narr_m_like_elephant.mp3` |
+| tiger | `narr_w_tiger.mp3` |
+| Find the tiger. | `narr_find_tiger.mp3` |
+| It's a tiger. | `narr_m_its_tiger.mp3` |
+| I like tigers. | `narr_m_like_tiger.mp3` |
+| bear | `narr_w_bear.mp3` |
+| Find the bear. | `narr_find_bear.mp3` |
+| It's a bear. | `narr_m_its_bear.mp3` |
+| I like bears. | `narr_m_like_bear.mp3` |
+| kangaroo | `narr_w_kangaroo.mp3` |
+| Find the kangaroo. | `narr_find_kangaroo.mp3` |
+| It's a kangaroo. | `narr_m_its_kangaroo.mp3` |
+| I like kangaroos. | `narr_m_like_kangaroo.mp3` |
+| penguin | `narr_w_penguin.mp3` |
+| Find the penguin. | `narr_find_penguin.mp3` |
+| It's a penguin. | `narr_m_its_penguin.mp3` |
+| I like penguins. | `narr_m_like_penguin.mp3` |
+
+## Unit 6 Lesson 2: Where Are They? (b1u6l2/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Look! | `isla_look.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| Where is the monkey? | `isla_where_monkey.mp3` |
+| Where are the monkeys? | `isla_wherep_monkey.mp3` |
+| Where is the elephant? | `isla_where_elephant.mp3` |
+| Where are the elephants? | `isla_wherep_elephant.mp3` |
+| Where is the tiger? | `isla_where_tiger.mp3` |
+| Where are the tigers? | `isla_wherep_tiger.mp3` |
+| Where is the bear? | `isla_where_bear.mp3` |
+| Where are the bears? | `isla_wherep_bear.mp3` |
+| Where is the kangaroo? | `isla_where_kangaroo.mp3` |
+| Where are the kangaroos? | `isla_wherep_kangaroo.mp3` |
+| Where is the penguin? | `isla_where_penguin.mp3` |
+| Where are the penguins? | `isla_wherep_penguin.mp3` |
+| Where is the snake? | `isla_where_snake.mp3` |
+| Where are the snakes? | `isla_wherep_snake.mp3` |
+| Where is the giraffe? | `isla_where_giraffe.mp3` |
+| Where are the giraffes? | `isla_wherep_giraffe.mp3` |
+| Where is the lion? | `isla_where_lion.mp3` |
+| Where are the lions? | `isla_wherep_lion.mp3` |
+| Where is the zebra? | `isla_where_zebra.mp3` |
+| Where are the zebras? | `isla_wherep_zebra.mp3` |
+| It's in the tree. | `isla_its_in_tree.mp3` |
+| They're in the tree. | `isla_they_in_tree.mp3` |
+| Look! It's in the tree! | `isla_lookits_in_tree.mp3` |
+| It's under the tree. | `isla_its_under_tree.mp3` |
+| They're under the tree. | `isla_they_under_tree.mp3` |
+| Look! It's under the tree! | `isla_lookits_under_tree.mp3` |
+| It's on the rock. | `isla_its_on_rock.mp3` |
+| They're on the rock. | `isla_they_on_rock.mp3` |
+| Look! It's on the rock! | `isla_lookits_on_rock.mp3` |
+| It's in the water. | `isla_its_in_water.mp3` |
+| They're in the water. | `isla_they_in_water.mp3` |
+| Look! It's in the water! | `isla_lookits_in_water.mp3` |
+| It's in the box. | `isla_its_in_box.mp3` |
+| They're in the box. | `isla_they_in_box.mp3` |
+| Look! It's in the box! | `isla_lookits_in_box.mp3` |
+| It's on the box. | `isla_its_on_box.mp3` |
+| They're on the box. | `isla_they_on_box.mp3` |
+| Look! It's on the box! | `isla_lookits_on_box.mp3` |
+| It's on the bench. | `isla_its_on_bench.mp3` |
+| They're on the bench. | `isla_they_on_bench.mp3` |
+| Look! It's on the bench! | `isla_lookits_on_bench.mp3` |
+| It's under the bench. | `isla_its_under_bench.mp3` |
+| They're under the bench. | `isla_they_under_bench.mp3` |
+| Look! It's under the bench! | `isla_lookits_under_bench.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| What's this? | `narr_n_whatsthis.mp3` |
+| Where do you think it is? | `narr_n_think.mp3` |
+| Where do you want to go? | `narr_n_wherego.mp3` |
+| in | `narr_n_in.mp3` |
+| on | `narr_n_on.mp3` |
+| under | `narr_n_under.mp3` |
+| Where is the monkey? | `narr_n_where_monkey.mp3` |
+| Where are the monkeys? | `narr_n_wherep_monkey.mp3` |
+| Where is the elephant? | `narr_n_where_elephant.mp3` |
+| Where are the elephants? | `narr_n_wherep_elephant.mp3` |
+| Where is the tiger? | `narr_n_where_tiger.mp3` |
+| Where are the tigers? | `narr_n_wherep_tiger.mp3` |
+| Where is the bear? | `narr_n_where_bear.mp3` |
+| Where are the bears? | `narr_n_wherep_bear.mp3` |
+| Where is the kangaroo? | `narr_n_where_kangaroo.mp3` |
+| Where are the kangaroos? | `narr_n_wherep_kangaroo.mp3` |
+| Where is the penguin? | `narr_n_where_penguin.mp3` |
+| Where are the penguins? | `narr_n_wherep_penguin.mp3` |
+| Where is the snake? | `narr_n_where_snake.mp3` |
+| Where are the snakes? | `narr_n_wherep_snake.mp3` |
+| Where is the giraffe? | `narr_n_where_giraffe.mp3` |
+| Where are the giraffes? | `narr_n_wherep_giraffe.mp3` |
+| Where is the lion? | `narr_n_where_lion.mp3` |
+| Where are the lions? | `narr_n_wherep_lion.mp3` |
+| Where is the zebra? | `narr_n_where_zebra.mp3` |
+| Where are the zebras? | `narr_n_wherep_zebra.mp3` |
+| snake | `narr_w_snake.mp3` |
+| Find the snake. | `narr_find_snake.mp3` |
+| giraffe | `narr_w_giraffe.mp3` |
+| Find the giraffe. | `narr_find_giraffe.mp3` |
+| lion | `narr_w_lion.mp3` |
+| Find the lion. | `narr_find_lion.mp3` |
+| zebra | `narr_w_zebra.mp3` |
+| Find the zebra. | `narr_find_zebra.mp3` |
+| It's in the tree. | `narr_m_its_in_tree.mp3` |
+| They're in the tree. | `narr_m_they_in_tree.mp3` |
+| It's under the tree. | `narr_m_its_under_tree.mp3` |
+| They're under the tree. | `narr_m_they_under_tree.mp3` |
+| It's on the rock. | `narr_m_its_on_rock.mp3` |
+| They're on the rock. | `narr_m_they_on_rock.mp3` |
+| It's in the water. | `narr_m_its_in_water.mp3` |
+| They're in the water. | `narr_m_they_in_water.mp3` |
+| It's in the box. | `narr_m_its_in_box.mp3` |
+| They're in the box. | `narr_m_they_in_box.mp3` |
+| It's on the box. | `narr_m_its_on_box.mp3` |
+| They're on the box. | `narr_m_they_on_box.mp3` |
+| It's on the bench. | `narr_m_its_on_bench.mp3` |
+| They're on the bench. | `narr_m_they_on_bench.mp3` |
+| It's under the bench. | `narr_m_its_under_bench.mp3` |
+| They're under the bench. | `narr_m_they_under_bench.mp3` |
+
+## Unit 6 Lesson 3: Stay Together at the Zoo (b1u6l3/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Where are you? | `isla_whereyou.mp3` |
+| I don't know. | `isla_idk.mp3` |
+| Excuse me. | `isla_excuse.mp3` |
+| I'm sorry. | `isla_sorry.mp3` |
+| That's OK. | `isla_thatsok.mp3` |
+| Wait! | `isla_wait.mp3` |
+| Look! | `isla_look.mp3` |
+| Look! Penguins! | `isla_lookp.mp3` |
+| Where is Leo? | `isla_whereleo.mp3` |
+| Let's stay together! | `isla_together.mp3` |
+| I'm here! | `isla_here.mp3` |
+| Thank you! | `isla_thanks.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| The friends are at the zoo. They stay together. | `narr_s1.mp3` |
+| Leo looks at the penguins. The friends walk on. | `narr_s2.mp3` |
+| Isla looks back. Where is Leo? | `narr_s3.mp3` |
+| Leo stays still. He asks a zookeeper for help. | `narr_s4.mp3` |
+| The zookeeper takes Leo to his friends. | `narr_s5.mp3` |
+| Hello! Can I help you? | `narr_k_help.mp3` |
+| Stay here with me. We can find them. | `narr_k_stay.mp3` |
+| This one? | `narr_k_this.mp3` |
+| Here you are! | `narr_k_here.mp3` |
+| What can you see? | `narr_n_see.mp3` |
+| What can you say? | `narr_n_whatsay.mp3` |
+| Who can help? | `narr_n_who.mp3` |
+| Where are you? | `narr_p_whereyou.mp3` |
+| I don't know. | `narr_p_idk.mp3` |
+| Excuse me. | `narr_p_excuse.mp3` |
+| I'm sorry. | `narr_p_sorry.mp3` |
+| That's OK. | `narr_p_thatsok.mp3` |
+| Wait! | `narr_p_wait.mp3` |
+| Look! | `narr_p_look.mp3` |
+
+## Unit 6 Lesson 4: Animal Moves (b1u6l4/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Yes, they can. | `isla_yes.mp3` |
+| No, they can't. | `isla_no.mp3` |
+| Yes! Look! | `isla_yeslook.mp3` |
+| Look! | `isla_look.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| They can run. | `isla_tc_run.mp3` |
+| They can hop. | `isla_tc_hop.mp3` |
+| They can swim. | `isla_tc_swim.mp3` |
+| They can walk. | `isla_tc_walk.mp3` |
+| Can tigers run? | `isla_can_tiger_run.mp3` |
+| Can tigers hop? | `isla_can_tiger_hop.mp3` |
+| Can tigers swim? | `isla_can_tiger_swim.mp3` |
+| Can tigers walk? | `isla_can_tiger_walk.mp3` |
+| Can kangaroos run? | `isla_can_kangaroo_run.mp3` |
+| Can kangaroos hop? | `isla_can_kangaroo_hop.mp3` |
+| Can kangaroos swim? | `isla_can_kangaroo_swim.mp3` |
+| Can kangaroos walk? | `isla_can_kangaroo_walk.mp3` |
+| Can penguins run? | `isla_can_penguin_run.mp3` |
+| Can penguins hop? | `isla_can_penguin_hop.mp3` |
+| Can penguins swim? | `isla_can_penguin_swim.mp3` |
+| Can penguins walk? | `isla_can_penguin_walk.mp3` |
+| Can elephants run? | `isla_can_elephant_run.mp3` |
+| Can elephants hop? | `isla_can_elephant_hop.mp3` |
+| Can elephants swim? | `isla_can_elephant_swim.mp3` |
+| Can elephants walk? | `isla_can_elephant_walk.mp3` |
+| Can snakes run? | `isla_can_snake_run.mp3` |
+| Can snakes hop? | `isla_can_snake_hop.mp3` |
+| Can snakes swim? | `isla_can_snake_swim.mp3` |
+| Can snakes walk? | `isla_can_snake_walk.mp3` |
+| Can bears run? | `isla_can_bear_run.mp3` |
+| Can bears hop? | `isla_can_bear_hop.mp3` |
+| Can bears swim? | `isla_can_bear_swim.mp3` |
+| Can bears walk? | `isla_can_bear_walk.mp3` |
+| Can monkeys run? | `isla_can_monkey_run.mp3` |
+| Can monkeys hop? | `isla_can_monkey_hop.mp3` |
+| Can monkeys swim? | `isla_can_monkey_swim.mp3` |
+| Can monkeys walk? | `isla_can_monkey_walk.mp3` |
+| Can lions run? | `isla_can_lion_run.mp3` |
+| Can lions hop? | `isla_can_lion_hop.mp3` |
+| Can lions swim? | `isla_can_lion_swim.mp3` |
+| Can lions walk? | `isla_can_lion_walk.mp3` |
+| Can zebras run? | `isla_can_zebra_run.mp3` |
+| Can zebras hop? | `isla_can_zebra_hop.mp3` |
+| Can zebras swim? | `isla_can_zebra_swim.mp3` |
+| Can zebras walk? | `isla_can_zebra_walk.mp3` |
+| Can giraffes run? | `isla_can_giraffe_run.mp3` |
+| Can giraffes hop? | `isla_can_giraffe_hop.mp3` |
+| Can giraffes swim? | `isla_can_giraffe_swim.mp3` |
+| Can giraffes walk? | `isla_can_giraffe_walk.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| What are they doing? | `narr_n_doing.mp3` |
+| What can they do? | `narr_n_which.mp3` |
+| Tell me about your animal. | `narr_n_tell.mp3` |
+| Yes, they can. | `narr_m_yes.mp3` |
+| No, they can't. | `narr_m_no.mp3` |
+| run | `narr_w_run.mp3` |
+| Run! | `narr_cmd_run.mp3` |
+| They can run. | `narr_m_tc_run.mp3` |
+| hop | `narr_w_hop.mp3` |
+| Hop! | `narr_cmd_hop.mp3` |
+| They can hop. | `narr_m_tc_hop.mp3` |
+| swim | `narr_w_swim.mp3` |
+| Swim! | `narr_cmd_swim.mp3` |
+| They can swim. | `narr_m_tc_swim.mp3` |
+| walk | `narr_w_walk.mp3` |
+| Walk! | `narr_cmd_walk.mp3` |
+| They can walk. | `narr_m_tc_walk.mp3` |
+| Can tigers run? | `narr_n_can_tiger_run.mp3` |
+| Tigers can run. | `narr_m_s_tiger_run.mp3` |
+| Tigers can't run. | `narr_m_n_tiger_run.mp3` |
+| Can tigers hop? | `narr_n_can_tiger_hop.mp3` |
+| Tigers can hop. | `narr_m_s_tiger_hop.mp3` |
+| Tigers can't hop. | `narr_m_n_tiger_hop.mp3` |
+| Can tigers swim? | `narr_n_can_tiger_swim.mp3` |
+| Tigers can swim. | `narr_m_s_tiger_swim.mp3` |
+| Tigers can't swim. | `narr_m_n_tiger_swim.mp3` |
+| Can tigers walk? | `narr_n_can_tiger_walk.mp3` |
+| Tigers can walk. | `narr_m_s_tiger_walk.mp3` |
+| Tigers can't walk. | `narr_m_n_tiger_walk.mp3` |
+| Can kangaroos run? | `narr_n_can_kangaroo_run.mp3` |
+| Kangaroos can run. | `narr_m_s_kangaroo_run.mp3` |
+| Kangaroos can't run. | `narr_m_n_kangaroo_run.mp3` |
+| Can kangaroos hop? | `narr_n_can_kangaroo_hop.mp3` |
+| Kangaroos can hop. | `narr_m_s_kangaroo_hop.mp3` |
+| Kangaroos can't hop. | `narr_m_n_kangaroo_hop.mp3` |
+| Can kangaroos swim? | `narr_n_can_kangaroo_swim.mp3` |
+| Kangaroos can swim. | `narr_m_s_kangaroo_swim.mp3` |
+| Kangaroos can't swim. | `narr_m_n_kangaroo_swim.mp3` |
+| Can kangaroos walk? | `narr_n_can_kangaroo_walk.mp3` |
+| Kangaroos can walk. | `narr_m_s_kangaroo_walk.mp3` |
+| Kangaroos can't walk. | `narr_m_n_kangaroo_walk.mp3` |
+| Can penguins run? | `narr_n_can_penguin_run.mp3` |
+| Penguins can run. | `narr_m_s_penguin_run.mp3` |
+| Penguins can't run. | `narr_m_n_penguin_run.mp3` |
+| Can penguins hop? | `narr_n_can_penguin_hop.mp3` |
+| Penguins can hop. | `narr_m_s_penguin_hop.mp3` |
+| Penguins can't hop. | `narr_m_n_penguin_hop.mp3` |
+| Can penguins swim? | `narr_n_can_penguin_swim.mp3` |
+| Penguins can swim. | `narr_m_s_penguin_swim.mp3` |
+| Penguins can't swim. | `narr_m_n_penguin_swim.mp3` |
+| Can penguins walk? | `narr_n_can_penguin_walk.mp3` |
+| Penguins can walk. | `narr_m_s_penguin_walk.mp3` |
+| Penguins can't walk. | `narr_m_n_penguin_walk.mp3` |
+| Can elephants run? | `narr_n_can_elephant_run.mp3` |
+| Elephants can run. | `narr_m_s_elephant_run.mp3` |
+| Elephants can't run. | `narr_m_n_elephant_run.mp3` |
+| Can elephants hop? | `narr_n_can_elephant_hop.mp3` |
+| Elephants can hop. | `narr_m_s_elephant_hop.mp3` |
+| Elephants can't hop. | `narr_m_n_elephant_hop.mp3` |
+| Can elephants swim? | `narr_n_can_elephant_swim.mp3` |
+| Elephants can swim. | `narr_m_s_elephant_swim.mp3` |
+| Elephants can't swim. | `narr_m_n_elephant_swim.mp3` |
+| Can elephants walk? | `narr_n_can_elephant_walk.mp3` |
+| Elephants can walk. | `narr_m_s_elephant_walk.mp3` |
+| Elephants can't walk. | `narr_m_n_elephant_walk.mp3` |
+| Can snakes run? | `narr_n_can_snake_run.mp3` |
+| Snakes can run. | `narr_m_s_snake_run.mp3` |
+| Snakes can't run. | `narr_m_n_snake_run.mp3` |
+| Can snakes hop? | `narr_n_can_snake_hop.mp3` |
+| Snakes can hop. | `narr_m_s_snake_hop.mp3` |
+| Snakes can't hop. | `narr_m_n_snake_hop.mp3` |
+| Can snakes swim? | `narr_n_can_snake_swim.mp3` |
+| Snakes can swim. | `narr_m_s_snake_swim.mp3` |
+| Snakes can't swim. | `narr_m_n_snake_swim.mp3` |
+| Can snakes walk? | `narr_n_can_snake_walk.mp3` |
+| Snakes can walk. | `narr_m_s_snake_walk.mp3` |
+| Snakes can't walk. | `narr_m_n_snake_walk.mp3` |
+| Can bears run? | `narr_n_can_bear_run.mp3` |
+| Bears can run. | `narr_m_s_bear_run.mp3` |
+| Bears can't run. | `narr_m_n_bear_run.mp3` |
+| Can bears hop? | `narr_n_can_bear_hop.mp3` |
+| Bears can hop. | `narr_m_s_bear_hop.mp3` |
+| Bears can't hop. | `narr_m_n_bear_hop.mp3` |
+| Can bears swim? | `narr_n_can_bear_swim.mp3` |
+| Bears can swim. | `narr_m_s_bear_swim.mp3` |
+| Bears can't swim. | `narr_m_n_bear_swim.mp3` |
+| Can bears walk? | `narr_n_can_bear_walk.mp3` |
+| Bears can walk. | `narr_m_s_bear_walk.mp3` |
+| Bears can't walk. | `narr_m_n_bear_walk.mp3` |
+| Can monkeys run? | `narr_n_can_monkey_run.mp3` |
+| Monkeys can run. | `narr_m_s_monkey_run.mp3` |
+| Monkeys can't run. | `narr_m_n_monkey_run.mp3` |
+| Can monkeys hop? | `narr_n_can_monkey_hop.mp3` |
+| Monkeys can hop. | `narr_m_s_monkey_hop.mp3` |
+| Monkeys can't hop. | `narr_m_n_monkey_hop.mp3` |
+| Can monkeys swim? | `narr_n_can_monkey_swim.mp3` |
+| Monkeys can swim. | `narr_m_s_monkey_swim.mp3` |
+| Monkeys can't swim. | `narr_m_n_monkey_swim.mp3` |
+| Can monkeys walk? | `narr_n_can_monkey_walk.mp3` |
+| Monkeys can walk. | `narr_m_s_monkey_walk.mp3` |
+| Monkeys can't walk. | `narr_m_n_monkey_walk.mp3` |
+| Can lions run? | `narr_n_can_lion_run.mp3` |
+| Lions can run. | `narr_m_s_lion_run.mp3` |
+| Lions can't run. | `narr_m_n_lion_run.mp3` |
+| Can lions hop? | `narr_n_can_lion_hop.mp3` |
+| Lions can hop. | `narr_m_s_lion_hop.mp3` |
+| Lions can't hop. | `narr_m_n_lion_hop.mp3` |
+| Can lions swim? | `narr_n_can_lion_swim.mp3` |
+| Lions can swim. | `narr_m_s_lion_swim.mp3` |
+| Lions can't swim. | `narr_m_n_lion_swim.mp3` |
+| Can lions walk? | `narr_n_can_lion_walk.mp3` |
+| Lions can walk. | `narr_m_s_lion_walk.mp3` |
+| Lions can't walk. | `narr_m_n_lion_walk.mp3` |
+| Can zebras run? | `narr_n_can_zebra_run.mp3` |
+| Zebras can run. | `narr_m_s_zebra_run.mp3` |
+| Zebras can't run. | `narr_m_n_zebra_run.mp3` |
+| Can zebras hop? | `narr_n_can_zebra_hop.mp3` |
+| Zebras can hop. | `narr_m_s_zebra_hop.mp3` |
+| Zebras can't hop. | `narr_m_n_zebra_hop.mp3` |
+| Can zebras swim? | `narr_n_can_zebra_swim.mp3` |
+| Zebras can swim. | `narr_m_s_zebra_swim.mp3` |
+| Zebras can't swim. | `narr_m_n_zebra_swim.mp3` |
+| Can zebras walk? | `narr_n_can_zebra_walk.mp3` |
+| Zebras can walk. | `narr_m_s_zebra_walk.mp3` |
+| Zebras can't walk. | `narr_m_n_zebra_walk.mp3` |
+| Can giraffes run? | `narr_n_can_giraffe_run.mp3` |
+| Giraffes can run. | `narr_m_s_giraffe_run.mp3` |
+| Giraffes can't run. | `narr_m_n_giraffe_run.mp3` |
+| Can giraffes hop? | `narr_n_can_giraffe_hop.mp3` |
+| Giraffes can hop. | `narr_m_s_giraffe_hop.mp3` |
+| Giraffes can't hop. | `narr_m_n_giraffe_hop.mp3` |
+| Can giraffes swim? | `narr_n_can_giraffe_swim.mp3` |
+| Giraffes can swim. | `narr_m_s_giraffe_swim.mp3` |
+| Giraffes can't swim. | `narr_m_n_giraffe_swim.mp3` |
+| Can giraffes walk? | `narr_n_can_giraffe_walk.mp3` |
+| Giraffes can walk. | `narr_m_s_giraffe_walk.mp3` |
+| Giraffes can't walk. | `narr_m_n_giraffe_walk.mp3` |

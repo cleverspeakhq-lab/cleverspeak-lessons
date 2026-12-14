@@ -40,3 +40,16 @@ Isla's art-supplies and painting poses (from her approved sheet) are used in Uni
 To swap in final art: keep the same canvas size and position as `b1u1l1/assets/<name>_front.png` (Isla: `isla_base.png`), any resolution, same file names in `shared/expressions/`.
 
 Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, don't delay lessons for missing art. All 4 characters must show every feeling (Marc, 2026-12-13).
+
+## Book 1 Unit 6 (The Zoo)
+
+| Who / what | Needed | Temporary art now | Where |
+|---|---|---|---|
+| Animals | monkey, elephant, tiger, bear, kangaroo, penguin, snake, giraffe, lion, zebra in the character art style (side view facing right, plus front if possible) | simple flat drawings in `tools/u6/prelude.js` (`ZOO.svg('lion')`) | Unit 6 |
+| Animals moving | each animal running, hopping, swimming, walking (or a short loop) | the same drawing bounces / slides with a CSS animation; "can't" = head shake | Unit 6 Lesson 4 |
+| Places | tree, rock, water (pool), box, bench in the character art style | simple flat drawings in `tools/u6/prelude.js` | Unit 6 Lesson 2 |
+| Scene | zoo background (fence, path, trees, hills) in the character art style | drawn zoo backdrop (`zooBg()` in `tools/u6/prelude.js`) | Unit 6 |
+| Zookeeper | a friendly zookeeper (adult, uniform and cap), neutral pose and pointing / helping pose | simple flat bust (`ZOO.svg('keeper')`) | Unit 6 Lesson 3 |
+| All four | story moments: Leo looking at penguins, Isla looking back worried, Leo asking the zookeeper, the friends together again | front poses with matching faces (surprised / OK / sad / happy) | Unit 6 Lesson 3 (story) |
+| Gestures | Where are you?, I don't know (shrug), Excuse me (hand up), I'm sorry (hand on heart), That's OK (thumbs up), Wait, Look | simple icons in `tools/u6/prelude.js` | Unit 6 Lesson 3 |
+| Lost and found | desk / counter in the character art style | a drawn panel with bag, ball, kite, doll (shared/objects.js) | Unit 6 Lesson 3 |
