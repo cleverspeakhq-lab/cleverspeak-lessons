@@ -77,3 +77,18 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | Things in the way | big plant, big box, poster on an easel | simple drawings | Unit 7 Lesson 3 |
 | Routines | a child washing their face, washing their hands, brushing their hair, brushing their teeth (or each friend doing them) | simple drawings of a generic child (`SCI.svg('brush_teeth')`) | Unit 7 Lesson 4 |
 | Bathroom | bathroom background (sink, mirror, towel, window with sun or moon); soap, towel, toothbrush, hairbrush | drawn backdrop (`bathBg()`) and simple objects | Unit 7 Lesson 4 |
+
+## Book 1 Unit 8 (The Toy Store)
+
+| Who / what | Needed | Temporary art now | Where |
+|---|---|---|---|
+| Toys | teddy bear, ball, doll, robot, toy car, kite, block, drum, toy train (short and long), pencil (short and long) in the character art style | simple flat drawings in `tools/u8/prelude.js` (`U8.svg('teddy')`) | Unit 8 Lesson 1 (also 3) |
+| Old / new | an old version (worn, patched) and a new version (shiny) of the toys | same drawing: faded colors + a patch for old, twinkling sparkles for new | Unit 8 Lesson 1 |
+| Cars | toy cars showing fast, slow, noisy, quiet (one car and a group) | one drawn car in 5 colors with cues: speed lines, a snail, sound waves, a "quiet" speaker | Unit 8 Lesson 2 |
+| Vehicles | bus, truck, train, boat (side views) | simple flat drawings in `tools/u8/prelude.js` | Unit 8 Lesson 4 |
+| Scenes | toy store inside, reading corner / library, toy store window looking out on town, trip map with a river | drawn backdrops (`storeBg()`, `readBg()`, `windowBg()`, `mapBg()`) | Unit 8 |
+| Places / icons | sleeping baby, race flag, library books, party balloons, toy store, zoo, park, garage | simple icons in `tools/u8/prelude.js` | Unit 8 Lessons 2, 3, 4 |
+| Gestures | please (hands together), be quiet (finger on lips), OK (thumbs up), I'm sorry (hand on heart), thanks (hand and heart), this (open hand), that (pointing) | simple icons in `tools/u8/prelude.js` | Unit 8 Lessons 3, 4 |
+| Leo, Alex | story: Leo reading, Alex playing a drum, Leo asking kindly, reading together | Leo's book pose + front poses with matching faces, drawn drum | Unit 8 Lesson 3 (story) |
+| All four | holding a toy, pointing out of a window, sitting in a bus / boat | front poses; Isla uses her pointing pose for "that / those" | Unit 8 |
+| Sounds | vehicle and toy sounds (car, horn, drum, robot, bus, truck, train, boat) | made in the browser (Web Audio), no files | Unit 8 Lessons 2-4 |

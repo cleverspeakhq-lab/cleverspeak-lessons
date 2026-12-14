@@ -2800,6 +2800,13 @@ Character lines can be said by any of the four friends. Record them for the frie
 Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
 
 ## Unit 7 Lesson 1: My Body Can Move (b1u7l1/audio/)
+## Book 1 Unit 8
+
+Unit 8 lessons have a **Narrator** (words, sound clues, situations and the story) in American English, with no character on screen. Narrator files start with `narr_`.
+Character lines can be said by any of the four friends. Record them for the friend shown on that slide (file `<friend>_<line>.mp3`, for example `isla_thanks.mp3`). Any line without a file uses the browser voice.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 8 Lesson 1: Big and Small (b1u8l1/audio/)
 
 ### Characters (file: `<friend>_<line>.mp3`)
 
@@ -2816,6 +2823,7 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | It's Science Day! | `isla_sciday.mp3` |
 | OK! | `isla_ok.mp3` |
 | Look at me! | `isla_lookme.mp3` |
+| Look! | `isla_look.mp3` |
 | Wow! | `isla_wow.mp3` |
 | Cool! | `isla_cool.mp3` |
 | Great! | `isla_great.mp3` |
@@ -2868,6 +2876,22 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | My toes! Look! | `isla_my_toes.mp3` |
 | Simon says: wiggle your toes! | `isla_ss_toes.mp3` |
 | Wiggle your toes! | `isla_tr_toes.mp3` |
+| Look! It's a big teddy bear! | `isla_look_big.mp3` |
+| And this one? It's small! | `isla_this_small.mp3` |
+| Wow! It's big! | `isla_wow_big.mp3` |
+| That's an old car. | `isla_thats_old.mp3` |
+| Those are new cars! | `isla_those_new.mp3` |
+| Oh! It's old. | `isla_oh_old.mp3` |
+| Look! It's a long train! | `isla_look_long.mp3` |
+| And this one? It's short! | `isla_this_short.mp3` |
+| Wow! It's long! | `isla_wow_long.mp3` |
+| Is it big or small? | `isla_q_size.mp3` |
+| Is it old or new? | `isla_q_age.mp3` |
+| Is it long or short? | `isla_q_len.mp3` |
+| Are they old or new? | `isla_q_agep.mp3` |
+| Tell me about it. | `isla_tell.mp3` |
+| Tell me about those. | `isla_tellp.mp3` |
+| Thank you! I like it! | `isla_thanks.mp3` |
 
 ### Narrator
 
@@ -2925,6 +2949,67 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Find the toe. | `narr_find_toe.mp3` |
 
 ## Unit 7 Lesson 2: My Face and My Senses (b1u7l2/audio/)
+| What's in the box? | `narr_n_box.mp3` |
+| Tell me about it. | `narr_n_tell.mp3` |
+| Tell me about those. | `narr_n_tellp.mp3` |
+| Who is it for? | `narr_n_who.mp3` |
+| Welcome to the toy store! | `narr_n_welcome.mp3` |
+| big | `narr_w_big.mp3` |
+| Find the big one. | `narr_find_big.mp3` |
+| It's big. | `narr_m_s_big.mp3` |
+| small | `narr_w_small.mp3` |
+| Find the small one. | `narr_find_small.mp3` |
+| It's small. | `narr_m_s_small.mp3` |
+| old | `narr_w_old.mp3` |
+| Find the old one. | `narr_find_old.mp3` |
+| It's old. | `narr_m_s_old.mp3` |
+| new | `narr_w_new.mp3` |
+| Find the new one. | `narr_find_new.mp3` |
+| It's new. | `narr_m_s_new.mp3` |
+| long | `narr_w_long.mp3` |
+| Find the long one. | `narr_find_long.mp3` |
+| It's long. | `narr_m_s_long.mp3` |
+| short | `narr_w_short.mp3` |
+| Find the short one. | `narr_find_short.mp3` |
+| It's short. | `narr_m_s_short.mp3` |
+| A teddy bear! | `narr_n_teddy.mp3` |
+| A ball! | `narr_n_ball.mp3` |
+| A doll! | `narr_n_doll.mp3` |
+| A robot! | `narr_n_robot.mp3` |
+| A car! | `narr_n_car.mp3` |
+| A kite! | `narr_n_kite.mp3` |
+| A block! | `narr_n_block.mp3` |
+| A train! | `narr_n_train.mp3` |
+| A pencil! | `narr_n_pencil.mp3` |
+| It's a big teddy bear. | `narr_m_big_teddy.mp3` |
+| It's a small teddy bear. | `narr_m_small_teddy.mp3` |
+| It's a big ball. | `narr_m_big_ball.mp3` |
+| It's a small ball. | `narr_m_small_ball.mp3` |
+| It's a big robot. | `narr_m_big_robot.mp3` |
+| It's a small robot. | `narr_m_small_robot.mp3` |
+| It's a big doll. | `narr_m_big_doll.mp3` |
+| It's a small doll. | `narr_m_small_doll.mp3` |
+| It's an old car. | `narr_m_old_car.mp3` |
+| It's a new car. | `narr_m_new_car.mp3` |
+| It's an old teddy bear. | `narr_m_old_teddy.mp3` |
+| It's a new teddy bear. | `narr_m_new_teddy.mp3` |
+| It's an old kite. | `narr_m_old_kite.mp3` |
+| It's a new kite. | `narr_m_new_kite.mp3` |
+| It's an old doll. | `narr_m_old_doll.mp3` |
+| It's a new doll. | `narr_m_new_doll.mp3` |
+| Those are old balls. | `narr_m_old_ball_p.mp3` |
+| Those are new balls. | `narr_m_new_ball_p.mp3` |
+| Those are old cars. | `narr_m_old_car_p.mp3` |
+| Those are new cars. | `narr_m_new_car_p.mp3` |
+| Those are old blocks. | `narr_m_old_block_p.mp3` |
+| Those are new blocks. | `narr_m_new_block_p.mp3` |
+| It's a long train. | `narr_m_long_train.mp3` |
+| It's a short train. | `narr_m_short_train.mp3` |
+| It's a long pencil. | `narr_m_long_pencil.mp3` |
+| It's a short pencil. | `narr_m_short_pencil.mp3` |
+| Those are new kites. | `narr_m_new_kite_p.mp3` |
+
+## Unit 8 Lesson 2: Fast, Slow, Noisy, Quiet (b1u8l2/audio/)
 
 ### Characters (file: `<friend>_<line>.mp3`)
 
@@ -2938,10 +3023,87 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Look! A face! | `isla_look.mp3` |
 | Silly! | `isla_silly.mp3` |
 | Oops! | `isla_oops.mp3` |
+| Look! | `isla_look.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| Ready, set, go! | `isla_go.mp3` |
+| Which car? | `isla_which.mp3` |
+| Is that a fast car? | `isla_q_s_fast.mp3` |
+| It's fast. | `isla_f_s_fast.mp3` |
+| Are those fast cars? | `isla_q_p_fast.mp3` |
+| They're fast. | `isla_f_p_fast.mp3` |
+| Is that a slow car? | `isla_q_s_slow.mp3` |
+| It's slow. | `isla_f_s_slow.mp3` |
+| Are those slow cars? | `isla_q_p_slow.mp3` |
+| They're slow. | `isla_f_p_slow.mp3` |
+| Is that a noisy car? | `isla_q_s_noisy.mp3` |
+| It's noisy. | `isla_f_s_noisy.mp3` |
+| Are those noisy cars? | `isla_q_p_noisy.mp3` |
+| They're noisy. | `isla_f_p_noisy.mp3` |
+| Is that a quiet car? | `isla_q_s_quiet.mp3` |
+| It's quiet. | `isla_f_s_quiet.mp3` |
+| Are those quiet cars? | `isla_q_p_quiet.mp3` |
+| They're quiet. | `isla_f_p_quiet.mp3` |
 | Yes, it is. | `isla_yes_s.mp3` |
 | No, it isn't. | `isla_no_s.mp3` |
 | Yes, they are. | `isla_yes_p.mp3` |
 | No, they aren't. | `isla_no_p.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| Which car is fast? | `narr_n_whichfast.mp3` |
+| Listen! | `narr_n_listen.mp3` |
+| Which car do you choose? | `narr_n_which.mp3` |
+| Ask me! | `narr_n_ask.mp3` |
+| The baby is sleeping. | `narr_sit_baby.mp3` |
+| It's a race! | `narr_sit_flag.mp3` |
+| We're in the library. | `narr_sit_books.mp3` |
+| It's a party! | `narr_sit_party.mp3` |
+| fast | `narr_w_fast.mp3` |
+| Find the fast car. | `narr_find_fast.mp3` |
+| Is that a fast car? | `narr_nq_s_fast.mp3` |
+| It's fast. | `narr_m_f_s_fast.mp3` |
+| Are those fast cars? | `narr_nq_p_fast.mp3` |
+| They're fast. | `narr_m_f_p_fast.mp3` |
+| slow | `narr_w_slow.mp3` |
+| Find the slow car. | `narr_find_slow.mp3` |
+| Is that a slow car? | `narr_nq_s_slow.mp3` |
+| It's slow. | `narr_m_f_s_slow.mp3` |
+| Are those slow cars? | `narr_nq_p_slow.mp3` |
+| They're slow. | `narr_m_f_p_slow.mp3` |
+| noisy | `narr_w_noisy.mp3` |
+| Find the noisy car. | `narr_find_noisy.mp3` |
+| Is that a noisy car? | `narr_nq_s_noisy.mp3` |
+| It's noisy. | `narr_m_f_s_noisy.mp3` |
+| Are those noisy cars? | `narr_nq_p_noisy.mp3` |
+| They're noisy. | `narr_m_f_p_noisy.mp3` |
+| quiet | `narr_w_quiet.mp3` |
+| Find the quiet car. | `narr_find_quiet.mp3` |
+| Is that a quiet car? | `narr_nq_s_quiet.mp3` |
+| It's quiet. | `narr_m_f_s_quiet.mp3` |
+| Are those quiet cars? | `narr_nq_p_quiet.mp3` |
+| They're quiet. | `narr_m_f_p_quiet.mp3` |
+| Yes, it is. | `narr_m_yes_s.mp3` |
+| No, it isn't. | `narr_m_no_s.mp3` |
+| Yes, they are. | `narr_m_yes_p.mp3` |
+| No, they aren't. | `narr_m_no_p.mp3` |
+
+## Unit 8 Lesson 3: Please Be Quiet (b1u8l3/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
 | Wow! | `isla_wow.mp3` |
 | Cool! | `isla_cool.mp3` |
 | Great! | `isla_great.mp3` |
@@ -2958,6 +3120,20 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | This is my ear. | `isla_is_ear.mp3` |
 | Are these my ears? | `isla_q_ears.mp3` |
 | These are my ears. | `isla_is_ears.mp3` |
+| Please be quiet. | `isla_please.mp3` |
+| Alex, please be quiet. | `isla_please_a.mp3` |
+| OK. | `isla_ok.mp3` |
+| I'm sorry. | `isla_sorry.mp3` |
+| OK. I'm sorry. | `isla_oksorry.mp3` |
+| Oops! I'm sorry. | `isla_oops.mp3` |
+| Thanks! | `isla_thanks.mp3` |
+| Look! A drum! | `isla_lookdrum.mp3` |
+| This is fun! | `isla_fun.mp3` |
+| Can I read too? | `isla_readtoo.mp3` |
+| Sure! | `isla_sure.mp3` |
+| Why? | `isla_why.mp3` |
+| But it's fun! | `isla_butfun.mp3` |
+| Oh! OK. | `isla_ohok.mp3` |
 
 ### Narrator
 
@@ -3000,6 +3176,28 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | These are my ears. | `narr_m_is_ears.mp3` |
 
 ## Unit 7 Lesson 3: Excuse Me, I Can't See (b1u7l3/audio/)
+| Leo is reading a book. Alex has a drum. | `narr_s1.mp3` |
+| Alex plays the drum. Boom, boom! It's noisy. | `narr_s2.mp3` |
+| Leo smiles. He asks Alex kindly. | `narr_s3.mp3` |
+| Now it's quiet. Leo says thanks. | `narr_s4.mp3` |
+| What can you see? | `narr_n_see.mp3` |
+| Is it noisy or quiet? | `narr_n_nq.mp3` |
+| What can you say? | `narr_n_whatsay.mp3` |
+| Now it's quiet! | `narr_n_now.mp3` |
+| Beep! OK. I'm sorry. | `narr_r_ok.mp3` |
+| Leo is reading. | `narr_n_reading.mp3` |
+| The baby is sleeping. | `narr_n_baby.mp3` |
+| Please be quiet. | `narr_t_please.mp3` |
+| Thanks! | `narr_t_thanks.mp3` |
+| Please be quiet. | `narr_p_please.mp3` |
+| OK. | `narr_p_ok.mp3` |
+| I'm sorry. | `narr_p_sorry.mp3` |
+| Thanks. | `narr_p_thanks.mp3` |
+| noisy | `narr_p_noisy.mp3` |
+| quiet | `narr_p_quiet.mp3` |
+| OK. I'm sorry. | `narr_p_oksorry.mp3` |
+
+## Unit 8 Lesson 4: Getting There (b1u8l4/audio/)
 
 ### Characters (file: `<friend>_<line>.mp3`)
 
@@ -3103,6 +3301,27 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | I can brush my hair! | `isla_can_brush_hair.mp3` |
 | I brush my teeth. | `isla_i_brush_teeth.mp3` |
 | I can brush my teeth! | `isla_can_brush_teeth.mp3` |
+| That's my ride! | `isla_myride.mp3` |
+| Hmm. Let's look again! | `isla_again.mp3` |
+| Let's go! | `isla_letsgo.mp3` |
+| It's a big bus! | `isla_alt_this.mp3` |
+| It's a red truck! | `isla_alt_that.mp3` |
+| They're small boats! | `isla_alt_these.mp3` |
+| They're long trains! | `isla_alt_those.mp3` |
+| What's this? | `isla_q_this.mp3` |
+| What's that? | `isla_q_that.mp3` |
+| What are these? | `isla_q_these.mp3` |
+| What are those? | `isla_q_those.mp3` |
+| It's a bus. | `isla_a_bus.mp3` |
+| They're buses. | `isla_ap_bus.mp3` |
+| It's a truck. | `isla_a_truck.mp3` |
+| They're trucks. | `isla_ap_truck.mp3` |
+| It's a train. | `isla_a_train.mp3` |
+| They're trains. | `isla_ap_train.mp3` |
+| It's a boat. | `isla_a_boat.mp3` |
+| They're boats. | `isla_ap_boat.mp3` |
+| It's a car. | `isla_a_car.mp3` |
+| They're cars. | `isla_ap_car.mp3` |
 
 ### Narrator
 
@@ -3134,3 +3353,35 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Find: brush my teeth. | `narr_find_brush_teeth.mp3` |
 | I brush my teeth. | `narr_m_i_brush_teeth.mp3` |
 | I can brush my teeth. | `narr_m_can_brush_teeth.mp3` |
+| How do we get there? | `narr_n_how.mp3` |
+| Ask me! | `narr_n_ask.mp3` |
+| Where do you want to go? | `narr_n_where.mp3` |
+| Choose two. How do you get there? | `narr_n_two.mp3` |
+| The zoo! | `narr_n_zoo.mp3` |
+| The park! | `narr_n_park.mp3` |
+| Let's go! | `narr_n_go.mp3` |
+| Find my ride! | `narr_n_ride.mp3` |
+| What's this? | `narr_nq_this.mp3` |
+| What's that? | `narr_nq_that.mp3` |
+| What are these? | `narr_nq_these.mp3` |
+| What are those? | `narr_nq_those.mp3` |
+| bus | `narr_w_bus.mp3` |
+| Find the bus. | `narr_find_bus.mp3` |
+| It's a bus. | `narr_m_a_bus.mp3` |
+| They're buses. | `narr_m_ap_bus.mp3` |
+| truck | `narr_w_truck.mp3` |
+| Find the truck. | `narr_find_truck.mp3` |
+| It's a truck. | `narr_m_a_truck.mp3` |
+| They're trucks. | `narr_m_ap_truck.mp3` |
+| train | `narr_w_train.mp3` |
+| Find the train. | `narr_find_train.mp3` |
+| It's a train. | `narr_m_a_train.mp3` |
+| They're trains. | `narr_m_ap_train.mp3` |
+| boat | `narr_w_boat.mp3` |
+| Find the boat. | `narr_find_boat.mp3` |
+| It's a boat. | `narr_m_a_boat.mp3` |
+| They're boats. | `narr_m_ap_boat.mp3` |
+| car | `narr_w_car.mp3` |
+| Find the car. | `narr_find_car.mp3` |
+| It's a car. | `narr_m_a_car.mp3` |
+| They're cars. | `narr_m_ap_car.mp3` |
