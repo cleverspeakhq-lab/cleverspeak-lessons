@@ -2035,3 +2035,307 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | This is ice cream. | `narr_m_icecream.mp3` |
 | I like ice cream. | `narr_ml_icecream.mp3` |
 | I don't like ice cream. | `narr_md_icecream.mp3` |
+
+## Book 1 Unit 5
+
+Unit 5 lessons have a **Narrator** (park words, clues, counting and the story) in American English, with no character on screen. Narrator files start with `narr_`.
+Character lines can be said by any of the four friends. Record them for the friend shown on that slide (file `<friend>_<line>.mp3`, for example `isla_whatsee.mp3`). Any line without a file uses the browser voice.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 5 Lesson 1: A Day at the Park (b1u5l1/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What can you see? | `isla_whatsee.mp3` |
+| What else? | `isla_whatelse.mp3` |
+| Look! | `isla_look.mp3` |
+| Let's go to the park! | `isla_letsgo.mp3` |
+| I can see a flower. What can you see? | `isla_see2.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| I can see a flower. | `isla_see_flower.mp3` |
+| I can see a tree. | `isla_see_tree.mp3` |
+| I can see a rock. | `isla_see_rock.mp3` |
+| I can see a river. | `isla_see_river.mp3` |
+| I can see a hill. | `isla_see_hill.mp3` |
+| I can see a lake. | `isla_see_lake.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_whatsee.mp3` |
+| What else? | `narr_n_whatelse.mp3` |
+| Tell me about your park. | `narr_n_tell.mp3` |
+| Listen. What is it? | `narr_n_listen.mp3` |
+| flower | `narr_w_flower.mp3` |
+| Find the flower. | `narr_find_flower.mp3` |
+| I can see a flower. | `narr_m_flower.mp3` |
+| It's small and pink. It smells nice. | `narr_clue_flower.mp3` |
+| tree | `narr_w_tree.mp3` |
+| Find the tree. | `narr_find_tree.mp3` |
+| I can see a tree. | `narr_m_tree.mp3` |
+| It's tall and green. Birds sit in it. | `narr_clue_tree.mp3` |
+| rock | `narr_w_rock.mp3` |
+| Find the rock. | `narr_find_rock.mp3` |
+| I can see a rock. | `narr_m_rock.mp3` |
+| It's gray and hard. | `narr_clue_rock.mp3` |
+| river | `narr_w_river.mp3` |
+| Find the river. | `narr_find_river.mp3` |
+| I can see a river. | `narr_m_river.mp3` |
+| It's long and blue. The water goes and goes. | `narr_clue_river.mp3` |
+| hill | `narr_w_hill.mp3` |
+| Find the hill. | `narr_find_hill.mp3` |
+| I can see a hill. | `narr_m_hill.mp3` |
+| It's big and round. You can walk up it. | `narr_clue_hill.mp3` |
+| lake | `narr_w_lake.mp3` |
+| Find the lake. | `narr_find_lake.mp3` |
+| I can see a lake. | `narr_m_lake.mp3` |
+| It's big and blue. Ducks swim in it. | `narr_clue_lake.mp3` |
+
+## Unit 5 Lesson 2: Let's Play Outside (b1u5l2/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Let's play outside! | `isla_letsplay.mp3` |
+| What about you? | `isla_whatabout.mp3` |
+| Oops! | `isla_oops.mp3` |
+| That's OK! | `isla_itsok.mp3` |
+| Look! | `isla_look.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| I can play soccer. | `isla_can_soccer.mp3` |
+| I can't play soccer. | `isla_cant_soccer.mp3` |
+| I can jump rope. | `isla_can_rope.mp3` |
+| I can't jump rope. | `isla_cant_rope.mp3` |
+| I can fly a kite. | `isla_can_kite.mp3` |
+| I can't fly a kite. | `isla_cant_kite.mp3` |
+| I can ride a bike. | `isla_can_bike.mp3` |
+| I can't ride a bike. | `isla_cant_bike.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can they do at the park? | `narr_n_whatdo.mp3` |
+| What about you? | `narr_n_whatabout.mp3` |
+| You're the coach! What can you do? | `narr_n_coach.mp3` |
+| Let's plan our playtime! | `narr_n_plan.mp3` |
+| play soccer | `narr_w_soccer.mp3` |
+| Show me: play soccer! | `narr_find_soccer.mp3` |
+| I can play soccer. | `narr_mc_soccer.mp3` |
+| I can't play soccer. | `narr_mn_soccer.mp3` |
+| jump rope | `narr_w_rope.mp3` |
+| Show me: jump rope! | `narr_find_rope.mp3` |
+| I can jump rope. | `narr_mc_rope.mp3` |
+| I can't jump rope. | `narr_mn_rope.mp3` |
+| fly a kite | `narr_w_kite.mp3` |
+| Show me: fly a kite! | `narr_find_kite.mp3` |
+| I can fly a kite. | `narr_mc_kite.mp3` |
+| I can't fly a kite. | `narr_mn_kite.mp3` |
+| ride a bike | `narr_w_bike.mp3` |
+| Show me: ride a bike! | `narr_find_bike.mp3` |
+| I can ride a bike. | `narr_mc_bike.mp3` |
+| I can't ride a bike. | `narr_mn_bike.mp3` |
+
+## Unit 5 Lesson 3: The Kite Needs Help (b1u5l3/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Please help me! | `isla_pleasehelp.mp3` |
+| Can you help me? | `isla_canyouhelp.mp3` |
+| Sure! | `isla_sure.mp3` |
+| Sure! I can help. | `isla_surehelp.mp3` |
+| Thank you! | `isla_thanks.mp3` |
+| You're welcome! | `isla_welcome.mp3` |
+| Oh no! My kite! | `isla_ohno.mp3` |
+| Oh no! | `isla_ohno2.mp3` |
+| Look! My kite! | `isla_mykite.mp3` |
+| Yay! | `isla_yay.mp3` |
+| It's OK! | `isla_itsok.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What happened? | `narr_n_what.mp3` |
+| What can she say? | `narr_n_whatsay.mp3` |
+| What can you say? | `narr_n_whatyou.mp3` |
+| Who can help? | `narr_n_who.mp3` |
+| It's windy at the park. Zoe flies her kite. | `narr_s1.mp3` |
+| Oh no! The kite is in the tree. | `narr_s2.mp3` |
+| Leo can help. | `narr_s3.mp3` |
+| Leo gets the kite. Zoe is happy. | `narr_s4.mp3` |
+| Now Leo's ball is in the lake. | `narr_s5.mp3` |
+| kite | `narr_w_kiteobj.mp3` |
+| Find the kite. | `narr_find_kiteobj.mp3` |
+| help | `narr_w_help.mp3` |
+| Find help. | `narr_find_help.mp3` |
+| tree | `narr_w_tree.mp3` |
+| Find the tree. | `narr_find_tree.mp3` |
+| rock | `narr_w_rock.mp3` |
+| Find the rock. | `narr_find_rock.mp3` |
+| lake | `narr_w_lake.mp3` |
+| Find the lake. | `narr_find_lake.mp3` |
+| flower | `narr_w_flower.mp3` |
+| Find the flower. | `narr_find_flower.mp3` |
+| Please help me. | `narr_m_pleasehelp.mp3` |
+| Can you help me? | `narr_m_canyouhelp.mp3` |
+| Sure. | `narr_m_sure.mp3` |
+| Thank you. | `narr_m_thanks.mp3` |
+| You're welcome. | `narr_m_welcome.mp3` |
+
+## Unit 5 Lesson 4: Tiny Creatures, Big Discoveries (b1u5l4/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What can you see? | `isla_whatsee.mp3` |
+| What else? | `isla_whatelse.mp3` |
+| Look closely! | `isla_look.mp3` |
+| Let's count! | `isla_letscount.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| How many turtles? | `isla_hm_turtle.mp3` |
+| I can see one turtle. | `isla_see1_turtle.mp3` |
+| One turtle! | `isla_ans1_turtle.mp3` |
+| I can see two turtles. | `isla_see2_turtle.mp3` |
+| Two turtles! | `isla_ans2_turtle.mp3` |
+| I can see three turtles. | `isla_see3_turtle.mp3` |
+| Three turtles! | `isla_ans3_turtle.mp3` |
+| I can see four turtles. | `isla_see4_turtle.mp3` |
+| Four turtles! | `isla_ans4_turtle.mp3` |
+| I can see five turtles. | `isla_see5_turtle.mp3` |
+| Five turtles! | `isla_ans5_turtle.mp3` |
+| How many frogs? | `isla_hm_frog.mp3` |
+| I can see one frog. | `isla_see1_frog.mp3` |
+| One frog! | `isla_ans1_frog.mp3` |
+| I can see two frogs. | `isla_see2_frog.mp3` |
+| Two frogs! | `isla_ans2_frog.mp3` |
+| I can see three frogs. | `isla_see3_frog.mp3` |
+| Three frogs! | `isla_ans3_frog.mp3` |
+| I can see four frogs. | `isla_see4_frog.mp3` |
+| Four frogs! | `isla_ans4_frog.mp3` |
+| I can see five frogs. | `isla_see5_frog.mp3` |
+| Five frogs! | `isla_ans5_frog.mp3` |
+| How many spiders? | `isla_hm_spider.mp3` |
+| I can see one spider. | `isla_see1_spider.mp3` |
+| One spider! | `isla_ans1_spider.mp3` |
+| I can see two spiders. | `isla_see2_spider.mp3` |
+| Two spiders! | `isla_ans2_spider.mp3` |
+| I can see three spiders. | `isla_see3_spider.mp3` |
+| Three spiders! | `isla_ans3_spider.mp3` |
+| I can see four spiders. | `isla_see4_spider.mp3` |
+| Four spiders! | `isla_ans4_spider.mp3` |
+| I can see five spiders. | `isla_see5_spider.mp3` |
+| Five spiders! | `isla_ans5_spider.mp3` |
+| How many ants? | `isla_hm_ant.mp3` |
+| I can see one ant. | `isla_see1_ant.mp3` |
+| One ant! | `isla_ans1_ant.mp3` |
+| I can see two ants. | `isla_see2_ant.mp3` |
+| Two ants! | `isla_ans2_ant.mp3` |
+| I can see three ants. | `isla_see3_ant.mp3` |
+| Three ants! | `isla_ans3_ant.mp3` |
+| I can see four ants. | `isla_see4_ant.mp3` |
+| Four ants! | `isla_ans4_ant.mp3` |
+| I can see five ants. | `isla_see5_ant.mp3` |
+| Five ants! | `isla_ans5_ant.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_whatsee.mp3` |
+| What else? | `narr_n_whatelse.mp3` |
+| Tell me about your nature report. | `narr_n_report.mp3` |
+| Who's hiding? How many? | `narr_n_hiding.mp3` |
+| flower | `narr_w_flower.mp3` |
+| I can see a flower. | `narr_seep_flower.mp3` |
+| tree | `narr_w_tree.mp3` |
+| I can see a tree. | `narr_seep_tree.mp3` |
+| rock | `narr_w_rock.mp3` |
+| I can see a rock. | `narr_seep_rock.mp3` |
+| river | `narr_w_river.mp3` |
+| I can see a river. | `narr_seep_river.mp3` |
+| hill | `narr_w_hill.mp3` |
+| I can see a hill. | `narr_seep_hill.mp3` |
+| lake | `narr_w_lake.mp3` |
+| I can see a lake. | `narr_seep_lake.mp3` |
+| turtle | `narr_w_turtle.mp3` |
+| turtles | `narr_wp_turtle.mp3` |
+| Find the turtle. | `narr_find_turtle.mp3` |
+| How many turtles? | `narr_nhm_turtle.mp3` |
+| I can see one turtle. | `narr_m1_turtle.mp3` |
+| I can see two turtles. | `narr_m2_turtle.mp3` |
+| I can see three turtles. | `narr_m3_turtle.mp3` |
+| I can see four turtles. | `narr_m4_turtle.mp3` |
+| I can see five turtles. | `narr_m5_turtle.mp3` |
+| frog | `narr_w_frog.mp3` |
+| frogs | `narr_wp_frog.mp3` |
+| Find the frog. | `narr_find_frog.mp3` |
+| How many frogs? | `narr_nhm_frog.mp3` |
+| I can see one frog. | `narr_m1_frog.mp3` |
+| I can see two frogs. | `narr_m2_frog.mp3` |
+| I can see three frogs. | `narr_m3_frog.mp3` |
+| I can see four frogs. | `narr_m4_frog.mp3` |
+| I can see five frogs. | `narr_m5_frog.mp3` |
+| spider | `narr_w_spider.mp3` |
+| spiders | `narr_wp_spider.mp3` |
+| Find the spider. | `narr_find_spider.mp3` |
+| How many spiders? | `narr_nhm_spider.mp3` |
+| I can see one spider. | `narr_m1_spider.mp3` |
+| I can see two spiders. | `narr_m2_spider.mp3` |
+| I can see three spiders. | `narr_m3_spider.mp3` |
+| I can see four spiders. | `narr_m4_spider.mp3` |
+| I can see five spiders. | `narr_m5_spider.mp3` |
+| ant | `narr_w_ant.mp3` |
+| ants | `narr_wp_ant.mp3` |
+| Find the ant. | `narr_find_ant.mp3` |
+| How many ants? | `narr_nhm_ant.mp3` |
+| I can see one ant. | `narr_m1_ant.mp3` |
+| I can see two ants. | `narr_m2_ant.mp3` |
+| I can see three ants. | `narr_m3_ant.mp3` |
+| I can see four ants. | `narr_m4_ant.mp3` |
+| I can see five ants. | `narr_m5_ant.mp3` |
+| one | `narr_w_one.mp3` |
+| two | `narr_w_two.mp3` |
+| three | `narr_w_three.mp3` |
+| four | `narr_w_four.mp3` |
+| five | `narr_w_five.mp3` |
