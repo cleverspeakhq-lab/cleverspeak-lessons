@@ -1771,3 +1771,267 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Find the card. | `narr_find_card.mp3` |
 | ball | `narr_w_ball.mp3` |
 | car | `narr_w_car.mp3` |
+
+## Book 1 Unit 4
+
+Unit 4 lessons have a **Narrator** (food and family words, clues and the story) in American English, with no character on screen. Narrator files start with `narr_`.
+Character lines can be said by any of the four friends. Record them for the friend shown on that slide (file `<friend>_<line>.mp3`, for example `isla_whosthis.mp3`). Any line without a file uses the browser voice.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 4 Lesson 1: My Family (b1u4l1/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Who's this? | `isla_whosthis.mp3` |
+| Look! | `isla_look.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| This is my mother. | `isla_this_mother.mp3` |
+| Yes! This is my mother. | `isla_yes_mother.mp3` |
+| This is my father. | `isla_this_father.mp3` |
+| Yes! This is my father. | `isla_yes_father.mp3` |
+| This is my brother. | `isla_this_brother.mp3` |
+| Yes! This is my brother. | `isla_yes_brother.mp3` |
+| This is my sister. | `isla_this_sister.mp3` |
+| Yes! This is my sister. | `isla_yes_sister.mp3` |
+| This is my grandmother. | `isla_this_grandmother.mp3` |
+| Yes! This is my grandmother. | `isla_yes_grandmother.mp3` |
+| This is my grandfather. | `isla_this_grandfather.mp3` |
+| Yes! This is my grandfather. | `isla_yes_grandfather.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| Who can you see? | `narr_n_whocan.mp3` |
+| Who's this? | `narr_n_whosthis.mp3` |
+| Tell me about your picture. | `narr_n_tell.mp3` |
+| mother | `narr_w_mother.mp3` |
+| Find the mother. | `narr_find_mother.mp3` |
+| This is my mother. | `narr_m_mother.mp3` |
+| father | `narr_w_father.mp3` |
+| Find the father. | `narr_find_father.mp3` |
+| This is my father. | `narr_m_father.mp3` |
+| brother | `narr_w_brother.mp3` |
+| Find the brother. | `narr_find_brother.mp3` |
+| This is my brother. | `narr_m_brother.mp3` |
+| sister | `narr_w_sister.mp3` |
+| Find the sister. | `narr_find_sister.mp3` |
+| This is my sister. | `narr_m_sister.mp3` |
+| grandmother | `narr_w_grandmother.mp3` |
+| Find the grandmother. | `narr_find_grandmother.mp3` |
+| This is my grandmother. | `narr_m_grandmother.mp3` |
+| grandfather | `narr_w_grandfather.mp3` |
+| Find the grandfather. | `narr_find_grandfather.mp3` |
+| This is my grandfather. | `narr_m_grandfather.mp3` |
+
+## Unit 4 Lesson 2: Food I Like (b1u4l2/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What about you? | `isla_whatabout.mp3` |
+| Yum! | `isla_yum.mp3` |
+| OK! | `isla_ok.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| I like juice. | `isla_ilike_juice.mp3` |
+| I don't like juice. | `isla_idl_juice.mp3` |
+| Do you like juice? | `isla_doyou_juice.mp3` |
+| I like chicken. | `isla_ilike_chicken.mp3` |
+| I don't like chicken. | `isla_idl_chicken.mp3` |
+| Do you like chicken? | `isla_doyou_chicken.mp3` |
+| I like fish. | `isla_ilike_fish.mp3` |
+| I don't like fish. | `isla_idl_fish.mp3` |
+| Do you like fish? | `isla_doyou_fish.mp3` |
+| I like ice cream. | `isla_ilike_icecream.mp3` |
+| I don't like ice cream. | `isla_idl_icecream.mp3` |
+| Do you like ice cream? | `isla_doyou_icecream.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| Which one do you know? | `narr_n_know.mp3` |
+| Let's make lunch! | `narr_n_lunch.mp3` |
+| What about you? | `narr_n_whatabout.mp3` |
+| juice | `narr_w_juice.mp3` |
+| Do you like juice? | `narr_n_doyou_juice.mp3` |
+| I like juice. | `narr_ml_juice.mp3` |
+| I don't like juice. | `narr_md_juice.mp3` |
+| Find the juice. | `narr_find_juice.mp3` |
+| chicken | `narr_w_chicken.mp3` |
+| Do you like chicken? | `narr_n_doyou_chicken.mp3` |
+| I like chicken. | `narr_ml_chicken.mp3` |
+| I don't like chicken. | `narr_md_chicken.mp3` |
+| Find the chicken. | `narr_find_chicken.mp3` |
+| fish | `narr_w_fish.mp3` |
+| Do you like fish? | `narr_n_doyou_fish.mp3` |
+| I like fish. | `narr_ml_fish.mp3` |
+| I don't like fish. | `narr_md_fish.mp3` |
+| Find the fish. | `narr_find_fish.mp3` |
+| ice cream | `narr_w_icecream.mp3` |
+| Do you like ice cream? | `narr_n_doyou_icecream.mp3` |
+| I like ice cream. | `narr_ml_icecream.mp3` |
+| I don't like ice cream. | `narr_md_icecream.mp3` |
+| Find the ice cream. | `narr_find_icecream.mp3` |
+
+## Unit 4 Lesson 3: Here You Are! (b1u4l3/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Here you are. | `isla_hereyou.mp3` |
+| Thank you. | `isla_thanks.mp3` |
+| Thanks! | `isla_thanks2.mp3` |
+| You're welcome. | `isla_welcome.mp3` |
+| Oh no! | `isla_ohno.mp3` |
+| It's OK! | `isla_itsok.mp3` |
+| Yum! | `isla_yum.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What do you think they will do? | `narr_n_think.mp3` |
+| What can they say? | `narr_n_whatsay.mp3` |
+| What can you say? | `narr_n_whatyou.mp3` |
+| Who says it? | `narr_n_who.mp3` |
+| What do you want to give? | `narr_n_choose.mp3` |
+| Zoe has cookies. Alex looks at them. | `narr_s1.mp3` |
+| Zoe gives Alex a cookie. | `narr_s2.mp3` |
+| Oops! The cookie falls. | `narr_s3.mp3` |
+| Zoe helps. | `narr_s4.mp3` |
+| They eat the cookies together. | `narr_s5.mp3` |
+| Here you are. | `narr_p_hereyou.mp3` |
+| Thank you. | `narr_p_thanks.mp3` |
+| You're welcome. | `narr_p_welcome.mp3` |
+
+## Unit 4 Lesson 4: Food at Home (b1u4l4/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What's this? | `isla_whatsthis.mp3` |
+| What about you? | `isla_whatabout.mp3` |
+| Yum! | `isla_yum.mp3` |
+| Hmm… | `isla_hmm.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| This is pizza. | `isla_this_pizza.mp3` |
+| I like pizza. | `isla_ilike_pizza.mp3` |
+| I don't like pizza. | `isla_idl_pizza.mp3` |
+| Do you like pizza? | `isla_doyou_pizza.mp3` |
+| This is rice. | `isla_this_rice.mp3` |
+| I like rice. | `isla_ilike_rice.mp3` |
+| I don't like rice. | `isla_idl_rice.mp3` |
+| Do you like rice? | `isla_doyou_rice.mp3` |
+| This is cake. | `isla_this_cake.mp3` |
+| I like cake. | `isla_ilike_cake.mp3` |
+| I don't like cake. | `isla_idl_cake.mp3` |
+| Do you like cake? | `isla_doyou_cake.mp3` |
+| This is bread. | `isla_this_bread.mp3` |
+| I like bread. | `isla_ilike_bread.mp3` |
+| I don't like bread. | `isla_idl_bread.mp3` |
+| Do you like bread? | `isla_doyou_bread.mp3` |
+| This is juice. | `isla_this_juice.mp3` |
+| I like juice. * | `isla_ilike_juice.mp3` |
+| I don't like juice. * | `isla_idl_juice.mp3` |
+| Do you like juice? * | `isla_doyou_juice.mp3` |
+| This is chicken. | `isla_this_chicken.mp3` |
+| I like chicken. * | `isla_ilike_chicken.mp3` |
+| I don't like chicken. * | `isla_idl_chicken.mp3` |
+| Do you like chicken? * | `isla_doyou_chicken.mp3` |
+| This is fish. | `isla_this_fish.mp3` |
+| I like fish. * | `isla_ilike_fish.mp3` |
+| I don't like fish. * | `isla_idl_fish.mp3` |
+| Do you like fish? * | `isla_doyou_fish.mp3` |
+| This is ice cream. | `isla_this_icecream.mp3` |
+| I like ice cream. * | `isla_ilike_icecream.mp3` |
+| I don't like ice cream. * | `isla_idl_icecream.mp3` |
+| Do you like ice cream? * | `isla_doyou_icecream.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What do you think is here? | `narr_n_think.mp3` |
+| What's this? | `narr_n_whatsthis.mp3` |
+| Tell me about your food. | `narr_n_tell.mp3` |
+| What do you think it is? | `narr_n_guess.mp3` |
+| pizza | `narr_w_pizza.mp3` |
+| Find the pizza. | `narr_find_pizza.mp3` |
+| This is pizza. | `narr_m_pizza.mp3` |
+| I like pizza. | `narr_ml_pizza.mp3` |
+| I don't like pizza. | `narr_md_pizza.mp3` |
+| rice | `narr_w_rice.mp3` |
+| Find the rice. | `narr_find_rice.mp3` |
+| This is rice. | `narr_m_rice.mp3` |
+| I like rice. | `narr_ml_rice.mp3` |
+| I don't like rice. | `narr_md_rice.mp3` |
+| cake | `narr_w_cake.mp3` |
+| Find the cake. | `narr_find_cake.mp3` |
+| This is cake. | `narr_m_cake.mp3` |
+| I like cake. | `narr_ml_cake.mp3` |
+| I don't like cake. | `narr_md_cake.mp3` |
+| bread | `narr_w_bread.mp3` |
+| Find the bread. | `narr_find_bread.mp3` |
+| This is bread. | `narr_m_bread.mp3` |
+| I like bread. | `narr_ml_bread.mp3` |
+| I don't like bread. | `narr_md_bread.mp3` |
+| juice | `narr_w_juice.mp3` |
+| Find the juice. | `narr_find_juice.mp3` |
+| This is juice. | `narr_m_juice.mp3` |
+| I like juice. | `narr_ml_juice.mp3` |
+| I don't like juice. | `narr_md_juice.mp3` |
+| chicken | `narr_w_chicken.mp3` |
+| Find the chicken. | `narr_find_chicken.mp3` |
+| This is chicken. | `narr_m_chicken.mp3` |
+| I like chicken. | `narr_ml_chicken.mp3` |
+| I don't like chicken. | `narr_md_chicken.mp3` |
+| fish | `narr_w_fish.mp3` |
+| Find the fish. | `narr_find_fish.mp3` |
+| This is fish. | `narr_m_fish.mp3` |
+| I like fish. | `narr_ml_fish.mp3` |
+| I don't like fish. | `narr_md_fish.mp3` |
+| ice cream | `narr_w_icecream.mp3` |
+| Find the ice cream. | `narr_find_icecream.mp3` |
+| This is ice cream. | `narr_m_icecream.mp3` |
+| I like ice cream. | `narr_ml_icecream.mp3` |
+| I don't like ice cream. | `narr_md_icecream.mp3` |
