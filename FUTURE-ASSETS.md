@@ -41,6 +41,14 @@ To swap in final art: keep the same canvas size and position as `b1u1l1/assets/<
 
 Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, don't delay lessons for missing art. All 4 characters must show every feeling (Marc, 2026-12-13).
 
+| Scene | park background (sky, grass, path) in the character art style | simple drawn park backdrop (`parkBg()` in tools/u5/prelude.js) | Unit 5 |
+| Park | flower, tree, rock, river, hill, lake in the character art style | simple flat drawings in tools/u5/prelude.js (`PK('tree')`) | Unit 5 Lessons 1, 3, 4 |
+| Actions | all four friends playing soccer, jumping rope, flying a kite, riding a bike (and a "can't" try: wobbling, kite falling) | the drawn ball, goal, rope, kite or bike moves next to the character; the character hops; a "can't" try wobbles with the OK face | Unit 5 Lesson 2 |
+| Zoe, Leo | story moments: kite stuck in the tree, Zoe asking for help, Leo getting the kite, Leo's ball in the lake | front poses with sad / happy faces, drawn kite and tree | Unit 5 Lesson 3 (story) |
+| Objects | kite in pieces (kite, bows, tail, string), ladder, stick, net, toy car, gesture icon for "help" | simple flat drawings in tools/u5/prelude.js | Unit 5 Lesson 3 |
+| Creatures | turtle, frog, spider, ant in the character art style (friendly faces) | simple flat drawings in tools/u5/prelude.js | Unit 5 Lesson 4 |
+| All four | looking through binoculars / a magnifier | binocular spotlight and magnifier icon | Unit 5 Lessons 1 and 4 |
+
 ## Book 1 Unit 6 (The Zoo)
 
 | Who / what | Needed | Temporary art now | Where |
