@@ -153,7 +153,7 @@ function onAct(a){
   if(n===6){if(t==='add')addMy(k,1);if(t==='rm')addMy(k,-1);}
 }
 function onDone(m){}
-function stepsFor(n,c,N){
+function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
     {l:'Open the toy box (or the child taps it)',f:()=>set({open:true}),on:S.open},
@@ -184,8 +184,9 @@ function stepsFor(n,c,N){
     {l:'Whose turn?',btns:[{t:'Your turn (child)',on:S.turn==='you',f:()=>set({turn:'you',ghost:null})},{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me',ghost:null})}]},
     {l:`Roll the dice (${who})`,f:rollDie,m:S.turn==='you'?'Or the child taps the dice':''},
     {l:g?`Landing on: ${qty(g.n,g.k)}`:(S.ghost===11?'Landing on: FINISH':'Roll first'),note:g?`Wait for "I have ${qty(g.n,g.k)}."`:'A spoken sentence earns the move.'},
-    {l:'Sentence said ✓ Move!',f:earnMove},
-    ...(g?[{l:`${N} models it`,f:()=>sayLine(c,`ih_${g.n}_${g.k}`)}]:[]),
+    {l:'Sentence said ✓ Move!',f:earnMove,m:'Only words move the pawn. The dice just picks the picture'},
+    {l:'Not yet: stay, model once, let them try again',f:()=>{if(g)sayLine(c,`ih_${g.n}_${g.k}`);}},
+    {l:'React to what they said',row:['great','cool','wow','metoo']},
     {l:`${N}: "It's your turn."`,f:()=>sayLine(c,'yourturn')},
     {l:'New game',f:()=>set({board:makeBoard(),pos:{s:0,t:0},ghost:null,roll:null,turn:'you'})}];}
   if(n===6)return[

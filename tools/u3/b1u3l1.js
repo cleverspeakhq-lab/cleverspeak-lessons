@@ -125,7 +125,7 @@ function onAct(a){
 function onDone(m){}
 function popIt(){if(!S.picked)return;set({popped:S.popped.concat([S.picked]),stars:S.stars+1,picked:null,target:null});}
 function clue(k){set({target:k,picked:null});word('find_'+k);}
-function stepsFor(n,c,N){
+function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
     {l:'Everyone waves. Isla: "Come and look!"',f:()=>{ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250));setTimeout(()=>sayLine('isla','comelook'),900);}},

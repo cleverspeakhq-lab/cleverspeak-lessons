@@ -1658,6 +1658,10 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | Go ahead! | `isla_goahead.mp3` |
 | Red or blue? | `isla_redblue.mp3` |
 | Yay! | `isla_yay.mp3` |
+| Great! | `isla_great.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Me too! | `isla_metoo.mp3` |
 
 ### Narrator
 
