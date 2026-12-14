@@ -28,6 +28,12 @@ Same spec as the locked characters: transparent PNG, one file per expression, id
 | All four | gestures for turn-taking: open hand ("It's your turn."), hand on chest ("It's my turn."), thumbs up ("Good job!") | simple icons on the phrase cards; the teacher does the gesture | Unit 3 Lesson 3 |
 | Scene | toy shop shelves; board game path | drawn shelves and squares | Unit 3 Lessons 2 and 4 |
 
+| Scene | home / living room and dining table background in the character art style | simple drawn home backdrop (`CSObj.home()`) and table (shared/objects.js) | Unit 4 |
+| People | family portraits (mother, father, brother, sister, grandmother, grandfather) in the character art style; ideally more than one family, so families don't all look the same | simple flat portraits in shared/objects.js (`CSObj.svg('grandmother')`) | Unit 4 Lesson 1 |
+| Food | juice, chicken, fish, ice cream, cookie, pizza, rice, cake, bread, plate, food cover in the character art style | simple flat drawings in shared/objects.js | Unit 4 Lessons 2 to 4 |
+| All four | holding out an object ("Here you are."), taking it ("Thank you."), eating a cookie | front poses with the matching face; the cookie moves between them | Unit 4 Lesson 3 (story) |
+| Zoe, Alex | story moments: cookie falling, Zoe helping, eating together | front poses with surprised / sad / happy faces | Unit 4 Lesson 3 (story) |
+
 Isla's pointing pose (from her approved sheet) is used from Lesson 3 on: `b1u1l1/assets/isla_point.png`.
 Isla's art-supplies and painting poses (from her approved sheet) are used in Unit 2: `b1u1l1/assets/isla_art.png`, `b1u1l1/assets/isla_paint.png`.
 

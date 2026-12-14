@@ -10,5 +10,6 @@ Teacher pen and text tool: `shared/pen.js`, used by every lesson. On the student
 Future character art list: [FUTURE-ASSETS.md](FUTURE-ASSETS.md).
 Classroom object drawings and the classroom backdrop: `shared/objects.js` (`CSObj.svg('pencil')`, `CSObj.room()`), used from Lesson 3 on.
 
-Unit 2 and Unit 3 lessons (`b1u2l1/` to `b1u3l4/`) are built from one shared player: edit the lesson file (`tools/u2/b1u2lN.js`, `tools/u3/b1u3lN.js`), the unit extras (`tools/u3/prelude.js`, `tools/u3/extra.css`) or the player (`tools/u2/engine.js`), then run `python3 tools/build.py`. Don't edit the generated `index.html` files by hand. A new unit = a new `tools/uN/` folder with lesson files named `b1uNlM.js`.
+Unit 2, 3 and 4 lessons (`b1u2l1/` to `b1u4l4/`) are built from one shared player: edit the lesson file (`tools/u2/b1u2lN.js`, `tools/u3/b1u3lN.js`), the unit extras (`tools/u3/prelude.js`, `tools/u3/extra.css`) or the player (`tools/u2/engine.js`), then run `python3 tools/build.py`. Don't edit the generated `index.html` files by hand. A new unit = a new `tools/uN/` folder with lesson files named `b1uNlM.js`.
 Unit 3 voice file list: `node tools/audio_u3.js` (already added to AUDIO.md).
+Unit 4 (Home) drawings: family portraits, foods, plates, lids, like/don't-like thumbs and the home backdrop (`CSObj.home()`) are in `shared/objects.js`. Unit 4 voice file list: `node tools/audio_u4.js` (already added to AUDIO.md).
