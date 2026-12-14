@@ -1,0 +1,177 @@
+// SEARCH: An interactive online English lesson for young children: toys (doll, ball, car, kite), What is it? It's a ball., How many balls? Two balls., a mystery toy bag, a pretend toy shop counting game, a choose-my-toys challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+const LESSON={id:'b1u3l2',title:"Toy Time",num:2};
+const TOYS=['doll','ball','car','kite'];
+const LINES={
+  hi:{t:'Hi!'},hello:{t:'Hello!'},bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},lookwhat:{t:'Look what you can do!',f:'excited'},
+  whatis:{t:'What is it?',q:1},whattoys:{t:'What toys do you have?',q:1},
+  wow:{t:'Wow!',f:'surprised'},cool:{t:'Cool!',f:'excited'},great:{t:'Great!',f:'happy'},metoo:{t:'Me too!',f:'excited'},
+  // narrator (American English)
+  n_inbag:{t:'What do you think is in the bag?',q:1,who:'narr'},n_which:{t:'Which toy do you like?',q:1,who:'narr'},
+  n_favtoy:{t:"What's your favorite toy?",q:1,who:'narr'},n_count:{t:"Let's count!",who:'narr'},
+};
+TOYS.forEach(k=>{
+  LINES['its_'+k]={t:`It's a ${k}.`,r:1,f:'happy'};LINES['hm_'+k]={t:`How many ${k}s?`,q:1};LINES['ilike_'+k]={t:`I like ${k}s!`,f:'happy'};
+  LINES['w_'+k]={t:k,who:'narr'};LINES['wp_'+k]={t:k+'s',who:'narr'};LINES['n_like_'+k]={t:`Do you like ${k}s?`,q:1,who:'narr'};
+  for(let n=1;n<=6;n++){LINES[`cnt_${n}_${k}`]={t:capQ(n,k)+'.',r:1,f:'happy'};LINES[`want_${n}_${k}`]={t:`I want ${qty(n,k)}.`,q:1,who:'narr'};}
+});
+const LINE_ORDER=['hello','whatis','its_ball','its_car','hm_ball','cnt_2_ball','whattoys','ilike_kite','wow','cool','great','lookwhat','bye','seeyou'];
+const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
+const STORY_SLIDE=-1;
+const CAST={0:['isla','alex','leo','zoe'],1:['alex'],2:['zoe'],3:['leo'],4:['isla'],5:['zoe'],6:['alex'],7:['leo'],8:['isla','alex','leo','zoe']};
+const rndToy=not=>{const a=TOYS.filter(k=>k!==not);return a[Math.floor(Math.random()*a.length)];};
+const restock=()=>{const s={};TOYS.forEach(k=>s[k]=2+Math.floor(Math.random()*4));return s;};
+const STATE0=()=>({toy:'ball',sil:true,rev:false,hl:null,liked:null,peek:0,fr:false,n:2,flip:Math.random()<.5,ans:null,asked:false,
+  stock:restock(),basket:{},req:null,stars:0,swap:false,box:{},fav:null,rn:2,rq:false});
+
+const SLIDES=[
+ {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
+  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+ {n:1,title:'Toy bag',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
+  say:'"What do you think is in the bag?" Accept any guess. Reveal the toy and model "It\'s a ball."',does:'Guesses (any word, any language, or pointing).',goal:'Curious about the toys. Hears "It\'s a ___."',
+  br:[['Guesses right','"Yes! It\'s a ball!" Reveal it.'],['Guesses something else','"Maybe! Let\'s look." Reveal: "It\'s a ball."'],['Uses their own language','Fine. Reveal and say it in English.'],['No answer','Shake the bag, show the shadow, then reveal.']],
+  tips:['Play two or three toys if there is time. Don\'t teach yet.']},
+ {n:2,title:'Toy words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
+  say:'Play doll, ball, car, kite. Ask "Do you like balls?" and "Which toy do you like?" Model a fuller phrase: "I like kites!"',does:'Taps and names toys. Says which toy they like.',goal:'Recognizes and names the four toys.',
+  br:[['Names a toy','"Yes, a car! Do you like cars?"'],['Says "Yes" / "No"','Accept it: "Me too!" or "No? OK!"'],['Points to a toy','"The kite! I like kites!"'],['No answer','Play the word and point together.']],
+  tips:['Model "I like ___s" but don\'t make them repeat it.','No grammar talk about the "s". Just use it.']},
+ {n:3,title:'What is it?',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
+  say:'Leo: "What is it?" Peek a little more each time. The child guesses. If they say "car": "Yes, it\'s a car." Then invite "It\'s a car."',does:'Guesses the toy, then says "It\'s a ___."',goal:'Answers "What is it?" with "It\'s a ___."',
+  br:[['Says "Car."','"Yes, it\'s a car!" Show the frame and invite the full phrase.'],['Says "It\'s a car."','Celebrate. New toy.'],['Wrong guess','"Hmm, let\'s look more." Peek.'],['No answer','Peek more, then give two choices: "Car or kite?"']],
+  tips:['The child can tap the picture to see more.','Each new toy is a fresh chance to say the full phrase.']},
+ {n:4,title:'How many?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+  say:'Isla: "How many balls?" The child counts and chooses: "Two balls." For one: "One ball."',does:'Counts, taps the answer and says it.',goal:'Answers "How many ___?" with "One ___." / "Two ___s."',
+  br:[['Says "Two ball."','"Two balls! Great." Then the next group.'],['Says "Two."','"Two balls! Yes!" Point to the answer.'],['Taps the wrong one','Count together: "One, two. Two balls."'],['Asks "How many?"','Great! Answer it and swap roles.']],
+  tips:['Model the plural gently. Never explain the grammar.','Let the child ask "How many?" once too.']},
+ {n:5,title:'Toy Shop Count',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
+  say:'You: "I want two kites." The child finds them, puts them in the basket and says "Two kites." Then swap: the child asks you.',does:'Listens, counts toys into the basket, says how many.',goal:'Understands a number + toy and says "Two kites."',
+  br:[['Counts right and says it','Star! "Thank you!" New order.'],['Counts right, says nothing','"How many kites?" Wait for the words.'],['Wrong toy or number','"Hmm, I want two kites." Say it again.'],['Wants to be the shopper','Swap! They say "I want…". You count.']],
+  tips:['The shelves change every round, so they must listen and count.','Accept "Two kite." Model "Two kites!" and move on.']},
+ {n:6,title:'Choose My Toys',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+  say:'The child chooses toys for their box. Ask "What toys do you have?" and "How many cars?" React to what they choose.',does:'Builds a toy box and tells you about it.',goal:'Names toys and says how many, by their own choice.',
+  br:[['Says "Cars."','"Cars! How many cars?"'],['Says "Three cars."','"Wow, three cars! Do you like cars?"'],['Only taps','"Tell me! What toys do you have?"'],['Asks you','Great! Tell them about your toys.']],
+  tips:['Follow the child. There is no right box.','Let them add and take away. Ask about what changes.']},
+ {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
+  say:'"What\'s your favorite toy?" Show some of that toy: "How many ___?" Praise them for telling you what they like and how many.',does:'Names a favorite toy and answers how many.',goal:'Celebrate. Record the assessment below.',
+  br:[['Does it alone','"You told me all by yourself!"'],['Needs help','One model, then celebrate.']],
+  tips:['Praise something specific: "You told me you like kites, and how many!"']},
+ {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
+  tips:['Finish the assessment if you didn\'t on the last slide.']},
+];
+const SKILLS=['Names familiar toys (doll, ball, car, kite)','Says "It\'s a ___."','Counts a small group: "One ___." / "Two ___s."','Asks or answers "How many ___?"','Talks about their own toys in the challenge'];
+const WORD_LIST=['doll','ball','car','kite',"It's a ___.",'How many ___?','Two ___s.'];
+const GUIDE=GUIDE_U3;
+const RECAP=[{k:'ball',t:'Named toys'},{k:'kite',t:'Said how many'},{k:'ask',t:'Talked about toys'}];
+const RECAP_STEPS=(c,N)=>[
+  {l:'"What\'s your favorite toy?"',q:1,f:()=>word('n_favtoy')},
+  {l:'Their favorite (they tap it, or you choose)',btns:TOYS.map(k=>({t:k,on:S.fav===k,f:()=>set({fav:k})}))},
+  {l:'Show how many',btns:[1,2,3].map(n=>({t:String(n),on:S.rn===n,f:()=>set({rn:n})}))},
+  {l:`${N}: "How many ${S.fav||'ball'}s?"`,q:1,f:()=>{set({rq:true});sayLine(c,'hm_'+(S.fav||'ball'));}},
+  {l:`${N} reacts`,row:['wow','cool','great']}];
+
+/* ---------- student screen ---------- */
+function shelfItems(k,x,yb,n){let o='';for(let i=0;i<n;i++)o+=`<div class="gi" style="left:${x+i*100}px;top:${yb-100}px;width:96px;height:96px" data-act="take:${k}">${CSObj.svg(k)}</div>`;return o;}
+function basketHtml(x,y,w,h,b,lab){let o=`<div class="tray" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="tl">${lab}</div></div>`;let r=0;
+  TOYS.forEach(k=>{const n=b[k]||0;if(!n)return;for(let i=0;i<n;i++)o+=`<div class="gi" style="left:${x+14+i*Math.min(64,(w-90)/Math.max(1,n-1))}px;top:${y+24+r*86}px;width:76px;height:76px" data-act="back:${k}">${CSObj.svg(k)}</div>`;r++;});return o;}
+function recapStage(add,makeFig,cast,nm){
+  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
+  makeFig(cast[0],230,150,470);
+  TOYS.forEach((k,i)=>add(`<div class="pcard${S.fav===k?' hl':''}" style="left:${440+i*210}px;top:200px;width:180px;height:200px;font-size:32px" data-act="fav:${k}">${CSObj.svg(k)}<span>${k}</span></div>`));
+  if(S.fav){add(`<div class="tray" style="left:440px;top:450px;width:810px;height:190px"></div>`+toyGroup(S.fav,S.rn,450,460,790,170,{pop:'r'+S.fav+S.rn}));}
+  if(S.rq&&S.fav)add(cFrame(`How many ${S.fav}s?`,670,{q:1,left:440,w:1300}));
+  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,1380,160+i*200,120,{card:1,h:120,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});
+}
+function renderSlide(n,add,makeFig,cast,nm){
+  if(n===1){
+    makeFig(cast[0],280,150,480);
+    if(S.sil&&!S.rev)add(`<div class="obj sil" style="left:720px;top:190px;width:240px;height:240px;z-index:2;transform:rotate(-12deg)">${CSObj.svg(S.toy)}</div>`);
+    add(objHtml('bag',600,300,420,{col:'#EF8A68',attr:'id="bag" data-act="bag"',z:3}));
+    if(S.rev)add(objHtml(S.toy,1110,250,320,{lab:S.toy,pop:1,card:1,h:340}));
+  }else if(n===2){
+    makeFig(cast[0],210,150,460);
+    TOYS.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.liked===k?' ok':''}" style="left:${420+i*290}px;top:200px;width:260px;height:340px;font-size:52px" data-act="w:${k}">${CSObj.svg(k)}<span>${k}</span></div>`));
+  }else if(n===3){
+    makeFig(cast[0],1330,150,480);
+    const cov=[74,52,30,0][S.peek];
+    add(`<div class="pcard" style="left:400px;top:130px;width:560px;height:560px;padding:40px" data-act="peek">${CSObj.svg(S.toy)}<div class="peek"><div class="pcov" style="height:${cov}%"></div></div></div>`);
+    if(S.fr)add(cFrame(S.peek>=3?`It's a ${S.toy}.`:`It's a ${GAP}.`,740,{a:S.peek>=3,left:400,w:1000}));
+  }else if(n===4){
+    makeFig(cast[0],210,150,460);
+    add(`<div class="tray" style="left:440px;top:170px;width:660px;height:440px"></div>`+toyGroup(S.toy,S.n,460,190,620,400,{pop:'g'+S.toy+S.n}));
+    const opts=S.flip?[2,1]:[1,2];
+    opts.forEach((k,i)=>add(`<div class="pcard${S.ans===k?(k===S.n?' ok':' hl'):''}" id="opt${k}" style="left:1160px;top:${190+i*220}px;width:400px;height:180px;font-size:56px;grid-template-rows:1fr;padding:10px" data-act="a:${k}">${T(capQ(k,S.toy))}.</div>`));
+    if(S.asked)add(cFrame(`How many ${S.toy}s?`,690,{q:1,left:440,w:1100}));
+  }else if(n===5){
+    makeFig(cast[0],1500,150,340,{tag:false});
+    TOYS.forEach((k,i)=>{const x=60+(i%2)*540,yb=i<2?380:640;add(shelfItems(k,x,yb,S.stock[k]||0));add(`<div class="shelf" style="left:${x-20}px;top:${yb}px;width:520px"></div>`);});
+    add(basketHtml(1100,410,280,360,S.basket,'Basket'));
+    add(starsRow(S.stars,1120,140,{of:6}));
+    add(`<div class="idea" style="left:1120px;top:230px">${S.swap?'You are the shopper!':'Listen, count, say it!'}</div>`);
+  }else if(n===6){
+    makeFig(cast[0],1440,150,440);
+    TOYS.forEach((k,i)=>add(`<div class="pcard" style="left:50px;top:${120+i*150}px;width:170px;height:136px;padding:10px;grid-template-rows:1fr" data-act="add:${k}">${CSObj.svg(k)}</div>`));
+    add(`<div class="tray" style="left:270px;top:140px;width:960px;height:600px"><div class="tl">${T(nm?nm+'\'s toys':'My toys')}</div></div>`);
+    TOYS.forEach((k,i)=>{const c=S.box[k]||0;for(let j=0;j<c;j++)add(`<div class="gi pop" style="left:${300+j*120}px;top:${160+i*145}px;width:116px;height:116px" data-act="rm:${k}">${CSObj.svg(k)}</div>`);
+      if(c)add(`<div class="cnt" style="left:1140px;top:${185+i*145}px">${c}</div>`);});
+  }
+}
+function afterRender(n){}
+
+/* ---------- teacher panel ---------- */
+function take(k){if(!(S.stock[k]>0))return;const st=Object.assign({},S.stock),b=Object.assign({},S.basket);st[k]--;b[k]=(b[k]||0)+1;set({stock:st,basket:b});}
+function back(k){if(!(S.basket[k]>0))return;const st=Object.assign({},S.stock),b=Object.assign({},S.basket);st[k]++;b[k]--;set({stock:st,basket:b});}
+function addBox(k,d){const b=Object.assign({},S.box);b[k]=Math.max(0,Math.min(6,(b[k]||0)+d));set({box:b});}
+function onAct(a){
+  const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
+  if(n===1&&t==='bag')fire({t:'shake',sel:'#bag'});
+  if(n===2&&t==='w'){set({hl:k});word('w_'+k);}
+  if(n===3&&t==='peek'&&S.peek<3)set({peek:S.peek+1});
+  if(n===4&&t==='a'){const v=+k;set({ans:v});if(v===S.n){fire({t:'celebrate'});}else fire({t:'shake',sel:'#opt'+v});}
+  if(n===5){if(t==='take')take(k);if(t==='back')back(k);}
+  if(n===6){if(t==='add')addBox(k,1);if(t==='rm')addBox(k,-1);}
+  if(n===7&&t==='fav')set({fav:k});
+}
+function onDone(m){}
+function basketMatches(){if(!S.req)return null;const b=S.basket;return TOYS.every(k=>(b[k]||0)===(k===S.req.k?S.req.n:0));}
+function newOrder(k,n){k=k||TOYS[Math.floor(Math.random()*4)];n=n||1+Math.floor(Math.random()*Math.min(4,S.stock[k]||1));set({req:{k,n}});word(`want_${n}_${k}`);}
+function stepsFor(n,c,N){
+  if(n===1)return[
+    {l:'Toy in the bag',btns:TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,rev:false})}))},
+    {l:'You ask "What do you think is in the bag?"',q:1,f:()=>word('n_inbag'),m:'Accept any guess'},
+    {l:S.sil?'Hide the shadow clue':'Show the shadow clue',f:()=>set({sil:!S.sil}),on:S.sil},
+    {l:'Shake the bag',f:()=>fire({t:'shake',sel:'#bag'})},
+    {l:`Reveal! ${N}: "It's a ${S.toy}."`,f:()=>{set({rev:true});sayLine(c,'its_'+S.toy);}},
+    {l:'Next toy',f:()=>set({toy:rndToy(S.toy),rev:false,sil:true})}];
+  if(n===2)return[
+    {l:'Play a word (lights it up)',btns:TOYS.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
+    {l:'"Do you like …?"',btns:TOYS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({hl:k});word('n_like_'+k);}}))},
+    {l:'"Which toy do you like?"',q:1,f:()=>word('n_which')},
+    {l:`Child likes … (${N} models "I like ___s!")`,btns:TOYS.map(k=>({t:k,on:S.liked===k,f:()=>{set({liked:k});sayLine(c,'ilike_'+k);}}))},
+    {l:`${N} reacts`,row:['metoo','cool','great']}];
+  if(n===3)return[
+    {l:`${N}: "What is it?"`,q:1,f:()=>sayLine(c,'whatis')},
+    {l:'Peek a little more',f:()=>set({peek:Math.min(3,S.peek+1)}),m:`Now ${['a tiny bit','half','most'][Math.min(2,S.peek)]} shows`},
+    {l:`Reveal. ${N}: "It's a ${S.toy}."`,f:()=>{set({peek:3,fr:true});sayLine(c,'its_'+S.toy);}},
+    {l:'Frame "It\'s a ___." (invite the full phrase)',f:()=>set({fr:!S.fr}),on:S.fr},
+    {l:'New hidden toy',btns:TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,peek:0,fr:false})})).concat([{t:'Random',hot:1,f:()=>set({toy:rndToy(S.toy),peek:0,fr:false})}])}];
+  if(n===4)return[
+    {l:`${N}: "How many ${S.toy}s?"`,q:1,f:()=>{set({asked:true});sayLine(c,'hm_'+S.toy);}},
+    {l:'Child taps an answer and says it. Or say it for them',btns:[1,2].map(k=>({t:capQ(k,S.toy)+'.',on:S.ans===k,f:()=>{set({ans:k});sayLine(c,`cnt_${k}_${S.toy}`);}}))},
+    {l:'"Let\'s count!" (count together)',f:()=>word('n_count')},
+    {l:'New group',btns:[{t:'Random',hot:1,f:()=>set({toy:TOYS[Math.floor(Math.random()*4)],n:1+Math.floor(Math.random()*2),flip:Math.random()<.5,ans:null,asked:false})}].concat(TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,ans:null,asked:false})})))},
+    {l:'How many',btns:[1,2].map(k=>({t:String(k),on:S.n===k,f:()=>set({n:k,ans:null})}))}];
+  if(n===5){const m=basketMatches();return[
+    {l:S.swap?'Child orders. You fill the basket':'Give an order: "I want …"',btns:[{t:'Random order',hot:1,f:()=>newOrder()}].concat(TOYS.map(k=>({t:`2 ${k}s`,f:()=>newOrder(k,2)})))},
+    {l:S.req?`Order: ${qty(S.req.n,S.req.k)}. Basket ${m?'matches ✓':'does not match yet'}`:'No order yet',note:S.req?'When it matches, wait for "Two kites." Then give the star.':'Say an order yourself or press one above.'},
+    {l:'Repeat the order',f:()=>{if(S.req)word(`want_${S.req.n}_${S.req.k}`);}},
+    {l:'They said it: ★ Star! (next round)',f:()=>{fire({t:'celebrate'});set({stars:Math.min(6,S.stars+1),basket:{},req:null,stock:restock()});}},
+    {l:'Put a toy in or back',btns:TOYS.map(k=>({t:`+ ${k}`,f:()=>take(k)})).concat(TOYS.map(k=>({t:`− ${k}`,f:()=>back(k)})))},
+    {l:'Swap roles (child is the shopper)',f:()=>set({swap:!S.swap,basket:{},req:null}),on:S.swap},
+    {l:'Empty the basket',f:()=>{const st=Object.assign({},S.stock);TOYS.forEach(k=>st[k]+=S.basket[k]||0);set({stock:st,basket:{}});}}];}
+  if(n===6)return[
+    {l:`${N}: "What toys do you have?"`,q:1,f:()=>sayLine(c,'whattoys')},
+    {l:`${N}: "How many …?"`,btns:TOYS.map(k=>({t:`${k}s?`,q:1,f:()=>sayLine(c,'hm_'+k)}))},
+    {l:`${N} reacts`,row:['wow','cool','metoo'].concat(TOYS.map(k=>'ilike_'+k))},
+    {l:'Add or take away a toy (if the child asks you)',btns:TOYS.map(k=>({t:`+ ${k}`,f:()=>addBox(k,1)})).concat(TOYS.map(k=>({t:`− ${k}`,f:()=>addBox(k,-1)})))},
+    {l:'Empty the box',f:()=>set({box:{}})}];
+  return[];
+}

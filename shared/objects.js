@@ -104,7 +104,47 @@
       '<path d="M70 62q10-12 24-14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".45"/>';},
     sheet:function(c){return '<g transform="rotate(-6 100 100)"><rect x="40" y="24" width="120" height="152" rx="6" fill="'+(c||'#fff')+'" '+st+'/></g>';}
   };
-  function svg(k,extra,col){var a=(TINT[k]&&(col||!ART[k]))?TINT[k](col||'#FFC83D'):(ART[k]||'');return '<svg viewBox="0 0 200 200" aria-hidden="true"'+(extra?' '+extra:'')+'>'+a+'</svg>';}
+
+  // Unit 3 (Birthday Party): toys. Colour toys: CSObj.svg('ball','','#2467C9') (ball, car, kite, marble, puzzle, card, block).
+  ART.doll='<path d="M66 60q-8 40 6 60M134 60q8 40-6 60" stroke="#B83A22" stroke-width="16" stroke-linecap="round" fill="none"/>'+
+    '<path d="M74 112h52l22 64H52z" fill="#2467C9" '+st+'/><path d="M60 158h80" stroke="#8EC5F0" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M78 124l-26 22M122 124l26 22" stroke="'+O+'" stroke-width="14" stroke-linecap="round"/><path d="M78 124l-26 22M122 124l26 22" stroke="#F4C99A" stroke-width="7" stroke-linecap="round"/>'+
+    '<path d="M86 176v16M114 176v16" stroke="'+O+'" stroke-width="13" stroke-linecap="round"/><path d="M86 176v14M114 176v14" stroke="#F4C99A" stroke-width="6" stroke-linecap="round"/>'+
+    '<circle cx="100" cy="72" r="38" fill="#F4C99A" '+st+'/><path d="M62 66q4-34 38-36q34 2 38 36q-16-14-38-16q-22 2-38 16z" fill="#E5533A" '+st+'/>'+
+    '<circle cx="86" cy="76" r="5" fill="'+O+'"/><circle cx="114" cy="76" r="5" fill="'+O+'"/><path d="M88 92q12 9 24 0" stroke="'+O+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="76" cy="88" r="6" fill="#FD8AA6" opacity=".7"/><circle cx="124" cy="88" r="6" fill="#FD8AA6" opacity=".7"/>';
+  ART.game='<rect x="22" y="44" width="156" height="124" rx="10" fill="#2C4A85" '+st+'/>'+
+    '<rect x="36" y="58" width="128" height="96" rx="6" fill="#FDF1EA" '+st+'/>'+
+    '<path d="M36 90h128M36 122h128M68 58v96M100 58v96M132 58v96" stroke="'+O+'" stroke-width="3"/>'+
+    '<rect x="37" y="59" width="30" height="30" fill="#EF8A68"/><rect x="101" y="59" width="30" height="30" fill="#EF8A68"/><rect x="69" y="91" width="30" height="30" fill="#EF8A68"/><rect x="133" y="91" width="30" height="30" fill="#EF8A68"/><rect x="37" y="123" width="30" height="30" fill="#EF8A68"/><rect x="101" y="123" width="30" height="30" fill="#EF8A68"/>'+
+    '<g transform="rotate(14 150 150)"><rect x="128" y="128" width="46" height="46" rx="10" fill="#fff" '+st+'/><circle cx="141" cy="141" r="5" fill="'+O+'"/><circle cx="161" cy="161" r="5" fill="'+O+'"/><circle cx="151" cy="151" r="5" fill="'+O+'"/></g>'+
+    '<circle cx="84" cy="74" r="10" fill="#FFC83D" '+st+'/>';
+  ART.token='<circle cx="100" cy="100" r="78" fill="#FFC83D" '+st+'/><circle cx="100" cy="100" r="60" fill="none" stroke="#E0A400" stroke-width="6"/>'+
+    '<path d="M100 52l14 30 32 4-24 22 6 32-28-16-28 16 6-32-24-22 32-4z" fill="#fff" '+st+'/>';
+  ART.toybox='<path d="M26 86h148v92H26z" fill="#EF8A68" '+st+'/><path d="M26 86h148v20H26z" fill="#D9694A" '+st+'/>'+
+    '<path d="M26 86l-6-56h160l-6 56" fill="#FFC83D" '+st+'/><path d="M86 120h28v22H86z" fill="#FFC83D" '+st+'/>'+
+    '<circle cx="62" cy="146" r="10" fill="#FDF1EA" '+st+'/><path d="M134 140l8 14h-16z" fill="#FDF1EA" '+st+'/>';
+  ART.basket='<path d="M40 70c0-50 120-50 120 0" fill="none" stroke="'+O+'" stroke-width="13" stroke-linecap="round"/><path d="M40 70c0-50 120-50 120 0" fill="none" stroke="#C98B4E" stroke-width="6" stroke-linecap="round"/>'+
+    '<path d="M22 76h156l-18 100H40z" fill="#E1A86A" '+st+'/><path d="M30 106h140M36 138h128M70 76l6 100M100 76v100M130 76l-6 100" stroke="#A86B34" stroke-width="5"/>'+
+    '<path d="M22 76h156v18H22z" fill="#C98B4E" '+st+'/>';
+  Object.assign(TINT,{
+    ball:function(c){return '<circle cx="100" cy="100" r="76" fill="'+c+'" '+st+'/><path d="M28 84q72 36 144 0M28 116q72 36 144 0" fill="none" stroke="#fff" stroke-width="14"/><path d="M28 84q72 36 144 0M28 116q72 36 144 0" fill="none" stroke="'+O+'" stroke-width="3" opacity=".35"/>'+
+      '<circle cx="100" cy="100" r="76" fill="none" '+st+'/><path d="M58 52q14-14 32-18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/>';},
+    car:function(c){return '<path d="M20 128v-26q0-10 12-12l26-4 22-30q6-6 16-6h44q10 0 16 8l20 28 10 2q12 2 12 14v26z" fill="'+c+'" '+st+'/>'+
+      '<path d="M66 86l18-24h22v24zM116 62h18q6 0 10 6l12 18h-40z" fill="#BFE2FF" '+st+'/><path d="M24 108h12M164 108h12" stroke="#FFC83D" stroke-width="8" stroke-linecap="round"/>'+
+      '<circle cx="58" cy="130" r="22" fill="#3A3A3A" '+st+'/><circle cx="58" cy="130" r="8" fill="#C9CED6"/><circle cx="144" cy="130" r="22" fill="#3A3A3A" '+st+'/><circle cx="144" cy="130" r="8" fill="#C9CED6"/>';},
+    kite:function(c){return '<path d="M100 120q-10 22 6 34t-6 34" fill="none" stroke="'+O+'" stroke-width="4" stroke-linecap="round"/><path d="M96 146l-14-6v14zM110 146l14-6v14zM96 176l-14-6v14zM110 176l14-6v14z" fill="#FFC83D" stroke="'+O+'" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M100 10l56 56-56 60-56-60z" fill="'+c+'" '+st+'/><path d="M100 10v116M44 66h112" stroke="'+O+'" stroke-width="4"/><path d="M100 10l56 56H100z" fill="#fff" opacity=".35"/><path d="M100 66v60l-56-60z" fill="#fff" opacity=".2"/>';},
+    marble:function(c){return '<circle cx="100" cy="100" r="66" fill="'+c+'" '+st+'/><path d="M58 112q30-40 66-8t30-24" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/>'+
+      '<circle cx="76" cy="72" r="14" fill="#fff" opacity=".8"/>';},
+    puzzle:function(c){return '<g transform="translate(10 8) scale(.9)"><path d="M40 60h36q-10-30 24-30t24 30h36v36q30-10 30 24t-30 24v36H124q10 26-24 26t-24-26H40v-36q-26 8-26-24t26-24z" fill="'+c+'" '+st+'/><path d="M56 76q20-8 40-4" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/></g>';},
+    card:function(c){return '<g transform="rotate(-8 100 100)"><rect x="46" y="22" width="108" height="156" rx="14" fill="#fff" '+st+'/><rect x="58" y="34" width="84" height="132" rx="8" fill="'+c+'" '+st+'/>'+
+      '<path d="M100 64l11 22 24 3-18 17 5 24-22-12-22 12 5-24-18-17 24-3z" fill="#fff" stroke="'+O+'" stroke-width="4" stroke-linejoin="round"/></g>';},
+    block:function(c){return '<rect x="34" y="34" width="132" height="132" rx="12" fill="'+c+'" '+st+'/><rect x="52" y="52" width="96" height="96" rx="8" fill="#fff" opacity=".25"/>';}
+  });
+  var DEF={ball:'#E53935',car:'#2467C9',kite:'#E53935',marble:'#2467C9',puzzle:'#29965C',card:'#EF8A68',block:'#E53935'};
+  ['doll','ball','car','kite','game','marble','puzzle','card','token','toybox','basket','block'].forEach(function(k){WORDS[k]=k;});
+  function svg(k,extra,col){var a=(TINT[k]&&(col||!ART[k]))?TINT[k](col||DEF[k]||'#FFC83D'):(ART[k]||'');return '<svg viewBox="0 0 200 200" aria-hidden="true"'+(extra?' '+extra:'')+'>'+a+'</svg>';}
   function a(k){var w=WORDS[k]||k;return (/^[aeiou]/.test(w)?'an ':'a ')+w;}
   // Classroom backdrop: wall, green board, window, clock, wooden floor. No words anywhere.
   function room(){

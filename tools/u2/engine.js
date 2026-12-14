@@ -1,4 +1,4 @@
-/* =================== PLAYER (Lesson standard v1, Unit 2 build) =================== */
+/* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
 // Recorded voice files: upload MP3s into this lesson's audio/ folder named <character>_<line>.mp3
 // (narrator lines: narr_<line>.mp3). They are found automatically; any line without a file uses the browser's voice.
@@ -161,7 +161,7 @@ function renderStage(){
   if(key!==builtKey){
     builtKey=key;
     if(figsToo){builtFKey=fkey;popped.clear();for(const c in figs){talkStop(figs[c]);delete figs[c];}
-      stage.innerHTML=`<div class="top"><img src="${A}logo-white.png" alt="Cleverspeak"><div class="crumb">Book 1 · Unit 2 · ${T(LESSON.title)}</div></div><div class="floor"></div><div id="ov"></div>`;}
+      stage.innerHTML=`<div class="top"><img src="${A}logo-white.png" alt="Cleverspeak"><div class="crumb">Book 1 · Unit %%UNIT%% · ${T(LESSON.title)}</div></div><div class="floor"></div><div id="ov"></div>`;}
     const ov=stage.querySelector('#ov');ov.innerHTML='';popSeen=new Set();
     const add=h=>ov.insertAdjacentHTML('beforeend',h);
     const makeFig=figsToo?makeFig0:()=>{};
@@ -170,8 +170,9 @@ function renderStage(){
     stage.querySelector('.top').style.display=n===0?'none':'';
     stage.querySelector('.floor').style.display=sl.floor===false?'none':'';
     if(n===0){
-      add(`<div class="cover"><img src="${A}logo-white.png" alt="Cleverspeak, speak your future"><h1>${T(LESSON.title)}</h1><p>Book 1 · Unit 2 · Lesson ${LESSON.num}</p></div>`);
+      add(`<div class="cover"><img src="${A}logo-white.png" alt="Cleverspeak, speak your future"><h1>${T(LESSON.title)}</h1><p>Book 1 · Unit %%UNIT%% · Lesson ${LESSON.num}</p></div>`);
       cast.forEach((c,i)=>makeFig(c,260+i*360,40,330,{tag:false}));
+    }else if(n===RECAP_SLIDE&&typeof recapStage==='function'){recapStage(add,makeFig,cast,nm);
     }else if(n===RECAP_SLIDE){
       add(`<div class="title" style="left:600px;text-align:left">Look what you can do!</div>`);
       makeFig(cast[0],300,150,520);
@@ -242,7 +243,7 @@ function studentInput(){
 /* =================== TEACHER =================== */
 let lastStudentSeen=0,studentReady=false,lessonStart=null,lessonAcc=0,slideStart=Date.now(),waitStart=null,lastLine=null,visited=new Set([0]),showAssess=false,doneStep={};
 let assess={},notes='',penOn=false,words={},tally={},rating='';
-const OTHER_IDS=['b1u2l4','b1u2l3','b1u2l2','b1u2l1','b1u1l4','b1u1l3','b1u1l2','b1u1l1'].filter(x=>x!==LESSON.id);
+const OTHER_IDS=['b1u3l4','b1u3l3','b1u3l2','b1u3l1','b1u2l4','b1u2l3','b1u2l2','b1u2l1','b1u1l4','b1u1l3','b1u1l2','b1u1l1'].filter(x=>x!==LESSON.id);
 try{const d=JSON.parse(localStorage.getItem('cleverspeak-'+LESSON.id+'-teacher')||'{}');
   if(d.name)S.name=d.name;else{for(const id of OTHER_IDS){const d1=JSON.parse(localStorage.getItem('cleverspeak-'+id+'-teacher')||'{}');if(d1.name){S.name=d1.name;break;}}} /* carry the name over from earlier lessons */
   assess=d.assess||{};notes=d.notes||'';words=d.words||{};tally=d.tally||{};rating=d.rating||'';}catch(e){}
@@ -427,7 +428,7 @@ function goSlide(i){
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}
 function copySummary(){
-  const lines=[`Cleverspeak · Book 1 Unit 2 Lesson ${LESSON.num} "${LESSON.title}"`,`Student: ${S.name||'(not entered)'}`,`Date: ${new Date().toLocaleDateString()}`,''];
+  const lines=[`Cleverspeak · Book 1 Unit %%UNIT%% Lesson ${LESSON.num} "${LESSON.title}"`,`Student: ${S.name||'(not entered)'}`,`Date: ${new Date().toLocaleDateString()}`,''];
   SKILLS.forEach((s,i)=>lines.push(`${s}: ${assess[i]||'not recorded'}`));
   lines.push('',`Said without a model: ${WORD_LIST.filter(k=>words[k]).join(', ')||'none recorded'}`);
   if(rating)lines.push(`Overall: ${rating}`);

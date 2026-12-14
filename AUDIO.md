@@ -1464,3 +1464,306 @@ Lines marked * are the same as an earlier lesson: if you already recorded them t
 | pink | `narr_w_pink.mp3` |
 | gray | `narr_w_gray.mp3` |
 | brown | `narr_w_brown.mp3` |
+
+## Book 1 Unit 3
+
+Unit 3 lessons have a **Narrator** (numbers, toy words, clues and the story) in American English, with no character on screen. Narrator files start with `narr_`.
+Character lines can be said by any of the four friends. Record them for the friend shown on that slide (file `<friend>_<line>.mp3`, for example `isla_howold.mp3`). Any line without a file uses the browser voice.
+Lines marked * are the same as an earlier lesson: if you already recorded them there, this lesson uses those files automatically.
+
+## Unit 3 Lesson 1: Birthday Numbers (b1u3l1/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| Come and look! | `isla_comelook.mp3` |
+| How old are you? | `isla_howold.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Great! | `isla_great.mp3` |
+| I'm one. | `isla_im1.mp3` |
+| I'm two. | `isla_im2.mp3` |
+| I'm three. | `isla_im3.mp3` |
+| I'm four. | `isla_im4.mp3` |
+| I'm five. | `isla_im5.mp3` |
+| I'm six. | `isla_im6.mp3` |
+| I'm seven. | `isla_im7.mp3` |
+| I'm eight. | `isla_im8.mp3` |
+| I'm nine. | `isla_im9.mp3` |
+| I'm ten. | `isla_im10.mp3` |
+| I'm eleven. | `isla_im11.mp3` |
+| I'm twelve. | `isla_im12.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| I see balloons. | `narr_n_isee.mp3` |
+| What's your favorite number? | `narr_n_fav.mp3` |
+| What number? | `narr_n_whatnum.mp3` |
+| Tap a number and say it. | `narr_n_tap.mp3` |
+| one | `narr_num_1.mp3` |
+| Find one. | `narr_find_1.mp3` |
+| two | `narr_num_2.mp3` |
+| Find two. | `narr_find_2.mp3` |
+| three | `narr_num_3.mp3` |
+| Find three. | `narr_find_3.mp3` |
+| four | `narr_num_4.mp3` |
+| Find four. | `narr_find_4.mp3` |
+| five | `narr_num_5.mp3` |
+| Find five. | `narr_find_5.mp3` |
+| six | `narr_num_6.mp3` |
+| Find six. | `narr_find_6.mp3` |
+| seven | `narr_num_7.mp3` |
+| Find seven. | `narr_find_7.mp3` |
+| eight | `narr_num_8.mp3` |
+| Find eight. | `narr_find_8.mp3` |
+| nine | `narr_num_9.mp3` |
+| Find nine. | `narr_find_9.mp3` |
+| ten | `narr_num_10.mp3` |
+| Find ten. | `narr_find_10.mp3` |
+| eleven | `narr_num_11.mp3` |
+| Find eleven. | `narr_find_11.mp3` |
+| twelve | `narr_num_12.mp3` |
+| Find twelve. | `narr_find_12.mp3` |
+| Ask Isla. | `narr_n_ask_isla.mp3` |
+| Ask Alex. | `narr_n_ask_alex.mp3` |
+| Ask Leo. | `narr_n_ask_leo.mp3` |
+| Ask Zoe. | `narr_n_ask_zoe.mp3` |
+
+## Unit 3 Lesson 2: Toy Time (b1u3l2/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What is it? | `isla_whatis.mp3` |
+| What toys do you have? | `isla_whattoys.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| It's a doll. | `isla_its_doll.mp3` |
+| How many dolls? | `isla_hm_doll.mp3` |
+| I like dolls! | `isla_ilike_doll.mp3` |
+| One doll. | `isla_cnt_1_doll.mp3` |
+| Two dolls. | `isla_cnt_2_doll.mp3` |
+| Three dolls. | `isla_cnt_3_doll.mp3` |
+| Four dolls. | `isla_cnt_4_doll.mp3` |
+| Five dolls. | `isla_cnt_5_doll.mp3` |
+| Six dolls. | `isla_cnt_6_doll.mp3` |
+| It's a ball. | `isla_its_ball.mp3` |
+| How many balls? | `isla_hm_ball.mp3` |
+| I like balls! | `isla_ilike_ball.mp3` |
+| One ball. | `isla_cnt_1_ball.mp3` |
+| Two balls. | `isla_cnt_2_ball.mp3` |
+| Three balls. | `isla_cnt_3_ball.mp3` |
+| Four balls. | `isla_cnt_4_ball.mp3` |
+| Five balls. | `isla_cnt_5_ball.mp3` |
+| Six balls. | `isla_cnt_6_ball.mp3` |
+| It's a car. | `isla_its_car.mp3` |
+| How many cars? | `isla_hm_car.mp3` |
+| I like cars! | `isla_ilike_car.mp3` |
+| One car. | `isla_cnt_1_car.mp3` |
+| Two cars. | `isla_cnt_2_car.mp3` |
+| Three cars. | `isla_cnt_3_car.mp3` |
+| Four cars. | `isla_cnt_4_car.mp3` |
+| Five cars. | `isla_cnt_5_car.mp3` |
+| Six cars. | `isla_cnt_6_car.mp3` |
+| It's a kite. | `isla_its_kite.mp3` |
+| How many kites? | `isla_hm_kite.mp3` |
+| I like kites! | `isla_ilike_kite.mp3` |
+| One kite. | `isla_cnt_1_kite.mp3` |
+| Two kites. | `isla_cnt_2_kite.mp3` |
+| Three kites. | `isla_cnt_3_kite.mp3` |
+| Four kites. | `isla_cnt_4_kite.mp3` |
+| Five kites. | `isla_cnt_5_kite.mp3` |
+| Six kites. | `isla_cnt_6_kite.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What do you think is in the bag? | `narr_n_inbag.mp3` |
+| Which toy do you like? | `narr_n_which.mp3` |
+| What's your favorite toy? | `narr_n_favtoy.mp3` |
+| Let's count! | `narr_n_count.mp3` |
+| doll | `narr_w_doll.mp3` |
+| dolls | `narr_wp_doll.mp3` |
+| Do you like dolls? | `narr_n_like_doll.mp3` |
+| I want one doll. | `narr_want_1_doll.mp3` |
+| I want two dolls. | `narr_want_2_doll.mp3` |
+| I want three dolls. | `narr_want_3_doll.mp3` |
+| I want four dolls. | `narr_want_4_doll.mp3` |
+| I want five dolls. | `narr_want_5_doll.mp3` |
+| I want six dolls. | `narr_want_6_doll.mp3` |
+| ball | `narr_w_ball.mp3` |
+| balls | `narr_wp_ball.mp3` |
+| Do you like balls? | `narr_n_like_ball.mp3` |
+| I want one ball. | `narr_want_1_ball.mp3` |
+| I want two balls. | `narr_want_2_ball.mp3` |
+| I want three balls. | `narr_want_3_ball.mp3` |
+| I want four balls. | `narr_want_4_ball.mp3` |
+| I want five balls. | `narr_want_5_ball.mp3` |
+| I want six balls. | `narr_want_6_ball.mp3` |
+| car | `narr_w_car.mp3` |
+| cars | `narr_wp_car.mp3` |
+| Do you like cars? | `narr_n_like_car.mp3` |
+| I want one car. | `narr_want_1_car.mp3` |
+| I want two cars. | `narr_want_2_car.mp3` |
+| I want three cars. | `narr_want_3_car.mp3` |
+| I want four cars. | `narr_want_4_car.mp3` |
+| I want five cars. | `narr_want_5_car.mp3` |
+| I want six cars. | `narr_want_6_car.mp3` |
+| kite | `narr_w_kite.mp3` |
+| kites | `narr_wp_kite.mp3` |
+| Do you like kites? | `narr_n_like_kite.mp3` |
+| I want one kite. | `narr_want_1_kite.mp3` |
+| I want two kites. | `narr_want_2_kite.mp3` |
+| I want three kites. | `narr_want_3_kite.mp3` |
+| I want four kites. | `narr_want_4_kite.mp3` |
+| I want five kites. | `narr_want_5_kite.mp3` |
+| I want six kites. | `narr_want_6_kite.mp3` |
+
+## Unit 3 Lesson 3: Let's Play Together (b1u3l3/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| It's your turn. | `isla_yourturn.mp3` |
+| It's my turn. | `isla_myturn.mp3` |
+| It's my turn! | `isla_myturn_x.mp3` |
+| Thank you. | `isla_thanks.mp3` |
+| Good job! | `isla_goodjob.mp3` |
+| Let's play together. | `isla_letsplay.mp3` |
+| Go ahead! | `isla_goahead.mp3` |
+| Red or blue? | `isla_redblue.mp3` |
+| Yay! | `isla_yay.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What are they going to play? | `narr_n_whatplay.mp3` |
+| They want to play a ball game. | `narr_n_ballgame.mp3` |
+| Who says it? | `narr_n_who.mp3` |
+| What can they say? | `narr_n_whatsay.mp3` |
+| What should they say? | `narr_n_whatshould.mp3` |
+| Leo and Zoe want to play. | `narr_s1.mp3` |
+| They both want a turn. | `narr_s2.mp3` |
+| Zoe stops. She has an idea. | `narr_s3.mp3` |
+| They take turns. | `narr_s4.mp3` |
+| They play together. | `narr_s5.mp3` |
+| It's your turn. | `narr_p_yourturn.mp3` |
+| It's my turn. | `narr_p_myturn.mp3` |
+| Thank you. | `narr_p_thanks.mp3` |
+| Good job! | `narr_p_goodjob.mp3` |
+| Let's play together. | `narr_p_letsplay.mp3` |
+
+## Unit 3 Lesson 4: My Toy Collection (b1u3l4/audio/)
+
+### Characters (file: `<friend>_<line>.mp3`)
+
+| Line | File name (Isla example) |
+|---|---|
+| Hi! * | `isla_hi.mp3` |
+| Hello! * | `isla_hello.mp3` |
+| Goodbye! * | `isla_bye.mp3` |
+| See you next time! * | `isla_seeyou.mp3` |
+| Look what you can do! | `isla_lookwhat.mp3` |
+| What do you have? | `isla_whathave.mp3` |
+| Wow! | `isla_wow.mp3` |
+| Cool! | `isla_cool.mp3` |
+| Great! | `isla_great.mp3` |
+| Me too! | `isla_metoo.mp3` |
+| It's your turn. | `isla_yourturn.mp3` |
+| How many games? | `isla_hm_game.mp3` |
+| I have one game. | `isla_ih_1_game.mp3` |
+| I have two games. | `isla_ih_2_game.mp3` |
+| I have three games. | `isla_ih_3_game.mp3` |
+| I have four games. | `isla_ih_4_game.mp3` |
+| I have five games. | `isla_ih_5_game.mp3` |
+| I have six games. | `isla_ih_6_game.mp3` |
+| I have seven games. | `isla_ih_7_game.mp3` |
+| I have eight games. | `isla_ih_8_game.mp3` |
+| I have nine games. | `isla_ih_9_game.mp3` |
+| I have ten games. | `isla_ih_10_game.mp3` |
+| I have eleven games. | `isla_ih_11_game.mp3` |
+| I have twelve games. | `isla_ih_12_game.mp3` |
+| How many marbles? | `isla_hm_marble.mp3` |
+| I have one marble. | `isla_ih_1_marble.mp3` |
+| I have two marbles. | `isla_ih_2_marble.mp3` |
+| I have three marbles. | `isla_ih_3_marble.mp3` |
+| I have four marbles. | `isla_ih_4_marble.mp3` |
+| I have five marbles. | `isla_ih_5_marble.mp3` |
+| I have six marbles. | `isla_ih_6_marble.mp3` |
+| I have seven marbles. | `isla_ih_7_marble.mp3` |
+| I have eight marbles. | `isla_ih_8_marble.mp3` |
+| I have nine marbles. | `isla_ih_9_marble.mp3` |
+| I have ten marbles. | `isla_ih_10_marble.mp3` |
+| I have eleven marbles. | `isla_ih_11_marble.mp3` |
+| I have twelve marbles. | `isla_ih_12_marble.mp3` |
+| How many puzzles? | `isla_hm_puzzle.mp3` |
+| I have one puzzle. | `isla_ih_1_puzzle.mp3` |
+| I have two puzzles. | `isla_ih_2_puzzle.mp3` |
+| I have three puzzles. | `isla_ih_3_puzzle.mp3` |
+| I have four puzzles. | `isla_ih_4_puzzle.mp3` |
+| I have five puzzles. | `isla_ih_5_puzzle.mp3` |
+| I have six puzzles. | `isla_ih_6_puzzle.mp3` |
+| I have seven puzzles. | `isla_ih_7_puzzle.mp3` |
+| I have eight puzzles. | `isla_ih_8_puzzle.mp3` |
+| I have nine puzzles. | `isla_ih_9_puzzle.mp3` |
+| I have ten puzzles. | `isla_ih_10_puzzle.mp3` |
+| I have eleven puzzles. | `isla_ih_11_puzzle.mp3` |
+| I have twelve puzzles. | `isla_ih_12_puzzle.mp3` |
+| How many cards? | `isla_hm_card.mp3` |
+| I have one card. | `isla_ih_1_card.mp3` |
+| I have two cards. | `isla_ih_2_card.mp3` |
+| I have three cards. | `isla_ih_3_card.mp3` |
+| I have four cards. | `isla_ih_4_card.mp3` |
+| I have five cards. | `isla_ih_5_card.mp3` |
+| I have six cards. | `isla_ih_6_card.mp3` |
+| I have seven cards. | `isla_ih_7_card.mp3` |
+| I have eight cards. | `isla_ih_8_card.mp3` |
+| I have nine cards. | `isla_ih_9_card.mp3` |
+| I have ten cards. | `isla_ih_10_card.mp3` |
+| I have eleven cards. | `isla_ih_11_card.mp3` |
+| I have twelve cards. | `isla_ih_12_card.mp3` |
+
+### Narrator
+
+| Line | File name |
+|---|---|
+| What can you see? | `narr_n_see.mp3` |
+| Let's count! | `narr_n_count.mp3` |
+| Roll the dice! | `narr_n_roll.mp3` |
+| Tell me about your collection. | `narr_n_tell.mp3` |
+| game | `narr_w_game.mp3` |
+| Find the game. | `narr_find_game.mp3` |
+| marble | `narr_w_marble.mp3` |
+| Find the marble. | `narr_find_marble.mp3` |
+| puzzle | `narr_w_puzzle.mp3` |
+| Find the puzzle. | `narr_find_puzzle.mp3` |
+| card | `narr_w_card.mp3` |
+| Find the card. | `narr_find_card.mp3` |
+| ball | `narr_w_ball.mp3` |
+| car | `narr_w_car.mp3` |
