@@ -28,3 +28,6 @@ function toyGroup(k,n,x,y,w,h,o){o=o||{};const per=o.per||Math.min(n,4),rows=Mat
 function starsRow(n,x,y,o){o=o||{};let s='';for(let i=0;i<(o.of||n);i++)s+=`<i class="${i<n?'on':''}">${STAR}</i>`;return `<div class="stars" style="left:${x}px;top:${y}px">${s}</div>`;}
 function faceImg(c,e){return EXPR_DIR+c+'_'+(e||'happy')+'.png';}
 const GUIDE_U3=[['"Six."','"You\'re six. I\'m six too!" or "How old is Alex?" Expand, don\'t reject.'],['"Car."','"Yes, it\'s a car. Do you like cars?" Recast, then extend.'],['"Two ball."','"Two balls! Great. How many kites?" Model the plural gently.'],['"My turn!"','"Yes, it\'s your turn. Go ahead!" Answer the meaning.'],['Silence or unsure','Offer a choice, a gesture, a picture or a sentence starter. Give wait time.']];
+// Every activity slide offers the teacher natural reactions (Jaypee: respond to what the child actually says).
+const REACT=['great','cool','wow','metoo'];
+function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}

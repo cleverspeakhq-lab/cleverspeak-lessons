@@ -485,6 +485,9 @@ function toyGroup(k,n,x,y,w,h,o){o=o||{};const per=o.per||Math.min(n,4),rows=Mat
 function starsRow(n,x,y,o){o=o||{};let s='';for(let i=0;i<(o.of||n);i++)s+=`<i class="${i<n?'on':''}">${STAR}</i>`;return `<div class="stars" style="left:${x}px;top:${y}px">${s}</div>`;}
 function faceImg(c,e){return EXPR_DIR+c+'_'+(e||'happy')+'.png';}
 const GUIDE_U3=[['"Six."','"You\'re six. I\'m six too!" or "How old is Alex?" Expand, don\'t reject.'],['"Car."','"Yes, it\'s a car. Do you like cars?" Recast, then extend.'],['"Two ball."','"Two balls! Great. How many kites?" Model the plural gently.'],['"My turn!"','"Yes, it\'s your turn. Go ahead!" Answer the meaning.'],['Silence or unsure','Offer a choice, a gesture, a picture or a sentence starter. Give wait time.']];
+// Every activity slide offers the teacher natural reactions (Jaypee: respond to what the child actually says).
+const REACT=['great','cool','wow','metoo'];
+function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}
 
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: taking turns, It's your turn. It's my turn. Thank you. Good job! Let's play together., an original animated story about two friends sharing a ball game, a pass-the-turn token game, a build-a-tower-together challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
@@ -495,7 +498,7 @@ const LINES={
   hi:{t:'Hi!'},hello:{t:'Hello!'},bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},lookwhat:{t:'Look what you can do!',f:'excited'},
   yourturn:{t:"It's your turn.",r:1,f:'happy'},myturn:{t:"It's my turn.",r:1,f:'excited'},myturn_x:{t:"It's my turn!",f:'surprised'},
   thanks:{t:'Thank you.',r:1,f:'happy'},goodjob:{t:'Good job!',r:1,f:'excited'},letsplay:{t:"Let's play together.",r:1,f:'happy'},
-  goahead:{t:'Go ahead!',f:'happy'},redblue:{t:'Red or blue?',q:1},yay:{t:'Yay!',f:'excited'},
+  goahead:{t:'Go ahead!',f:'happy'},redblue:{t:'Red or blue?',q:1},yay:{t:'Yay!',f:'excited'},great:{t:'Great!',f:'happy'},cool:{t:'Cool!',f:'excited'},wow:{t:'Wow!',f:'surprised'},metoo:{t:'Me too!',f:'excited'},
   // narrator (American English)
   n_whatplay:{t:'What are they going to play?',q:1,who:'narr'},n_ballgame:{t:'They want to play a ball game.',who:'narr'},
   n_who:{t:'Who says it?',q:1,who:'narr'},n_whatsay:{t:'What can they say?',q:1,who:'narr'},n_whatshould:{t:'What should they say?',q:1,who:'narr'},
@@ -666,7 +669,7 @@ function onAct(a){
   if(n===7&&t==='ph'){set({ph:k});word('p_'+k);}
 }
 function onDone(m){}
-function stepsFor(n,c,N){
+function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1){const [a,b]=cast;return[
     {l:'You ask "What are they going to play?"',q:1,f:()=>word('n_whatplay'),m:'Accept a guess'},

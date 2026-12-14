@@ -6,7 +6,7 @@ const LINES={
   hi:{t:'Hi!'},hello:{t:'Hello!'},bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},lookwhat:{t:'Look what you can do!',f:'excited'},
   yourturn:{t:"It's your turn.",r:1,f:'happy'},myturn:{t:"It's my turn.",r:1,f:'excited'},myturn_x:{t:"It's my turn!",f:'surprised'},
   thanks:{t:'Thank you.',r:1,f:'happy'},goodjob:{t:'Good job!',r:1,f:'excited'},letsplay:{t:"Let's play together.",r:1,f:'happy'},
-  goahead:{t:'Go ahead!',f:'happy'},redblue:{t:'Red or blue?',q:1},yay:{t:'Yay!',f:'excited'},
+  goahead:{t:'Go ahead!',f:'happy'},redblue:{t:'Red or blue?',q:1},yay:{t:'Yay!',f:'excited'},great:{t:'Great!',f:'happy'},cool:{t:'Cool!',f:'excited'},wow:{t:'Wow!',f:'surprised'},metoo:{t:'Me too!',f:'excited'},
   // narrator (American English)
   n_whatplay:{t:'What are they going to play?',q:1,who:'narr'},n_ballgame:{t:'They want to play a ball game.',who:'narr'},
   n_who:{t:'Who says it?',q:1,who:'narr'},n_whatsay:{t:'What can they say?',q:1,who:'narr'},n_whatshould:{t:'What should they say?',q:1,who:'narr'},
@@ -177,7 +177,7 @@ function onAct(a){
   if(n===7&&t==='ph'){set({ph:k});word('p_'+k);}
 }
 function onDone(m){}
-function stepsFor(n,c,N){
+function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1){const [a,b]=cast;return[
     {l:'You ask "What are they going to play?"',q:1,f:()=>word('n_whatplay'),m:'Accept a guess'},

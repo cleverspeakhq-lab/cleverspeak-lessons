@@ -485,6 +485,9 @@ function toyGroup(k,n,x,y,w,h,o){o=o||{};const per=o.per||Math.min(n,4),rows=Mat
 function starsRow(n,x,y,o){o=o||{};let s='';for(let i=0;i<(o.of||n);i++)s+=`<i class="${i<n?'on':''}">${STAR}</i>`;return `<div class="stars" style="left:${x}px;top:${y}px">${s}</div>`;}
 function faceImg(c,e){return EXPR_DIR+c+'_'+(e||'happy')+'.png';}
 const GUIDE_U3=[['"Six."','"You\'re six. I\'m six too!" or "How old is Alex?" Expand, don\'t reject.'],['"Car."','"Yes, it\'s a car. Do you like cars?" Recast, then extend.'],['"Two ball."','"Two balls! Great. How many kites?" Model the plural gently.'],['"My turn!"','"Yes, it\'s your turn. Go ahead!" Answer the meaning.'],['Silence or unsure','Offer a choice, a gesture, a picture or a sentence starter. Give wait time.']];
+// Every activity slide offers the teacher natural reactions (Jaypee: respond to what the child actually says).
+const REACT=['great','cool','wow','metoo'];
+function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}
 
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: a toy collection (game, marble, puzzle, card), I have one game. I have two cards. How many marbles?, numbers 1 to 12, a toy box reveal, a board game race where a spoken sentence earns the move, a show-me-your-collection challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
@@ -642,7 +645,7 @@ function onAct(a){
   if(n===6){if(t==='add')addMy(k,1);if(t==='rm')addMy(k,-1);}
 }
 function onDone(m){}
-function stepsFor(n,c,N){
+function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
     {l:'Open the toy box (or the child taps it)',f:()=>set({open:true}),on:S.open},
@@ -673,8 +676,9 @@ function stepsFor(n,c,N){
     {l:'Whose turn?',btns:[{t:'Your turn (child)',on:S.turn==='you',f:()=>set({turn:'you',ghost:null})},{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me',ghost:null})}]},
     {l:`Roll the dice (${who})`,f:rollDie,m:S.turn==='you'?'Or the child taps the dice':''},
     {l:g?`Landing on: ${qty(g.n,g.k)}`:(S.ghost===11?'Landing on: FINISH':'Roll first'),note:g?`Wait for "I have ${qty(g.n,g.k)}."`:'A spoken sentence earns the move.'},
-    {l:'Sentence said ✓ Move!',f:earnMove},
-    ...(g?[{l:`${N} models it`,f:()=>sayLine(c,`ih_${g.n}_${g.k}`)}]:[]),
+    {l:'Sentence said ✓ Move!',f:earnMove,m:'Only words move the pawn. The dice just picks the picture'},
+    {l:'Not yet: stay, model once, let them try again',f:()=>{if(g)sayLine(c,`ih_${g.n}_${g.k}`);}},
+    {l:'React to what they said',row:['great','cool','wow','metoo']},
     {l:`${N}: "It's your turn."`,f:()=>sayLine(c,'yourturn')},
     {l:'New game',f:()=>set({board:makeBoard(),pos:{s:0,t:0},ghost:null,roll:null,turn:'you'})}];}
   if(n===6)return[

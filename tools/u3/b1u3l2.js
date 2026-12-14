@@ -133,7 +133,7 @@ function onAct(a){
 function onDone(m){}
 function basketMatches(){if(!S.req)return null;const b=S.basket;return TOYS.every(k=>(b[k]||0)===(k===S.req.k?S.req.n:0));}
 function newOrder(k,n){k=k||TOYS[Math.floor(Math.random()*4)];n=n||1+Math.floor(Math.random()*Math.min(4,S.stock[k]||1));set({req:{k,n}});word(`want_${n}_${k}`);}
-function stepsFor(n,c,N){
+function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'Toy in the bag',btns:TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,rev:false})}))},
     {l:'You ask "What do you think is in the bag?"',q:1,f:()=>word('n_inbag'),m:'Accept any guess'},
