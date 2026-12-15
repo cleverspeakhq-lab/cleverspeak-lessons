@@ -196,6 +196,8 @@ function stepsFor(n,c,N){
   if(n===6){return[
     {l:'You ask',row:['n_first','n_next','n_firstpp'],c:'narr'},
     {l:'Place a picture for them (1st, 2nd, 3rd)',btns:[].concat(...SEQ.map(k=>[0,1,2].map(i=>({t:`${SEQ_T[k]} → ${i+1}`,on:S.place[i]===k,f:()=>placeCard(k,i)}))))},
+    {l:'They said what the friends said ✓ star',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: play the phrase, they try again',row:['mypaint','letsshare','ok','look']},
     {l:'Check the order',f:()=>set({check:!S.check}),on:S.check},
     {l:'Reveal the right order',f:()=>set({place:SEQ.slice(),check:true})},
     {l:'Reset and mix',f:()=>set({place:[null,null,null],order:shuffle(SEQ),check:false})}];}

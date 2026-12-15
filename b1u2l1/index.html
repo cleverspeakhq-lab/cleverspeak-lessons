@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Art Supplies Book 1 Unit 2 Lesson 1</title>
-<meta name="claude:search" content="An interactive online English lesson for young children: art supplies (paint, paper, chalk, yarn, glue, tape), What's this? This is ..., I need ... and I want ..., with a student screen and a floating teacher panel. Flashcards with audio, a picture-word matching game, an art table challenge, a recap and a goodbye slide.">
+<meta name="claude:search" content="An interactive online English lesson for young children: art supplies (paint, paper, chalk, yarn, glue, tape), What's this? This is ..., I need ... and I want ..., with a student screen and a floating teacher panel. Flashcards with audio, a say-it-to-match picture game, an art table challenge, a recap and a goodbye slide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -370,7 +370,7 @@ const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5
 
 
 /* =================== THIS LESSON =================== */
-// SEARCH: An interactive online English lesson for young children: art supplies (paint, paper, chalk, yarn, glue, tape), What's this? This is ..., I need ... and I want ..., with a student screen and a floating teacher panel. Flashcards with audio, a picture-word matching game, an art table challenge, a recap and a goodbye slide.
+// SEARCH: An interactive online English lesson for young children: art supplies (paint, paper, chalk, yarn, glue, tape), What's this? This is ..., I need ... and I want ..., with a student screen and a floating teacher panel. Flashcards with audio, a say-it-to-match picture game, an art table challenge, a recap and a goodbye slide.
 const LESSON={id:'b1u2l1',title:"Art Supplies",num:1};
 const SUP=['paint','paper','chalk','yarn','glue','tape'];
 const OR={paint:'glue',glue:'paint',paper:'tape',tape:'paper',chalk:'yarn',yarn:'chalk'}; // "Paint or glue?" two-choice support
@@ -411,7 +411,7 @@ const SLIDES=[
   say:'"Look! We\'re making art today." Pause. "What can you see?" Then model: "I can see paint."',does:'Points at something and names or describes it. One word is fine.',goal:'Names or tries to name at least one thing on the table.',
   br:[['Names one thing','React to it: "Yes, paint! I like paint." Light it up.'],['One word or a gesture','Accept it. "Yes! I can see paint." Point together.'],['No answer','Light up one object and model: "I can see paint." Then let them choose one.'],['Says another word','"Yes, I can see that too!" Don\'t add it to the list.']],
   tips:['No labels on this slide. Words come next.','You or the child can click an object to light it up.']},
- {n:2,title:'Meet the six art supplies',stage:'Stage 2 · Vocabulary · 4 min',min:4,slots:1,
+ {n:2,title:'Meet the six art supplies',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
   say:'For each card: play the word, point, say it. "Can you say it?" Then: "Say it again." Between cards: "Which one is paint?"',does:'Listens, points and says each word.',goal:'Names or finds all six, with support where needed.',
   br:[['Says it','"Yes! Paint." Next card, keep it brisk.'],['One sound or part of it','Say it once more slowly, then invite again. No drilling.'],['No answer','Play it again and point. Say it together.'],['Says another word','"That\'s a good word too. This one is glue."']],
   tips:['The word appears after the first listen, or when you show it.','No spelling. Listening and saying only.','"Which one is…?" shows all six without words.']},
@@ -419,19 +419,20 @@ const SLIDES=[
   say:'Model with paint: "What\'s this? This is paint." Then a new one: "What\'s this?" Wait. Then swap: "Your turn. Ask me."',does:'Answers "This is ___." Then asks "What\'s this?"',goal:'Answers at least three: "This is ___." (aim for the full frame).',
   br:[['Says "This is paint."','"Yes, this is paint!" Show the words. Next object.'],['Says only "paint"','"Yes, this is paint." Invite the full phrase once, no pressure.'],['No answer','First sound ("p…") or two choices. Don\'t show the word yet.'],['Says another word','"Hmm, this is chalk. Look, it\'s white." Try the next one.']],
   tips:['The answer stays hidden until you show it. The picture stays visible while they speak.','Three or four objects is enough.']},
- {n:4,title:'I need it / I want it',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+ {n:4,title:'I need it / I want it',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
   say:'"I need paper to draw." "I want blue paint." Then: "What do you need?" "What do you want?"',does:'Chooses an item and says "I need ___" or "I want ___."',goal:'Makes at least one spoken request.',
   br:[['Makes a request','Respond as a partner: "Here you are!" or "Good choice!"'],['Says only the item','"Paint? Yes, I need paint." Hand it over anyway.'],['No answer','Offer two pictures: "Paper or paint?"'],['Wants something else','Accept it: "Here you are!" Then come back to the art things.']],
   tips:['No grammar talk. Both frames stay visible.','Hide one frame to reduce support.','One frame said well is enough.']},
- {n:5,title:'Guided art supply practice',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+ {n:5,title:'Guided art supply practice',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
   say:'Your turn first: "What\'s this?" (three objects). Then: "Your turn. Ask me." Answer "This is ___." End: "What do you want?"',does:'Answers, asks "What\'s this?" once, makes one choice.',goal:'A short exchange: asks or answers "What\'s this?" and names an item. A request if ready.',
   br:[['Asks you','Answer clearly: "This is tape." Let them pick the next one.'],['Doesn\'t ask','Point and whisper "What\'s…?" Then wait.'],['One word answer','Recast: "This is glue." Move on.'],['No answer','Two choices, then light up the right one.']],
   tips:['You control whose turn it is. Nothing moves on by itself.','"Mix up the tray" changes the places.']},
  {n:6,title:'Game: Art Supply Match',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'Light up a picture: "What\'s this?" Then: "Find the word." After each match: "What\'s this?"',does:'Says the word, drags it to the picture, then says "This is ___."',goal:'Says at least four matched items aloud. Dragging alone does not count.',
-  br:[['Matches and says it','Tap Independent, Prompted or Modeled. The next word unlocks.'],['Matches but says nothing','"What\'s this?" Wait. Model if needed, then tap Modeled.'],['Drags to the wrong picture','It bounces back. "Look again. This is paper."'],['Can\'t read the word','Point to two words and say them. Reading is not the goal.']],
-  tips:['After a match the words lock until you record the spoken answer (or press Skip).','The child can drag on screen, or tell you and you drag (or use the panel).','Four pairs is fine if time is short.']},
- {n:7,title:"Challenge: Let's get the art table ready",stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+  say:'A picture lights up (or the child taps one). "What\'s this?" The child says "This is paint." Only then the word appears on the picture and they get a star.',does:'Says "This is ___." to match the word to the picture.',goal:'Says at least four items aloud. Tapping alone does nothing.',
+  rules:'Rule: say it to match it.',
+  br:[['Says "This is paint."','Tap Independent or Prompted. The word appears + star.'],['Says only "Paint."','Match it, then "This is paint." Invite them to say it too.'],['Says the wrong word','"Hmm! Look again." Not yet: model, they try again.'],['No answer','Not yet: model once, they try again.']],
+  tips:['No reading needed: the word only shows after they say it.','The child can tap a picture to choose it. Tapping alone never matches.','Four pictures is fine if time is short.']},
+ {n:7,title:"Challenge: Let's get the art table ready",stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
   say:'"Let\'s get ready to make a picture. What do you need?" Follow their choice: "Why do you want paint?" or "Paint or glue?"',does:'Chooses three things and makes at least two requests: "I need ___." "I want ___."',goal:'At least two meaningful requests, and names what they chose.',
   br:[['Makes a request','Put it on the table: "Here you are!" Ask one follow-up.'],['Says only the item','"Yes, I need paint." Put it on the table.'],['Gives a reason','React to the meaning: "Paper to draw a cat? Cool idea!"'],['No answer','"Paint or glue?" Then a choice is fine.']],
   tips:['Not a game: no score, no speed, any three things.','Click an item on the table to take it off.']},
@@ -498,11 +499,10 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div style="position:absolute;left:560px;top:200px;width:960px;height:580px;background:#FFF8F1;border:6px solid #C98B4E;border-radius:40px;z-index:2"></div>`);
     S.tray.forEach((k,i)=>{const r=i<3?0:1,c=i%3;add(objHtml(k,610+c*310,230+r*270,230,{hl:S.hl===k,lab:S.lab.includes(k)?k:'',attr:act(k)}));});
   }else if(n===6){
-    const lock=S.lock;
-    add(`<div class="title" style="font-size:52px;top:100px">${lock?"What's this?":'Match the words!'}</div>`);
-    SUP.forEach((k,i)=>{const m=S.matched.includes(k);add(`<div class="tile${S.hl===k?' hl':''}${m?' done':''}" style="left:${70+i*250}px;top:160px;width:210px;height:210px" data-drop="${k}" data-act="pic:${k}">${CSObj.svg(k)}${m?`<div class="tw">${T(k)}</div>`:''}</div>`);});
-    S.words.forEach((k,i)=>{if(S.matched.includes(k))return;add(`<div class="tile word${lock?' dim':''}" id="wt_${k}" style="left:${330+i*205}px;top:660px;width:185px;height:100px;font-size:44px"${lock?'':` data-drag="${k}"`}>${T(k)}</div>`);});
-    if(lock)add(frame(`This is ${GAP}.`,620,480,{}));
+    const h=S.hl;
+    add(`<div class="title" style="font-size:52px;top:100px">${h?"What's this?":'Say it to match it!'}</div>`);
+    SUP.forEach((k,i)=>{const m=S.matched.includes(k);add(`<div class="tile${h===k?' hl':''}${m?' done':''}" id="pt_${k}" style="left:${70+i*250}px;top:180px;width:210px;height:210px" data-act="pic:${k}">${CSObj.svg(k)}${m?`<div class="tw">${T(k)}</div>`:''}</div>`);});
+    if(h)add(frame(`This is ${GAP}.`,620,520,{}));
     add(`<div class="dots5" style="left:780px;top:800px">${SUP.map(k=>`<i class="${S.matched.includes(k)?'done':''}"></i>`).join('')}</div>`);
     makeFig(cast[0],140,110,300,{tag:false,z:1});
   }else if(n===7){
@@ -519,7 +519,7 @@ function afterRender(n){
 }
 
 /* ---------- teacher panel ---------- */
-function match(k){if(S.matched.includes(k))return;set({matched:S.matched.concat([k]),lock:k,hl:null});}
+function match(k){if(!k||S.matched.includes(k))return;set({matched:S.matched.concat([k]),hl:null});}
 function place(k){if(S.table.includes(k)||S.table.length>=3)return;set({table:S.table.concat([k])});}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
@@ -528,8 +528,7 @@ function onAct(a){
   if(n===4&&t==='obj'&&!S.picked.includes(k))set({picked:S.picked.concat([k]),frameOn:null});
   if(n===5&&t==='obj')set({hl:S.hl===k?null:k});
   if(n===6){
-    if(t==='pic')set({hl:S.hl===k?null:k});
-    if(a.t==='drop'&&!S.lock){if(a.to===a.v)match(a.v);else fire({t:'shake',sel:'#wt_'+a.v});}
+    if(t==='pic'&&!S.matched.includes(k))set({hl:S.hl===k?null:k});
   }
   if(n===7){if(a.t==='drop'&&a.to==='table')place(a.v);else if(t==='obj')place(k);if(t==='off')set({table:S.table.filter(x=>x!==k)});}
 }
@@ -580,13 +579,13 @@ function stepsFor(n,c,N){
     {l:'Show the word (after they say it)',f:()=>{if(h)set({lab:tog(S.lab,h)});},on:!!h&&S.lab.includes(h)},
     {l:`End: ${N} "What do you want?"`,q:1,f:()=>sayLine(c,'whatwant')},
     {l:'Mix up the tray',f:()=>set({tray:shuffle(SUP),hl:null,lab:[]})}];}
-  if(n===6){const L=S.lock,h=S.hl;return[
-    {l:'Before dragging: light up a picture and ask',btns:ob(SUP.filter(k=>!S.matched.includes(k)),k=>h===k,k=>set({hl:h===k?null:k}))},
+  if(n===6){const h=S.hl,left=SUP.filter(k=>!S.matched.includes(k));const said=k=>{bump(k);match(h);fire({t:'celebrate'});};return[
+    {l:'Light up a picture (or the child taps one)',btns:[{t:'Random',hot:1,f:()=>{const o=left.filter(x=>x!==h),L=o.length?o:left;if(L.length)set({hl:L[Math.floor(Math.random()*L.length)]});}}].concat(ob(left,k=>h===k,k=>set({hl:h===k?null:k})))},
     {l:`${N} asks "What's this?"`,q:1,f:()=>sayLine(c,'whatsthis')},
-    L?{l:`Matched ${L}! Did they say "This is ${L}."?`,btns:[{t:'Independent',hot:1,f:()=>{bump('i');set({lock:null});fire({t:'celebrate'});}},{t:'Prompted',f:()=>{bump('p');set({lock:null});fire({t:'celebrate'});}},{t:'Modeled',f:()=>{bump('m');set({lock:null});}},{t:'Skip',f:()=>set({lock:null})}]}
-     :{l:'Waiting for a match (the child drags, or you match for them)',btns:ob(SUP.filter(k=>!S.matched.includes(k)),()=>false,k=>match(k))},
-    L?{l:`${N} models "This is ${L}."`,f:()=>sayLine(c,'this_'+L),m:'Only if needed'}:{l:'Match count',note:`${S.matched.length} of 6 matched. Four is enough if time is short.`},
-    {l:'Reset the game',f:()=>set({matched:[],lock:null,hl:null,words:shuffle(SUP)})}];}
+    h?{l:`They said "This is ${h}." ✓ match + star`,btns:[{t:'Independent',hot:1,f:()=>said('i')},{t:'Prompted',f:()=>said('p')},{t:'After a model',f:()=>said('m')}]}:{l:'Waiting: light up a picture first',note:'Tapping a picture only lights it up. Saying it matches it.'},
+    {l:'Not yet: model it, they try again',f:()=>{if(h)sayLine(c,'this_'+h);},m:h?`"This is ${h}."`:''},
+    {l:'Matched',note:`${S.matched.length} of 6. Four is enough if time is short.`},
+    {l:'New game',f:()=>set({matched:[],lock:null,hl:null})}];}
   if(n===7){const last=S.table[S.table.length-1];return[
     {l:`${N}: "Let's get ready to make a picture. What do you need?"`,q:1,f:()=>sayLine(c,'readypic')},
     {l:'They asked for (puts it on the table)',btns:ob(SUP,k=>S.table.includes(k),k=>{if(S.table.includes(k))set({table:S.table.filter(x=>x!==k)});else place(k);})},

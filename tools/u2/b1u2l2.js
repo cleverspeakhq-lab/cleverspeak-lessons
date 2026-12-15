@@ -37,7 +37,7 @@ const SLIDES=[
   say:'"Look at all these colors!" "What colors can you see?" If they don\'t know one, point and model it.',does:'Points and names any color they know. One word is fine.',goal:'Names or tries to name at least one color.',
   br:[['Names a color','"Yes, red! The house is red." Light it up.'],['Names a color from Lesson 4 (green…)','"Yes!" Accept it naturally. Today\'s five come next.'],['No answer','Light up the sun and model: "Yellow." Invite a repeat.'],['Points only','Say the color as they point. Invite them to say it.']],
   tips:['No color labels on this slide.','You or the child can click part of the picture to light it up.']},
- {n:2,title:'Five core colors',stage:'Stage 2 · Vocabulary · 4 min',min:4,slots:1,
+ {n:2,title:'Five core colors',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
   say:'Play each word, say it once: "Red." "Can you say it?" Then mix them up: "Where is blue?"',does:'Listens, repeats, then points to the color you name.',goal:'Says or finds all five colors.',
   br:[['Says it','"Yes! Red." Next one.'],['Points to the wrong one','"That\'s yellow. Where is blue?" Light up both.'],['No answer','Play it again and say it together.'],['Says a Lesson 4 color','"Yes, that\'s green! Today: red, yellow, blue, white, black."']],
   tips:['Only these five today. Green, purple and the rest are in Lesson 4.','"Mix them up" hides the words for the pointing check.']},
@@ -45,19 +45,20 @@ const SLIDES=[
   say:'Model red: "What color is it? It\'s red." Then yellow, blue, white, black: ask first, show the answer after. Swap once: "Your turn. Ask me."',does:'Answers "It\'s ___." Then asks "What color is it?" once.',goal:'Answers at least three: "It\'s ___."',
   br:[['Says "It\'s blue."','"Yes, it\'s blue!" Show the words.'],['Says only "blue"','"It\'s blue. Yes!" Invite the full phrase once.'],['No answer','Two color choices. Don\'t play the answer first.'],['Says the wrong color','"Hmm, look again. Is it red or black?"']],
   tips:['The question stays on screen. The answer shows only when you press it.']},
- {n:4,title:'My ___ is ___',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+ {n:4,title:'My ___ is ___',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
   say:'Model: "My pencil is red." Then light up another: "Tell me about it." Ask about real things nearby too.',does:'Describes two things: "My bag is blue."',goal:'At least two descriptions with "My ___ is ___."',
   br:[['Says "My bag is blue."','"Yes! Your bag is blue." Next one.'],['Says "The bag is blue."','Perfect, accept it.'],['Says only "blue"','"Yes, my bag is blue." Invite the full sentence once.'],['Shows a real object','"Your pencil is yellow! Cool." Use it.']],
   tips:['The child doesn\'t need to own it. "The pencil is red." is fine too.']},
- {n:5,title:'Color question practice',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+ {n:5,title:'Color question practice',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
   say:'Ask about one: "What color is it?" React: "Yes, it is blue." Then: "Your turn. Ask me." Change the object each turn.',does:'Answers, asks "What color is it?", describes one thing: "My ___ is ___."',goal:'Two question-and-answer turns and one description.',
   br:[['Answers','"Yes, it is blue!" Optional: "Do you like blue?"'],['Asks you','Answer: "It\'s yellow." Let them pick the next one.'],['Doesn\'t ask','Whisper "What color…?" and wait.'],['Talks about something else','Follow it, then back to the objects.']],
   tips:['Only the current prompt is on screen, not a script.','"Do you like blue?" only if they are comfortable.']},
  {n:6,title:'Game: Listen and Click',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'Play the color. "Listen and click!" After the click: "What color is it?" The child says it before the next round.',does:'Listens, clicks the color, then says "It\'s ___."',goal:'Finds four of five by ear, and says the color after every click.',
-  br:[['Clicks right and says it','Tap Independent, Prompted or Modeled, then next round.'],['Clicks right, says nothing','"What color is it?" Wait. Then model.'],['Clicks wrong','It wobbles. Play it once more and let them try again.'],['Can\'t click','They point or say it; you click on the panel.']],
+  say:'Play the color. "Listen and click!" After the click: "What color is it?" The round ends only when the child says "It\'s ___." Then the star and the next round.',does:'Listens, clicks the color, then says "It\'s ___."',goal:'Finds four of five by ear, and says the color after every click.',
+  rules:'Rule: click it, then say it. Saying it wins the star.',
+  br:[['Clicks right and says it','Tap Independent, Prompted or After a model: star, then next round.'],['Clicks right, says nothing','"What color is it?" Wait. Then model.'],['Clicks wrong','It wobbles. Play it once more and let them try again.'],['Can\'t click','They point or say it; you click on the panel.']],
   tips:['No timer, no speed. Five rounds if there is time.','The word isn\'t shown until you choose to.']},
- {n:7,title:'Challenge: Choose colors for my picture',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+ {n:7,title:'Challenge: Choose colors for my picture',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
   say:'"What color do you want?" for two or three parts. Prompt: "The sun is ___." or "I want ___." Optional: "Why?"',does:'Chooses colors and says two sentences: "The sun is yellow." "I want a blue house."',goal:'At least two spoken color choices or descriptions.',
   br:[['Says a sentence','Color it. React: "A blue house! I like it!"'],['Says only a color','"Blue? The house is blue." Color it.'],['Picks an unusual color','Accept it happily. Never "wrong" here.'],['No answer','"Red or yellow?" Then let them choose.']],
   tips:['Not a coloring test: any color is a good choice, no score.','The child can click a part and a color, or tell you.']},
@@ -140,7 +141,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(spk(1380,108,'replay'));
     R.ch.forEach((c,i)=>add(swatch(c,460+i*265,250,230,330,{ok:S.got===c,dim:!!S.got&&S.got!==c,lab:S.got===c&&S.showWord,attr:S.got?'':`data-act="pick:${c}" id="sw_${c}"`})));
     if(S.got)add(frame(`It's ${GAP}.`,740,640,{}));
-    add(`<div class="dots5" style="left:760px;top:790px">${S.rounds.map((r,i)=>`<i class="${i===S.round?'on':(S.res[i]?'done':'')}"></i>`).join('')}</div>`);
+    add(`<div class="dots5" style="left:760px;top:790px">${S.rounds.map((r,i)=>`<i class="${i===S.round?'on':(S.spoken[i]?'done':'')}"></i>`).join('')}</div>`);
   }else if(n===7){
     makeFig(cast[0],1420,150,480);
     add(`<div class="easel" style="left:60px;top:110px;width:980px;height:672px">${picSvg(S.fills,S.sel,1,PIC7)}</div>`);
@@ -155,7 +156,7 @@ function afterRender(n){
 /* ---------- teacher panel ---------- */
 function pick(c){
   if(S.got)return;const R=S.rounds[S.round];
-  if(c===R.c){const res=Object.assign({},S.res);if(!res[S.round])res[S.round]=S.miss.length?'retry':'first';set({got:c,res});fire({t:'celebrate'});}
+  if(c===R.c){const res=Object.assign({},S.res);if(!res[S.round])res[S.round]=S.miss.length?'retry':'first';set({got:c,res});}
   else{set({miss:S.miss.concat([c])});fire({t:'shake',sel:'#sw_'+c});}
 }
 function fill(area,c){if(!area||!c)return;const f=Object.assign({},S.fills);f[area]=c;set({fills:f,sel:area,color:c});}
@@ -209,10 +210,12 @@ function stepsFor(n,c,N){
   if(n===6){const R=S.rounds[S.round];return[
     {l:`Round ${S.round+1} of 5: ▶ Play the color (${R.c})`,q:1,f:()=>word('w_'+R.c),m:'Replay any time'},
     {l:`${N}: "Listen and click!"`,f:()=>sayLine(c,'listen'),m:'First round only'},
-    S.got?{l:`Found ${R.c}${S.miss.length?' (second try)':''}! "What color is it?" Did they say it?`,btns:[{t:'Independent',hot:1,f:()=>rec('i')},{t:'Prompted',f:()=>rec('p')},{t:'Modeled',f:()=>rec('m')}]}
+    S.got?{l:`Found ${R.c}${S.miss.length?' (second try)':''}! They said "It's ${R.c}." ✓ star`,btns:[{t:'Independent',hot:1,on:S.spoken[S.round]==='i',f:()=>rec('i')},{t:'Prompted',on:S.spoken[S.round]==='p',f:()=>rec('p')},{t:'After a model',on:S.spoken[S.round]==='m',f:()=>rec('m')}]}
       :{l:'They point but can\'t click? Click for them',btns:R.ch.map(x=>({t:x,f:()=>pick(x)}))},
     S.got?{l:`${N} asks "What color is it?"`,q:1,f:()=>sayLine(c,'whatcolor')}:{l:`Wrong click? ${N}: "Listen again." + replay`,f:()=>{seqLinesThen(c,'again',()=>word('w_'+R.c));}},
     S.got?{l:`Show the word "${R.c}" (after they say it)`,f:()=>set({showWord:!S.showWord}),on:S.showWord}:{l:'Score so far (panel only)',note:`Found first try: ${Object.values(S.res).filter(v=>v==='first').length} · Spoken after the click: ${Object.keys(S.spoken).length}`},
+    ...(S.got&&!S.spoken[S.round]?[{l:`Not yet: ${N} models "It's ${R.c}.", they try again`,f:()=>sayLine(c,'its_'+R.c)}]:[]),
+    !S.spoken[S.round]?{l:'Next round opens after they say it',note:S.got?'Waiting for "It\'s '+R.c+'."':'Waiting for a click.'}:
     {l:S.round<4?`Next round →`:'Last round. New game?',f:()=>{if(S.round<4)set({round:S.round+1,got:null,miss:[],showWord:false});else set({rounds:newRounds(),round:0,got:null,miss:[],res:{},spoken:{},showWord:false});}}];}
   if(n===7){return[
     {l:`${N} asks "What color do you want?"`,q:1,f:()=>sayLine(c,'whatwant')},
@@ -222,5 +225,5 @@ function stepsFor(n,c,N){
     {l:'Start a new picture',f:()=>set({fills:{},sel:null,color:null})}];}
   return[];
 }
-function rec(k){const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[k]++;tallyLog.push({s:S.slide,k});saveT();const sp=Object.assign({},S.spoken);sp[S.round]=k;set({spoken:sp});}
+function rec(k){if(S.spoken[S.round])return;const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[k]++;tallyLog.push({s:S.slide,k});saveT();const sp=Object.assign({},S.spoken);sp[S.round]=k;set({spoken:sp,showWord:true});fire({t:'celebrate'});}
 async function seqLinesThen(c,k,then){sayLine(c,k);await waitDone(c,k);await wait(200);then();}

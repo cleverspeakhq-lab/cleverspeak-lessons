@@ -654,6 +654,7 @@ function stepsFor0(n,c,N){
     {l:S.picked?`Picked: ${S.picked}${S.target?(S.picked===S.target?' ✓ matches the clue':` (clue was ${S.target})`):''}`:'Waiting for the child to tap a balloon',note:S.picked?'Ask "What number?" and wait for the word.':'They tap a balloon on their screen.'},
     {l:'You ask "What number?"',q:1,f:()=>word('n_whatnum')},
     {l:'They said it: Pop! ★',f:popIt},
+    {l:'Not yet: play the number, they try again',f:()=>{const k=S.picked||S.target;if(k)word('num_'+k);},m:(S.picked||S.target)?`Plays "${NUMW[S.picked||S.target]}"`:''},
     {l:'Not that one: "Listen again"',f:()=>{if(S.picked)fire({t:'shake',sel:'#bal'+S.picked});set({picked:null});if(S.target)word('find_'+S.target);}},
     {l:'Swap roles (child gives the clue)',f:()=>set({swap:!S.swap,picked:null,target:null}),on:S.swap},
     {l:'New round: all balloons back',f:()=>set({popped:[],picked:null,target:null,round:S.round+1})}];}

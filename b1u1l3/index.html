@@ -643,6 +643,7 @@ function stepsFor(n){
     {l:'Picture clue: let it peek out',f:()=>set({peek:!S.peek}),on:S.peek},
     {l:'No answer? Show two pictures to choose from',f:()=>set({choice:S.choice||!m?null:shuffle2(m,PAIR[m])}),on:!!S.choice},
     {l:'Reveal (after they guess)',f:()=>{if(!m)return;set({reveal:!S.reveal,choice:null,peek:false});if(S.reveal)fire({t:'celebrate'});},on:S.reveal},
+    {l:'Not yet: '+N+' says the answer, they try again',f:()=>{if(m)sayLine(c,'its_'+m);},m:m?`"It's ${AN(m)}."`:'Hide an object first'},
     {l:`${N} reacts`,row:['letsee','gotit','howknow']}];}
   if(n===6)return[
     {l:`${N}: "Can you find a pencil near you?"`,q:1,f:()=>say(c,'findnear')},
