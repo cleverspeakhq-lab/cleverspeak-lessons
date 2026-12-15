@@ -646,6 +646,7 @@ function stepsFor(n){
     {l:'Show the word (after they say it)',f:()=>{if(h)set({label:tog(S.label,h)});},on:!!h&&S.label.includes(h)},
     {l:'Stuck? Light up the area',f:()=>{if(t)set({spot:!S.spot});},on:S.spot,m:t?'Around the '+W(t):'Choose a word first'},
     {l:h?`Playful mistake: ${N} points at the ${W(h)} and says…`:'Playful mistake (after they find one)',btns:h?OBJ_ALL.filter(k=>k!==h).map(k=>({t:`"It's ${AN(k)}!"`,f:()=>{set({mag:true});sayLine(c,'its_'+k);}})):[]},
+    {l:'Not yet: '+N+' says the word, they try again',f:()=>{const k=h||t;if(k)sayLine(c,'its_'+k);},m:(h||t)?`"It's ${AN(h||t)}."`:'Choose a word first'},
     {l:`${N} reacts`,row:['howknow','foundit']},
     {l:'★ Stars for finding or correcting',f:()=>fire({t:'celebrate'})}];}
   if(n===6){const t=S.target,h=S.hl;return[

@@ -702,6 +702,7 @@ function stepsFor0(n,c,N){
     {l:'Your throw (when you have the token)',f:()=>toss('t')},
     {l:'Child throws (or they tap the basket)',f:()=>toss('s',1)},
     {l:'Heard "Thank you." or "Good job!" → add a heart',f:()=>set({kind:S.kind+1})},
+    {l:'Not yet: play the phrase, they try again',f:()=>word(S.tok==='t'?'p_myturn':'p_yourturn'),m:S.tok==='t'?'Plays "It\'s my turn."':'Plays "It\'s your turn."'},
     {l:`${N} cheers`,row:['goodjob','yay','goahead']},
     {l:'Light up a reminder (only if needed)',btns:PH.map(([k,t],i)=>({t,on:S.chip===i,f:()=>set({chip:S.chip===i?null:i})}))},
     {l:'New game',f:()=>set({score:0,kind:0,toss:0,tossBy:null,tok:'t',want:false})}];

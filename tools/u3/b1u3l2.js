@@ -164,6 +164,7 @@ function stepsFor0(n,c,N){
     {l:S.req?`Order: ${qty(S.req.n,S.req.k)}. Basket ${m?'matches ✓':'does not match yet'}`:'No order yet',note:S.req?'When it matches, wait for "Two kites." Then give the star.':'Say an order yourself or press one above.'},
     {l:'Repeat the order',f:()=>{if(S.req)word(`want_${S.req.n}_${S.req.k}`);}},
     {l:'They said it: ★ Star! (next round)',f:()=>{fire({t:'celebrate'});set({stars:Math.min(6,S.stars+1),basket:{},req:null,stock:restock()});}},
+    {l:`Not yet: ${N} models it, they try again`,f:()=>{if(S.req)sayLine(c,`cnt_${S.req.n}_${S.req.k}`);},m:S.req?`"${capQ(S.req.n,S.req.k)}."`:''},
     {l:'Put a toy in or back',btns:TOYS.map(k=>({t:`+ ${k}`,f:()=>take(k)})).concat(TOYS.map(k=>({t:`− ${k}`,f:()=>back(k)})))},
     {l:'Swap roles (child is the shopper)',f:()=>set({swap:!S.swap,basket:{},req:null}),on:S.swap},
     {l:'Empty the basket',f:()=>{const st=Object.assign({},S.stock);TOYS.forEach(k=>st[k]+=S.basket[k]||0);set({stock:st,basket:{}});}}];}

@@ -587,7 +587,8 @@ function stepsFor(n){
     {l:`Round 3: ${nm(c)} asks "How are you?"`,q:1,f:()=>{S.round=3;S.reacts=[];setExprFor(c,'neutral');pushState();say(c,'how');},on:S.round===3,m:'Own answer'},
     {l:`More rounds: ${nm(c)} says`,row:[...FEEL,'great'],game:1},
     {l:'If quiet: show a reaction on screen (pick what fits the child)',reacts:1},
-    {l:'★ Stars for listening and a fitting reaction',f:()=>fire({t:'celebrate'})}];
+    {l:'★ Stars for listening and a fitting reaction',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: show a reaction, say it together, then Alex says it again',f:()=>{if(S.round===3){say(c,'how');return;}const r=reactionsFor(S.feel)[0];S.reacts=[r];pushState();setTimeout(()=>{if(S.feel)sayFeel(c,S.feel);},2500);},m:'They try again'}];
   if(n===6)return[
     {l:`${nm(c)}: "Hi! How are you today?"`,q:1,f:()=>{setExprFor(c,'neutral');wave(c);say(c,'hitoday');}},
     {l:`When asked, ${nm(c)} answers`,row:['excited','happy','tired','sad','fine','good','great']},

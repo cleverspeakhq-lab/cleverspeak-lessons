@@ -402,7 +402,7 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1',whatc
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo'],2:['zoe'],3:['isla'],4:['alex'],5:['leo'],6:['zoe'],7:['isla'],8:['isla'],9:['isla','alex','leo','zoe']};
 const STATE0=()=>({hl:null,mode:'cards',mix:MORE.slice(),mixed:null,choice:null,chunks:0,obj:null,reveal:false,ask:false,
-  spin:null,angle:0,combo:null,think:false,a:null,b:null,next:'a',idea:null,sent:false,newc:false});
+  spin:null,angle:0,combo:null,think:false,a:null,b:null,next:'a',idea:null,sent:false,newc:false,said:false});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
@@ -411,7 +411,7 @@ const SLIDES=[
   say:'"What colors can you see?" Then: "What do you think will happen if we mix them?" Accept any guess, even "I don\'t know."',does:'Names blue and yellow, then guesses (or picks one of two).',goal:'Names the two colors and tries a guess. It doesn\'t need to be right.',
   br:[['Guesses green','"Let\'s see!" Mix. "Blue and yellow make green!"'],['Guesses another color','"Maybe! Let\'s see." Mix. No "wrong".'],['"I don\'t know"','That\'s a real answer. Offer two choices, or just mix.'],['Names only one color','"Yes, blue! And this one?"']],
   tips:['The child guesses first. Then you can model "I think it\'s green." Then mix.','We want their own prediction, not repetition.']},
- {n:2,title:'Six more colors',stage:'Stage 2 · Vocabulary · 4 min',min:4,slots:1,
+ {n:2,title:'Six more colors',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
   say:'Play and say each: "Green." "Can you say it?" Then mix them up: "Where is pink?"',does:'Listens, repeats, finds each new color.',goal:'Says or finds at least four of the six (aim for all six).',
   br:[['Says it','"Yes, purple!" Next one.'],['Mixes up two','"That\'s pink. This is purple." Light up both.'],['No answer','Play it again and say it together.'],['Says a Lesson 2 color','"Yes, that\'s blue too!" Don\'t reteach the first five.']],
   tips:['"Blue and yellow make green." fits nicely at the green card.','Gray is spelled the American way.']},
@@ -419,19 +419,20 @@ const SLIDES=[
   say:'"Blue and yellow make green." Point to each color as you say it. Say it once together. "What makes green?" "What color do they make?"',does:'Says the sentence with you, answers "Blue and yellow." or "Green."',goal:'Says or builds "Blue and yellow make green." with support.',
   br:[['Says "Green."','"Yes! Blue and yellow make green." Invite the full sentence once.'],['Says "Blue and yellow."','"Yes! They make green."'],['Says the whole sentence','Celebrate! Light up all three parts.'],['No answer','Point to each part as you say it. Try once together.']],
   tips:['No grammar talk about "make".','Light up the three parts in reading order.']},
- {n:4,title:'What color is it? Review and extend',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
+ {n:4,title:'What color is it? Review and extend',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
   say:'"What color is it?" for several objects. If they say only the color: "It\'s green." Then: "Your turn. Ask me."',does:'Answers three with "It\'s ___." and asks once if ready.',goal:'Names new colors in answers and tries the question.',
   br:[['Says "It\'s pink."','"Yes, it\'s pink!" Next.'],['Says only "pink"','"It\'s pink. Yes!" Invite the full phrase once.'],['No answer','Two color choices.'],['Asks you','Answer it, then let them choose the next one.']],
   tips:['Same question as Lesson 2. Retrieval, not new grammar.']},
  {n:5,title:'Game: Color Mix Wheel',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'"Spin the wheel." "What colors do you see?" "What do you think they make?" Then show the mix and say the sentence.',does:'Names the two colors, guesses before the reveal, then says the result.',goal:'At least one spoken guess and the result color. For blue and yellow: "Blue and yellow make green."',
+  say:'"Spin the wheel." "What colors do you see?" "What do you think they make?" The mix opens only after the child says a guess. The star comes when they say the result: "Blue and yellow make green."',
+  rules:'Rule: a spoken guess opens the mix, the spoken result wins the star.',does:'Names the two colors, guesses before the reveal, then says the result.',goal:'At least one spoken guess and the result color. For blue and yellow: "Blue and yellow make green."',
   br:[['Guesses right','"Let\'s see… yes!" Show it. Say the sentence together.'],['Guesses another color','"Good idea! Let\'s see." Show it. Not a test.'],['No guess','Show two choices: "Green or orange?"'],['Says only the result','"Yes, purple! Red and blue make purple."']],
   tips:['Only three mixes: blue + yellow, red + yellow, red + blue.','Skip a spin or show the answer any time. Not a speed game.']},
- {n:6,title:'Build a color recipe',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+ {n:6,title:'Build a color recipe',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
   say:'"Choose two colors." Known mix: "Blue and yellow make…?" Other mix: "What do you think?" Accept the idea.',does:'Chooses two colors and tries "___ and ___ make ___." or "I think ___."',goal:'One spoken color combination or one "I think ___." guess.',
   br:[['Says a full sentence','"Yes! Red and blue make purple."'],['A guess for a new mix','"Nice idea!" Show it as their idea, not a fact.'],['Says only colors','Point to the frame and say it together once.'],['No answer','Offer the blue and yellow recipe again.']],
   tips:['Only the three known mixes show a real result. Other mixes show "Your idea".']},
- {n:7,title:'Challenge: Tell me your color recipe',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
+ {n:7,title:'Challenge: Tell me your color recipe',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
   say:'"Tell me your color recipe." Ask one: "What color do they make?" or "Do you like that color?" End: "Tell me a new color."',does:'Explains one recipe and names one new color.',goal:'One color recipe aloud and one new color. Chunks are fine.',
   br:[['Says the sentence','React for real: "Wow, you\'re a color scientist!"'],['Says chunks','Accept: "Blue, yellow… green!" Then say the sentence once.'],['Wants a new mix','Fine: treat it as their idea.'],['No answer','Point to the three parts of the card one by one.']],
   tips:['Not a quiz: the child explains aloud. The sentence appears only after they try.']},
@@ -550,7 +551,7 @@ function afterRender(n){
 function doSpin(k){
   const i=k?MIXK.indexOf(k):Math.floor(Math.random()*3);
   const base=Math.ceil(((S.angle||0)+1)/360)*360+1440;
-  set({spin:uid(),angle:base-(i*120+60),combo:MIXK[i],mixed:null,choice:null,think:false});
+  set({spin:uid(),angle:base-(i*120+60),combo:MIXK[i],mixed:null,choice:null,think:false,said:false});
 }
 function pickCol(c,slot){slot=slot||S.next;const o={idea:null,sent:false};o[slot]=c;o.next=slot==='a'?'b':'a';set(o);}
 function onAct(a){
@@ -597,10 +598,11 @@ function stepsFor(n,c,N){
     {l:'Spin (random), or choose the mix',btns:[{t:'🎡 Spin',hot:1,f:()=>doSpin()}].concat(MIXK.map(k=>({t:`${MIX[k][0]} + ${MIX[k][1]}`,on:S.combo===k,f:()=>doSpin(k)})))},
     {l:`${N} asks`,row:['whatsee','whatthink']},
     m?{l:'Support',btns:[{t:'"I think ___." card',on:S.think,f:()=>set({think:!S.think})},{t:'Two choices',on:!!S.choice,f:()=>set({choice:S.choice?null:shuffle2(m[2],MIX[MIXK[(MIXK.indexOf(S.combo)+1)%3]][2])})}]}:{l:'Support (spin first)',note:''},
-    m?{l:`After THEIR guess: model "I think it's ${m[2]}."`,row:['think_'+m[2]],m:'Optional, before the mix'}:{l:'Model a guess (spin first)',note:''},
-    m?{l:`They guessed? Show the mix (${m[2]})`,f:()=>{set({mixed:S.mixed?null:uid(),choice:null,think:false});if(!S.mixed)return;fire({t:'celebrate'});},on:!!S.mixed}:{l:'Show the mix (spin first)',note:''},
-    m?{l:`${N}: "${sent(m[0],m[1],m[2])}"`,f:()=>sayLine(c,'make_'+S.combo)}:{l:'(the sentence appears after a spin)',note:''},
-    {l:'Skip this one / clear',f:()=>set({combo:null,mixed:null,choice:null,think:false})}];}
+    m&&!S.mixed?{l:`They said a guess ✓ show the mix (${m[2]})`,f:()=>set({mixed:uid(),choice:null,think:false,said:false}),m:'Any color counts. It\'s a guess, not a test.'}:m?{l:`Mix shown: ${m[2]}`,note:`Now wait for "${sent(m[0],m[1],m[2])}"`}:{l:'Spin first',note:'The mix opens only after a spoken guess.'},
+    ...(m&&!S.mixed?[{l:`Not yet (no guess): model "I think it's ${m[2]}.", they try again`,f:()=>sayLine(c,'think_'+m[2])}]:[]),
+    m&&S.mixed?{l:`They said "${sent(m[0],m[1],m[2])}" ✓ star`,f:()=>{if(S.said)return;set({said:true});fire({t:'celebrate'});},on:!!S.said}:{l:'(the result sentence comes after the mix)',note:''},
+    ...(m&&S.mixed?[{l:`Not yet: ${N} says it, they try again`,f:()=>sayLine(c,'make_'+S.combo)}]:[]),
+    {l:'Skip this one / clear',f:()=>set({combo:null,mixed:null,choice:null,think:false,said:false})}];}
   if(n===6){const known=S.a&&S.b?mixOf(S.a,S.b):null;return[
     {l:'First paint',btns:ALL.map(x=>({t:x,on:S.a===x,f:()=>pickCol(x,'a')}))},
     {l:'Second paint',btns:ALL.map(x=>({t:x,on:S.b===x,f:()=>pickCol(x,'b')}))},

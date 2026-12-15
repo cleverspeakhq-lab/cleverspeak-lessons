@@ -267,7 +267,7 @@ const SLIDES=[
  {n:5,title:'Character conversation',min:4,slots:1,say:'Let Isla ask. You stay quiet.',does:'Answers Isla: name, then feeling.',
   tips:['Pause after each question.','Prompt less each time. Let the student start a turn if ready.','Repeat with another character if time allows.']},
  {n:6,title:'Game: Greeting Switch',min:5,slots:1,say:'"I say Hi! You say Hello!"',does:'Says the opposite greeting.',
-  tips:['Stars are for speaking, never for clicking.','Use the extra questions only if the student is ready.']},
+  tips:['Stars are for speaking, never for clicking.','Not yet? A friend shows the answer. Then play the round again.','Use the extra questions only if the student is ready.']},
  {n:7,title:'Meet someone new',min:3,slots:1,say:'Nothing. Let the student start.',does:'Greets, asks the name, says own name, asks "How are you?"',
   tips:['Assess communication, not a memorised order.','If stuck: a gesture, or one prompt card.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -530,6 +530,7 @@ function stepsFor(n){
     {l:`Round 1: ${nm(c)} says "Hi!"`,q:1,f:()=>{S.round=1;pushState();say(c,'hi');},on:S.round===1,m:'Student: "Hello!"'},
     {l:`Round 2: ${nm(c)} says "Hello!"`,q:1,f:()=>{S.round=2;pushState();say(c,'hello');},on:S.round===2,m:'Student: "Hi!"'},
     {l:'★ Stars for speaking',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: a friend shows the answer, then they try again',f:()=>{const m=ORDER.find(x=>x!==c);if(S.round===2)seq('hello',c,m);else if(S.round===1)seq('hi',c,m);},m:'Then press the round again'},
     {l:`Extra: "What's your name?"`,q:1,f:()=>{S.round=3;pushState();say(c,'name');},m:'If ready'},
     {l:`Extra: "How are you?"`,q:1,f:()=>{S.round=3;pushState();say(c,'how');},m:'If ready'}];
   if(n===7)return[
