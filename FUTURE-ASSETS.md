@@ -92,3 +92,16 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | Leo, Alex | story: Leo reading, Alex playing a drum, Leo asking kindly, reading together | Leo's book pose + front poses with matching faces, drawn drum | Unit 8 Lesson 3 (story) |
 | All four | holding a toy, pointing out of a window, sitting in a bus / boat | front poses; Isla uses her pointing pose for "that / those" | Unit 8 |
 | Sounds | vehicle and toy sounds (car, horn, drum, robot, bus, truck, train, boat) | made in the browser (Web Audio), no files | Unit 8 Lessons 2-4 |
+
+## Book 2 Unit 1 (Feelings and Needs)
+
+| Character | Needed (final art) | Temporary art used now | First used in |
+|---|---|---|---|
+| Isla, Alex, Leo, Zoe | worried, scared, angry, calm, cold, hot faces on the full-body front pose | TEMPORARY: `shared/expressions/<name>_<face>.png`, made from each character's approved front art by redrawing only the eyes, brows and mouth (`tools/expr_b2.py`). Replace with drawn files of the same names. Thirsty uses the hot face + an empty glass. | Book 2 Unit 1 Lesson 1 |
+| All four | wearing a jacket (cold), by a sunny window (hot), crossed arms (angry), yawning (tired), drinking from a glass, lying down to rest, sitting on a chair | the face + a drawn icon (snowflakes, sun, glass, pillow, chair) | Book 2 Unit 1 Lessons 1, 2, 4 |
+| Isla | reading (sitting) and sitting poses: DONE, from her approved sheet, now in `shared/poses/isla_read.png`, `isla_sit.png` | | Book 2 Unit 1 Lessons 2, 4 |
+| Zoe, Alex | story moments: Zoe's picture tearing, Alex offering help, fixing it together with tape, holding the fixed picture | face close-ups + drawn torn / taped picture | Book 2 Unit 1 Lesson 3 (story) |
+| Alex | carrying a box of art things that are falling out | front pose + drawn box in front of him | Book 2 Unit 1 Lesson 3 |
+| Scene | art room in the character art style | classroom backdrop + drawn art shelf and pictures (`artRoom()` in `tools/b2u1/prelude.js`) | Book 2 Unit 1 |
+| Objects | torn picture, tape, art folder, coloured pencils, art set, loudspeaker, glass of water, chair, pillow, ball, speech bubbles | simple flat drawings in `tools/b2u1/prelude.js` (`B2.svg('torn')`) | Book 2 Unit 1 |
+| Book 2 | cover for the lessons page | Cleverspeak mark | Lessons page |
