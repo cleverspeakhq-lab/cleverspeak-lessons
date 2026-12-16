@@ -28,7 +28,7 @@ const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:"Let's play outside!",stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Alex: "Let\'s play outside!" "What can they do at the park?" Accept pointing, mime, any words. Tap things to light them up.',does:'Points, mimes, names things.',goal:'Curious about playing outside.',
   br:[['Says "ball"','"Yes! A ball! Play soccer!" Kick gesture.'],['Mimes','"Yes! Ride a bike!" Copy the mime.'],['Points','Light it up and play the words.'],['No answer','Alex: "Look!" Light one up.']],

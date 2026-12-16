@@ -48,7 +48,7 @@ function zones(add,hlN,hlF){
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Look outside!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'The toy store window. A train, a bus, a truck and a boat go by. "What can you see? How do we get there?" The child taps one to make it go. Accept any word, sound or pointing.',does:'Points, names or makes vehicle sounds.',goal:'Notices different ways to travel.',
   br:[['Names one','"Yes! A train! Choo choo!"'],['Makes the sound','Great! "Beep beep! A bus!"'],['Says it in their language','"Yes! In English: boat!"'],['No answer','Tap the train together. "Look!"']],

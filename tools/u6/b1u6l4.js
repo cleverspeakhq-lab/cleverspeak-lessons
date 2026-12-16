@@ -35,7 +35,7 @@ const LANE={run:'#E9B97A',hop:'#9ED36A',swim:'#8EC5F0',walk:'#F2D9A6'};
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Busy zoo',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'The animals are moving! "What can you see? What are they doing?" The child taps an animal to see it move. Accept any word or a gesture.',does:'Names animals, copies the moves.',goal:'Notices that animals move in different ways.',
   br:[['Names an animal','"Yes! The kangaroo! Look!" Tap it.'],['Copies the move','"Yes! Like this!" Do it too.'],['Says a move word','"Yes! It can hop!"'],['No answer','Tap one and do the move together.']],

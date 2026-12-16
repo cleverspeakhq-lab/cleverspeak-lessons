@@ -35,7 +35,7 @@ const STATE0=()=>({cgive:false,hl:null,spk:'zoe',panel:0,mom:0,ans:{},okm:{},at:
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Cookie time',stage:'Stage 1 · Introduction · 2 min',min:2,slots:2,
   say:'Zoe has cookies. Alex notices. "What do you think they will do?" Sharing is an invitation, not a must.',does:'Guesses or points.',goal:'Curious about what the friends will do.',
   br:[['Says "eat"','"Maybe! Let\'s see."'],['Says "give" / "share"','"Yes! Maybe Zoe gives Alex a cookie."'],['No answer','Point to the cookies and to Alex.']],

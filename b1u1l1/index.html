@@ -255,7 +255,7 @@ const EXPR_LABEL={neutral:'Neutral',happy:'Happy',thinking:'Thinking',surprised:
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Today we meet new friends!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','Type the student\'s name at the top before you start.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','Type the student\'s name at the top before you start.']},
  {n:1,title:'Meet the characters',min:2,slots:4,say:'"Look! This is Isla. Say hello, Isla!"',does:'Says "Hi!" or "Hello!"',
   tips:['Greet one or two characters. No need to name all four.','The goal is a comfortable first exchange.']},
  {n:2,title:'Hi! Hello!',min:3,slots:2,say:'"Listen!" Then: "Now you!"',does:'Repeats once, then answers the character.',
@@ -279,7 +279,7 @@ const SKILLS=['Greets someone','Says their name',"Asks someone's name",'Asks how
 const defaultState=()=>({slide:0,name:'',active:'isla',
   cast:{0:['isla','alex','leo','zoe'],1:['isla','alex','leo','zoe'],2:['isla','alex'],3:['alex','isla'],4:['zoe'],5:['isla'],6:['alex'],7:['leo'],8:['isla','alex','leo','zoe']},
   expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},
-  showName:false,choices:true,pick:null,youPrompt:null,round:1,hint:null,sound:'student'});
+  showName:false,choices:true,pick:null,youPrompt:null,round:1,hint:null,sound:'off'});
 let S=defaultState();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const seen=new Set();
@@ -323,6 +323,7 @@ function speakLine(c,k,muted){
     if(muted){setTimeout(end,400+words*380);return;}
     const tts=()=>{
     if(tok!==speakToken)return end();
+    if(S.sound==='off'){setTimeout(end,900+words*450);return;} // teacher reads: no computer voice, bubble stays up while the teacher reads
     if(!synth){setTimeout(end,400+words*380);return;}
     try{
       const u=new SpeechSynthesisUtterance(text);const v=voiceFor(c);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';
@@ -485,7 +486,9 @@ function saveT(){try{localStorage.setItem('cleverspeak-b1u1l1-teacher',JSON.stri
 let tv=document.getElementById('teacherView'),TD=document,TW=window,pipWin=null,localLoop=false;
 const LAST=SLIDES.length-1;
 function pushState(){send({k:'state',s:S});}
-function fire(e){e.eid=uid();send({k:'ev',e});if(e.t==='say'){lastLine={c:e.c,k:e.k};waitStart=null;}}
+function readHtml(c,k){return '<span style="display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#8A6200;text-transform:uppercase">Read aloud</span><b>'+T(CH[c].name)+':</b> “'+T(lineText(c,k))+'”';}
+function showRead(c,k){const el=TD.getElementById('tRead');if(!el)return;if(S.sound!=='off'){el.hidden=true;return;}el.innerHTML=readHtml(c,k);el.hidden=false;}
+function fire(e){if(e.t==='say')setTimeout(()=>showRead(e.c,e.k),0);e.eid=uid();send({k:'ev',e});if(e.t==='say'){lastLine={c:e.c,k:e.k};waitStart=null;}}
 function teacherLocal(e){
   if(S.sound==='teacher'&&e.t==='say'){speakLine(e.c,e.k).then(()=>{if(LINES[e.k].q)waitStart=Date.now();});}
   if(e.t==='stop')stopSpeech();
@@ -588,6 +591,7 @@ function drawTeacher(){
       <div class="shead"><h1>${n>0&&n<8?n+'. ':''}${T(sl.title)}</h1></div>
       <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd></dl>
       ${who}
+      <div id="tRead" style="background:#FFF4D6;border:2px solid #FDBF1C;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:18px;line-height:1.3"${S.sound==='off'&&lastLine?'':' hidden'}>${S.sound==='off'&&lastLine?readHtml(lastLine.c,lastLine.k):''}</div>
       <div class="steps">${stepHtml}</div>
       ${extraToggles}
       <div class="wait" id="tWait" hidden>Wait for the student to speak <b id="tWaitT">0:00</b></div>
@@ -608,9 +612,10 @@ function drawTeacher(){
         <button class="btn" data-hop>Hop</button>
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
-      <p class="lbl">Sound plays on</p>
-      <select id="tSound"><option value="student"${S.sound==='student'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
+      <p class="lbl">Computer voices play on</p>
+      <select id="tSound2"><option value="student"${S.sound!=='teacher'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
     </details>
+    <div class="row" style="align-items:center"><span class="lbl" style="margin:0">Character voices</span><select id="tSound" style="width:auto;flex:1"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="${S.sound==='teacher'?'teacher':'student'}"${S.sound!=='off'?' selected':''}>On: computer voices</option></select></div>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen.</p>
   </div>`;
@@ -696,7 +701,7 @@ function bindTeacher(host){
     if(t.dataset.you!==undefined){S.youPrompt=t.checked?'name':null;pushState();drawTeacher();}
     if(t.dataset.one!==undefined){setActive(t.value);}
     if(t.dataset.slot!==undefined){const n=SLIDES[S.slide].n,c=S.cast[n].slice();const i=+t.dataset.slot;if(t.value===c[1-i])c[1-i]=c[i];c[i]=t.value;S.cast[n]=c;S.active=t.value;pushState();drawTeacher();}
-    if(t.id==='tSound'){S.sound=t.value;pushState();}
+    if(t.id==='tSound'||t.id==='tSound2'){S.sound=t.value;stopSpeech();pushState();drawTeacher();}
   });
   TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
     if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);

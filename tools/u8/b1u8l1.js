@@ -62,7 +62,7 @@ function pic(id,W,H){return `<div style="position:relative;width:${W}px;height:$
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'The toy store',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"Welcome to the toy store! What\'s in the box?" The boxes are big, small, long and short. The child guesses, then taps a box to open it.',does:'Guesses, points, names a toy.',goal:'Notices that the toys are different sizes.',
   br:[['Names a toy','"Yes! A teddy bear!" Open the box.'],['Says it in their language','"Yes! In English: teddy bear!"'],['Says "Big!"','Great! "Yes, it\'s big!"'],['No answer','"Look! A big box! What\'s in it?" Open it together.']],

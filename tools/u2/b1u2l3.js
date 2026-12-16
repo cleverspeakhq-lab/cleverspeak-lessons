@@ -35,7 +35,7 @@ const STATE0=()=>({hl:null,pot:'alex',cue:null,panel:0,seen:[],order:shuffle(SEQ
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Two artists, one table',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:2,
   say:'"What are they doing?" Accept "painting" or a gesture. "They are making pictures. They both want to use the paint." "Can they share?"',does:'Answers with a word, a phrase or a gesture.',goal:'Understands that two friends are using the same paint.',
   br:[['Says "painting"','"Yes! They are painting." Light up the paint.'],['Gestures','Say it for them: "Painting!" Move on.'],['No answer','Point to the brush and model: "Painting."'],['Says something else','React to it, then point to the paint.']],

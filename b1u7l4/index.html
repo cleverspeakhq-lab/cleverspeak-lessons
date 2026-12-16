@@ -759,7 +759,7 @@ const acard=(k,x,y,w,h,o)=>wCard(SCI.svg(k),APH[k],x,y,w,h,Object.assign({fs:30}
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Good morning!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"Good morning!" Isla is in the bathroom. "What can you see? What does Isla do?" Tap a thing (soap, towel, toothbrush, hairbrush): a picture shows what Isla does. The child guesses.',does:'Names things, guesses or mimes the action.',goal:'Curious about morning habits.',
   br:[['Mimes brushing teeth','"Yes! Brush my teeth!" Do it together.'],['Names a thing','"Yes! Soap! What does Isla do?"'],['Says it in their language','"Yes! In English: wash my hands."'],['No answer','Tap the toothbrush. Mime it together.']],
@@ -942,7 +942,7 @@ const EXPR_LABEL={neutral:'Neutral',happy:'Happy',sad:'Sad',tired:'Tired',excite
 
 /* =================== STATE & BUS =================== */
 const defaultState=()=>Object.assign({slide:0,name:'',active:'isla',cast:JSON.parse(JSON.stringify(CAST)),
-  expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},badges:[],sound:'student'},STATE0());
+  expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},badges:[],sound:'off'},STATE0());
 let S=defaultState();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const seen=new Set();
@@ -986,6 +986,7 @@ function speakLine(c,k,muted,hooks){
     if(muted){if(hooks.start)hooks.start(est);setTimeout(end,400+words*est);return;}
     const tts=()=>{
       if(tok!==speakToken)return end();
+      if(S.sound==='off'){const e2=Math.max(est,450);if(hooks.start)hooks.start(e2);setTimeout(end,900+words*e2);return;} // teacher reads: no computer voice, bubble stays up while the teacher reads
       if(!synth){if(hooks.start)hooks.start(est);setTimeout(end,400+words*est);return;}
       try{
         const u=new SpeechSynthesisUtterance(text);const v=voiceFor(c);if(v){u.voice=v;u.lang=v.lang;}else u.lang=CH[c].narr?'en-US':'en-GB';
@@ -1174,7 +1175,9 @@ try{const d=JSON.parse(localStorage.getItem('cleverspeak-'+LESSON.id+'-teacher')
 function saveT(){try{localStorage.setItem('cleverspeak-'+LESSON.id+'-teacher',JSON.stringify({name:S.name,assess,notes,words,tally,rating}));}catch(e){}}
 let tv=document.getElementById('teacherView'),TD=document,TW=window,pipWin=null,localLoop=false;
 function pushState(){send({k:'state',s:S});}
-function fire(e){e.eid=uid();send({k:'ev',e});if(e.t==='say'){lastLine={c:e.c,k:e.k,o:{nb:e.nb,cap:e.cap}};waitStart=null;}}
+function readHtml(c,k){return '<span style="display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#8A6200;text-transform:uppercase">Read aloud</span><b>'+T(CH[c].name)+':</b> “'+T(lineText(c,k))+'”';}
+function showRead(c,k){const el=TD.getElementById('tRead');if(!el)return;if(S.sound!=='off'){el.hidden=true;return;}el.innerHTML=readHtml(c,k);el.hidden=false;}
+function fire(e){if(e.t==='say')setTimeout(()=>showRead(e.c,e.k),0);e.eid=uid();send({k:'ev',e});if(e.t==='say'){lastLine={c:e.c,k:e.k,o:{nb:e.nb,cap:e.cap}};waitStart=null;}}
 function teacherLocal(e){
   if(S.sound==='teacher'&&e.t==='say'){speakLine(e.c,e.k).then(()=>{if(LINES[e.k].q||LINES[e.k].r)waitStart=Date.now();});}
   if(e.t==='stop')stopSpeech();
@@ -1270,6 +1273,7 @@ function drawTeacher(){
       ${sl.stage?`<p class="stg">${T(sl.stage)}</p>`:''}
       <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd>${sl.goal?`<dt>Goal</dt><dd style="font-size:18px">${T(sl.goal)}</dd>`:''}</dl>
       ${who}
+      <div id="tRead" style="background:#FFF4D6;border:2px solid #FDBF1C;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:18px;line-height:1.3"${S.sound==='off'&&lastLine?'':' hidden'}>${S.sound==='off'&&lastLine?readHtml(lastLine.c,lastLine.k):''}</div>
       <div class="steps">${stepHtml}</div>
       ${n>0&&n<LAST?tallyHtml():''}
       <div class="wait" id="tWait" hidden>Wait for the student to speak <b id="tWaitT">0:00</b></div>
@@ -1292,9 +1296,10 @@ function drawTeacher(){
         <button class="btn" data-hop>Hop</button>
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
-      <p class="lbl">Sound plays on</p>
-      <select id="tSound"><option value="student"${S.sound==='student'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
+      <p class="lbl">Computer voices play on</p>
+      <select id="tSound2"><option value="student"${S.sound!=='teacher'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
     </details>
+    <div class="row" style="align-items:center"><span class="lbl" style="margin:0">Character voices</span><select id="tSound" style="width:auto;flex:1"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="${S.sound==='teacher'?'teacher':'student'}"${S.sound!=='off'?' selected':''}>On: computer voices</option></select></div>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
   </div>`;
@@ -1378,7 +1383,7 @@ function bindTeacher(host){
     if(t.id==='tRating'){rating=t.value;saveT();}
     if(t.dataset.one!==undefined){setActive(t.value);}
     if(t.dataset.slot!==undefined){const n=SLIDES[S.slide].n,c=S.cast[n].slice();const i=+t.dataset.slot;if(t.value===c[1-i])c[1-i]=c[i];c[i]=t.value;S.cast[n]=c;S.active=t.value;pushState();drawTeacher();}
-    if(t.id==='tSound'){S.sound=t.value;pushState();}
+    if(t.id==='tSound'||t.id==='tSound2'){S.sound=t.value;stopSpeech();pushState();drawTeacher();}
   });
   TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
     if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);

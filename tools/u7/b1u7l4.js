@@ -29,7 +29,7 @@ const acard=(k,x,y,w,h,o)=>wCard(SCI.svg(k),APH[k],x,y,w,h,Object.assign({fs:30}
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Good morning!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"Good morning!" Isla is in the bathroom. "What can you see? What does Isla do?" Tap a thing (soap, towel, toothbrush, hairbrush): a picture shows what Isla does. The child guesses.',does:'Names things, guesses or mimes the action.',goal:'Curious about morning habits.',
   br:[['Mimes brushing teeth','"Yes! Brush my teeth!" Do it together.'],['Names a thing','"Yes! Soap! What does Isla do?"'],['Says it in their language','"Yes! In English: wash my hands."'],['No answer','Tap the toothbrush. Mime it together.']],

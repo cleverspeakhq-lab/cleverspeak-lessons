@@ -21,7 +21,7 @@ const STATE0=()=>({quiz:0,rv:0,wfam:'leo',dfam:pick(ORDER),clue:null,res:null,sa
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Welcome home',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Isla\'s family photo. "Who can you see?" Accept pointing, names or short answers. Isla can say "This is my mother."',does:'Points, names a person or a friend.',goal:'Curious about the family picture.',
   br:[['Says "Isla"','"Yes! Isla is at home."'],['Says "mom" or "grandma"','"Yes! Mother. Grandmother."'],['Points','Light up that person and play the word.'],['No answer','Light up one person at a time.']],

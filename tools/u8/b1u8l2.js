@@ -51,7 +51,7 @@ const goState=id=>id?(fresh(id)?1:2):0;
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Race day',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Three toy cars on the race track. "What can you see? Which car is fast?" The child guesses. Then: "Ready, set, go!" Watch and listen. Was the guess right?',does:'Guesses, points, says a color or "That one!"',goal:'Notices fast, slow and noisy cars.',
   br:[['Points to a car','"That one? Let\'s see!"'],['Says a color','"The red car? Let\'s see!"'],['Says "Fast!"','Great! "Yes! It\'s fast!"'],['No answer','"Look! Ready, set, go!" Watch together.']],

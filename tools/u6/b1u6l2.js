@@ -38,7 +38,7 @@ const qKey=(k,n)=>(n>1?'wherep_':'where_')+k,aKey=(n,l)=>(n>1?'they_':'its_')+l,
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Back at the zoo',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"Look at the zoo! What can you see?" Point and wonder: "Where is the monkey?" Accept pointing. Don\'t teach in/on/under yet.',does:'Names animals, points to where they are.',goal:'Notices where the animals are.',
   br:[['Names an animal','"Yes! A monkey!" Light it up.'],['Points to it','"There! Yes!" Play the word.'],['Says "tree"','"Yes! The monkey is in the tree!"'],['No answer','Light up one animal at a time.']],

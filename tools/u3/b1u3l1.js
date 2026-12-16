@@ -23,7 +23,7 @@ const STATE0=()=>({hl:null,order:N12.slice(),done:[],fav:null,nowords:false,pick
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read each speech bubble aloud (it shows in yellow on this panel). To use computer voices, switch Character voices to On at the bottom.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Birthday scene',stage:'Stage 1 · Introduction · 2 min',min:2,slots:4,
   say:'"What can you see?" Accept pointing or a word. Then: "I see balloons."',does:'Points, or says a word ("balloons", a number).',goal:'Notices the balloons and numbers. Feels invited in.',
   br:[['Points','"Yes! Balloons! I see balloons." Say the number they point to.'],['Says a number','"Yes, seven! I see seven!"'],['Says "balloon"','"Yes! I see balloons." Move on.'],['No answer','Light up the balloons and model "I see balloons."']],
