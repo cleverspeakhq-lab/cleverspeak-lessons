@@ -37,6 +37,8 @@
    '.cstr .out{min-height:44px;padding:8px 12px;border-radius:10px;background:#fff;border:2px dashed #f2b8a3;font:600 19px/1.3 '+FONT+';color:#b4532f}'+
    '.cstr .out.empty{color:#8b95ad;font:500 15px Nunito,system-ui,sans-serif}'+
    '.cstr .out.err{color:#991b1b;font:600 15px Nunito,system-ui,sans-serif}'+
+   '.cstr .btn{position:static}.cstr .btn.trgo{background:#EF8A68;color:#fff}'+
+   '.cstr-x{position:absolute;right:-18px;top:-18px;width:48px;height:48px;border-radius:50%;border:4px solid #fff;background:#16223F;color:#fff;font:700 24px/1 Nunito,system-ui,sans-serif;cursor:pointer;pointer-events:auto;display:grid;place-items:center}'+
    '.cstr .chips{display:flex;gap:6px;flex-wrap:wrap}'+
    '.cstr .chips button{min-height:34px;font-size:13px;background:#fde7de;color:#8a3a1d;border-radius:999px;padding:0 12px}';
   var st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);
@@ -96,7 +98,7 @@
       '<span class="via" id="trVia">'+(T.via?'Translated by '+esc(T.via):'Free translation')+'</span></div>'+
       '<input id="trEn" value="'+esc(T.en)+'" placeholder="Type in English, then press Enter" aria-label="English text" autocomplete="off" maxlength="300">'+
       outHtml()+
-      '<div class="r"><button class="btn hot" id="trShow">Show on student screen</button><button class="btn" id="trHide">Hide</button></div>'+
+      '<div class="r"><button class="btn trgo" id="trShow">Show on student screen</button><button class="btn" id="trHide">✕ Remove from student screen</button></div>'+
       (T.recent.length?'<div class="chips">'+T.recent.map(function(p,i){return '<button data-trp="'+i+'" title="Show again">'+esc(p)+'</button>';}).join('')+'</div>':'')+
     '</div></div>';
   }
@@ -132,7 +134,7 @@
       if(b.id==='tTrans'){T.open=!T.open;b.classList.toggle('on',T.open);
         var box=doc.querySelector('.cstr');
         if(T.open&&!box){var tmp=doc.createElement('div');tmp.innerHTML=panel();var anchor=doc.getElementById('trAnchor');if(anchor)anchor.appendChild(tmp.firstChild);var i=doc.getElementById('trEn');if(i)i.focus();}
-        if(!T.open&&box)box.remove();
+        if(!T.open&&box){box.remove();sendFn&&sendFn({k:'trans',cmd:'hide'});} /* closing Translate also clears the caption */
         return;}
       if(b.id==='trShow'){showNow(doc);return;}
       if(b.id==='trHide'){sendFn&&sendFn({k:'trans',cmd:'hide'});return;}
@@ -162,8 +164,9 @@
   function attachStudent(wrap){
     if(cap||!wrap)return;
     cap=document.createElement('div');cap.className='cstr-cap';cap.hidden=true;cap.setAttribute('aria-live','polite');
-    cap.innerHTML='<span class="k">English</span><span class="en"></span><hr><span class="k t"></span><span class="tx"></span>';
+    cap.innerHTML='<button class="cstr-x" title="Remove" aria-label="Remove the caption">✕</button><span class="k">English</span><span class="en"></span><hr><span class="k t"></span><span class="tx"></span>';
     wrap.appendChild(cap);
+    cap.querySelector('.cstr-x').addEventListener('click',function(e){e.stopPropagation();cap.hidden=true;});
   }
   function receive(m){
     if(!cap||!m)return;

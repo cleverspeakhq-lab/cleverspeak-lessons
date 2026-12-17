@@ -117,6 +117,6 @@
 .fphoto{position:absolute;z-index:3;background:#C98B4E;border:6px solid #1A1A1A;border-radius:24px;padding:14px;box-shadow:0 10px 0 rgba(22,34,63,.18)}
 .fphoto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;border:4px solid #1A1A1A}
 .fphoto .tl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:2px 24px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap;z-index:2}
-.hot{position:absolute;z-index:5;border-radius:50%;cursor:pointer;transition:box-shadow .2s}
-.hot.hl{box-shadow:0 0 0 8px #EF8A68,0 0 30px 8px rgba(239,138,104,.6)}
-.hot .lab{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:var(--coral);color:#fff;border-radius:999px;padding:0 18px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap}
+#stage .hot{position:absolute;z-index:5;border-radius:50%;cursor:pointer;transition:box-shadow .2s}
+#stage .hot.hl{box-shadow:0 0 0 8px #EF8A68,0 0 30px 8px rgba(239,138,104,.6)}
+#stage .hot .lab{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:var(--coral);color:#fff;border-radius:999px;padding:0 18px;font:700 32px Fredoka,system-ui,sans-serif;white-space:nowrap}
