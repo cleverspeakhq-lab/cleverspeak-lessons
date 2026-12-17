@@ -1052,7 +1052,7 @@ function drawTeacher(){
     <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
   </div>`;
   const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;
-  if(window.CSSteps&&CSSteps.compact)CSSteps.compact(TD,TW);TW.scrollTo(0,y);
+  if(window.CSSteps&&CSSteps.compact)CSSteps.compact(TD,TW,LESSON.id);TW.scrollTo(0,y);
   tick();
 }
 const openMore={tips:false,ctl:false,guide:false,br:false,all:false};

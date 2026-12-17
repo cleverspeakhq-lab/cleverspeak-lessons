@@ -196,8 +196,10 @@ body.sxc .sxbox .bt small{display:none}
     const af=nx&&nx.length?`<div class="af">After this: <b>${esc(nx[0].s.l)}</b></div>`:(!wait&&cur<steps.length&&!o.isLast?`<div class="af">After this: <b>next slide</b></div>`:'');
     return `<div class="sxfoot" style="--bc:${bc}">${af}${big}<div class="sm"><button data-sx="back">← Back</button>${sm}<button data-sx="more">More ▾</button></div></div><button class="sxmoreclose" data-sx="less">Back to the lesson</button>`;
   }
-  function compact(TD,TW){
-    const on=TW.innerWidth<700;TD.body.classList.toggle('sxc',on);if(!on)return;
+  const COMPACT_TRIAL=['b1u4l3']; // lessons trying the small-window layout (2026-12-17)
+  function compact(TD,TW,id){
+    if(!TW.__sxr){TW.__sxr=1;TW.addEventListener('resize',()=>compact(TD,TW,id));}
+    const on=TW.innerWidth<700&&COMPACT_TRIAL.includes(id);TD.body.classList.toggle('sxc',on);if(!on)return;
     const tb=TD.querySelector('.tbar');if(tb&&!tb.querySelector('.sxtoolbtn')){const b=TD.createElement('button');b.className='tb sxtoolbtn';b.dataset.sx='tools';b.textContent=TD.body.classList.contains('sxtools')?'Hide tools':'☰ Tools';tb.appendChild(b);}
     const sn=TD.querySelector('.snav');if(sn&&!sn.querySelector('.sxfwd')&&sn.querySelector('.next')){const b=TD.createElement('button');b.className='sxfwd';b.dataset.nav='1';b.title='Next slide';b.textContent='→';sn.appendChild(b);}
   }
