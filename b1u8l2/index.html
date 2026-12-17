@@ -564,6 +564,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 
 <script src="../shared/objects.js"></script>
 <script src="../shared/pen.js"></script>
+<script src="../shared/steps.js"></script>
 <script src="../shared/translate.js"></script>
 <script>
 {
@@ -847,7 +848,7 @@ const goState=id=>id?(fresh(id)?1:2):0;
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Race day',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Three toy cars on the race track. "What can you see? Which car is fast?" The child guesses. Then: "Ready, set, go!" Watch and listen. Was the guess right?',does:'Guesses, points, says a color or "That one!"',goal:'Notices fast, slow and noisy cars.',
   br:[['Points to a car','"That one? Let\'s see!"'],['Says a color','"The red car? Let\'s see!"'],['Says "Fast!"','Great! "Yes! It\'s fast!"'],['No answer','"Look! Ready, set, go!" Watch together.']],
@@ -1050,7 +1051,7 @@ const EXPR_LABEL={neutral:'Neutral',happy:'Happy',sad:'Sad',tired:'Tired',excite
 
 /* =================== STATE & BUS =================== */
 const defaultState=()=>Object.assign({slide:0,name:'',active:'isla',cast:JSON.parse(JSON.stringify(CAST)),
-  expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},badges:[],sound:'student'},STATE0());
+  expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},badges:[],sound:'off',yt:false},STATE0());
 let S=defaultState();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const seen=new Set();
@@ -1094,6 +1095,7 @@ function speakLine(c,k,muted,hooks){
     if(muted){if(hooks.start)hooks.start(est);setTimeout(end,400+words*est);return;}
     const tts=()=>{
       if(tok!==speakToken)return end();
+      if(S.sound==='off'){if(hooks.start)hooks.start(est*1.2);setTimeout(end,900+words*450);return;} // teacher reads: no computer voice
       if(!synth){if(hooks.start)hooks.start(est);setTimeout(end,400+words*est);return;}
       try{
         const u=new SpeechSynthesisUtterance(text);const v=voiceFor(c);if(v){u.voice=v;u.lang=v.lang;}else u.lang=CH[c].narr?'en-US':'en-GB';
@@ -1157,7 +1159,7 @@ function talkStart(F){
 }
 function talkStop(F){if(!F)return;clearInterval(F.flap);F.flap=null;F.setMouth(null);if(F.talkAnim){F.talkAnim.cancel();F.talkAnim=null;}}
 function wordsHtml(t){return t.split(/\s+/).map(w=>`<span class="w">${T(w)}</span>`).join(' ');}
-function bubble(F,t,hl){const b=F.el.querySelector('.bubble');if(hl)b.innerHTML=wordsHtml(t);else b.textContent=t;b.classList.toggle('long',t.length>20);b.style.marginLeft='0px';const bw=b.offsetWidth;let sh=0;if(F.cx+bw/2>1590)sh=1590-(F.cx+bw/2);if(F.cx-bw/2<10)sh=10-(F.cx-bw/2);b.style.marginLeft=sh+'px';b.classList.add('on');clearTimeout(F.bt);return b;}
+function bubble(F,t,hl){const b=F.el.querySelector('.bubble');if(hl)b.innerHTML=wordsHtml(t);else b.textContent=t;b.classList.toggle('long',t.length>20);b.classList.remove('past');b.style.marginLeft='0px';const bw=b.offsetWidth;let sh=0;if(F.cx+bw/2>1590)sh=1590-(F.cx+bw/2);if(F.cx-bw/2<10)sh=10-(F.cx-bw/2);b.style.marginLeft=sh+'px';b.classList.add('on');clearTimeout(F.bt);return b;}
 function hush(F,ms){const b=F.el.querySelector('.bubble');clearTimeout(F.bt);F.bt=setTimeout(()=>b.classList.remove('on'),ms||1800);}
 function anim(el,kf,o){const a=el.animate(kf,o);return Promise.race([a.finished,wait(o.duration+80)]);}
 function wiggle(F){return anim(F.el.querySelector('.mover'),[{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:1200,easing:'ease-in-out'});}
@@ -1214,6 +1216,7 @@ function renderStage(){
       cast.forEach((c,i)=>makeFig(c,260+i*360,150,400));
     }else renderSlide(n,add,makeFig,cast,nm,figsToo);
     for(const p of [...popped.keys()])if(!popSeen.has(p))popped.delete(p);
+    if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
     if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
@@ -1224,7 +1227,8 @@ function fitStage(){const w=document.getElementById('stageWrap');const host=w.pa
 async function stageEvent(e,playSound){
   const F=figs[e.c];
   if(e.t==='say'){
-    for(const c in figs){talkStop(figs[c]);const b=figs[c].el.querySelector('.bubble');b.classList.remove('on');}
+    // bubbles stay on screen so the teacher can read them; older ones fade (step by step, 2026-12-17)
+    for(const c in figs){talkStop(figs[c]);const b=figs[c].el.querySelector('.bubble');if(c!==e.c&&b.classList.contains('on'))b.classList.add('past');}
     const txt=lineText(e.c,e.k);
     // Word highlight: in a speech bubble, or in the caption bar (#cap) for the narrator.
     let box=null;
@@ -1238,7 +1242,7 @@ async function stageEvent(e,playSound){
     const posed=e.pose&&F&&F.P[e.pose]&&!F.pose;if(posed)F.setPose(e.pose);
     await speakLine(e.c,e.k,!playSound,hooks);
     clearInterval(wt);if(ws.length)mark(-1);
-    if(F){talkStop(F);if(!e.nb)hush(F,e.cap?60000:(LINES[e.k].q?6000:2200));}
+    if(F){talkStop(F);}
     if(posed)setTimeout(()=>{if(F.pose===e.pose)F.setPose(null);},1400);
     send({k:'done',line:e.k,c:e.c});
   }else if(e.t==='wave'){
@@ -1250,7 +1254,7 @@ async function stageEvent(e,playSound){
   else if(e.t==='hop'){if(F)await hop(F);}
   else if(e.t==='wiggle'){if(F)await wiggle(F);}
   else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
-  else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on');}}
+  else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
 }
 
@@ -1341,10 +1345,11 @@ function drawTeacher(){
   if(sl.slots===2)who=`<div class="row"><span class="lbl" style="margin:0">Characters</span><select data-slot="0" aria-label="First character">${opts(cast[0])}</select><select data-slot="1" aria-label="Second character">${opts(cast[1])}</select></div>`;
   else if(sl.slots===1)who=`<div class="row"><span class="lbl" style="margin:0">Character</span><select data-one aria-label="Character">${opts(cast[0])}</select></div>`;
   const c0=cast[0];
-  const stepHtml=STEPS.map((s,i)=>s.btns?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.btns.map((b,j)=>`<button class="btn${b.on?' on':''}${b.q?' q':''}${b.hot?' hot':''}" data-bt="${i}:${j}"${b.style?` style="${b.style}"`:''}>${T(b.t)}</button>`).join('')}</div>`
+  const stepOne=(s,i)=>s.btns?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.btns.map((b,j)=>`<button class="btn${b.on?' on':''}${b.q?' q':''}${b.hot?' hot':''}" data-bt="${i}:${j}"${b.style?` style="${b.style}"`:''}>${T(b.t)}</button>`).join('')}</div>`
      :s.note!==undefined?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><p class="note" style="padding-left:46px;font:600 18px/1.35 Fredoka,system-ui,sans-serif;color:var(--navy)">${T(s.note)}</p>`
      :s.row?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${s.row.map(k=>`<button class="btn${LINES[k].q?' q':''}" data-rsay="${k}" data-rc="${s.c||c0}">${T(lineText(s.c&&s.c!=='narr'?s.c:c0,k))}</button>`).join('')}</div>`
-     :`<button class="step${s.q?' q':''}${s.on?' on':''}" data-step="${i}"><i>${i+1}</i>${T(s.l)}${s.m?`<small>${T(s.m)}</small>`:''}</button>`).join('');
+     :`<button class="step${s.q?' q':''}${s.on?' on':''}" data-step="${i}"><i>${i+1}</i>${T(s.l)}${s.m?`<small>${T(s.m)}</small>`:''}</button>`;
+  const stepHtml=STEPS.map(stepOne).join('');
   const assessHtml=`<div class="card2" id="assess">
       <div class="shead"><h1 style="font-size:22px">Assessment${S.name.trim()?': '+T(S.name.trim()):''}</h1></div>
       <table><thead><tr><th>Skill</th><th class="c">Indep&shy;endent</th><th class="c">Prompted</th><th class="c">Modeled</th><th class="c">Not yet</th></tr></thead><tbody>
@@ -1373,21 +1378,22 @@ function drawTeacher(){
   </div>
   <div class="tmain">
     ${showAssess&&n<RECAP_SLIDE?assessHtml:''}
-    <div class="card2">
-      <div class="shead"><h1>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</h1></div>
+    ${CSSteps.render({steps:STEPS,slide:S.slide,stepHtml:i=>stepOne(STEPS[i],i),thumb:c=>A+CH[c].thumb+'.png',
+      read:S.sound==='off'&&lastLine?{who:CH[lastLine.c]&&lastLine.c!=='narr'?nm(lastLine.c):null,text:lineText(lastLine.c,lastLine.k)}:null,
+      expect:sl.does,waitExtra:n>0&&n<LAST?tallyHtml():'',goal:sl.goal||'',isLast:S.slide===LAST,nextTitle:S.slide<LAST?SLIDES[S.slide+1].title:'',
+      start:S.slide===0?{title:LESSON.title,meta:`Book 1 · Unit 8 · Lesson ${LESSON.num} · 25 minutes · ${SLIDES.length} slides`,says:WORD_LIST.slice(0,12)}:null})}
+    ${n>=RECAP_SLIDE?assessHtml:''}
+    ${sl.br?`<details${openMore.br?' open':''} data-more="br"><summary>If the child…</summary><div class="brs">${sl.br.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1].replace(/\[name\]/g,S.name.trim()||'name'))}</span></div>`).join('')}</div></details>`:''}
+    <details${openMore.all?' open':''} data-more="all"><summary>All steps on this slide, and what to say</summary>
       ${sl.stage?`<p class="stg">${T(sl.stage)}</p>`:''}
       <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd>${sl.goal?`<dt>Goal</dt><dd style="font-size:18px">${T(sl.goal)}</dd>`:''}</dl>
       ${who}
       <div class="steps">${stepHtml}</div>
       ${n>0&&n<LAST?tallyHtml():''}
-      <div class="wait" id="tWait" hidden>Wait for the student to speak <b id="tWaitT">0:00</b></div>
-      <div class="navrow"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''}>← Back</button>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:`<button class="next" id="tAssess2">Lesson finished</button>`}</div>
-    </div>
-    ${sl.br?`<div class="card2 brs"><p class="lbl" style="margin:0">If the child…</p>${sl.br.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1].replace(/\[name\]/g,S.name.trim()||'name'))}</span></div>`).join('')}</div>`:''}
-    ${n>=RECAP_SLIDE?assessHtml:''}
-    <details${openMore.tips?' open':''} data-more="tips"><summary>Tips${sl.stretch?' and stretch':''} for this slide</summary><ul>${sl.tips.map(t=>`<li>${T(t)}</li>`).join('')}${sl.stretch?`<li><b>Stretch (never required):</b> ${T(sl.stretch)}</li>`:''}</ul></details>
+      <p class="lbl">Tips${sl.stretch?' and stretch':''}</p><ul>${sl.tips.map(t=>`<li>${T(t)}</li>`).join('')}${sl.stretch?`<li><b>Stretch (never required):</b> ${T(sl.stretch)}</li>`:''}</ul>
+    </details>
     <details${openMore.guide?' open':''} data-more="guide"><summary>Child says → you respond</summary><div class="brs">${GUIDE.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1])}</span></div>`).join('')}</div><p class="note" style="margin-top:8px">Options, not a script. Listen, react to the meaning, then model, offer a choice or move on.</p></details>
-    <details${openMore.ctl?' open':''} data-more="ctl"><summary>More controls: any character, any line</summary>
+    <details${openMore.ctl?' open':''} data-more="ctl"><summary>More controls: any line, faces, character voices</summary>
       <div class="chars">${ORDER.map(c=>`<button class="${c===S.active?'on':''} ${cast.includes(c)?'onstage':''}" data-char="${c}"><img src="${A}${CH[c].thumb}.png" alt="">${CH[c].name}</button>`).join('')}</div>
       <p class="lbl">${C.name} says</p>
       <div class="row">${LINE_ORDER.filter(k=>!LINES[k].who||LINES[k].who!=='narr').map(k=>`<button class="btn${LINES[k].q?' q':''}" data-say="${k}">${T(lineText(S.active,k))}</button>`).join('')}</div>
@@ -1400,16 +1406,16 @@ function drawTeacher(){
         <button class="btn" data-hop>Hop</button>
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
-      <p class="lbl">Sound plays on</p>
-      <select id="tSound"><option value="student"${S.sound==='student'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
+      <p class="lbl">Character voices</p>
+      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: computer voices on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
     </details>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
-    <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
+    <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
   </div>`;
   const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;TW.scrollTo(0,y);
   tick();
 }
-const openMore={tips:false,ctl:false,guide:false};
+const openMore={tips:false,ctl:false,guide:false,br:false,all:false};
 function tick(){
   const now=Date.now();const el=q=>TD.getElementById(q);
   const sl=SLIDES[S.slide],st=now-slideStart;
@@ -1420,8 +1426,13 @@ function tick(){
     c.querySelector('span').textContent=ok?(studentReady?'Student screen ready':'Click the student screen once'):'No student screen';}
   if(el('tWait')){el('tWait').hidden=!waitStart;if(waitStart)el('tWaitT').textContent=fmt(now-waitStart);}
 }
+const SXAPI={steps:()=>STEPS,runStep:i=>{const s=STEPS[i];if(s&&s.f){doneStep[S.slide+':'+i]=1;s.f();}},redraw:()=>drawTeacher(),
+  setTurn:on=>{if(!!S.yt!==on){S.yt=on;pushState();}},nextSlide:()=>goSlide(S.slide+1),isLast:()=>S.slide===LAST,
+  assess:()=>{const a=TD.getElementById('assess');if(a)a.scrollIntoView({behavior:'smooth'});},
+  btnQ:b=>{const [i,j]=b.dataset.bt.split(':').map(Number);const s=STEPS[i];return !!(s&&s.btns&&s.btns[j]&&s.btns[j].q);}};
 function teacherClick(ev){
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(window.CSSteps&&CSSteps.click(b,SXAPI))return;
   if(d.step!==undefined){const s=STEPS[+d.step];if(s&&s.f){doneStep[S.slide+':'+d.step]=1;s.f();drawTeacher();}return;}
   if(d.slide!==undefined){goSlide(+d.slide);return;}
   if(d.nav){goSlide(S.slide+ +d.nav);return;}
@@ -1486,9 +1497,10 @@ function bindTeacher(host){
     if(t.id==='tRating'){rating=t.value;saveT();}
     if(t.dataset.one!==undefined){setActive(t.value);}
     if(t.dataset.slot!==undefined){const n=SLIDES[S.slide].n,c=S.cast[n].slice();const i=+t.dataset.slot;if(t.value===c[1-i])c[1-i]=c[i];c[i]=t.value;S.cast[n]=c;S.active=t.value;pushState();drawTeacher();}
-    if(t.id==='tSound'){S.sound=t.value;pushState();}
+    if(t.id==='tSound'){S.sound=t.value;stopSpeech();pushState();drawTeacher();}
   });
   TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
+    if((e.key===' '||e.code==='Space')&&window.CSSteps){e.preventDefault();CSSteps.primary(SXAPI);return;}
     if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp')goSlide(S.slide-1);
     if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)send({k:'pen',cmd:'toggle'});
@@ -1565,7 +1577,8 @@ function syncReopen(){const b=document.getElementById('reopen');if(b)b.hidden=!(
 async function reopenPanel(){if(!canPiP||pipWin||role!=='student'||!(localLoop||!teacherSeen))return;
   const was=localLoop;localLoop=true;const ok=await openPiP();if(!ok)localLoop=was;syncReopen();}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.isContentEditable||(e.target.matches&&e.target.matches('input,textarea,select')))return;
-  if(e.key==='t'||e.key==='T')reopenPanel();});
+  if(e.key==='t'||e.key==='T')reopenPanel();
+  if((e.key===' '||e.code==='Space')&&localLoop&&teacherOn&&role==='student'&&window.CSSteps){e.preventDefault();CSSteps.primary(SXAPI);}});
 document.getElementById('reopen').addEventListener('click',e=>{e.stopPropagation();reopenPanel();});
 addEventListener('hashchange',route);
 route();

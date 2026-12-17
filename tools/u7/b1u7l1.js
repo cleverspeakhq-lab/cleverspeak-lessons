@@ -32,7 +32,7 @@ const moveIt=w=>set({mvw:w,mvk:S.mvk+1});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Science Day!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"It\'s Science Day! What can you see?" A body poster has notes on it. The child guesses what is under a note, then taps it to see.',does:'Guesses, points to their own body, names a part.',goal:'Curious about the body poster.',
   br:[['Names a part','"Yes! A hand!" Open that note.'],['Points to their own arm','"Yes! Arm!" Open it.'],['Says it in their language','"Yes! In English: leg!"'],['No answer','"Look! What is it?" Open one together.']],

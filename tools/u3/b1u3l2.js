@@ -25,7 +25,7 @@ const STATE0=()=>({toy:'ball',sil:true,rev:false,hl:null,liked:null,peek:0,fr:fa
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Toy bag',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"What do you think is in the bag?" Accept any guess. Reveal the toy and model "It\'s a ball."',does:'Guesses (any word, any language, or pointing).',goal:'Curious about the toys. Hears "It\'s a ___."',
   br:[['Guesses right','"Yes! It\'s a ball!" Reveal it.'],['Guesses something else','"Maybe! Let\'s look." Reveal: "It\'s a ball."'],['Uses their own language','Fine. Reveal and say it in English.'],['No answer','Shake the bag, show the shadow, then reveal.']],

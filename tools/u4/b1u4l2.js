@@ -27,7 +27,7 @@ const STATE0=()=>({hl:null,clue:null,res:null,lp:{},lfr:null,one:'fish',ans:null
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'At the table',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"What can you see?" Invite pointing or naming. Say: "People like different foods."',does:'Points or names a food.',goal:'Curious about the foods. Knows people like different things.',
   br:[['Names a food','"Yes! Fish!" Light it up.'],['Names another food','"Yum! Today: juice, chicken, fish, ice cream."'],['Points','Light it up and play the word.'],['No answer','Light up one food at a time.']],

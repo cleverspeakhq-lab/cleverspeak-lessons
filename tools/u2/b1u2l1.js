@@ -34,7 +34,7 @@ const STATE0=()=>({hl:null,card:0,heard:[],lab:[],mode:'one',obj:null,reveal:fal
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Welcome to the art table',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:1,
   say:'"Look! We\'re making art today." Pause. "What can you see?" Then model: "I can see paint."',does:'Points at something and names or describes it. One word is fine.',goal:'Names or tries to name at least one thing on the table.',
   br:[['Names one thing','React to it: "Yes, paint! I like paint." Light it up.'],['One word or a gesture','Accept it. "Yes! I can see paint." Point together.'],['No answer','Light up one object and model: "I can see paint." Then let them choose one.'],['Says another word','"Yes, I can see that too!" Don\'t add it to the list.']],

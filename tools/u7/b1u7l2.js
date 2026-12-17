@@ -33,7 +33,7 @@ const offerFor=t=>isPl(t)?PLW2:SINGW;
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'A face puzzle',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"Look! A face! What can you see?" Notes cover the face. The child guesses what is under a note, then taps it to see.',does:'Guesses, names or points to a face part.',goal:'Curious about the face poster.',
   br:[['Names a part','"Yes! A nose!" Open that note.'],['Points to their own face','"Yes! Eyes!" Open it.'],['Says it in their language','"Yes! In English: mouth!"'],['No answer','"What do you think it is?" Open one together.']],

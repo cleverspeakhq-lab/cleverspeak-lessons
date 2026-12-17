@@ -44,7 +44,7 @@ const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,kitein:'tree',
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'A windy day',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Zoe\'s kite is stuck in the tree. "What happened?" "What can she say?" Accept any idea or language.',does:'Notices the problem, guesses.',goal:'Curious about the problem. Predicts.',
   br:[['Says "kite" or "tree"','"Yes! The kite is in the tree!"'],['Says "Help!"','"Yes! Zoe needs help!" Great idea.'],['Looks worried','"It\'s OK! Let\'s see." Keep it light.'],['No answer','Zoe: "Oh no! My kite!" Point to the tree.']],
