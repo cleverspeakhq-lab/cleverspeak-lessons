@@ -56,6 +56,45 @@
 .sxkeys b{color:#fff;border-radius:8px;padding:5px 8px;font:700 12px Nunito,sans-serif;letter-spacing:.04em;min-width:110px;text-align:center;text-transform:uppercase}
 .sxstart .go{margin-top:12px;min-height:60px;background:#EF8A68;color:#fff;font:700 22px Fredoka,system-ui,sans-serif;border-radius:14px;box-shadow:0 5px 0 #c96a4b}
 .sxall{display:grid;gap:6px}
+/* ---- compact panel (small floating window): one fixed big button, no scrolling ---- */
+.sxfoot,.sxtoolbtn,.sxmoreclose{display:none}
+body.sxc .tbar>#tName,body.sxc .tbar>#tAssess,body.sxc .tbar>.conn,body.sxc .tbar>[data-trans],body.sxc .tbar>#trBtn{display:none}
+body.sxc.sxtools .tbar>#tName,body.sxc.sxtools .tbar>#tAssess,body.sxc.sxtools .tbar>.conn,body.sxc.sxtools .tbar>[data-trans],body.sxc.sxtools .tbar>#trBtn{display:flex}
+body.sxc .tbar{flex-wrap:wrap;padding:6px 8px;gap:6px}
+body.sxc .sxtoolbtn{display:inline-flex;margin-left:auto}
+body.sxc .snav .next{display:none}
+body.sxc .snav{padding:6px 10px 8px}
+body.sxc .snav span{font-size:15px}
+body.sxc .snav .sxfwd{margin-left:auto;min-width:40px;min-height:36px;border-radius:10px;background:#fff;color:#16223F;font:700 18px Fredoka,system-ui,sans-serif}
+body.sxc .dots{padding:6px 10px 0}
+body.sxc .dots button{min-height:28px;font-size:13px}
+body.sxc .tmain{padding:8px 10px 150px}
+body.sxc .tmain>*:not(.sxbox):not(.sxstart):not(.sxfoot){display:none}
+body.sxc .sxbox .ba{display:none}
+body.sxc .sxbox .bs{font-size:24px;padding:10px 14px 2px}
+body.sxc .sxbox .bh{padding:0 14px 10px;font-size:15px}
+body.sxc .sxbox .rd{margin:10px 12px 0;font-size:16px}
+body.sxc .sxbox .bt{padding:7px 12px;font-size:16px}
+body.sxc .sxbox .bt img{height:34px;width:34px}
+body.sxc .sxstart .go{display:none}
+body.sxc .sxstart{padding:12px 14px}
+body.sxc .sxstart h3:nth-of-type(n+2),body.sxc .sxstart ol,body.sxc .sxstart .sxkeys,body.sxc .sxstart>.note{display:none}
+body.sxc .sxfoot{display:grid;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;padding:8px 10px 10px;box-shadow:0 -6px 14px -6px rgba(22,34,63,.35)}
+body.sxc .sxfoot .big{min-height:64px;border-radius:14px;background:var(--bc);color:#fff;font:700 22px Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;align-content:center}
+body.sxc .sxfoot .big small{font:600 12px Nunito,sans-serif;opacity:.85}
+body.sxc .sxfoot .big.g{background:#2e9e62}
+body.sxc .sxfoot .sm{display:flex;gap:6px}
+body.sxc .sxfoot .sm button{flex:1;min-height:38px;border-radius:10px;background:#eef2f9;color:#16223F;font:700 15px Fredoka,system-ui,sans-serif}
+body.sxc .sxfoot .af{font:600 13px Nunito,sans-serif;color:#5b6785;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sxc .sxfoot .af b{color:#16223F}
+body.sxc.sxmorev .tmain>*:not(.sxbox):not(.sxstart):not(.sxfoot){display:revert}
+body.sxc .sxbox .tl{display:none}
+body.sxc.sxmorev .tmain>.sxbox,body.sxc.sxmorev .tmain>.sxstart,body.sxc.sxmorev .sxfoot,body.sxc.sxmorev .sxthen,body.sxc.sxmorev .sxbar,body.sxc.sxmorev .sxgoal{display:none}
+body.sxc.sxmorev .sxmoreclose{display:block;position:sticky;bottom:0;min-height:56px;border-radius:14px;background:#16223F;color:#fff;font:700 20px Fredoka,system-ui,sans-serif}
+body.sxc .sxbox .sxn{margin-left:auto;font:700 12px Nunito,sans-serif;text-transform:none;letter-spacing:0;opacity:.9}
+.sxbox .sxn{display:none}body.sxc .sxbox .sxn{display:inline}
+body.sxc .sxbox .bt small{display:none}
+.sxtap{display:none}body.sxc .sxtap{display:block;padding:0 14px 4px;font:800 12px Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5b6785}
 @media(max-width:600px){.sxbox .bs{font-size:24px}.sxbox .ba>button{min-height:54px;font-size:17px}.sxkeys{grid-template-columns:1fr}.sxstart{padding:14px}}
 `;
   try{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}catch(e){}
@@ -111,7 +150,7 @@
     if(o.slide!==slide)reset(o.slide,o.start?-1:-2);
     const steps=o.steps;
     if(cur===-2){const st=stops(steps);cur=st.length?st[0].i:steps.length;}
-    if(cur===-1&&o.start)return startHtml(o.start)+goal(o);
+    if(cur===-1&&o.start)return startHtml(o.start)+goal(o)+`<div class="sxfoot" style="--bc:${COL.do}"><div class="af">Then: the first step of the lesson</div><button class="big" data-sx="start">▶ Start the lesson<small>Space</small></button><div class="sm"><button data-sx="more">How it works ▾</button></div></div><button class="sxmoreclose" data-sx="less">Back to the lesson</button>`;
     snap(steps);
     const st=stops(steps);
     const idx=st.findIndex(x=>x.i>=cur);
@@ -138,12 +177,29 @@
       const inner=k==='btns'||k==='row'?`<div class="inner">${o.stepHtml(cur)}</div>`:'';
       const acts=k==='act'?`<button class="p" data-sx="run">${tp.t==='char'?'Show the bubble ▶':'Next ▶'}<small>Space</small></button><button data-sx="skip">Skip<small>Don't do this step</small></button>`
         :`<button class="p" data-sx="next">Next step ▶<small>Space</small></button>`;
-      box=`<div class="sxbox" style="--bc:${bc}"><div class="bt">${tp.t==='char'&&o.thumb?`<img src="${o.thumb(tp.c)}" alt="">`:''}${esc(tagOf(tp))}<small>${small}</small></div>${read}
-      <div class="bs">${esc(text)}</div>${how?`<div class="bh">${esc(how)}</div>`:''}${inner}<div class="ba">${acts}</div></div>`;
+      box=`<div class="sxbox" style="--bc:${bc}"><div class="bt">${tp.t==='char'&&o.thumb?`<img src="${o.thumb(tp.c)}" alt="">`:''}${esc(tagOf(tp))}<small>${small}</small><span class="sxn">Step ${idx+1} of ${st.length}</span></div>${read}
+      <div class="bs">${esc(text)}</div>${how?`<div class="bh">${esc(how)}</div>`:''}${k==='btns'?'<div class="sxtap">Tap a button, as many times as you like</div>':''}${inner}<div class="ba">${acts}</div></div>`;
     }
     const nx=st.filter(x=>wait?x.i>=cur:x.i>cur).slice(0,2);
     const then=`<div class="sxthen"><p>Then</p>${nx.map(x=>{const tp=typeOf(x.s,x.k);return `<button data-sx="go" data-i="${x.i}" style="--bc:${colOf(tp)}"><span class="sxtag">${esc(tagOf(tp))}</span>${esc(x.s.l)}</button>`;}).join('')||(o.isLast?'':`<button data-nav="1" style="--bc:#5b6785"><span class="sxtag">Next slide</span>${esc(o.nextTitle||'')}</button>`)}</div>`;
-    return pips+box+then+goal(o);
+    return pips+box+then+goal(o)+foot(o,nx);
+  }
+  function foot(o,nx){
+    const steps=o.steps;let big,bc,sm='';
+    if(wait){bc=COL.wait;big=`<button class="big g" data-sx="ok">✓ They said it<small>Space</small></button>`;
+      sm=`${wait.ny>=0?'<button data-sx="ny">Not yet</button>':''}<button data-sx="skip">Skip</button>`;}
+    else if(cur>=steps.length){bc='#2C4A85';big=`<button class="big" data-sx="${o.isLast?'fin':'nextslide'}">${o.isLast?'Go to the assessment':'Next slide →'}<small>${o.isLast?'':esc(o.nextTitle||'')}</small></button>`;}
+    else{const s=steps[cur],k=kind(s),tp=typeOf(s,k);bc=colOf(tp);
+      big=k==='act'?`<button class="big" data-sx="run">${tp.t==='char'?'Show the bubble ▶':'Do it ▶'}<small>Space</small></button>`
+        :`<button class="big" data-sx="next">${k==='btns'||k==='row'?'Done, go on ▶':'Next ▶'}<small>Space</small></button>`;
+      if(k==='act')sm=`<button data-sx="skip">Skip</button>`;}
+    const af=nx&&nx.length?`<div class="af">After this: <b>${esc(nx[0].s.l)}</b></div>`:(!wait&&cur<steps.length&&!o.isLast?`<div class="af">After this: <b>next slide</b></div>`:'');
+    return `<div class="sxfoot" style="--bc:${bc}">${af}${big}<div class="sm"><button data-sx="back">← Back</button>${sm}<button data-sx="more">More ▾</button></div></div><button class="sxmoreclose" data-sx="less">Back to the lesson</button>`;
+  }
+  function compact(TD,TW){
+    const on=TW.innerWidth<700;TD.body.classList.toggle('sxc',on);if(!on)return;
+    const tb=TD.querySelector('.tbar');if(tb&&!tb.querySelector('.sxtoolbtn')){const b=TD.createElement('button');b.className='tb sxtoolbtn';b.dataset.sx='tools';b.textContent=TD.body.classList.contains('sxtools')?'Hide tools':'☰ Tools';tb.appendChild(b);}
+    const sn=TD.querySelector('.snav');if(sn&&!sn.querySelector('.sxfwd')&&sn.querySelector('.next')){const b=TD.createElement('button');b.className='sxfwd';b.dataset.nav='1';b.title='Next slide';b.textContent='→';sn.appendChild(b);}
   }
   function goal(o){return o.goal?`<div class="sxgoal"><span>Goal</span>${esc(o.goal)}</div>`:'';}
   /* api: {steps(), runStep(i), redraw(), setTurn(on), nextSlide(), assess(), btnQ(btn)} */
@@ -165,6 +221,10 @@
     if(d.sx==='ok'){const w=wait;endWait(api);if(w&&w.ok>=0)api.runStep(w.ok);if(w&&w.stay)cur=w.from;api.redraw();return true;}
     if(d.sx==='ny'){if(wait&&wait.ny>=0)api.runStep(wait.ny);api.redraw();return true;}
     if(d.sx==='go'){if(wait)endWait(api);cur=+d.i;api.redraw();return true;}
+    if(d.sx==='tools'){b.ownerDocument.body.classList.toggle('sxtools');b.textContent=b.ownerDocument.body.classList.contains('sxtools')?'Hide tools':'☰ Tools';return true;}
+    if(d.sx==='more'){b.ownerDocument.body.classList.add('sxmorev');return true;}
+    if(d.sx==='less'){b.ownerDocument.body.classList.remove('sxmorev');api.redraw();return true;}
+    if(d.sx==='back'){if(wait){endWait(api);api.redraw();return true;}const st=stops(steps);const pv=st.filter(x=>x.i<cur);if(pv.length){cur=pv[pv.length-1].i;api.redraw();}else api.prevSlide&&api.prevSlide();return true;}
     if(d.sx==='nextslide'){api.nextSlide();return true;}
     if(d.sx==='fin'){api.assess();return true;}
     return false;
@@ -179,5 +239,5 @@
     api.redraw();
   }
   function turnHtml(){return `<div class="turnb"><i><svg width="40" height="40" viewBox="0 0 100 100" fill="none" stroke="#1E9BA8" stroke-width="9"><circle cx="50" cy="34" r="18"/><path d="M16 92c4-22 18-32 34-32s30 10 34 32"/></svg></i>Your turn!</div>`;}
-  window.CSSteps={render,click,primary,turnHtml,reset:i=>{slide=-1;wait=null;cur=-1;},inWait:()=>!!wait};
+  window.CSSteps={render,click,primary,turnHtml,compact,reset:i=>{slide=-1;wait=null;cur=-1;},inWait:()=>!!wait};
 })();
