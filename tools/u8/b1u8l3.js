@@ -54,7 +54,7 @@ function phCard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Reading time',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'The reading corner. Leo is reading. Alex has a drum. "What can you see? Is it noisy or quiet?" Play the drum. "How does Leo feel?" Invite a guess about what Leo can say.',does:'Names things, says noisy or quiet, guesses.',goal:'Notices that someone needs quiet.',
   br:[['Says "Noisy!"','"Yes! It\'s noisy!" Cover your ears.'],['Says "Drum!"','"Yes! A drum! Boom, boom!"'],['Says "Leo sad."','"Hmm, Leo is reading. What can he say?"'],['No answer','Play the drum, cover your ears, point to Leo.']],

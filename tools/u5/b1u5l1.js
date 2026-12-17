@@ -28,7 +28,7 @@ const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'At the park',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Isla is at the park. "What can you see?" Accept pointing, names or any language. Tap things to light them up.',does:'Points, names things, guesses.',goal:'Curious about the park scene.',
   br:[['Says "tree"','"Yes! I can see a tree!"'],['Names something else (sun, path)','"Yes! The sun!" Accept it. No teaching yet.'],['Points','Light it up and play the word.'],['No answer','Isla: "Look!" Light up one thing.']],

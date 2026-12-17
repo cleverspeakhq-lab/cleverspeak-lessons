@@ -32,7 +32,7 @@ const STATE0=()=>({hl:null,mode:'cards',lab:true,obj:null,reveal:false,choice:nu
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'A colorful art room',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:1,
   say:'"Look at all these colors!" "What colors can you see?" If they don\'t know one, point and model it.',does:'Points and names any color they know. One word is fine.',goal:'Names or tries to name at least one color.',
   br:[['Names a color','"Yes, red! The house is red." Light it up.'],['Names a color from Lesson 4 (green…)','"Yes!" Accept it naturally. Today\'s five come next.'],['No answer','Light up the sun and model: "Yellow." Invite a repeat.'],['Points only','Say the color as they point. Invite them to say it.']],

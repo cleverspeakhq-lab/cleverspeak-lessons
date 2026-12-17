@@ -32,7 +32,7 @@ const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Look closely!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Leo: "Look closely!" Tiny creatures are hiding in the park. "What can you see?" Accept pointing, names, any language. Tap to light them up.',does:'Spots creatures, points, names.',goal:'Curious about the tiny creatures.',
   br:[['Says "frog"','"Yes! I can see a frog!"'],['Says "bug"','"Yes! A little bug. It\'s an ant!"'],['Points','Light it up and play the word.'],['No answer','Light up one creature. "Look!"']],

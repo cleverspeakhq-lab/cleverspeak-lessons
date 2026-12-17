@@ -31,7 +31,7 @@ const STATE0=()=>({open:false,hl:null,clue:null,res:null,item:'game',n:2,fr:0,mi
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Collection reveal',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Open the toy box. "What can you see?" Accept familiar words (ball, car). Then introduce: game, marble, puzzle, card.',does:'Names what they know or points.',goal:'Curious about the box. Hears the four new words.',
   br:[['Says "ball" or "car"','"Yes, a ball! And look, marbles!"'],['Points to a new thing','Play the word: "A puzzle!"'],['No answer','Light up one item at a time and play its word.']],

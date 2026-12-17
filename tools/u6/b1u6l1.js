@@ -28,7 +28,7 @@ const STATE0=()=>({hl:null,bush:{},quiz:0,clue:null,res:null,rv:0,
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Welcome to the zoo',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'"Welcome to the zoo! What can you see?" Animals are hiding behind the bushes. The child guesses, then taps a bush to see.',does:'Guesses, points or names an animal.',goal:'Curious about the zoo animals.',
   br:[['Names an animal','"Yes! A monkey!" Open that bush.'],['Names it in their language','"Yes! In English: monkey!"'],['Points or taps','Open the bush and play the word.'],['No answer','"Look! Ears! What is it?" Open one together.']],

@@ -45,7 +45,7 @@ const STATE0=()=>({hl:null,hide:0,said:[],panel:0,bi:0,bst:0,brole:'child',
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'The science show',stage:'Stage 1 · Introduction · 2 min',min:2,slots:0,
   say:'It\'s Science Day: a science show with bubbles! Zoe sits behind Alex. "What can you see? Can Zoe see?" Invite a guess: what can Zoe do?',does:'Names what they see, says Zoe can\'t see, guesses.',goal:'Notices a problem: Zoe can\'t see.',
   br:[['Says "No!"','"No! Zoe can\'t see. What can she say?"'],['Says "Bubbles!"','"Yes! Bubbles! Can Zoe see them?"'],['Says "Move!"','"Good idea! Let\'s ask nicely." Smile.'],['No answer','Point to Zoe: "Can Zoe see? Yes or no?"']],

@@ -28,7 +28,7 @@ const STATE0=()=>({lids:{},hl:null,mix:false,mixset:shuffle(ALL),clue:null,res:n
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:"What's for dinner?",stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
   say:'Four covered plates. "What do you think is here?" Accept guesses, then lift a lid (or the child taps one).',does:'Guesses, any word or language.',goal:'Curious about the food. Meets the topic.',
   br:[['Guesses "pizza"','"Maybe! Let\'s look!" Lift a lid.'],['Says a Lesson 2 food','"Fish? Let\'s see!" Great memory.'],['No answer','Lift one lid. "Look! Yum!"']],

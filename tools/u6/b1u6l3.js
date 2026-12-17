@@ -42,7 +42,7 @@ const STATE0=()=>({hl:null,spk:'zoe',hide:0,said:[],panel:0,mom:0,mst:0,at:0,st:
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'A day at the zoo',stage:'Stage 1 · Introduction · 2 min',min:2,slots:0,
   say:'The friends are at the zoo. Leo stops at the penguins. "What can you see? Where is Leo?" Invite a guess about what happens next.',does:'Names animals, points to Leo, guesses.',goal:'Notices Leo is apart from his group.',
   br:[['Points to Leo','"Yes! There\'s Leo. Is he with his friends?"'],['Says "Penguins!"','"Yes! Leo likes penguins!"'],['Guesses "Lost"','"Maybe! Let\'s see."'],['No answer','"Look! Where is Leo?" Point together.']],
