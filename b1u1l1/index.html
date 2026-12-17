@@ -60,6 +60,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .fig.dim{filter:saturate(.75) brightness(.97)}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 18px);transform:translateX(-50%) scale(0);transform-origin:50% 100%;background:#fff;border:5px solid var(--line);border-radius:30px;padding:12px 28px;font:700 46px/1.1 Fredoka,system-ui,sans-serif;color:var(--line);white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.6,.5,1);z-index:6}
 .bubble.on{transform:translateX(-50%) scale(1)}
+.bubble.past{opacity:.45}
+/* tall figures: the bubble sits beside the head so it never covers the top bar */
+.fig.side .bubble{left:90%;top:3%;bottom:auto;transform:scale(0);transform-origin:0 60%}
+.fig.side .bubble.on{transform:scale(1)}
+.fig.side .bubble::after{left:-17px;top:50%;bottom:auto;margin:-14px 0 0;border-right:0;border-left:5px solid var(--line);transform:rotate(45deg)}
+/* step by step: the student's turn (2026-12-17) */
+.turnb{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:14px;background:#1E9BA8;color:#fff;border-radius:999px;padding:6px 34px 6px 8px;font:700 44px Fredoka,system-ui,sans-serif;box-shadow:0 8px 0 rgba(0,0,0,.18);animation:turnIn .35s cubic-bezier(.3,1.5,.5,1)}
+.turnb i{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.glow{position:absolute;z-index:4;border-radius:32px;box-shadow:0 0 0 10px #1E9BA8,0 0 40px 14px rgba(30,155,168,.6);pointer-events:none;animation:glowP 1.6s ease-in-out infinite}
+@keyframes turnIn{from{transform:translateX(-50%) scale(.6);opacity:0}}
+@keyframes glowP{50%{box-shadow:0 0 0 10px #1E9BA8,0 0 60px 22px rgba(30,155,168,.35)}}
+@media(prefers-reduced-motion:reduce){.turnb,.glow{animation:none}}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-22px;margin-left:-14px;width:28px;height:28px;background:#fff;border-right:5px solid var(--line);border-bottom:5px solid var(--line);transform:rotate(45deg)}
 .card{position:absolute;background:#fff;border:5px solid var(--navy);border-radius:28px;display:grid;place-items:center;text-align:center;font:700 56px/1.1 Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3;transition:transform .25s,background .2s,box-shadow .2s;box-shadow:0 8px 0 rgba(22,34,63,.18)}
 .card.hl{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.07)}
@@ -152,6 +164,42 @@ td input{width:22px;height:22px;accent-color:var(--coral)}
 textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;border-radius:10px;padding:8px}
 .toggle{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;color:var(--navy)}
 .toggle input{width:22px;height:22px;accent-color:var(--coral)}
+/* step by step teacher panel (2026-12-17) */
+.bbar{display:flex;align-items:center;gap:10px;font:700 14px Nunito;color:var(--mut)}
+.bbar .pips{display:flex;gap:5px;flex:1}.bbar .pips button{flex:1;height:12px;min-height:0;padding:0;border-radius:6px;background:#d3dbe8}
+.bbar .pips button.cur{height:16px}
+.box{background:#fff;border-radius:18px;border:4px solid var(--bc);box-shadow:0 6px 0 rgba(14,24,56,.12);overflow:hidden}
+.box .bt{display:flex;align-items:center;gap:12px;background:var(--bc);color:#fff;padding:9px 16px;font:700 19px Fredoka,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.box .bt img{height:42px;width:42px;object-fit:cover;object-position:50% 0;border-radius:50%;background:#fff;border:2px solid #fff}
+.box .bt small{margin-left:auto;font:700 13px Nunito;opacity:.9;letter-spacing:0;text-transform:none;text-align:right}
+.box .bs{padding:16px 18px 4px;font:700 34px/1.15 Fredoka,system-ui,sans-serif;color:var(--navy)}
+.box .bh{padding:0 18px 12px;font:600 16px Nunito;color:var(--mut)}
+.box .bw{margin:0 18px 10px;display:flex;align-items:center;gap:8px;font:700 15px Nunito;color:#1E7C86}
+.box .bw b{font:700 20px Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.box .ba{display:flex;flex-wrap:wrap;gap:10px;padding:0 14px 14px}
+.box .ba button{flex:1 1 30%;min-height:62px;border-radius:12px;padding:8px;background:#eef2f9;color:var(--navy);font:700 19px Fredoka,system-ui,sans-serif;display:grid;align-content:center;gap:2px}
+.box .ba button small{font:600 12px Nunito;color:var(--mut)}
+.box .ba button.p{background:var(--bc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.box .ba button.g{background:#2e9e62;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.box .ba button.p small,.box .ba button.g small{color:#fff;opacity:.85}
+.box .ba button.k{flex:1 1 20%}
+.thn p{margin:0 0 6px;font:800 12px Nunito;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.thn button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:6px;font:700 16px Nunito;color:#44506d;min-height:0}
+.thn button b,.tag2{flex:none;font:700 11px Nunito;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--bc);border-radius:7px;padding:4px 8px}
+.goal{background:#fff;border-radius:12px;padding:10px 14px;font:700 16px Nunito;color:var(--navy)}
+.goal span{font:800 12px Nunito;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:8px}
+.startc{background:#fff;border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.startc h2{margin:0;font:700 28px Fredoka,system-ui,sans-serif;color:var(--navy)}
+.startc .meta{font:700 15px Nunito;color:var(--mut);margin-bottom:6px}
+.startc h3{margin:10px 0 4px;font:800 12px Nunito;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.startc .tgt{display:flex;flex-wrap:wrap;gap:8px}.startc .tgt span{background:#eef2f9;border-radius:10px;padding:5px 12px;font:700 18px Fredoka,system-ui,sans-serif;color:var(--navy)}
+.startc ol{margin:0;padding-left:22px;font:700 16px/1.5 Nunito;color:var(--navy)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}.keys div{display:flex;align-items:center;gap:8px;font:600 14px Nunito;color:#44506d}
+.keys b{color:#fff;border-radius:8px;padding:5px 8px;font:700 12px Nunito;letter-spacing:.04em;min-width:110px;text-align:center;text-transform:uppercase}
+.startc .go{margin-top:12px;min-height:60px;background:var(--coral);color:#fff;font:700 22px Fredoka,system-ui,sans-serif;border-radius:14px;box-shadow:0 5px 0 #c96a4b}
+.alls{display:grid;gap:6px}.alls button{display:flex;align-items:center;gap:10px;text-align:left;background:#f1f5fc;color:var(--navy);border-radius:10px;padding:7px 10px;font:600 15px Nunito;min-height:0}
+.alls button.cur{box-shadow:inset 0 0 0 2px var(--navy)}
+@media(max-width:600px){.box .bs{font-size:27px}.box .ba button{min-height:54px;font-size:17px}.keys{grid-template-columns:1fr}.startc{padding:14px}}
 /* pinned top of the teacher panel + per-slide timer (2026-12-14) */
 .tstick{position:sticky;top:0;z-index:10;background:#eef2f9;box-shadow:0 6px 12px -8px rgba(22,34,63,.35)}
 .clock{display:grid;gap:0;line-height:1.05}
@@ -255,7 +303,7 @@ const EXPR_LABEL={neutral:'Neutral',happy:'Happy',thinking:'Thinking',surprised:
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Today we meet new friends!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','Type the student\'s name at the top before you start.']},
+  tips:['Character voices are off: you read each speech bubble aloud. To use computer voices, open More and switch Character voices on.','Type the student\'s name at the top if you want it to show on screen.']},
  {n:1,title:'Meet the characters',min:2,slots:4,say:'"Look! This is Isla. Say hello, Isla!"',does:'Says "Hi!" or "Hello!"',
   tips:['Greet one or two characters. No need to name all four.','The goal is a comfortable first exchange.']},
  {n:2,title:'Hi! Hello!',min:3,slots:2,say:'"Listen!" Then: "Now you!"',does:'Repeats once, then answers the character.',
@@ -279,7 +327,7 @@ const SKILLS=['Greets someone','Says their name',"Asks someone's name",'Asks how
 const defaultState=()=>({slide:0,name:'',active:'isla',
   cast:{0:['isla','alex','leo','zoe'],1:['isla','alex','leo','zoe'],2:['isla','alex'],3:['alex','isla'],4:['zoe'],5:['isla'],6:['alex'],7:['leo'],8:['isla','alex','leo','zoe']},
   expr:{isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},
-  showName:false,choices:true,pick:null,youPrompt:null,round:1,hint:null,sound:'student'});
+  showName:false,choices:true,pick:null,youPrompt:null,round:1,hint:null,sound:'off',turn:null});
 let S=defaultState();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const seen=new Set();
@@ -323,6 +371,7 @@ function speakLine(c,k,muted){
     if(muted){setTimeout(end,400+words*380);return;}
     const tts=()=>{
     if(tok!==speakToken)return end();
+    if(S.sound==='off'){setTimeout(end,900+words*450);return;} // teacher reads: no computer voice
     if(!synth){setTimeout(end,400+words*380);return;}
     try{
       const u=new SpeechSynthesisUtterance(text);const v=voiceFor(c);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';
@@ -347,7 +396,7 @@ function img(src,cls){const i=new Image();i.src=A+src+'.png';i.alt='';if(cls)i.c
 function placePose(el,p,k,W,Hb){const sc=p.s*k;el.style.width=p.w*sc+'px';el.style.left=(W/2-p.fx*sc)+'px';el.style.top=(Hb-p.bot*sc)+'px';}
 function makeFig0(c,x,y,h,opt={}){
   const C=CH[c];h=h*C.hf;const W=h*.62;const k=h/C.H;
-  const f=document.createElement('div');f.className='fig';f.dataset.c=c;
+  const f=document.createElement('div');f.className='fig'+(opt.side?' side':'');f.dataset.c=c;
   f.style.cssText=`left:${x-W/2}px;bottom:${y}px;width:${W}px;height:${h}px`;
   f.innerHTML='<div class="shadow"></div><div class="mover"><div class="breath"><div class="bodyset"></div></div></div><div class="bubble"></div>'+(opt.tag===false?'':`<div class="tag">${C.name}</div>`);
   const bs=f.querySelector('.bodyset'),br=f.querySelector('.breath');
@@ -375,7 +424,7 @@ function talkStart(F){
   F.talkAnim=F.el.querySelector('.mover').animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(-1.2%) scale(1.01,.99)'},{transform:'translateY(0) scale(1,1)'}],{duration:340,iterations:Infinity,easing:'ease-in-out'});
 }
 function talkStop(F){if(!F)return;clearInterval(F.flap);F.flap=null;F.setMouth(null);if(F.talkAnim){F.talkAnim.cancel();F.talkAnim=null;}}
-function bubble(F,t){const b=F.el.querySelector('.bubble');b.textContent=t;b.classList.add('on');clearTimeout(F.bt);}
+function bubble(F,t){const b=F.el.querySelector('.bubble');b.textContent=t;b.classList.remove('past');b.classList.add('on');clearTimeout(F.bt);}
 function hush(F,ms=1800){const b=F.el.querySelector('.bubble');clearTimeout(F.bt);F.bt=setTimeout(()=>b.classList.remove('on'),ms);}
 function anim(el,kf,o){const a=el.animate(kf,o);return Promise.race([a.finished,wait(o.duration+80)]);}
 function wiggle(F){return anim(F.el.querySelector('.mover'),[{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:1200,easing:'ease-in-out'});}
@@ -399,7 +448,7 @@ function face(k){const eyes=k==='great'?'<path d="M30 38q6-8 12 0M58 38q6-8 12 0
 function renderStage(){
   const sl=SLIDES[S.slide],cast=S.cast[sl.n];
   const fkey=JSON.stringify([S.slide,cast]);
-  const key=JSON.stringify([fkey,S.name,S.showName,S.choices,S.pick,S.youPrompt,S.round,S.hint,activated]);
+  const key=JSON.stringify([fkey,S.name,S.showName,S.choices,S.pick,S.youPrompt,S.round,S.hint,S.turn,activated]);
   const figsToo=fkey!==builtFKey;
   if(key!==builtKey){
     builtKey=key;
@@ -431,25 +480,27 @@ function renderStage(){
       if(S.choices){const ks=['fine','ok','good','great'];
         ks.forEach((k,i)=>add(`<div class="card${S.pick===k?' hl':''}" style="left:${640+(i%2)*440}px;top:${230+Math.floor(i/2)*300}px;width:400px;height:260px">${face(k)}${LINES[k].t.replace('!','.')}</div>`));}
     }else if(sl.n===5){
-      makeFig(cast[0],420,150,580);
+      makeFig(cast[0],420,150,560);
       add(`<div class="you" style="left:880px;top:200px;width:480px;height:520px"><svg viewBox="0 0 100 100" fill="none" stroke="#2C4A85" stroke-width="6"><circle cx="50" cy="34" r="18"/><path d="M16 92c4-22 18-32 34-32s30 10 34 32"/></svg>${nm?T(nm):'You'}</div>`);
       if(S.youPrompt){const p=S.youPrompt==='name'?`I'm <span class="blank">&nbsp;</span>.`:`I'm <span class="blank">&nbsp;</span>.`;
         add(`<div class="card" style="left:880px;top:745px;width:480px;height:110px;font-size:46px"><span>${p}</span></div>`);}
     }else if(sl.n===6){
       add(`<div class="title" style="left:560px;right:0">Greeting Switch!</div>`);
-      makeFig(cast[0],420,150,600);
+      makeFig(cast[0],420,150,600,{side:true});
       const r1=S.round===1;
       add(`<div class="rule"><div class="round">${S.round===3?'Bonus round':'Round '+S.round}</div>
         ${S.round===3?`<div class="row"><span class="pill">Listen and answer!</span></div>`:
         `<div class="row"><span class="pill">${CH[cast[0]].name}: ${r1?'Hi!':'Hello!'}</span></div>
          <div class="row"><span class="pill c">You: ${r1?'Hello!':'Hi!'}</span></div>`}</div>`);
     }else if(sl.n===7){
-      makeFig(cast[0],800,150,640,{tag:false});
-      if(S.hint)add(`<div class="card hl" style="left:1150px;top:200px;width:300px;height:110px;font-size:44px">${T(LINES[S.hint].t)}</div>`);
+      makeFig(cast[0],800,150,640,{tag:false,side:true});
+      if(S.hint)add(`<div class="card hl" style="left:1150px;top:340px;width:400px;height:110px;font-size:44px">${T(LINES[S.hint].t)}</div>`);
     }else if(sl.n===8){
       add(`<div class="title">Great job${nm?', '+T(nm):''}!<small style="font:700 44px Fredoka,system-ui,sans-serif;color:var(--coral);margin-top:14px">See you next time!</small></div>`);
       cast.forEach((c,i)=>makeFig(c,260+i*360,150,400));
     }
+    if(S.turn){if(Array.isArray(S.turn))add(`<div class="glow" style="left:${S.turn[0]}px;top:${S.turn[1]}px;width:${S.turn[2]}px;height:${S.turn[3]}px"></div>`);
+      add(`<div class="turnb"><i><svg width="46" height="46" viewBox="0 0 100 100" fill="none" stroke="#1E9BA8" stroke-width="9"><circle cx="50" cy="34" r="18"/><path d="M16 92c4-22 18-32 34-32s30 10 34 32"/></svg></i>Your turn!</div>`);}
     if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -460,11 +511,12 @@ const lastSay={};
 async function stageEvent(e,playSound){
   const F=figs[e.c];
   if(e.t==='say'){
-    for(const c in figs){talkStop(figs[c]);const b=figs[c].el.querySelector('.bubble');b.classList.remove('on');}
+    // bubbles stay on screen so the teacher can read them; older ones fade
+    for(const c in figs){talkStop(figs[c]);const b=figs[c].el.querySelector('.bubble');if(c!==e.c&&b.classList.contains('on'))b.classList.add('past');}
     if(!F){return;}
     const txt=lineText(e.c,e.k);bubble(F,txt);talkStart(F);
     await speakLine(e.c,e.k,!playSound);
-    talkStop(F);hush(F,LINES[e.k].q?6000:2200);
+    talkStop(F);
     send({k:'done',line:e.k,c:e.c});
   }else if(e.t==='wave'){
     if(!F)return;
@@ -473,7 +525,7 @@ async function stageEvent(e,playSound){
     else await wiggle(F);
   }else if(e.t==='pose'){if(F)F.setPose(F.pose===e.pose?null:e.pose);}
   else if(e.t==='hop'){if(F)await hop(F);}
-  else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on');}}
+  else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
 }
 
@@ -544,18 +596,156 @@ function stepsFor(n){
   return[];
 }
 function waitAfter(){} // the pause timer starts when the line finishes
+/* =================== STEP BY STEP (2026-12-17) ===================
+   Each slide is a list of steps. The teacher presses Space (or the big button) and does what the big box says.
+   char = a character line: the bubble appears on the student screen and the teacher reads it in that voice.
+   you  = the teacher speaks as themselves.   wait = the student's turn: "Your turn!" shows on the student screen.
+   do   = an action for the teacher. The first step of every slide puts nothing on screen. */
+const GOALS=['Say hello and feel comfortable.','Student says "Hi!" or "Hello!" to a friend.','Student repeats once, then answers a greeting.',
+  'Student says "I\'m ___." and asks a friend.','Student answers "I\'m fine / OK / good / great."','Student answers the friend: name, then feeling.',
+  'Student says the opposite greeting.','Student starts the conversation alone.','Student waves and says "Goodbye!"'];
+const BCOL={isla:'#E8487A',alex:'#0C57C8',leo:'#29965C',zoe:'#914FA8',you:'#16223F',wait:'#1E9BA8',do:'#EF8A68'};
+const CHB=(c,k,how,pre)=>({t:'char',c,k,how:how||`Read it in ${nm(c)}'s voice.`,pre});
+const YOU=(s,how,run)=>({t:'you',s,how,run});
+const WAIT=(s,how,acts,glow)=>({t:'wait',s,how,acts,glow});
+const DO=(s,how,acts,run)=>({t:'do',s,how,acts,run});
+const OK=(l,sub,f)=>({l,sub,f,cls:'g'});
+const HELP=(sub,f)=>({l:'Help',sub,f,adv:false});
+const SKIP={l:'Skip',sub:'Go on'};
+const NEXTS={l:'Next slide →',sub:'Space',cls:'p',adv:true};
+function beatsFor(n){
+  const cast=stageCast(),[a,b]=cast,c=cast[0],m=ORDER.find(x=>x!==c),who=S.name.trim();
+  const hp=x=>()=>fire({t:'hop',c:x});
+  if(n===0)return[
+    YOU('"Hello! Today we meet new friends!"','Smile and wave.',()=>ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250))),
+    WAIT('"Hello!"','Wait. Any greeting is great.',[OK('✓ Said it','Isla waves back',()=>wave('isla')),HELP('Isla shows "Hello!" Read it.',()=>{wave('isla');say('isla','hello');}),SKIP])];
+  if(n===1)return[
+    YOU('"Look! These are our friends."','Point to the screen.'),
+    CHB('isla','hello',null,()=>wave('isla')),
+    WAIT('"Hello, Isla!" or "Hi!"','Wait for any greeting.',[OK('✓ Said it','Isla hops',hp('isla')),HELP('Alex shows "Hello!" Read it.',()=>say('alex','hello')),SKIP]),
+    CHB('alex','hi',null,()=>wave('alex')),
+    WAIT('"Hi, Alex!" or "Hello!"','Wait for any greeting.',[OK('✓ Said it','Alex hops',hp('alex')),HELP('Isla shows "Hi!" Read it.',()=>say('isla','hi')),SKIP]),
+    DO('Want more? Leo and Zoe say hi too.','Optional. One or two friends is enough.',[
+      {l:'Leo: "Hello!"',sub:'Read it',adv:false,f:()=>{wave('leo');say('leo','hello');}},
+      {l:'Zoe: "Hi!"',sub:'Read it',adv:false,f:()=>{wave('zoe');say('zoe','hi');}},NEXTS])];
+  if(n===2)return[
+    YOU('"Listen!"','Point to the two friends.'),
+    CHB(a,'hi',null,()=>wave(a)),
+    CHB(b,'hello'),
+    YOU('"Now you! Say Hi!"','Point to the Hi! card.'),
+    WAIT('"Hi!"','Repeat once, then go on.',[OK('✓ Said it','',null),HELP(`${nm(a)} says "Hi!" again. Read it.`,()=>say(a,'hi')),SKIP],[640,360,320,120]),
+    CHB(a,'hi',`Read it in ${nm(a)}'s voice, to the student.`,()=>wave(a)),
+    WAIT('"Hello!"','The student answers "Hi!" with "Hello!".',[OK('★ Said it!','Stars',()=>fire({t:'celebrate'})),HELP(`${nm(b)} shows "Hello!" Read it.`,()=>say(b,'hello')),SKIP],[640,510,320,120])];
+  if(n===3)return[
+    YOU('"Let\'s listen!"',`Point to ${nm(a)}.`),
+    CHB(a,'hiname',`Read it in ${nm(a)}'s voice, to ${nm(b)}.`),
+    CHB(b,'iam'),
+    CHB(a,'name',`Read it in ${nm(a)}'s voice. Look at the student.`),
+    WAIT('"I\'m ___."','Wait. A name alone is OK the first time.',[OK('✓ Said it',who?`Shows "I'm ${who}."`:'Type their name at the top to show it',()=>{if(S.name.trim()){S.showName=true;pushState();}}),HELP(`${nm(b)} shows "I'm ${nm(b)}." Read it.`,()=>say(b,'iam')),SKIP],[510,470,580,130]),
+    WAIT(`Student asks ${nm(b)}: "What's your name?"`,`Point to ${nm(b)}. Wait for the question.`,[OK('✓ Asked it',`${nm(b)} answers next`,null),HELP(`${nm(a)} shows the question. Read it.`,()=>say(a,'name')),SKIP],[510,300,580,130]),
+    CHB(b,'iam',`${nm(b)} answers. Read it in ${nm(b)}'s voice.`)];
+  if(n===4)return[
+    YOU(`"How are you, ${nm(c)}?"`,'Ask it like a friend.',()=>setExprFor(c,'neutral')),
+    CHB(c,'great',null,()=>setExprFor(c,'happy')),
+    DO('Point to each card and say it: "I\'m fine. I\'m OK. I\'m good. I\'m great."','Use your face and voice for each one.',null,()=>setExprFor(c,'neutral')),
+    CHB(c,'how',`${nm(c)} asks the student. Read it in ${nm(c)}'s voice.`),
+    WAIT('"I\'m fine / OK / good / great."','Wait for an answer. Then click the card they said.',[
+      ...['fine','ok','good','great'].map(k=>({l:LINES[k].t.replace('!','.'),sub:'Highlight it',cls:'k',f:()=>{S.pick=k;pushState();setExprFor(c,AUTO_FACE[k]);}})),
+      HELP(`${nm(c)} shows "I'm fine." Read it.`,()=>say(c,'fine'))],[630,220,860,580]),
+    CHB(c,'thanks')];
+  if(n===5){const clr=()=>{S.youPrompt=null;pushState();};return[
+    YOU(`"${nm(c)} wants to talk to you!"`,`Then stay quiet. Let ${nm(c)} ask.`),
+    CHB(c,'hiname',null,()=>{clr();wave(c);}),
+    WAIT('"I\'m ___."','Wait. Prompt less each time.',[OK('✓ Said it','',clr),HELP('Shows "I\'m ___." under the student',()=>{S.youPrompt='name';pushState();}),SKIP],[880,200,480,520]),
+    CHB(c,'how',null,clr),
+    WAIT('"I\'m fine / OK / good / great."','Wait. Any answer said with confidence is a win.',[OK('✓ Said it','',clr),HELP('Shows "I\'m ___." under the student',()=>{S.youPrompt='feel';pushState();}),SKIP],[880,200,480,520]),
+    CHB(c,'thanks',null,clr)];}
+  if(n===6)return[
+    YOU('"I say Hi! You say Hello!"','Point to the two pills.',()=>{S.round=1;pushState();}),
+    CHB(c,'hi',`Round 1. Read it in ${nm(c)}'s voice.`,()=>{S.round=1;pushState();}),
+    WAIT('"Hello!"','Wait. Stars are only for speaking.',[OK('★ Said it!','Stars',()=>fire({t:'celebrate'})),{l:'Not yet',sub:`You show "Hello!" Then ${nm(c)} says "Hi!" again.`,adv:false,f:()=>say(c,'hi')}]),
+    CHB(c,'hello',`Round 2. Read it in ${nm(c)}'s voice.`,()=>{S.round=2;pushState();}),
+    WAIT('"Hi!"','Wait. Stars are only for speaking.',[OK('★ Said it!','Stars',()=>fire({t:'celebrate'})),{l:'Not yet',sub:`You show "Hi!" Then ${nm(c)} says "Hello!" again.`,adv:false,f:()=>say(c,'hello')}]),
+    DO(`Bonus if ready: ${nm(c)} asks a question.`,'Skip it if time is short.',[
+      {l:'"What\'s your name?"',sub:'Read it',adv:false,f:()=>{S.round=3;pushState();say(c,'name');}},
+      {l:'"How are you?"',sub:'Read it',adv:false,f:()=>{S.round=3;pushState();say(c,'how');}},NEXTS])];
+  if(n===7){const clr=()=>{S.hint=null;pushState();};const hint=k=>()=>{S.hint=k;pushState();};return[
+    YOU(`"Look! ${nm(c)} is new. Talk to ${nm(c)}!"`,'Then stay quiet. Let the student start.'),
+    WAIT(`Student greets ${nm(c)}: "Hi!"`,'Wait. Point or wave as a hint if needed.',[OK('✓ Said it',`${nm(c)} answers`,clr),HELP('Shows a "Hi!" card',hint('hi')),SKIP]),
+    CHB(c,'hi',null,()=>{clr();wave(c);}),
+    WAIT('Student asks: "What\'s your name?"','Wait.',[OK('✓ Asked it',`${nm(c)} answers`,clr),HELP('Shows a "What\'s your name?" card',hint('name')),SKIP]),
+    CHB(c,'iam',null,clr),
+    WAIT('Student asks: "How are you?"','Wait.',[OK('✓ Asked it',`${nm(c)} answers`,clr),HELP('Shows a "How are you?" card',hint('how')),SKIP]),
+    CHB(c,'great',null,clr)];}
+  if(n===8)return[
+    YOU(`"Great job${who?', '+who:''}! You did it!"`,'Big smile. Stars appear.',()=>fire({t:'celebrate'})),
+    CHB('isla','seeyou',null,()=>wave('isla')),
+    WAIT('"Goodbye!"','Wave. Wait for "Goodbye!" or "Bye!"',[OK('✓ Said it','Everyone waves goodbye',()=>byes()),HELP('Alex shows "Goodbye!" Read it.',()=>{wave('alex');say('alex','bye');}),SKIP]),
+    DO('Fill in the assessment below.','You can also do it after class.')];
+  return[];
+}
+let bi=-1,BEATS=[];
+function enterBeat(i){
+  BEATS=beatsFor(SLIDES[S.slide].n);
+  if(i>=BEATS.length){if(S.slide<LAST)goSlide(S.slide+1);return;}
+  if(i<0)i=0;
+  bi=i;const b=BEATS[i];seqTok++;
+  const turn=b.t==='wait'?(b.glow||true):null;
+  if(JSON.stringify(turn)!==JSON.stringify(S.turn)){S.turn=turn;pushState();}
+  waitStart=b.t==='wait'?Date.now():null;
+  if(b.t==='char'){S.active=b.c;if(b.pre)b.pre();say(b.c,b.k);}
+  else if(b.run)b.run();
+  drawTeacher();
+}
+function primaryAct(b){return (b.acts||[]).find(a=>a.cls==='p'||a.cls==='g')||(!b.acts?{l:'Next',sub:'Space',cls:'p'}:null);}
+function doAct(a){if(a.f)a.f();if(a.adv===false){drawTeacher();return;}enterBeat(bi+1);}
+function primary(){
+  if(bi<0){enterBeat(0);return;}
+  BEATS=beatsFor(SLIDES[S.slide].n);const b=BEATS[bi];if(!b){goSlide(S.slide+1);return;}
+  const a=primaryAct(b);if(!a)return;
+  if(S.slide===LAST&&bi===BEATS.length-1){const el=TD.getElementById('assess');if(el)el.scrollIntoView({behavior:'smooth'});return;}
+  doAct(a);
+}
+function beatTag(b){return b.t==='char'?'Read as '+nm(b.c):b.t==='you'?'You say':b.t==='wait'?"Student's turn":'Do';}
+function beatText(b){return b.t==='char'?'"'+lineText(b.c,b.k)+'"':b.s;}
+function beatCol(b){return BCOL[b.t==='char'?b.c:b.t];}
+function startCardHtml(){
+  return `<div class="startc"><h2>Let's Meet!</h2><div class="meta">Book 1 · Unit 1 · Lesson 1 · 25 minutes · 9 slides</div>
+  <h3>By the end, the child can say</h3><div class="tgt"><span>Hi! / Hello!</span><span>What's your name?</span><span>I'm ___.</span><span>How are you?</span><span>I'm fine.</span></div>
+  <h3>How to teach it</h3><ol><li>Share only the student window, with its sound.</li><li>Press <b>Space</b> (or the big button). Do what the big box says.</li><li>On <b>Student's turn</b>, wait. Press ✓ when they say it, <b>Help</b> if they are stuck.</li></ol>
+  <h3>The colour of the big box tells you who speaks</h3><div class="keys">
+  <div><b style="background:${BCOL.isla}">Read as Isla</b>in her voice</div><div><b style="background:${BCOL.you}">You say</b>as yourself</div>
+  <div><b style="background:${BCOL.alex}">Read as Alex</b>in his voice</div><div><b style="background:${BCOL.wait}">Student's turn</b>wait and listen</div>
+  <div><b style="background:${BCOL.zoe}">Read as Zoe</b>each friend has a colour</div><div><b style="background:${BCOL.do}">Do</b>an action</div></div>
+  <p class="note" style="margin-top:8px">Optional: type the student's name at the top. Character voices are off: you read the bubbles. Switch them on under More.</p>
+  <button class="go" data-start>▶ Start the lesson <small style="font:600 14px Nunito;opacity:.85">Space</small></button></div>`;
+}
+function beatHtml(){
+  if(bi<0)return startCardHtml();
+  const b=BEATS[bi];if(!b)return '';
+  const bc=beatCol(b);
+  const lastOne=bi===BEATS.length-1;
+  let acts=b.acts||[{l:'Next ▶',sub:'Space',cls:'p'}];
+  if(!b.acts&&lastOne)acts=[S.slide<LAST?{l:'Next slide →',sub:'Space · '+SLIDES[S.slide+1].title,cls:'p'}:{l:'Lesson finished',sub:'Go to the assessment',cls:'p'}];
+  const small=b.t==='wait'?"listen, don't say it for them":b.t==='char'?'the bubble is on the screen':b.t==='you'?'as yourself':'';
+  return `<div class="bbar">Step ${bi+1} of ${BEATS.length}<div class="pips">${BEATS.map((x,i)=>`<button data-beat="${i}" title="${T(beatTag(x)+': '+beatText(x))}" class="${i===bi?'cur':''}" style="background:${i<=bi?beatCol(x):'#d3dbe8'};${i<bi?'opacity:.4':''}"></button>`).join('')}</div></div>
+  <div class="box" style="--bc:${bc}"><div class="bt">${b.t==='char'?`<img src="${A}${CH[b.c].thumb}.png" alt="">`:''}${T(beatTag(b))}<small>${small}</small></div>
+  <div class="bs">${T(beatText(b))}</div><div class="bh">${T(b.how||'')}</div>
+  ${b.t==='wait'?'<div class="bw" id="tWait" hidden>Waiting <b id="tWaitT">0:00</b></div>':''}
+  <div class="ba">${acts.map((a,i)=>`<button class="${a.cls||''}" data-act="${i}">${T(a.l)}${a.sub?`<small>${T(a.sub)}</small>`:''}</button>`).join('')}</div></div>
+  <div class="thn"><p>Then</p>${BEATS.slice(bi+1,bi+3).map((x,j)=>`<button data-beat="${bi+1+j}" style="--bc:${beatCol(x)}"><b>${T(beatTag(x))}</b>${T(beatText(x))}</button>`).join('')||(S.slide<LAST?`<button data-nav="1" style="--bc:#5b6785"><b>Next slide</b>${T(SLIDES[S.slide+1].title)}</button>`:'')}</div>`;
+}
+
 let STEPS=[];
 function drawTeacher(){
   const sl=SLIDES[S.slide],cast=stageCast();
   if(!cast.includes(S.active))S.active=cast[0];
   const C=CH[S.active],n=sl.n;
-  STEPS=stepsFor(n);
+  STEPS=stepsFor(n);BEATS=beatsFor(n);
   const opts=sel=>ORDER.map(c=>`<option value="${c}"${c===sel?' selected':''}>${CH[c].name}</option>`).join('');
   let who='';
   if(n===2||n===3)who=`<div class="row"><span class="lbl" style="margin:0">Characters</span><select data-slot="0" aria-label="Left character">${opts(cast[0])}</select><select data-slot="1" aria-label="Right character">${opts(cast[1])}</select></div>`;
   else if(sl.slots===1)who=`<div class="row"><span class="lbl" style="margin:0">Character</span><select data-one aria-label="Character">${opts(cast[0])}</select></div>`;
-  const stepHtml=STEPS.map((s,i)=>s.picks?`<div class="step" style="cursor:default"><i>${i+1}</i>${T(s.l)}</div><div class="row" style="padding-left:46px">${['fine','ok','good','great'].map(k=>`<button class="btn${S.pick===k?' on':''}" data-pick="${k}">${LINES[k].t}</button>`).join('')}<button class="btn" data-pick="">Clear</button></div>`
-     :`<button class="step${s.q?' q':''}${s.on?' on':''}${doneStep[S.slide+':'+i]?' did':''}" data-step="${i}"><i>${i+1}</i>${T(s.l)}${s.m?`<small>${T(s.m)}</small>`:''}</button>`).join('');
   const extraToggles=n===4?`<label class="toggle"><input type="checkbox" data-k="choices"${S.choices?' checked':''}> Show the answer cards</label>`
     :n===5?`<label class="toggle"><input type="checkbox" data-you${S.youPrompt?' checked':''}> Show "I'm ____." under the student</label>`
     :n===7?`<div class="row"><span class="lbl" style="margin:0">One prompt card</span>${['hi','name','how'].map(k=>`<button class="btn${S.hint===k?' on':''}" data-hint="${k}">${LINES[k].t}</button>`).join('')}<button class="btn${!S.hint?' on':''}" data-hint="">None</button></div>`:'';
@@ -584,18 +774,16 @@ function drawTeacher(){
   </div>
   <div class="tmain">
     ${showAssess&&n!==8?assessHtml:''}
-    <div class="card2">
-      <div class="shead"><h1>${n>0&&n<8?n+'. ':''}${T(sl.title)}</h1></div>
-      <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd></dl>
-      ${who}
-      <div class="steps">${stepHtml}</div>
-      ${extraToggles}
-      <div class="wait" id="tWait" hidden>Wait for the student to speak <b id="tWaitT">0:00</b></div>
-      <div class="navrow"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''}>← Back</button>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:`<button class="next" id="tAssess2">Lesson finished</button>`}</div>
-    </div>
+    ${beatHtml()}
+    <div class="goal"><span>Goal</span>${T(GOALS[n]||'')}</div>
     ${n===8?assessHtml:''}
-    <details${openMore.tips?' open':''} data-more="tips"><summary>Tips for this slide</summary><ul>${sl.tips.map(t=>`<li>${T(t)}</li>`).join('')}</ul></details>
-    <details${openMore.ctl?' open':''} data-more="ctl"><summary>More controls: any character, any line</summary>
+    <details${openMore.ctl?' open':''} data-more="ctl"><summary>More: all steps, tips, any line, faces, voices</summary>
+      <p class="lbl">All steps on this slide (click one to jump to it)</p>
+      <div class="alls">${BEATS.map((x,i)=>`<button data-beat="${i}" class="${i===bi?'cur':''}" style="--bc:${beatCol(x)}"><span class="tag2">${T(beatTag(x))}</span>${T(beatText(x))}</button>`).join('')}</div>
+      <p class="lbl">Tips</p><ul>${sl.tips.map(t=>`<li>${T(t)}</li>`).join('')}</ul>
+      ${who}
+      ${extraToggles}
+      <p class="lbl">Any character, any line</p>
       <div class="chars">${ORDER.map(c=>`<button class="${c===S.active?'on':''} ${cast.includes(c)?'onstage':''}" data-char="${c}"><img src="${A}${CH[c].thumb}.png" alt="">${CH[c].name}</button>`).join('')}</div>
       <p class="lbl">${C.name} says</p>
       <div class="row">${LINE_ORDER.map(k=>`<button class="btn${LINES[k].q?' q':''}" data-say="${k}">${T(lineText(S.active,k))}</button>`).join('')}</div>
@@ -608,11 +796,11 @@ function drawTeacher(){
         <button class="btn" data-hop>Hop</button>
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
-      <p class="lbl">Sound plays on</p>
-      <select id="tSound"><option value="student"${S.sound==='student'?' selected':''}>Student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>This panel</option></select>
+      <p class="lbl">Character voices</p>
+      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: computer voices on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
+      <div class="row" style="margin-top:10px"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
+      <p class="note" style="margin-top:8px">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen.</p>
     </details>
-    <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
-    <p class="note">Keys: → next slide, ← back, Esc stops sound, P pen.</p>
   </div>`;
   const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;TW.scrollTo(0,y);
   tick();
@@ -630,6 +818,13 @@ function tick(){
 }
 function teacherClick(ev){
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.start!==undefined){enterBeat(0);return;}
+  if(d.act!==undefined){BEATS=beatsFor(SLIDES[S.slide].n);const bb=BEATS[bi];
+    if(!bb){enterBeat(0);return;}
+    const acts=bb.acts||[{l:'Next',cls:'p'}];const a=acts[+d.act];if(!a)return;
+    if(!bb.acts&&bi===BEATS.length-1){if(S.slide<LAST)goSlide(S.slide+1);else{const el=TD.getElementById('assess');if(el)el.scrollIntoView({behavior:'smooth'});}return;}
+    doAct(a);return;}
+  if(d.beat!==undefined){enterBeat(+d.beat);return;}
   if(d.step!==undefined){const s=STEPS[+d.step];if(s&&s.f){doneStep[S.slide+':'+d.step]=1;s.f();drawTeacher();}return;}
   if(d.slide!==undefined){goSlide(+d.slide);return;}
   if(d.nav){goSlide(S.slide+ +d.nav);return;}
@@ -665,12 +860,13 @@ async function seq(kind,a,b){
 const doneWaiters=[];
 function waitDone(c,k){return new Promise(r=>{const w={c,k,r};doneWaiters.push(w);setTimeout(()=>{const i=doneWaiters.indexOf(w);if(i>=0){doneWaiters.splice(i,1);r();}},6000);});}
 function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters[i];if(w.c===m.c&&w.k===m.line){doneWaiters.splice(i,1);w.r();}}
-  if(LINES[m.line]&&LINES[m.line].q&&lastLine&&lastLine.k===m.line&&!seqTokBusy())waitStart=Date.now();}
+  if(!waitStart&&LINES[m.line]&&LINES[m.line].q&&lastLine&&lastLine.k===m.line&&!seqTokBusy())waitStart=Date.now();}
 function seqTokBusy(){return doneWaiters.length>0;}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];S.pick=null;S.youPrompt=null;S.hint=null;S.showName=false;S.round=1;lastLine=null;waitStart=null;
-  pushState();drawTeacher();TW.scrollTo(0,0);
+  const cast=stageCast();S.active=cast[0];S.pick=null;S.youPrompt=null;S.hint=null;S.showName=false;S.round=1;S.turn=null;lastLine=null;waitStart=null;
+  for(const c of ORDER)S.expr[c]='neutral';
+  pushState();bi=-1;if(i>0)enterBeat(0);else drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}
 function copySummary(){
@@ -696,9 +892,10 @@ function bindTeacher(host){
     if(t.dataset.you!==undefined){S.youPrompt=t.checked?'name':null;pushState();drawTeacher();}
     if(t.dataset.one!==undefined){setActive(t.value);}
     if(t.dataset.slot!==undefined){const n=SLIDES[S.slide].n,c=S.cast[n].slice();const i=+t.dataset.slot;if(t.value===c[1-i])c[1-i]=c[i];c[i]=t.value;S.cast[n]=c;S.active=t.value;pushState();drawTeacher();}
-    if(t.id==='tSound'){S.sound=t.value;pushState();}
+    if(t.id==='tSound'){S.sound=t.value;stopSpeech();pushState();drawTeacher();}
   });
   TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
+    if(e.key===' '||e.code==='Space'){e.preventDefault();primary();return;}
     if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp')goSlide(S.slide-1);
     if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)send({k:'pen',cmd:'toggle'});
@@ -774,7 +971,8 @@ function syncReopen(){const b=document.getElementById('reopen');if(b)b.hidden=!(
 async function reopenPanel(){if(!canPiP||pipWin||role!=='student'||!(localLoop||!teacherSeen))return;
   const was=localLoop;localLoop=true;const ok=await openPiP();if(!ok)localLoop=was;syncReopen();}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.isContentEditable||(e.target.matches&&e.target.matches('input,textarea,select')))return;
-  if(e.key==='t'||e.key==='T')reopenPanel();});
+  if(e.key==='t'||e.key==='T')reopenPanel();
+  if((e.key===' '||e.code==='Space')&&localLoop&&teacherOn&&role==='student'){e.preventDefault();primary();}});
 document.getElementById('reopen').addEventListener('click',e=>{e.stopPropagation();reopenPanel();});
 addEventListener('hashchange',route);
 route();
