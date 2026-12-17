@@ -153,6 +153,11 @@ function swatch(col,x,y,w,h,o){o=o||{};return `<div class="sw${o.hl?' hl':''}${o
 function spk(x,y,act){return `<div class="spk" style="left:${x}px;top:${y}px" data-act="${act}" title="Play">${SPK}</div>`;}
 function turnHtml(x,y){return `<div class="turn" style="left:${x}px;top:${y}px"><span class="${S.turn==='me'?'on':''}">Teacher's turn</span><span class="${S.turn==='you'?'on':''}">Your turn</span></div>`;}
 
+function howHtml(h){
+  return `<div class="howdim"></div><div class="howcard"><h1>${h.icon?`<span>${h.icon}</span>`:''}${T(h.t)}</h1>${h.sub?`<div class="sub">${T(h.sub)}</div>`:''}
+  <div class="howst" style="grid-template-columns:repeat(${h.steps.length},1fr)">${h.steps.map((x,i)=>`<div><b>${i+1}</b><em>${x[0]}</em>${T(x[1])}${x[2]?`<span>"${T(x[2])}"</span>`:''}</div>`).join('')}</div>
+  ${h.foot?`<div class="foot">${T(h.foot)}</div>`:''}</div>`;
+}
 function renderStage(){
   const sl=SLIDES[S.slide],cast=S.cast[sl.n];
   const fkey=JSON.stringify([S.slide,cast,sl.n===STORY_SLIDE?S.panel:0]);
@@ -183,6 +188,9 @@ function renderStage(){
       cast.forEach((c,i)=>makeFig(c,260+i*360,150,400));
     }else renderSlide(n,add,makeFig,cast,nm,figsToo);
     for(const p of [...popped.keys()])if(!popSeen.has(p))popped.delete(p);
+    // Instructions in English on the student screen (2026-12-17): one line in the top bar, and a "How to play" card
+    {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book %%BOOK%% · Unit %%UNIT%% · ${LESSON.title}`;}}}
+    if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
     if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
@@ -300,7 +308,9 @@ function stepsAll(n){
     {l:'★ Celebrate: stars and everyone waves',f:()=>{fire({t:'celebrate'});ORDER.forEach((x,i)=>setTimeout(()=>wave(x),300+i*250));}},
     {l:`${N}: "See you next time!"`,f:()=>{wave(c);sayLine(c,'seeyou');}},
     {l:'Each friend says "Goodbye!" in turn',f:()=>byes(),m:'Student waves back'}];
-  return stepsFor(n,c,N);
+  const st=stepsFor(n,c,N),sl=SLIDES[S.slide];
+  if(sl&&sl.how)return [{l:S.how?'You read "How to play" with the child':'Show "How to play" again',f:()=>set({how:!S.how}),m:S.how?'The card is on the student screen. Read it together, then press Space to start.':'',hw:1}].concat(st);
+  return st;
 }
 function drawTeacher(){
   const sl=SLIDES[S.slide],cast=stageCast();
@@ -434,7 +444,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

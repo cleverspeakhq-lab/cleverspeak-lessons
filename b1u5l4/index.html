@@ -39,6 +39,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stage .top{position:absolute;left:0;right:0;top:0;height:84px;background:linear-gradient(90deg,var(--n1),var(--n2));display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#fff;z-index:5}
 .stage .top img{height:52px}
 .stage .top .crumb{font:600 22px Fredoka,system-ui,sans-serif;opacity:.9}
+.stage .top .crumb.inst{opacity:1;flex:1;margin-left:40px;background:#fff;color:#16223F;border-radius:999px;height:58px;display:flex;align-items:center;gap:14px;padding:0 28px 0 10px;font:700 30px Fredoka,system-ui,sans-serif;white-space:nowrap;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.stage .top .crumb.inst i{font-style:normal;background:#EF8A68;color:#fff;border-radius:999px;padding:6px 18px;font-size:22px}
+.stage .top .crumb.inst b{color:#b4532f}
+.howdim{position:absolute;left:0;right:0;top:78px;bottom:0;background:rgba(14,24,56,.55);z-index:40}
+.howcard{position:absolute;left:230px;right:230px;top:120px;z-index:41;background:#fff;border-radius:40px;border:8px solid #EF8A68;padding:30px 46px 28px;box-shadow:0 14px 0 rgba(0,0,0,.25);animation:howIn .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes howIn{from{transform:scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.howcard{animation:none}}
+.howcard h1{margin:0 0 4px;font:700 66px Fredoka,system-ui,sans-serif;color:#16223F;text-align:center}.howcard h1 span{margin-right:14px}
+.howcard .sub{text-align:center;font:600 30px Nunito,system-ui,sans-serif;color:#5b6785;margin-bottom:22px}
+.howst{display:grid;gap:22px}
+.howst div{background:#FFF4D6;border-radius:26px;padding:20px 16px;text-align:center;font:700 32px/1.25 Fredoka,system-ui,sans-serif;color:#16223F}
+.howst div em{display:block;font-style:normal;font-size:76px;line-height:1.1;margin:4px 0}
+.howst div span{display:inline-block;margin-top:10px;background:#16223F;color:#fff;border-radius:16px;padding:6px 16px;font-size:30px}
+.howst div b{display:block;width:56px;height:56px;margin:0 auto;border-radius:50%;background:#EF8A68;color:#fff;font-size:34px;line-height:56px}
+.howcard .foot{margin-top:22px;text-align:center;font:700 30px Nunito,system-ui,sans-serif;color:#b4532f}
 .floor{position:absolute;left:0;right:0;bottom:0;height:200px;background:#cde9c2;border-top:6px solid #a9d69a}
 .title{position:absolute;left:0;right:0;top:108px;text-align:center;font:700 64px/1 Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3}
 .title small{display:block;font:600 26px Fredoka,system-ui,sans-serif;color:var(--mut);margin-top:10px}
@@ -1043,6 +1058,11 @@ function swatch(col,x,y,w,h,o){o=o||{};return `<div class="sw${o.hl?' hl':''}${o
 function spk(x,y,act){return `<div class="spk" style="left:${x}px;top:${y}px" data-act="${act}" title="Play">${SPK}</div>`;}
 function turnHtml(x,y){return `<div class="turn" style="left:${x}px;top:${y}px"><span class="${S.turn==='me'?'on':''}">Teacher's turn</span><span class="${S.turn==='you'?'on':''}">Your turn</span></div>`;}
 
+function howHtml(h){
+  return `<div class="howdim"></div><div class="howcard"><h1>${h.icon?`<span>${h.icon}</span>`:''}${T(h.t)}</h1>${h.sub?`<div class="sub">${T(h.sub)}</div>`:''}
+  <div class="howst" style="grid-template-columns:repeat(${h.steps.length},1fr)">${h.steps.map((x,i)=>`<div><b>${i+1}</b><em>${x[0]}</em>${T(x[1])}${x[2]?`<span>"${T(x[2])}"</span>`:''}</div>`).join('')}</div>
+  ${h.foot?`<div class="foot">${T(h.foot)}</div>`:''}</div>`;
+}
 function renderStage(){
   const sl=SLIDES[S.slide],cast=S.cast[sl.n];
   const fkey=JSON.stringify([S.slide,cast,sl.n===STORY_SLIDE?S.panel:0]);
@@ -1073,6 +1093,9 @@ function renderStage(){
       cast.forEach((c,i)=>makeFig(c,260+i*360,150,400));
     }else renderSlide(n,add,makeFig,cast,nm,figsToo);
     for(const p of [...popped.keys()])if(!popSeen.has(p))popped.delete(p);
+    // Instructions in English on the student screen (2026-12-17): one line in the top bar, and a "How to play" card
+    {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 5 · ${LESSON.title}`;}}}
+    if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
     if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
@@ -1190,7 +1213,9 @@ function stepsAll(n){
     {l:'★ Celebrate: stars and everyone waves',f:()=>{fire({t:'celebrate'});ORDER.forEach((x,i)=>setTimeout(()=>wave(x),300+i*250));}},
     {l:`${N}: "See you next time!"`,f:()=>{wave(c);sayLine(c,'seeyou');}},
     {l:'Each friend says "Goodbye!" in turn',f:()=>byes(),m:'Student waves back'}];
-  return stepsFor(n,c,N);
+  const st=stepsFor(n,c,N),sl=SLIDES[S.slide];
+  if(sl&&sl.how)return [{l:S.how?'You read "How to play" with the child':'Show "How to play" again',f:()=>set({how:!S.how}),m:S.how?'The card is on the student screen. Read it together, then press Space to start.':'',hw:1}].concat(st);
+  return st;
 }
 function drawTeacher(){
   const sl=SLIDES[S.slide],cast=stageCast();
@@ -1324,7 +1349,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

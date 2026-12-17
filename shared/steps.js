@@ -133,6 +133,13 @@ body.sxc .sxbox .bt small{display:none}
     for(let j=i+1;j<steps.length&&j<=i+5;j++){const k=kind(steps[j]);if(k==='act'&&steps[j].q)break;if(k==='ok'&&ok<0)ok=j;if(k==='ny'&&ny<0)ny=j;}
     return {ok,ny};
   }
+  // A game loop: a note step marked loop:1 whose next step moves the game on. Space runs that next step and stays here.
+  function loopInfo(steps,i){const s=steps[i];if(!s||!s.loop)return null;const j=i+1,sj=steps[j];if(!sj||!sj.f)return null;const kj=kind(sj);
+    const you=/^You /.test(sj.l),child=kj==='ok'&&!you;const tp=child?{t:'wait'}:you?{t:'you'}:typeOf(sj,kj);
+    let ny=-1;for(let x=j+1;x<steps.length&&x<=j+3;x++)if(kind(steps[x])==='ny'){ny=x;break;}
+    const label=child?'✓ They said it':you?'✓ I said it':sj.l.replace(/^▶\s*/,'▶ ');
+    return {j,tp,child,ny,label,end:nextStop(steps,j)};}
+  function syncTurn(api){const L=loopInfo(api.steps(),cur);if(!wait)api.setTurn(!!(L&&L.child));}
   function reset(i,first){slide=i;wait=null;cur=first;}
   function startHtml(o){
     return `<div class="sxstart"><h2>${esc(o.title)}</h2><div class="meta">${esc(o.meta)}</div>
@@ -168,6 +175,11 @@ body.sxc .sxbox .bt small{display:none}
     }else if(cur>=steps.length){
       box=`<div class="sxbox" style="--bc:#2C4A85"><div class="bt">Slide done</div>${read}<div class="bs">${o.isLast?'Lesson finished. Fill in the assessment.':'Next slide: '+esc(o.nextTitle||'')}</div><div class="bh">Or click any step above to do it again.</div>
       <div class="ba"><button class="p" data-sx="${o.isLast?'fin':'nextslide'}">${o.isLast?'Go to the assessment':'Next slide →'}<small>Space</small></button></div></div>`;
+    }else if(loopInfo(steps,cur)){
+      const s=steps[cur],L=loopInfo(steps,cur),bc=colOf(L.tp);
+      box=`<div class="sxbox" style="--bc:${bc}"><div class="bt">${L.tp.t==='char'&&o.thumb?`<img src="${o.thumb(L.tp.c)}" alt="">`:''}${esc(L.child?"Student's turn":tagOf(L.tp))}<small>game: repeat until you're done</small><span class="sxn">Game</span></div>${read}
+      <div class="bs">${esc(s.l)}</div>${s.note?`<div class="bh">${esc(s.note)}</div>`:''}
+      <div class="ba"><button class="${L.child?'g':'p'}" data-sx="loop">${esc(L.label)}<small>Space</small></button>${L.ny>=0?`<button data-sx="lny">Not yet<small>model it once</small></button>`:''}<button data-sx="lend">Game done ▶<small>go on</small></button></div></div>`;
     }else{
       const s=steps[cur],k=kind(s),tp=typeOf(s,k),bc=colOf(tp);
       const small=tp.t==='char'?'press Space: the bubble appears, then read it':tp.t==='you'?'as yourself':k==='act'?'press Space to do it':'';
@@ -189,11 +201,14 @@ body.sxc .sxbox .bt small{display:none}
     if(wait){bc=COL.wait;big=`<button class="big g" data-sx="ok">✓ They said it<small>Space</small></button>`;
       sm=`${wait.ny>=0?'<button data-sx="ny">Not yet</button>':''}<button data-sx="skip">Skip</button>`;}
     else if(cur>=steps.length){bc='#2C4A85';big=`<button class="big" data-sx="${o.isLast?'fin':'nextslide'}">${o.isLast?'Go to the assessment':'Next slide →'}<small>${o.isLast?'':esc(o.nextTitle||'')}</small></button>`;}
+    else if(loopInfo(steps,cur)){const L=loopInfo(steps,cur);bc=colOf(L.tp);
+      big=`<button class="big${L.child?' g':''}" data-sx="loop">${esc(L.label)}<small>Space</small></button>`;
+      sm=`${L.ny>=0?'<button data-sx="lny">Not yet</button>':''}<button data-sx="lend">Game done</button>`;}
     else{const s=steps[cur],k=kind(s),tp=typeOf(s,k);bc=colOf(tp);
       big=k==='act'?`<button class="big" data-sx="run">${tp.t==='char'?'Show the bubble ▶':'Do it ▶'}<small>Space</small></button>`
         :`<button class="big" data-sx="next">${k==='btns'||k==='row'?'Done, go on ▶':'Next ▶'}<small>Space</small></button>`;
       if(k==='act')sm=`<button data-sx="skip">Skip</button>`;}
-    const af=nx&&nx.length?`<div class="af">After this: <b>${esc(nx[0].s.l)}</b></div>`:(!wait&&cur<steps.length&&!o.isLast?`<div class="af">After this: <b>next slide</b></div>`:'');
+    const af=!wait&&loopInfo(steps,cur)?'<div class="af">Game: press once for each turn. Press <b>Game done</b> to finish.</div>':nx&&nx.length?`<div class="af">After this: <b>${esc(nx[0].s.l)}</b></div>`:(!wait&&cur<steps.length&&!o.isLast?`<div class="af">After this: <b>next slide</b></div>`:'');
     return `<div class="sxfoot" style="--bc:${bc}">${af}${big}<div class="sm"><button data-sx="back">← Back</button>${sm}<button data-sx="more">More ▾</button></div></div><button class="sxmoreclose" data-sx="less">Back to the lesson</button>`;
   }
   const COMPACT_TRIAL=['b1u4l3']; // lessons trying the small-window layout (2026-12-17)
@@ -219,14 +234,17 @@ body.sxc .sxbox .bt small{display:none}
     const steps=api.steps();
     if(d.sx==='start'){cur=-2;const st=stops(steps);cur=st.length?st[0].i:steps.length;api.redraw();return true;}
     if(d.sx==='run'){run(cur,api);api.redraw();return true;}
-    if(d.sx==='next'||d.sx==='skip'){if(wait){endWait(api);}else cur=nextStop(steps,cur);api.redraw();return true;}
+    if(d.sx==='next'||d.sx==='skip'){if(wait){endWait(api);}else cur=nextStop(steps,cur);syncTurn(api);api.redraw();return true;}
     if(d.sx==='ok'){const w=wait;endWait(api);if(w&&w.ok>=0)api.runStep(w.ok);if(w&&w.stay)cur=w.from;api.redraw();return true;}
     if(d.sx==='ny'){if(wait&&wait.ny>=0)api.runStep(wait.ny);api.redraw();return true;}
-    if(d.sx==='go'){if(wait)endWait(api);cur=+d.i;api.redraw();return true;}
+    if(d.sx==='go'){if(wait)endWait(api);cur=+d.i;syncTurn(api);api.redraw();return true;}
     if(d.sx==='tools'){b.ownerDocument.body.classList.toggle('sxtools');b.textContent=b.ownerDocument.body.classList.contains('sxtools')?'Hide tools':'☰ Tools';return true;}
     if(d.sx==='more'){b.ownerDocument.body.classList.add('sxmorev');return true;}
     if(d.sx==='less'){b.ownerDocument.body.classList.remove('sxmorev');api.redraw();return true;}
     if(d.sx==='back'){if(wait){endWait(api);api.redraw();return true;}const st=stops(steps);const pv=st.filter(x=>x.i<cur);if(pv.length){cur=pv[pv.length-1].i;api.redraw();}else api.prevSlide&&api.prevSlide();return true;}
+    if(d.sx==='loop'){const L=loopInfo(steps,cur);if(L){api.runStep(L.j);api.redraw();syncTurn(api);}return true;}
+    if(d.sx==='lny'){const L=loopInfo(steps,cur);if(L&&L.ny>=0)api.runStep(L.ny);api.redraw();return true;}
+    if(d.sx==='lend'){const L=loopInfo(steps,cur);if(L)cur=L.end;api.setTurn(false);api.redraw();return true;}
     if(d.sx==='nextslide'){api.nextSlide();return true;}
     if(d.sx==='fin'){api.assess();return true;}
     return false;
@@ -236,8 +254,9 @@ body.sxc .sxbox .bt small{display:none}
     if(cur===-1){cur=-2;const st=stops(steps);cur=st.length?st[0].i:steps.length;api.redraw();return;}
     if(wait){const w=wait;endWait(api);if(w.ok>=0)api.runStep(w.ok);if(w.stay)cur=w.from;api.redraw();return;}
     if(cur>=steps.length){if(api.isLast())api.assess();else api.nextSlide();return;}
+    const L=loopInfo(steps,cur);if(L){api.runStep(L.j);api.redraw();syncTurn(api);return;}
     const k=kind(steps[cur]);
-    if(k==='act')run(cur,api);else cur=nextStop(steps,cur);
+    if(k==='act')run(cur,api);else cur=nextStop(steps,cur);syncTurn(api);
     api.redraw();
   }
   function turnHtml(){return `<div class="turnb"><i><svg width="40" height="40" viewBox="0 0 100 100" fill="none" stroke="#1E9BA8" stroke-width="9"><circle cx="50" cy="34" r="18"/><path d="M16 92c4-22 18-32 34-32s30 10 34 32"/></svg></i>Your turn!</div>`;}
