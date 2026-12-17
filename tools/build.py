@@ -6,17 +6,20 @@ import os,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));P=os.path.join(R,'tools','u2')
 rd=lambda d,f:open(os.path.join(d,f),encoding='utf-8').read()
 opt=lambda d,f:rd(d,f) if os.path.exists(os.path.join(d,f)) else ''
-for unit in sorted(int(x[1:]) for x in os.listdir(os.path.join(R,'tools')) if re.match(r'u\d+$',x)):
-  U=os.path.join(R,'tools','u%d'%unit)
+# Book 1 units live in tools/uU/ (lessons b1uUlN.js); Book 2+ units in tools/bBuU/ (lessons bBuUlN.js).
+UNITS=sorted([(1,int(x[1:]),x) for x in os.listdir(os.path.join(R,'tools')) if re.match(r'u\d+$',x)]+
+  [(int(m.group(1)),int(m.group(2)),x) for x in os.listdir(os.path.join(R,'tools')) for m in [re.match(r'b(\d+)u(\d+)$',x)] if m])
+for book,unit,d in UNITS:
+  U=os.path.join(R,'tools',d)
   for f in sorted(os.listdir(U)):
-    m=re.match(r'(b1u%dl(\d))\.js$'%unit,f)
+    m=re.match(r'(b%du%dl(\d))\.js$'%(book,unit),f)
     if not m:continue
     lid,num=m.group(1),m.group(2);src=rd(U,f)
     title=re.search(r"title:\s*\"([^\"]+)\"",src).group(1)
     search=re.search(r"//\s*SEARCH:\s*(.+)",src).group(1).strip()
-    rep=lambda s:s.replace('%%TITLE%%',title).replace('%%NUM%%',num).replace('%%ID%%',lid).replace('%%UNIT%%',str(unit)).replace('%%SEARCH%%',search.replace('"','&quot;'))
-    extra_css=rd(P,'extra.css')+(opt(U,'extra.css') if unit!=2 else '')
-    extra_js=opt(U,'prelude.js') if unit!=2 else ''
+    rep=lambda s:s.replace('%%TITLE%%',title).replace('%%NUM%%',num).replace('%%ID%%',lid).replace('%%UNIT%%',str(unit)).replace('%%BOOK%%',str(book)).replace('%%SEARCH%%',search.replace('"','&quot;'))
+    extra_css=rd(P,'extra.css')+(opt(U,'extra.css') if (book,unit)!=(1,2) else '')
+    extra_js=opt(U,'prelude.js') if (book,unit)!=(1,2) else ''
     html=(rep(rd(P,'head.html'))+extra_css+'</style>'+rep(rd(P,'body.html'))+
       '<script src="../shared/objects.js"></script>\n<script src="../shared/pen.js"></script>\n<script src="../shared/translate.js"></script>\n<script>\n{\n'+
       rd(P,'prelude.js')+'\n'+extra_js+'\n/* =================== THIS LESSON =================== */\n'+src+'\n'+rep(rd(P,'engine.js'))+'}\n</script>\n</body>\n</html>\n')

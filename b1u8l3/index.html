@@ -1282,7 +1282,7 @@ function studentInput(){
 /* =================== TEACHER =================== */
 let lastStudentSeen=0,studentReady=false,lessonStart=null,lessonAcc=0,slideStart=Date.now(),waitStart=null,lastLine=null,visited=new Set([0]),showAssess=false,doneStep={};
 let assess={},notes='',penOn=false,words={},tally={},rating='';
-const OTHER_IDS=['b1u3l4','b1u3l3','b1u3l2','b1u3l1','b1u2l4','b1u2l3','b1u2l2','b1u2l1','b1u1l4','b1u1l3','b1u1l2','b1u1l1'].filter(x=>x!==LESSON.id);
+const OTHER_IDS=['b2u1l4','b2u1l3','b2u1l2','b2u1l1','b1u3l4','b1u3l3','b1u3l2','b1u3l1','b1u2l4','b1u2l3','b1u2l2','b1u2l1','b1u1l4','b1u1l3','b1u1l2','b1u1l1'].filter(x=>x!==LESSON.id);
 try{const d=JSON.parse(localStorage.getItem('cleverspeak-'+LESSON.id+'-teacher')||'{}');
   if(d.name)S.name=d.name;else{for(const id of OTHER_IDS){const d1=JSON.parse(localStorage.getItem('cleverspeak-'+id+'-teacher')||'{}');if(d1.name){S.name=d1.name;break;}}} /* carry the name over from earlier lessons */
   assess=d.assess||{};notes=d.notes||'';words=d.words||{};tally=d.tally||{};rating=d.rating||'';}catch(e){}
@@ -1402,7 +1402,7 @@ function drawTeacher(){
       <p class="lbl">${C.name} says</p>
       <div class="row">${LINE_ORDER.filter(k=>!LINES[k].who||LINES[k].who!=='narr').map(k=>`<button class="btn${LINES[k].q?' q':''}" data-say="${k}">${T(lineText(S.active,k))}</button>`).join('')}</div>
       <p class="lbl">Face</p>
-      <div class="row">${['neutral',...C.busts].map(x=>`<button class="btn${S.expr[S.active]===x?' on':''}" data-expr="${x}">${EXPR_LABEL[x]}</button>`).join('')}</div>
+      <div class="row">${['neutral',...C.busts].map(x=>`<button class="btn${S.expr[S.active]===x?' on':''}" data-expr="${x}">${EXPR_LABEL[x]||cap(x)}</button>`).join('')}</div>
       <p class="lbl">Actions</p>
       <div class="row">
         <button class="btn" data-wave>${C.poses.wave?'Wave':'Wiggle (no wave art yet)'}</button>
