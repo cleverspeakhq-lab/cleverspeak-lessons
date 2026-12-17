@@ -1411,7 +1411,8 @@ function drawTeacher(){
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>
   </div>`;
-  const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;TW.scrollTo(0,y);
+  const y=TW.scrollY;if(window.CSTrans)CSTrans.keepFocus(TD,()=>{tv.innerHTML=html;});else tv.innerHTML=html;
+  if(window.CSSteps&&CSSteps.compact)CSSteps.compact(TD,TW,LESSON.id);TW.scrollTo(0,y);
   tick();
 }
 const openMore={tips:false,ctl:false,guide:false,br:false,all:false};
@@ -1426,7 +1427,7 @@ function tick(){
   if(el('tWait')){el('tWait').hidden=!waitStart;if(waitStart)el('tWaitT').textContent=fmt(now-waitStart);}
 }
 const SXAPI={steps:()=>STEPS,runStep:i=>{const s=STEPS[i];if(s&&s.f){doneStep[S.slide+':'+i]=1;s.f();}},redraw:()=>drawTeacher(),
-  setTurn:on=>{if(!!S.yt!==on){S.yt=on;pushState();}},nextSlide:()=>goSlide(S.slide+1),isLast:()=>S.slide===LAST,
+  setTurn:on=>{if(!!S.yt!==on){S.yt=on;pushState();}},nextSlide:()=>goSlide(S.slide+1),prevSlide:()=>goSlide(S.slide-1),isLast:()=>S.slide===LAST,
   assess:()=>{const a=TD.getElementById('assess');if(a)a.scrollIntoView({behavior:'smooth'});},
   btnQ:b=>{const [i,j]=b.dataset.bt.split(':').map(Number);const s=STEPS[i];return !!(s&&s.btns&&s.btns[j]&&s.btns[j].q);}};
 function teacherClick(ev){
