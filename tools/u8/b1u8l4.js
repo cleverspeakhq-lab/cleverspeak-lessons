@@ -104,22 +104,21 @@ function recapStage(add,makeFig,cast,nm){
   if(S.rfr===1)add(topSent(`What ${GAP}?`));
   if(S.rfr===3)add(topSent(QW[S.rk]));
   if(S.rfr===2)add(topSent(QW[S.rk]+' '+ansOf(m.v,m.many)));
-  if(isA(S.hl))add(bbBub(S.hl,60,250,{fs:40,tx:80}));
+  if(isA(S.hl))add(bbBub(S.hl,60,300,{fs:40,tx:80}));
   add(`<div class="bbsay">Point:${Object.keys(MODEL).map(k=>`<span data-act="rk:${k}" style="cursor:pointer${S.rk===k?';background:#FFE9DF;border-color:#EF8A68':''}">${MODEL[k].far?'👉':'✋'} ${k}</span>`).join('')}</div>`);
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===6){mapBg(add);}else windowBg(add);
   if(n===1){
-    add(bbFig(face(cast[0],'excited'),40,840,520));
-    VEH.forEach(v=>{const g=S.go[v]?(fresh(v+S.go[v])?' go':' at'):'';const x=v==='bus'?860:v==='truck'?1120:v==='boat'?900:840;
-      add(`<div class="cwrap${g}" style="left:0;top:0;width:0;height:0;--dx:${v==='bus'||v==='truck'?-700:-640}px;--dur:3.2s;--ease:ease-in-out">${vehHtml(v,1,0,x,{hl:S.hl===v,attr:`data-act="v:${v}"`,cls:v==='boat'?'bob':''})}</div>`);});
-    add(bbBub(S.hl&&LINES['w_'+S.hl]?'w_'+S.hl:'n_see',200,180,{fs:44,tx:60,t:S.hl&&VEH.includes(S.hl)?`A ${S.hl}!`:'What can you see?'}));
+    add(bbFig(face(cast[0],'excited'),1300,840,520));
+    VEH.forEach(v=>{const g=S.go[v]?(fresh(v+S.go[v])?' go':' at'):'';const x=v==='bus'?120:v==='truck'?420:v==='boat'?260:110;
+      add(`<div class="cwrap${g}" style="left:0;top:0;width:0;height:0;--dx:${v==='bus'?500:v==='truck'?560:640}px;--dur:3.2s;--ease:ease-in-out">${vehHtml(v,1,0,x,{hl:S.hl===v,attr:`data-act="v:${v}"`,cls:v==='boat'?'bob':''})}</div>`);});
+    add(bbBub(S.hl&&LINES['w_'+S.hl]?'w_'+S.hl:'n_see',1020,170,{fs:44,r:1,tx:80,t:S.hl&&VEH.includes(S.hl)?`A ${S.hl}!`:'What can you see?'}));
   }else if(n===2){
     add(`<div style="position:absolute;inset:0;background:#FFF1E0"></div>`);
     VEH.forEach((v,i)=>add(vcard(v,50+(i%2)*560,150+Math.floor(i/2)*350,520,320,{num:i+1,on:S.hl===v,ok:S.res===v,id:'c_'+v,act:'c:'+v,hid:S.quiz&&!(S.res===v&&S.rv)})));
     add(vcard('car',1150,150,240,230,{num:5,fs:36,on:S.hl==='car',ok:S.res==='car',id:'c_car',act:'c:car',hid:S.quiz&&!(S.res==='car'&&S.rv)}));
     add(bbFig(face(cast[0],'happy'),1220,880,470));
-    if(S.clue)add(bbBub('find_'+S.clue,1080,400,{r:1,tx:120,fs:40}));
   }else if(n===3){
     const [a,b]=cast,m=MODEL[S.mk],ak=(m.many?'ap_':'a_')+m.v,alt=S.hl==='alt_'+S.mk;
     zones(add,!m.far,m.far);
@@ -165,6 +164,8 @@ function renderSlide(n,add,makeFig,cast,nm){
   }
 }
 function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
+// A listening clue shows in the top bar, never over the cards.
+function bbQ(){return S.clue&&SLIDES[S.slide].n===2&&LINES['find_'+S.clue]?{t:LINES['find_'+S.clue].t,k:'ask'}:null;}
 function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
