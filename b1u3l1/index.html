@@ -798,7 +798,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     const rows=[a,b,'me'];
     add(`<div class="board2" style="left:720px;top:160px;width:560px;height:480px">${rows.map((c,i)=>{const me=c==='me';const g=me?S.me:S.ages[c];
       return `<div class="brow" style="top:${12+i*152}px">${me?`<div class="ph" style="display:grid;place-items:center">${STAR}</div>`:`<div class="ph"><img src="${faceImg(c)}" alt=""></div>`}<div class="nmx">${me?T(nm||'Me'):CH[c].name}</div><div class="agec${g?' ok':' q'}">${g||'?'}</div></div>`;}).join('')}</div>`);
-    add(bbPill(`How old are you? I'm ${GAP}.`,670,40,720));
+    add(bbPill(`How old are you? I'm ${GAP}.`,680,36,690));
     N12.forEach((k,i)=>add(`<div class="nchip${S.me===k?' on':''}" style="left:${1310+(i%2)*100}px;top:${160+Math.floor(i/2)*96}px;width:84px;height:84px;font-size:46px;border-radius:20px" data-act="me:${k}">${k}</div>`));
   }
 }
@@ -875,6 +875,7 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Tap a number and say it.'],3:['listen','How old are you? Say "I\'m…"'],4:['talk','Ask "How old are you?" Listen!'],5:['play','Find it, say it, pop it!'],6:['talk','Ask your friends: "How old are you?"'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={6:c=>{const a={};c.forEach(x=>a[x]=AGE[x]);return {ages:a};}};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
