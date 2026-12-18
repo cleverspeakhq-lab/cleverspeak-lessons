@@ -900,9 +900,9 @@ const SLIDES=[
   br:[["Names one", "\"Yes! A monkey!\""], ["No answer", "Point: \"Look! A snake!\""]],
   tips:[]},
  {n:2,title:'New animals',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:"Point to each picture and say it: in, on, under, and the places. The child says it after you and does it with their hands.",does:'Listens, copies the gesture, finds and names the animal.',goal:"in, on, under",
-  br:[["Says it", "\"Yes!\""], ["Mixes in and on", "Show with your hands: in = inside a box, on = on top."]],
-  tips:["Hands: in = fist inside hand, on = hand on top, under = hand below."]},
+  say:"Point to each new animal and say it: snake, giraffe, lion, zebra. The child says it after you. Then: \"Find the zebra.\" The child points and says it.",does:'Listens, copies the gesture, finds and names the animal.',goal:"snake, giraffe, lion, zebra",
+  br:[["Says it", "\"Yes!\""], ["Points, says nothing", "\"What's this?\" Wait."]],
+  tips:[]},
  {n:3,title:'Where is it?',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
   say:"Read the bubbles: Alex asks \"Where is it?\", Leo answers. Then you ask, the child answers. Tap the picture for a new one.",does:'Listens, points, then answers.',goal:"Where is the ___? It's in / on / under the ___.",
   br:[["Says \"Tree.\"", "\"It's under the tree!\" Point to the sentence."], ["Full sentence", "Great! New picture."], ["No answer", "Read Leo's bubble together."]],
@@ -992,7 +992,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div class="mk" style="left:${at.x+at.w/2-55}px;top:${S.tat?at.y-60:at.y}px">${ZOO.svg('hat')}</div>`);
     S.tlay.forEach(g=>{const p=g[2].split('_')[1],m=MAP[p];add(`<div style="position:absolute;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.w}px;z-index:7;cursor:pointer" data-act="ta:${g[0]}"></div>`);});
     add(bbFig(face(cast[0],'happy'),1325,860,400));
-    {const g=S.tlay.find(x=>x[0]===S.tq)||S.tlay[0];add(bbLitR('x',300,{fs:30,t:ques(g[0],g[1])}));add(bbSent(`${g[1]>1?"They're":"It's"} ${GAP} the ${GAP}.`));}
+    {const g=S.tlay.find(x=>x[0]===S.tq)||S.tlay[0];add(bbLitR('x',128,{fs:26,t:ques(g[0],g[1])}));add(bbSent(`${g[1]>1?"They're":"It's"} ${GAP} the ${GAP}.`));}
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
