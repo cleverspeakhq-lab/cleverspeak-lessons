@@ -28,7 +28,7 @@ const PANELS=[
 // "What should they say?" moments: the target phrase, and sensible alternatives the teacher can accept.
 const MOM=[{k:'wait',t:'Zoe waited. Now…',target:'myturn',ok:['myturn','yourturn'],who:'zoe'},{k:'give',t:'Leo gives the ball.',target:'thanks',ok:['thanks'],who:'zoe'},{k:'goal',t:'Zoe gets it in!',target:'goodjob',ok:['goodjob','yay'],who:'leo'}];
 const BCOL={red:'#E53935',blue:'#2467C9'};
-const STATE0=()=>({reach:false,hl:null,panel:0,toss:0,tossBy:null,score:0,mom:0,ans:{},okm:{},tok:'t',want:false,kind:0,chip:null,turn:'you',tower:[],ph:null,rtok:null});
+const STATE0=()=>({cap:null,lit:null,reach:false,hl:null,panel:0,toss:0,tossBy:null,score:0,mom:0,ans:{},okm:{},tok:'t',want:false,kind:0,chip:null,turn:'you',tower:[],ph:null,rtok:null});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
@@ -85,12 +85,11 @@ function phIcon(k){
   if(k==='goodjob')return STAR;
   return `<svg viewBox="0 0 200 200">${person(10,'#EF8A68')}${person(110,'#2467C9')}<path d="M80 150q20 14 40 0" stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>${CSObj.svg('ball').replace('<svg','<svg x="76" y="128" width="48" height="48"')}</svg>`;
 }
-function phCard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${o.dim?' dim':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${o.fs||36}px"${o.attr?' '+o.attr:''}>${phIcon(k)}<span>${T(PHT[k])}</span></div>`;}
-function chips(x,y){return `<div style="position:absolute;left:${x}px;right:${x}px;top:${y}px;display:flex;gap:12px;justify-content:center;z-index:4">${PH.map(([k,t],i)=>`<div class="chip${S.chip===i?' on':''}" style="position:relative;font-size:30px">${T(t)}</div>`).join('')}</div>`;}
+function phCard(k,x,y,w,h,o){o=o||{};return `<div class="bbc${o.on||o.hl?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:o.attr?' '+o.attr:''}><div class="pic">${phIcon(k)}</div><div class="lab" style="font-size:${o.fs||36}px">${T(PHT[k])}</div></div>`;}
+const chipStrip=()=>`<div class="bbsay">You can say:${PH.slice(0,4).map(([k,t],i)=>`<span style="font-size:34px;padding:8px 18px;${S.chip===i?'background:#FFE9DF;border-color:#EF8A68':''}">${T(t)}</span>`).join('')}</div>`;
 const BASKET={x:700,y:340,w:200};
 function basketWithBalls(n){let o=objHtml('basket',BASKET.x,BASKET.y,BASKET.w,{attr:'data-act="throw"'});
   if(n)o+=`<div class="cnt" style="left:${BASKET.x+BASKET.w-30}px;top:${BASKET.y-10}px">${n}</div>`;return o;}
-// A thrown ball: flies into the basket once, then stays in it.
 function tossHtml(fromX,fromY){if(!S.toss)return '';const go=fresh('toss'+S.toss+'_'+S.slide+'_'+S.panel);const tx=BASKET.x+45,ty=BASKET.y+40;
   if(!go)return '';return `<div class="tossb go" style="left:${fromX}px;top:${fromY}px;--dx:${tx-fromX}px;--dy:${ty-fromY}px">${CSObj.svg('ball')}</div>`;}
 function mom(k,x,y,w,h,o){o=o||{};
@@ -101,65 +100,78 @@ function mom(k,x,y,w,h,o){o=o||{};
   if(k==='give')in_=im('leo','happy',4,80)+ball(44,36,18)+im('zoe','excited',58,78);
   if(k==='goal')in_=im('leo','excited',2,80)+`<div style="position:absolute;left:38%;top:44%;width:26%;aspect-ratio:1">${CSObj.svg('basket')}</div>`+ball(44,34,14)+im('zoe','excited',62,78);
   return `<div class="scard${o.hl?' hl':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px${o.hl?';border-color:var(--coral);box-shadow:0 0 0 8px var(--coral)':''}"${o.attr?' '+o.attr:''}><div class="mini">${in_}</div></div>`;}
+const WALL='#FFF1F6';
+const sayL=(c,k)=>bbSay(c,k);
 function recapStage(add,makeFig,cast,nm){
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  PH.forEach(([k],i)=>add(phCard(k,440+(i%3)*280,190+Math.floor(i/3)*250,250,230,{fs:26,hl:S.ph===k,attr:`data-act="ph:${k}"`})));
-  if(S.rtok)add(`<div class="token" style="left:${S.rtok==='t'?470:1060}px;top:450px;width:120px;height:120px">${CSObj.svg('token')}</div>`);
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,1380,160+i*200,120,{card:1,h:120,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.lit&&LINES[S.lit]&&!LINES[S.lit].who)add(bbLit(S.lit,30,160,{tx:80,fs:36}));
+  PH.forEach(([k],i)=>add(phCard(k,400+(i%3)*300,160+Math.floor(i/3)*250,270,225,{fs:28,hl:S.ph===k,act:'ph:'+k})));
+  if(S.rtok)add(`<div class="token" style="left:${S.rtok==='t'?1020:720}px;top:430px;width:150px;height:150px">${CSObj.svg('token')}</div>`);
 }
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add,WALL);
   if(n===1){
-    makeFig(cast[0],360,150,500);makeFig(cast[1],1240,150,500);
+    const [a,b]=cast;
+    add(bbFig(face(a,S.reach?'excited':'happy'),120,860,540)+bbFig(face(b,'happy'),1230,860,540));
     add(basketWithBalls(0));
     add(objHtml('ball',S.reach?520:760,S.reach?560:600,110,{hl:S.hl==='ball',attr:'data-act="ball"'}));
+    if(S.lit&&!LINES[S.lit].who)add(bbLitR(S.lit,160));
   }else if(n===2){
-    makeFig(cast[0],420,150,330);makeFig(cast[1],1180,150,330);
-    PH.slice(0,4).forEach(([k],i)=>add(phCard(k,130+i*345,105,310,260,{hl:S.hl===k,attr:`data-act="ph:${k}"`})));
-    cast.forEach((c,i)=>add(`<div style="position:absolute;left:${[420,1180][i]-120}px;top:420px;width:240px;height:330px;z-index:6;cursor:pointer" data-act="who:${c}"></div>`));
-    add(`<div class="idea" style="left:640px;top:600px">Who says it? Tap a friend.</div>`);
+    const [a,b]=cast,sp=S.active;
+    add(bbFig(face(a,'happy'),30,860,500)+bbFig(face(b,'happy'),1320,860,500));
+    PH.slice(0,4).forEach(([k],i)=>add(phCard(k,320+i*245,160,230,270,{fs:28,hl:S.hl===k,act:'ph:'+k})));
+    cast.forEach((c,i)=>add(`<div style="position:absolute;left:${[30,1320][i]}px;top:360px;width:260px;height:500px;z-index:6;cursor:pointer" data-act="who:${c}"></div>`));
+    if(S.lit&&PHT[S.lit])add(sp===b?bbLitR(S.lit,500,{right:1300,fs:44}):bbLit(S.lit,300,500,{fs:44,tx:60}));
   }else if(n===3){
-    const P=S.panel;add(`<div class="pno">${P+1} / 5</div>`);
-    const L=P===1?600:360,Z=P===1?1000:1240;
-    makeFig('leo',L,190,470);makeFig('zoe',Z,190,470);
+    const P=S.panel,p=PANELS[P],nl=p.n;
+    add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;background:#FFF8EE;z-index:1"></div>`);
+    add(`<div style="position:absolute;left:50%;transform:translateX(-50%);top:162px;z-index:9;background:#E0559A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;border:5px solid #1A1A1A;border-radius:999px;padding:4px 22px">Picture ${P+1} of 5</div>`);
+    add(bbFig(face('leo',P===1?'surprised':P>=3?'excited':'happy'),200,775,440)+bbFig(face('zoe',P===1?'surprised':P>=3?'excited':'happy'),1150,775,440));
     add(basketWithBalls(P>=3?Math.max(1,S.score):0));
     if(P<=2)add(objHtml('ball',P===0?760:(P===1?745:520),P===1?560:590,110,{}));
     if(P>=3)add(tossHtml(520,520));
-    const nl=PANELS[P].n;if(nl)add(`<div class="cap" id="cap">${T(LINES[nl].t)}</div>`);
+    const slot={leo:[[100,0],[450,0]],zoe:[[1080,1],[720,1]]},used={leo:0,zoe:0};
+    p.lines.forEach(([c,k])=>{const [x,r]=slot[c][used[c]++];add(bbLit(k,x,225,{fs:38,r,tx:r?90:70}));});
+    add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===4){
-    makeFig(cast[0],170,150,300,{tag:false});makeFig(cast[1],1450,150,300,{tag:false});
-    MOM.forEach((m,i)=>{add(mom(m.k,330+i*330,110,300,230,{hl:S.mom===i,attr:`data-act="m:${i}"`}));
-      const a=S.ans[i];add(`<div class="frame${S.okm[i]?' a':a?'':' dim'}" style="left:${330+i*330}px;top:370px;width:300px;font-size:34px;padding:8px 10px;text-align:center;white-space:normal">${a?T(PHT[a]||'Yay!'):'…'}</div>`);});
-    PH.slice(0,4).forEach(([k],i)=>add(phCard(k,300+i*255,520,235,200,{fs:26,attr:`data-act="p:${k}"`})));
+    add(bbFig(face(cast[0],'happy'),20,880,360));
+    if(S.lit&&!LINES[S.lit].who)add(bbLit(S.lit,20,430,{fs:34,tx:70}));
+    MOM.forEach((m,i)=>{add(mom(m.k,330+i*410,150,380,240,{hl:S.mom===i,attr:`data-act="m:${i}"`}));
+      const a=S.ans[i];add(`<div class="frame${S.okm[i]?' a':a?'':' dim'}" style="left:${330+i*410}px;top:410px;width:380px;font-size:36px;padding:8px 10px;text-align:center;white-space:normal">${a?T(PHT[a]||'Yay!'):'…'}</div>`);});
+    PH.slice(0,4).forEach(([k],i)=>add(phCard(k,350+i*300,520,270,250,{fs:28,act:'p:'+k})));
   }else if(n===5){
-    makeFig(cast[0],1500,150,280,{tag:false});
-    add(`<div class="side${S.tok==='t'?' on':''}" style="left:40px"><div class="tl">Teacher</div></div><div class="side${S.tok==='s'?' on':''}" style="left:940px;width:430px"><div class="tl">${T(nm||'You')}</div></div>`);
+    add(`<div class="side${S.tok==='t'?' on':''}" style="left:40px;top:190px;height:400px"><div class="tl">Teacher</div></div><div class="side${S.tok==='s'?' on':''}" style="left:940px;top:190px;width:430px;height:400px"><div class="tl">${T(nm||'You')}</div></div>`);
     add(basketWithBalls(S.score));
-    add(`<div class="token${S.want?' want':''}" style="left:${S.tok==='t'?240:1070}px;top:380px" data-act="token">${CSObj.svg('token')}</div>`);
-    if(S.tossBy)add(tossHtml(S.tossBy==='t'?260:1090,300));
-    add(starsRow(Math.min(10,S.score),40,712,{of:10}));
-    add(`<div style="position:absolute;left:700px;top:716px;z-index:6;display:flex;gap:6px">${Array.from({length:Math.min(8,S.kind)},()=>`<div style="width:50px;height:50px">${phIcon('thanks')}</div>`).join('')}</div>`);
-    add(chips(40,800));
+    add(`<div class="token${S.want?' want':''}" style="left:${S.tok==='t'?240:1070}px;top:330px" data-act="token">${CSObj.svg('token')}</div>`);
+    if(S.tossBy)add(tossHtml(S.tossBy==='t'?260:1090,280));
+    add(bbStars(Math.min(10,S.score),10,40,630));
+    add(`<div style="position:absolute;left:850px;top:640px;z-index:6;display:flex;gap:6px">${Array.from({length:Math.min(8,S.kind)},()=>`<div style="width:50px;height:50px">${phIcon('thanks')}</div>`).join('')}</div>`);
+    add(bbFig(face(cast[0],'happy'),1400,740,420));
+    if(S.lit&&!LINES[S.lit].who)add(bbLitR(S.lit,250,{fs:32}));
+    add(chipStrip());
   }else if(n===6){
-    makeFig(cast[0],1440,150,420);
-    add(turnHtml(60,104));
+    add(bbTurn(60,150));
     add(`<div class="shelf" style="left:470px;top:700px;width:460px"></div>`);
-    S.tower.forEach((c,i)=>add(`<div class="blk${i===S.tower.length-1&&fresh('blk'+i+S.tower.length)?' pop':''}" style="left:${625+(i%2?14:-14)}px;top:${612-i*90}px;background:${BCOL[c]}"></div>`));
-    ['red','blue'].forEach((c,i)=>add(`<div class="pcard" style="left:${100}px;top:${200+i*230}px;width:220px;height:200px;font-size:40px" data-act="b:${c}"><div class="blk" style="position:relative;background:${BCOL[c]};width:130px;height:80px"></div><span>${c}</span></div>`));
-    if(S.tower.length>=6)add(`<div class="idea" style="left:980px;top:300px;font-size:44px">We did it together!</div>`);
-    add(chips(40,800));
+    S.tower.forEach((c,i)=>add(`<div class="blk${i===S.tower.length-1&&fresh('blk'+i+S.tower.length)?' pop':''}" style="left:${625+(i%2?14:-14)}px;top:${612-i*78}px;background:${BCOL[c]}"></div>`));
+    ['red','blue'].forEach((c,i)=>add(`<div class="bbc" style="left:80px;top:${220+i*240}px;width:230px;height:210px" data-act="b:${c}"><div class="pic"><div class="blk" style="position:relative;background:${BCOL[c]};width:130px;height:80px"></div></div><div class="lab">${c}</div></div>`));
+    if(S.tower.length>=6)add(`<div class="idea" style="left:900px;top:560px;font-size:44px">We did it together!</div>`);
+    add(bbFig(face(cast[0],'happy'),1330,740,560));
+    if(S.lit&&!LINES[S.lit].who)add(bbLitR(S.lit,160,{fs:36}));
+    add(chipStrip());
   }
 }
-function afterRender(n){}
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 let storyTok=0;
 async function playPanel(P){
   const t=++storyTok;const p=PANELS[P];
-  word2(p.n);await waitDone('narr',p.n);await wait(400);
+  set({lit:p.n});say('narr',p.n,{nb:1});await waitDone('narr',p.n);await wait(400);
   for(const [c,k] of p.lines){if(t!==storyTok)return;
     if(p.toss===c&&k==='goodjob'){set({toss:S.toss+1,score:S.score+1});await wait(1200);}
-    sayLine(c,k,{cap:1});await waitDone(c,k);await wait(650);}
+    bbSay(c,k);await waitDone(c,k);await wait(650);}
 }
 function word2(k){say('narr',k,{cap:1,nb:1});}
 function toss(by,force){if(S.tok!==by&&!force)return;set({toss:S.toss+1,tossBy:by,score:S.score+1});setTimeout(()=>fire({t:'hop',c:stageCast()[0]}),1100);}
@@ -168,7 +180,7 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='ball')set({hl:S.hl==='ball'?null:'ball'});
   if(n===2&&t==='who'){S.active=k;pushState();}
-  if(n===2&&t==='ph'){set({hl:k});sayLine(S.active,k);}
+  if(n===2&&t==='ph'){set({hl:k});sayL(S.active,k);}
   if(n===4&&t==='m')set({mom:+k});
   if(n===4&&t==='p'){const ans=Object.assign({},S.ans);ans[S.mom]=k;const okm=Object.assign({},S.okm);delete okm[S.mom];set({ans,okm});}
   if(n===5&&t==='token'&&S.tok==='t')set({want:true});
@@ -180,28 +192,28 @@ function onDone(m){}
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1){const [a,b]=cast;return[
-    {l:'You ask "What are they going to play?"',q:1,f:()=>word('n_whatplay'),m:'Accept a guess'},
+    {l:'"What are they going to play?"',q:1,f:()=>word('n_whatplay'),m:'Accept a guess'},
     {l:`${nm(a)} reaches for the ball first`,f:()=>{set({reach:true});fire({t:'wiggle',c:a});}},
     {l:'"They want to play a ball game."',f:()=>{set({hl:'ball'});word('n_ballgame');}},
-    {l:`${nm(b)}: "Let's play together."`,f:()=>sayLine(b,'letsplay')},
+    {l:`${nm(b)}: "Let's play together."`,f:()=>sayL(b,'letsplay')},
     {l:'Start again',f:()=>set({reach:false,hl:null})}];}
   if(n===2)return[
     {l:'Who speaks? (the child can tap a friend)',btns:cast.map(x=>({t:nm(x),on:S.active===x,f:()=>{S.active=x;pushState();}}))},
-    {l:`${nm(S.active)} says (do the gesture with it)`,btns:PH.slice(0,4).map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayLine(S.active,k);}}))},
+    {l:`${nm(S.active)} says (do the gesture with it)`,btns:PH.slice(0,4).map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayL(S.active,k);}}))},
     {l:'"Who says it?"',q:1,f:()=>word('n_who')},
     {l:'Play a phrase in the narrator voice',btns:PH.slice(0,4).map(([k,t])=>({t:'▶ '+t,f:()=>{set({hl:k});word('p_'+k);}}))}];
   if(n===3){const P=S.panel,p=PANELS[P];return[
-    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
+    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i,lit:null});}}))},
     {l:`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
-    ...(P===1?[{l:'PAUSE: "What can they say?"',q:1,f:()=>word('n_whatsay')}]:[]),
-    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))}]:[]),
-    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
+    ...(P===1?[{l:'"What can they say?" (pause here)',q:1,f:()=>word('n_whatsay')}]:[]),
+    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayL(cc,k)}))}]:[]),
+    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1,lit:null});}}}];}
   if(n===4){const m=MOM[S.mom],a=S.ans[S.mom],who=m.who;return[
     {l:'Moment',btns:MOM.map((x,i)=>({t:`${i+1}. ${x.t}`,on:S.mom===i,f:()=>set({mom:i})}))},
     {l:'"What should they say?"',q:1,f:()=>word('n_whatshould')},
     {l:a?`Child chose: "${PHT[a]}"${m.ok.includes(a)?' (fits)':' (doesn\'t fit)'}`:'Child says it or taps a phrase',note:a&&!m.ok.includes(a)?`Gently: "Hmm. ${m.t} What can ${nm(who)} say?"`:`Target: "${PHT[m.target]}"`},
-    {l:`Accept. ${nm(who)} says "${PHT[m.target]}"`,f:()=>{const okm=Object.assign({},S.okm),ans=Object.assign({},S.ans);okm[S.mom]=1;if(!ans[S.mom]||!m.ok.includes(ans[S.mom]))ans[S.mom]=m.target;set({okm,ans});sayLine(who,m.target);}},
-    {l:'They said something sensible in their own words',f:()=>{const okm=Object.assign({},S.okm),ans=Object.assign({},S.ans);okm[S.mom]=1;ans[S.mom]=m.target;set({okm,ans});sayLine(who,m.target);},m:'e.g. "You play." Then model the target'},
+    {l:`Accept. ${nm(who)} says "${PHT[m.target]}"`,f:()=>{const okm=Object.assign({},S.okm),ans=Object.assign({},S.ans);okm[S.mom]=1;if(!ans[S.mom]||!m.ok.includes(ans[S.mom]))ans[S.mom]=m.target;set({okm,ans});sayL(who,m.target);}},
+    {l:'They said something sensible in their own words',f:()=>{const okm=Object.assign({},S.okm),ans=Object.assign({},S.ans);okm[S.mom]=1;ans[S.mom]=m.target;set({okm,ans});sayL(who,m.target);},m:'e.g. "You play." Then model the target'},
     {l:'Next moment →',f:()=>set({mom:(S.mom+1)%3})}];}
   if(n===5)return[
     {l:S.tok==='t'?'You have the token':'The child has the token',note:S.want?'The child wants it! Wait for "It\'s my turn."':(S.tok==='t'?'Throw, then pass it with "It\'s your turn."':'They throw (tap the basket), then pass it back with words.')},
@@ -216,10 +228,15 @@ function stepsFor0(n,c,N){
     {l:'New game',f:()=>set({score:0,kind:0,toss:0,tossBy:null,tok:'t',want:false})}];
   if(n===6)return[
     {l:'Whose turn?',btns:[{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me'})},{t:'Your turn',on:S.turn==='you',f:()=>set({turn:'you'})}]},
-    {l:`${N}: "Red or blue?"`,q:1,f:()=>sayLine(c,'redblue')},
+    {l:`${N}: "Red or blue?"`,q:1,f:()=>sayL(c,'redblue')},
     {l:S.turn==='me'?'Your block (it\'s your turn)':'Place the child\'s block (they can tap it)',btns:['red','blue'].map(x=>({t:x,f:()=>addBlock(x)}))},
     {l:`${N} says`,row:['yourturn','myturn','thanks','goodjob','letsplay']},
     {l:'Light up a reminder (only if needed)',btns:PH.map(([k,t],i)=>({t,on:S.chip===i,f:()=>set({chip:S.chip===i?null:i})}))},
     {l:'New tower',f:()=>set({tower:[]})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What are they going to play?'],2:['listen','Who says it? Tap a friend.'],3:['story','Story: My Turn!'],4:['talk','What should they say?'],5:['play','Say it to pass the turn!'],6:['talk',"Let's build a tower together!"],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

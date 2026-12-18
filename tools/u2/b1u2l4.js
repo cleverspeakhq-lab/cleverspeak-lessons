@@ -29,7 +29,7 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1',whatc
 ['red','yellow','blue','white','black'].forEach(c=>{SHARED_FROM['its_'+c]='b1u2l2';SHARED_FROM['w_'+c]='b1u2l2';});
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo'],2:['zoe'],3:['isla'],4:['alex'],5:['leo'],6:['zoe'],7:['isla'],8:['isla'],9:['isla','alex','leo','zoe']};
-const STATE0=()=>({hl:null,mode:'cards',mix:MORE.slice(),mixed:null,choice:null,chunks:0,obj:null,reveal:false,ask:false,
+const STATE0=()=>({cap:null,lit:null,hl:null,mode:'cards',mix:MORE.slice(),mixed:null,choice:null,chunks:0,obj:null,reveal:false,ask:false,
   spin:null,angle:0,combo:null,think:false,a:null,b:null,next:'a',idea:null,sent:false,newc:false,said:false});
 
 const SLIDES=[
@@ -77,7 +77,7 @@ const GUIDE=[['No answer','Offer two colors to choose from. Mix only after they 
 const RECAP=[{k:'blob',col:COL.green,t:'Six new colors'},{k:'pot',col:COL.purple,t:'Mixed colors'},{k:'ask',t:'Told a recipe'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Last color',btns:MORE.map(x=>({t:x,on:S.obj===x,f:()=>set({obj:x,reveal:false})}))},
-  {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!S.obj)set({obj:'orange'});sayLine(c,'whatcolor');}},
+  {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!S.obj)set({obj:'orange'});sayL(c,'whatcolor');}},
   {l:'Show the words (after they say it)',f:()=>set({reveal:!S.reveal}),on:S.reveal}];
 
 /* ---------- student screen ---------- */
@@ -107,72 +107,78 @@ function wheelSvg(){
 }
 let wheelAt=0;
 function sent(a,b,r){return `${T(cap(a))} and ${T(b)} make ${T(r)}.`;}
+const sayL=bbSay,seqL=bbSeq;
+function recapStage(add,makeFig,cast,nm){
+  bbRoom(add);
+  add(bbFig(face(cast[0],'excited'),60,860,560));
+  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
+  if(S.obj){add(swatch(S.obj,600,190,380,420,{}));add(bbSent(S.reveal?`It's ${S.obj}.`:`It's ${GAP}.`));}
+  else MORE.forEach((c,i)=>add(swatch(c,440+i*180,260,160,260,{lab:true})));
+}
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add);
   if(n===1){
-    makeFig(cast[0],170,110,360,{tag:false});
-    add(mixer('blue','yellow','green',S.mixed));
-    if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1150+i*190,560,160,160,{})));
-    if(S.mixed)add(frame('Blue and yellow make green.',470,140,{a:1}));
+    add(mixer('blue','yellow','green',S.mixed,-250));
+    add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1300,860,520));
+    if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1010+i*150,560,130,130,{})));
+    if(S.lit)add(bbLit(S.lit,S.lit==='whathappen'?640:1000,150,{r:1,tx:110,fs:34}));
+    if(S.mixed)add(bbSent('Blue and yellow make green.'));
   }else if(n===2){
-    makeFig(cast[0],210,150,480);
-    if(S.mode==='cards'){
-      add(`<div class="title" style="left:420px;text-align:left">Six more colors</div>`);
-      MORE.forEach((c,i)=>{const x=420+i*192;add(swatch(c,x,240,170,320,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+38,590,'play:'+c));});
-    }else{
-      add(`<div class="title" style="left:420px;text-align:left">Where is it?</div>`);
-      S.mix.forEach((c,i)=>add(swatch(c,420+i*192,260,170,260,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
-    }
+    add(bbFig(face(cast[0],'happy'),20,860,500));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    if(S.mode==='cards')MORE.forEach((c,i)=>{const x=300+i*210;add(swatch(c,x,260,185,320,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+46,610,'play:'+c));});
+    else S.mix.forEach((c,i)=>add(swatch(c,300+i*210,280,185,280,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
   }else if(n===3){
-    makeFig(cast[0],150,110,360,{tag:false});
-    add(mixer('blue','yellow','green',S.mixed));
+    add(mixer('blue','yellow','green',S.mixed,-250));
+    add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1300,860,520));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:36}));
     const ch=['Blue and yellow','make','green.'];
-    add(`<div class="chunks" style="top:120px">${ch.map((t,i)=>`<span class="${i<S.chunks?'hl':'off'}">${T(t)}</span>`).join('')}</div>`);
+    if(S.chunks)add(bbSent(ch.map((t,i)=>`<span style="${i<S.chunks?'':'opacity:.2'}">${T(t)}</span>`).join(' ')));
   }else if(n===4){
-    makeFig(cast[0],230,150,500);
-    add(frame('What color is it?',520,110,{q:1,fs:48}));
-    OBJ4.forEach(([k,c],i)=>{const r=i<3?0:1,col=i%3;add(objHtml(k,520+col*330,210+r*300,250,{card:1,h:260,col:COL[c],hl:S.hl===i,dim:S.hl!=null&&S.hl!==i,attr:`data-act="obj:${i}"`}));});
-    if(S.hl!=null){const c=OBJ4[S.hl][1];add(frame(S.reveal?`It's ${T(c)}.`:`It's ${GAP}.`,1200,110,{a:S.reveal,fs:48}));}
-    if(S.ask)add(frame('What color…?',1120,800,{q:1,fs:40}));
+    add(bbFig(face(cast[0],'happy'),20,860,520));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    OBJ4.forEach(([k,c],i)=>{const r=i<3?0:1,col=i%3;add(bbCard(k,470+col*350,175+r*285,300,255,{html:CSObj.svg(k,'',COL[c]),t:'',on:S.hl===i,dim:S.hl!=null&&S.hl!==i,act:'obj:'+i}));});
+    if(S.hl!=null){const c=OBJ4[S.hl][1];add(bbSent(S.reveal?`It's ${c}.`:`It's ${GAP}.`));}
+    else if(S.ask)add(bbSent('What color is it?'));
   }else if(n===5){
-    add(`<div class="wheel" style="left:90px;top:200px;width:560px;height:560px"><div class="disc" id="disc">${wheelSvg()}</div><svg class="ptr" viewBox="0 0 60 70"><path d="M30 66L6 10h48z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/></svg></div>`);
-    add(`<div class="title" style="left:110px;text-align:left;top:100px;font-size:52px">Spin the wheel!</div>`);
+    add(`<div class="wheel" style="left:50px;top:170px;width:540px;height:540px"><div class="disc" id="disc">${wheelSvg()}</div><svg class="ptr" viewBox="0 0 60 70"><path d="M30 66L6 10h48z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/></svg></div>`);
     if(S.combo){const [a,b,r]=MIX[S.combo],late=S.spin&&!animSeen.has('cmb'+S.spin)?' style="animation:popin .5s 3s both"':'';
-      add(`<div id="cmb"${late}>`+objHtml('blob',840,220,220,{col:COL[a]})+`<div style="position:absolute;left:1080px;top:270px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+objHtml('blob',1160,220,220,{col:COL[b]})
-        +bowl(950,500,320,S.mixed?r:null)+`</div>`);
-      if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1300+i*150,560,130,130,{})));
-      if(S.think&&!S.mixed)add(frame(`I think ${GAP}.`,880,770,{q:1,fs:44}));
-      if(S.mixed)add(frame(sent(a,b,r),820,770,{a:1,fs:48}));
+      add(`<div id="cmb"${late}>`+objHtml('blob',650,260,200,{col:COL[a]})+`<div style="position:absolute;left:870px;top:300px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+objHtml('blob',950,260,200,{col:COL[b]})
+        +bowl(750,490,300,S.mixed?r:null)+`</div>`);
+      if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1080+i*130,520,110,110,{})));
+      if(S.think&&!S.mixed)add(bbSent(`I think ${GAP}.`));
+      if(S.mixed)add(bbSent(`${cap(a)} and ${b} make ${r}.`));
     }
-    makeFig(cast[0],720,110,300,{tag:false});
+    add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1320,860,480));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
   }else if(n===6){
-    makeFig(cast[0],1460,150,420);
-    add(`<div class="title" style="left:80px;text-align:left;font-size:52px;top:100px">My color recipe</div>`);
-    add(`<div class="pal" style="left:80px;top:190px;flex-wrap:wrap;width:240px">${ALL.map(c=>`<div class="dab" style="background:${COL[c]};width:84px;height:84px" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
-    const pot=(c,x,slot)=>`<div class="obj${S.next===slot?" hl":""}" style="left:${x}px;top:250px;width:230px;height:230px" data-act="pot:${slot}">${c?CSObj.svg('pot','',COL[c]):CSObj.svg('pot','','#EEF2F9')}</div>`;
-    add(pot(S.a,420,'a')+`<div style="position:absolute;left:670px;top:300px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+pot(S.b,740,'b'));
+    add(`<div class="pal" style="left:40px;top:170px;flex-wrap:wrap;width:330px;gap:14px">${ALL.map(c=>`<div class="dab" style="background:${COL[c]};width:84px;height:84px" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
+    const pot=(c,x,slot)=>`<div class="obj${S.next===slot?" hl":""}" style="left:${x}px;top:250px;width:220px;height:220px" data-act="pot:${slot}">${c?CSObj.svg('pot','',COL[c]):CSObj.svg('pot','','#EEF2F9')}</div>`;
+    add(pot(S.a,400,'a')+`<div style="position:absolute;left:635px;top:300px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+pot(S.b,710,'b'));
     const known=S.a&&S.b?mixOf(S.a,S.b):null;
     const res=S.idea?(S.idea==='real'&&known?MIX[known][2]:S.idea):null;
-    add(bowl(1010,280,320,res&&res!=='real'?res:null));
-    if(S.idea&&S.idea!=='real')add(`<div class="idea" style="left:1060px;top:520px">Your idea!</div>`);
-    const nm2=c=>c?T(c):GAP;
-    add(frame(S.sent&&res?`${nm2(S.a&&cap(S.a))} and ${nm2(S.b)} make ${T(res)}.`:`${S.a?T(cap(S.a)):GAP} and ${S.b?T(S.b):GAP} make ${GAP}.`,420,640,{a:S.sent&&!!res,fs:50}));
-    if(S.think)add(frame(`I think ${GAP}.`,420,770,{q:1,fs:42}));
+    add(bowl(970,290,300,res&&res!=='real'?res:null));
+    if(S.idea&&S.idea!=='real')add(`<div class="idea" style="left:1010px;top:510px">Your idea!</div>`);
+    add(bbFig(face(cast[0],'happy'),1330,860,480));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
+    add(bbPill(S.sent&&res?`${cap(S.a)} and ${S.b} make ${res}.`:`${S.a?T(cap(S.a)):GAP} and ${S.b?T(S.b):GAP} make ${GAP}.`,590,46,400));
+    if(S.think)add(bbSent(`I think ${GAP}.`));
   }else if(n===7){
-    makeFig(cast[0],1370,150,460);
-    add(`<div class="title" style="left:120px;text-align:left;font-size:52px;top:100px">My color recipe</div>`);
-    add(`<div style="position:absolute;left:110px;top:190px;width:1080px;height:440px;background:#fff;border:6px solid var(--navy);border-radius:36px;box-shadow:0 10px 0 rgba(22,34,63,.18);z-index:2"></div>`);
-    const circ=(c,x,q)=>`<div style="position:absolute;left:${x}px;top:260px;width:240px;height:240px;border-radius:50%;border:8px solid var(--navy);background:${c?COL[c]:'#EEF2F9'};z-index:3;display:grid;place-items:center;font:700 100px Fredoka,system-ui,sans-serif;color:#5b6785">${c?'':q}</div>`;
+    add(`<div style="position:absolute;left:40px;top:170px;width:1000px;height:400px;background:#fff;border:6px solid var(--navy);border-radius:36px;box-shadow:0 10px 0 rgba(22,34,63,.18);z-index:2"></div>`);
+    const circ=(c,x,q)=>`<div style="position:absolute;left:${x}px;top:240px;width:230px;height:230px;border-radius:50%;border:8px solid var(--navy);background:${c?COL[c]:'#EEF2F9'};z-index:3;display:grid;place-items:center;font:700 100px Fredoka,system-ui,sans-serif;color:#5b6785">${c?'':q}</div>`;
     const m=S.combo?MIX[S.combo]:null;
-    add(circ(m&&m[0],170,'?')+`<div style="position:absolute;left:430px;top:300px;font:700 110px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+circ(m&&m[1],500,'?')+`<div style="position:absolute;left:760px;top:300px;font:700 110px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">=</div>`+circ(m&&S.mixed?m[2]:null,850,'?'));
-    if(m&&S.sent)add(`<div class="chunks" style="top:540px;left:110px;right:auto;width:1080px">${[cap(m[0])+' and '+m[1],'make',m[2]+'.'].map(t=>`<span class="hl" style="font-size:48px">${T(t)}</span>`).join('')}</div>`);
-    if(S.newc)add(`<div class="pal" style="left:140px;top:690px">${MORE.map(c=>`<div class="dab${S.hl===c?' on':''}" style="background:${COL[c]}" data-act="new:${c}"></div>`).join('')}</div>`);
+    add(circ(m&&m[0],90,'?')+`<div style="position:absolute;left:335px;top:280px;font:700 100px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+circ(m&&m[1],420,'?')+`<div style="position:absolute;left:665px;top:280px;font:700 100px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">=</div>`+circ(m&&S.mixed?m[2]:null,760,'?'));
+    if(S.newc)add(`<div class="pal" style="left:60px;top:610px">${MORE.map(c=>`<div class="dab${S.hl===c?' on':''}" style="background:${COL[c]}" data-act="new:${c}"></div>`).join('')}</div>`);
+    add(bbFig(face(cast[0],'happy'),1310,860,520));
+    if(S.lit)add(bbLit(S.lit,1060,150,{r:1,tx:110,fs:34}));
+    if(m&&S.sent)add(bbSent(`${cap(m[0])} and ${m[1]} make ${m[2]}.`));
   }
 }
-function afterRender(n){
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);
   if(n===5){const d=stage.querySelector('#disc');if(d){const target=S.angle||0;
     if(S.spin&&fresh('spin'+S.spin)){d.style.transition='none';d.style.transform=`rotate(${wheelAt}deg)`;void d.offsetWidth;d.style.transition='';d.style.transform=`rotate(${target}deg)`;animSeen.add('cmb'+S.spin);}
     else d.style.transform=`rotate(${target}deg)`;wheelAt=target;}}
-  if(n===8&&S.obj){const ov=stage.querySelector('#ov');ov.insertAdjacentHTML('beforeend',swatch(S.obj,660,580,200,200,{})+(S.reveal?frame(`It's ${T(S.obj)}.`,900,640,{a:1}):''));}
 }
 
 /* ---------- teacher panel ---------- */
@@ -193,48 +199,48 @@ function onDone(m){}
 function stepsFor(n,c,N){
   const two=(a,b)=>shuffle2(a,b);
   if(n===1)return[
-    {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayLine(c,'whatcolorssee')},
-    {l:`${N} asks "What do you think will happen if we mix them?"`,q:1,f:()=>sayLine(c,'whathappen')},
+    {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayL(c,'whatcolorssee')},
+    {l:`${N} asks "What do you think will happen if we mix them?"`,q:1,f:()=>sayL(c,'whathappen')},
     {l:'Support: two choices (green or purple)',f:()=>set({choice:S.choice?null:two('green','purple')}),on:!!S.choice},
     {l:'After THEIR guess: model "I think it\'s green."',row:['think_green'],m:'Before the mix'},
     {l:'They guessed? Mix the paint!',f:()=>{set({mixed:S.mixed?null:uid(),choice:null});if(!S.mixed)return;fire({t:'celebrate'});setExprFor(c,'surprised');},on:!!S.mixed},
-    {l:`${N}: "Blue and yellow make green."`,f:()=>sayLine(c,'make_by')}];
+    {l:`${N}: "Blue and yellow make green."`,f:()=>sayL(c,'make_by')}];
   if(n===2){if(S.mode==='cards')return[
     {l:'Play a color (lights the card)',btns:MORE.map(x=>({t:'▶ '+x,q:1,on:S.hl===x,f:()=>{set({hl:x});word('w_'+x);}}))},
-    {l:`At green: ${N} "Blue and yellow make green."`,f:()=>sayLine(c,'make_by'),m:'Optional'},
+    {l:`At green: ${N} "Blue and yellow make green."`,f:()=>sayL(c,'make_by'),m:'Optional'},
     {l:'Mix them up, no words: "Where is …?"',f:()=>set({mode:'mix',mix:shuffle(MORE),hl:null})}];
     return[
-    {l:`${N} asks "Where is …?"`,btns:MORE.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayLine(c,'where_'+x);}}))},
+    {l:`${N} asks "Where is …?"`,btns:MORE.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayL(c,'where_'+x);}}))},
     {l:'Light up the one they pointed at',btns:MORE.map(x=>({t:x,on:S.hl===x,f:()=>set({hl:S.hl===x?null:x})}))},
     {l:'Mix again',f:()=>set({mix:shuffle(MORE),hl:null})},
     {l:'Back to the cards with words',f:()=>set({mode:'cards',hl:null})}];}
   if(n===3)return[
     {l:'Mix the paint (blue and yellow → green)',f:()=>set({mixed:S.mixed?null:uid()}),on:!!S.mixed},
     {l:'Light up the parts as you say them',btns:[{t:'"Blue and yellow"',on:S.chunks>=1,f:()=>set({chunks:S.chunks>=1?0:1})},{t:'"make"',on:S.chunks>=2,f:()=>set({chunks:2})},{t:'"green."',on:S.chunks>=3,f:()=>set({chunks:3})}]},
-    {l:`${N}: "Blue and yellow make green."`,f:()=>{set({chunks:3,mixed:S.mixed||uid()});sayLine(c,'make_by');}},
+    {l:`${N}: "Blue and yellow make green."`,f:()=>{set({chunks:3,mixed:S.mixed||uid()});sayL(c,'make_by');}},
     {l:`${N} asks`,row:['whatmakesgreen','whatmake']},
     {l:`${N} answers (if you swap roles)`,row:['bandy','its_green']},
     {l:'Start again',f:()=>set({mixed:null,chunks:0})}];
   if(n===4){const i=S.hl,col=i!=null?OBJ4[i][1]:null;return[
     {l:'Light up an object (answer hidden)',btns:OBJ4.map(([k,cc],j)=>({t:`${cc} ${W(k)}`,on:i===j,f:()=>set({hl:i===j?null:j,reveal:false})}))},
-    {l:`${N} asks "What color is it?"`,q:1,f:()=>sayLine(c,'whatcolor')},
+    {l:`${N} asks "What color is it?"`,q:1,f:()=>sayL(c,'whatcolor')},
     {l:col?`Show "It's ${col}." (after they try)`:'Show the answer (light one up first)',f:()=>{if(col)set({reveal:!S.reveal});},on:S.reveal},
-    col?{l:`${N}: "It's ${col}."`,f:()=>{set({reveal:true});sayLine(c,'its_'+col);}}:{l:'(the answer line appears when one is lit)',note:''},
-    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayLine(c,'yourturn');},on:S.ask}];}
+    col?{l:`${N}: "It's ${col}."`,f:()=>{set({reveal:true});sayL(c,'its_'+col);}}:{l:'(the answer line appears when one is lit)',note:''},
+    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayL(c,'yourturn');},on:S.ask}];}
   if(n===5){const m=S.combo?MIX[S.combo]:null;return[
-    {l:`${N}: "Spin the wheel!"`,f:()=>sayLine(c,'spin')},
+    {l:`${N}: "Spin the wheel!"`,f:()=>sayL(c,'spin')},
     {l:'Spin (random), or choose the mix',btns:[{t:'🎡 Spin',hot:1,f:()=>doSpin()}].concat(MIXK.map(k=>({t:`${MIX[k][0]} + ${MIX[k][1]}`,on:S.combo===k,f:()=>doSpin(k)})))},
     {l:`${N} asks`,row:['whatsee','whatthink']},
     m?{l:'Support',btns:[{t:'"I think ___." card',on:S.think,f:()=>set({think:!S.think})},{t:'Two choices',on:!!S.choice,f:()=>set({choice:S.choice?null:shuffle2(m[2],MIX[MIXK[(MIXK.indexOf(S.combo)+1)%3]][2])})}]}:{l:'Support (spin first)',note:''},
     m&&!S.mixed?{l:`They said a guess ✓ show the mix (${m[2]})`,f:()=>set({mixed:uid(),choice:null,think:false,said:false}),m:'Any color counts. It\'s a guess, not a test.'}:m?{l:`Mix shown: ${m[2]}`,note:`Now wait for "${sent(m[0],m[1],m[2])}"`}:{l:'Spin first',note:'The mix opens only after a spoken guess.'},
-    ...(m&&!S.mixed?[{l:`Not yet (no guess): model "I think it's ${m[2]}.", they try again`,f:()=>sayLine(c,'think_'+m[2])}]:[]),
+    ...(m&&!S.mixed?[{l:`Not yet (no guess): model "I think it's ${m[2]}.", they try again`,f:()=>sayL(c,'think_'+m[2])}]:[]),
     m&&S.mixed?{l:`They said "${sent(m[0],m[1],m[2])}" ✓ star`,f:()=>{if(S.said)return;set({said:true});fire({t:'celebrate'});},on:!!S.said}:{l:'(the result sentence comes after the mix)',note:''},
-    ...(m&&S.mixed?[{l:`Not yet: ${N} says it, they try again`,f:()=>sayLine(c,'make_'+S.combo)}]:[]),
+    ...(m&&S.mixed?[{l:`Not yet: ${N} says it, they try again`,f:()=>sayL(c,'make_'+S.combo)}]:[]),
     {l:'Skip this one / clear',f:()=>set({combo:null,mixed:null,choice:null,think:false,said:false})}];}
   if(n===6){const known=S.a&&S.b?mixOf(S.a,S.b):null;return[
     {l:'First paint',btns:ALL.map(x=>({t:x,on:S.a===x,f:()=>pickCol(x,'a')}))},
     {l:'Second paint',btns:ALL.map(x=>({t:x,on:S.b===x,f:()=>pickCol(x,'b')}))},
-    {l:known?`${N} asks "What color do they make?"`:`${N} asks "What do you think?"`,q:1,f:()=>sayLine(c,known?'whatmake':'whatthink2')},
+    {l:known?`${N} asks "What color do they make?"`:`${N} asks "What do you think?"`,q:1,f:()=>sayL(c,known?'whatmake':'whatthink2')},
     {l:'"I think ___." card',f:()=>set({think:!S.think}),on:S.think},
     known?{l:`Known mix: show the real result (${MIX[known][2]})`,f:()=>set({idea:S.idea==='real'?null:'real'}),on:S.idea==='real'}
       :{l:'Their idea (shown as "Your idea", not a fact)',btns:ALL.map(x=>({t:x,on:S.idea===x,f:()=>set({idea:S.idea===x?null:x})}))},
@@ -242,12 +248,17 @@ function stepsFor(n,c,N){
     {l:`${N} reacts`,row:known?['make_'+known,'wow']:['nice','wow']},
     {l:'Clear',f:()=>set({a:null,b:null,next:'a',idea:null,sent:false,think:false})}];}
   if(n===7){const m=S.combo?MIX[S.combo]:null;return[
-    {l:`${N}: "Tell me your color recipe."`,q:1,f:()=>sayLine(c,'recipe')},
+    {l:`${N}: "Tell me your color recipe."`,q:1,f:()=>sayL(c,'recipe')},
     {l:'They chose (fills the two circles)',btns:MIXK.map(k=>({t:`${MIX[k][0]} + ${MIX[k][1]}`,on:S.combo===k,f:()=>set({combo:k,mixed:null,sent:false})}))},
     {l:m?`Show the result (${m[2]})`:'Show the result (choose first)',f:()=>{if(m)set({mixed:S.mixed?null:uid()});},on:!!S.mixed},
     {l:'Show the sentence (after they try)',f:()=>{if(m)set({sent:!S.sent,mixed:S.mixed||uid()});},on:S.sent},
     {l:`${N} asks one follow-up`,row:['whatmake','likecolor']},
-    {l:`End: ${N} "Tell me a new color." (shows the six)`,q:1,f:()=>{set({newc:true});sayLine(c,'newcolor');}},
+    {l:`End: ${N} "Tell me a new color." (shows the six)`,q:1,f:()=>{set({newc:true});sayL(c,'newcolor');}},
     S.newc?{l:'Light up the color they named',btns:MORE.map(x=>({t:x,on:S.hl===x,f:()=>set({hl:S.hl===x?null:x})}))}:{l:'(the six colors show after step 6)',note:''}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What happens when we mix them?'],2:['listen','Listen and say the color.'],3:['listen','Blue and yellow make green!'],4:['talk',"What color is it? Say \"It's…\""],5:['play','Spin! Guess the color. Then say it.'],6:['choose','Choose two colors. What do they make?'],7:['talk','Tell me your color recipe!'],8:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

@@ -31,7 +31,7 @@ const PANELS=[
   {n:null,lines:[['isla','look'],['alex','cool']]},
 ];
 const SEQ=['have','share','pics'],SEQ_T={have:'Alex has the paint',share:'They share',pics:'Their pictures'};
-const STATE0=()=>({hl:null,pot:'alex',cue:null,panel:0,seen:[],order:shuffle(SEQ),place:[null,null,null],check:false,turn:'me',sel:null,color:null,fills:{},chip:null});
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,pot:'alex',cue:null,panel:0,seen:[],order:shuffle(SEQ),place:[null,null,null],check:false,turn:'me',sel:null,color:null,fills:{},chip:null});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
@@ -75,7 +75,7 @@ const SKILLS=['Understands the sharing situation','Answers "Let\'s share." with 
 const WORD_LIST=['This is my paint.',"Let's share.",'OK.','Look!','Cool!','(extra) Can I use it?'];
 const GUIDE=[['No answer','Model the phrase once with a gesture (thumbs up for "OK.", pointing for "Look!"). Then invite.'],['Only one word','Accept it and expand: "Paint! This is my paint."'],['An unexpected answer','React to the meaning. "No!" to sharing is honest: smile and try again later.'],['Says "Hey!"','Fine, but don\'t teach or assess it.'],['Says "Can I use it?"','Great extra! Answer it. Don\'t assess it.']];
 const RECAP=[{k:'pot',col:COL.blue,t:'Shared the paint'},{k:'check',t:'Said "OK."'},{k:'ask',t:'Said "Look!" "Cool!"'}];
-const RECAP_STEPS=(c,N)=>[{l:`${N}: "Let's share."`,q:1,f:()=>sayLine(c,'letsshare')},{l:`${N} reacts`,row:['ok','cool']}];
+const RECAP_STEPS=(c,N)=>[{l:`${N}: "Let's share."`,q:1,f:()=>sayL(c,'letsshare')},{l:`${N} reacts`,row:['ok','cool']}];
 
 /* ---------- student screen ---------- */
 const PIC_I={sky:'blue',sun:'yellow',cloud:'white',crown:'white',walls:'red',roof:'black',door:'yellow'};
@@ -104,45 +104,57 @@ function mini(k){
   if(k==='share')return `<div class="mini">${im('alex_happy',2,78,1)}${im('isla_happy',58,74,1)}${pot(36,50,28)}</div>`;
   return `<div class="mini">${im('alex_excited',-4,74,1)}${im('isla_excited',66,70,1)}<div style="position:absolute;left:33%;top:28%;width:34%">${picSvg(PIC_I)}</div></div>`;
 }
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);},seqL=bbSeq;
+// Both friends at the table: the last thing each one said stays in a bubble (lit while it plays).
+function duo(add,pot,o){o=o||{};
+  add(bbFig(face('alex',o.ae||'happy'),70,860,540)+bbFig(face('isla',o.ie||'happy'),1250,860,540));
+  add(stool(690));add(objHtml('pot',pot,350,200,{col:COL.blue,pop:1}));
+  if(S.last.alex)add(bbLit(S.last.alex,60,160,{tx:90}));
+  if(S.last.isla)add(bbLitR(S.last.isla,160));}
+function recapStage(add,makeFig,cast,nm){bbRoom(add);duo(add,720,{ae:'excited',ie:'excited'});}
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add);
   if(n===1){
-    makeFig(cast[0],1200,150,520);makeFig(cast[1],380,150,520,{pose:cast[1]==='isla'?'paint':null});
+    add(bbFig(face('isla','happy'),60,860,540)+bbFig(face('alex','happy'),1250,860,540));
     add(stool(690));add(objHtml('pot',700,350,200,{col:COL.blue,hl:S.hl==='pot',attr:'data-act="pot"'}));
-    if(cast[0]!=='isla')add(picture(1340,300,200,{}));
+    add(picture(390,330,230,{}));add(picture(990,330,230,{}));
   }else if(n===2){
-    makeFig(cast[0],230,150,500);
-    add(`<div class="title" style="left:460px;text-align:left">Story words</div>`);
-    REVIEW.forEach(([w,d],i)=>add(objHtml(d,460+i*220,270,190,{card:1,h:230,col:d==='pot'?COL[w]:null,hl:S.hl===w,attr:`data-act="w:${w}"`})));
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    REVIEW.forEach(([w,d],i)=>add(bbCard(d,330+i*250,250,220,280,{html:CSObj.svg(d,'',d==='pot'?COL[w]:null),t:w,fs:40,on:S.hl===w,act:'w:'+w})));
   }else if(n===3||n===4){
-    makeFig('isla',1150,150,540);makeFig('alex',430,150,540);
-    const potX=S.pot==='alex'?600:(S.pot==='mid'?720:900);
-    add(stool(660));add(objHtml('pot',potX,350,200,{col:COL.blue,pop:1}));
-    if(S.cue)add(`<div style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;z-index:5">${frame(S.cue,0,0,{q:1}).replace('style="left:0px;top:0px"','style="position:relative"')}</div>`);
+    duo(add,S.pot==='alex'?560:(S.pot==='mid'?700:840),{ie:S.last.isla==='hey'?'surprised':'happy'});
+    if(S.cue)add(bbSent(S.cue));
   }else if(n===5){
-    const P=S.panel;
-    add(`<div class="pno">${P+1} / 5</div>`);
-    if(P===0){makeFig('isla',420,190,500,{pose:'paint'});makeFig('alex',1200,190,500);add(stool(700));add(objHtml('pot',710,330,200,{col:COL.blue}));add(picture(1330,260,220,{}));}
-    if(P===1){makeFig('alex',500,190,500);makeFig('isla',1100,190,500);add(objHtml('pot',700,300,190,{col:COL.blue,pop:1}));}
-    if(P===2){makeFig('alex',560,190,500);makeFig('isla',1040,190,500);add(stool(690));add(objHtml('pot',700,330,200,{col:COL.blue}));}
-    if(P>=3){makeFig('isla',280,190,480);makeFig('alex',1330,190,480);add(picture(470,200,300,PIC_I));add(picture(810,200,300,ALEX_PIC));}
-    const nl=PANELS[P].n;if(nl)add(`<div class="cap" id="cap">${T(LINES[nl].t)}</div>`);
+    const P=S.panel,p=PANELS[P],nl=p.n;
+    add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;background:#FFF8EE;z-index:1"></div>`);
+    add(`<div style="position:absolute;left:50%;transform:translateX(-50%);top:162px;z-index:9;background:#E0559A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;border:5px solid #1A1A1A;border-radius:999px;padding:4px 22px">Picture ${P+1} of 5</div>`);
+    const ae=P===1?'happy':P>=3?'excited':'happy',ie=P===1?'surprised':P>=3?'excited':'happy';
+    add(bbFig(face('alex',ae),200,775,440)+bbFig(face('isla',ie),1160,775,440));
+    if(P<3){add(stool(690));add(objHtml('pot',P===0?560:P===1?620:700,350,200,{col:COL.blue}));}
+    if(P===0)add(picture(860,420,200,{}));
+    if(P>=3){add(picture(500,330,280,ALEX_PIC));add(picture(820,330,280,PIC_I));}
+    const slot={alex:[[100,0]],isla:[[1080,1],[720,1]]},used={alex:0,isla:0};
+    p.lines.forEach(([c,k])=>{const [x,r]=slot[c][used[c]++];add(bbLit(k,x,225,{fs:40,r,tx:r?90:70}));});
+    if(nl)add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===6){
-    makeFig(cast[0],1500,120,330,{tag:false});
-    add(`<div class="title" style="font-size:52px;top:100px">What happened first?</div>`);
     const placed=S.place.filter(Boolean);
-    S.order.forEach((k,i)=>{if(placed.includes(k))return;add(`<div class="scard" style="left:${170+i*420}px;top:190px;width:360px;height:250px" data-drag="${k}">${mini(k)}</div>`);});
+    S.order.forEach((k,i)=>{if(placed.includes(k))return;add(`<div class="scard" style="left:${120+i*400}px;top:160px;width:340px;height:236px" data-drag="${k}">${mini(k)}</div>`);});
     [0,1,2].forEach(i=>{const k=S.place[i],ok=S.check&&k?k===SEQ[i]:null;
-      add(`<div class="slot${ok===true?' ok':ok===false?' no':''}" style="left:${150+i*420}px;top:500px;width:400px;height:290px" data-drop="${i}">${k?'':i+1}</div>`);
-      if(k)add(`<div class="scard" style="left:${170+i*420}px;top:520px;width:360px;height:250px;z-index:4" data-drag="${k}">${mini(k)}${ok===true?'<svg class="tick" viewBox="0 0 200 200">'+'<circle cx="100" cy="100" r="80" fill="#29965C" stroke="#1A1A1A" stroke-width="6"/><path d="M62 102l26 26 52-56" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</div>`);});
+      add(`<div class="slot${ok===true?' ok':ok===false?' no':''}" style="left:${100+i*400}px;top:440px;width:380px;height:280px" data-drop="${i}">${k?'':i+1}</div>`);
+      if(k)add(`<div class="scard" style="left:${120+i*400}px;top:462px;width:340px;height:236px;z-index:4" data-drag="${k}">${mini(k)}${ok===true?'<svg class="tick" viewBox="0 0 200 200">'+'<circle cx="100" cy="100" r="80" fill="#29965C" stroke="#1A1A1A" stroke-width="6"/><path d="M62 102l26 26 52-56" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</div>`);});
+    add(bbFig(face(cast[0],'happy'),1320,860,480));
+    if(S.lit)add(bbLit(S.lit,1270,290,{fs:30,tx:60}));
   }else if(n===7){
-    makeFig(cast[0],1430,150,460);
-    add(turnHtml(70,104));
-    add(`<div class="easel" style="left:60px;top:170px;width:840px;height:576px">${picSvg(S.fills)}</div>`);
-    add(`<div class="pal" style="left:950px;top:180px;flex-direction:column">${CORE.map(c=>`<div class="dab${S.color===c?' on':''}" style="background:${COL[c]}" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
-    add(`<div style="position:absolute;left:60px;top:780px;display:flex;gap:16px;z-index:4">${["Let's share.",'OK.','Look!','Cool!'].map((t,i)=>`<div class="chip${S.chip===i?' on':''}" style="position:relative">${T(t)}</div>`).join('')}</div>`);
+    add(bbTurn(60,150));
+    add(`<div style="position:absolute;left:60px;top:215px;width:760px;height:521px;z-index:3">${picSvg(S.fills)}</div>`);
+    add(`<div class="pal" style="left:850px;top:215px;flex-direction:column;gap:8px">${CORE.map(c=>`<div class="dab${S.color===c?' on':''}" style="background:${COL[c]}" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
+    add(bbFig(face(cast[0],'happy'),1290,740,560));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
+    add(`<div class="bbsay">You can say:${["Let's share.",'OK.','Look!','Cool!'].map((t,i)=>`<span${S.chip===i?' style="border-color:#EF8A68;box-shadow:0 0 0 6px #EF8A68"':''}>${T(t)}</span>`).join('')}</div>`);
   }
 }
-function afterRender(n){}
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function fillArea(a,c){if(!a||!c)return;const f=Object.assign({},S.fills);f[a]=c;set({fills:f,sel:a,color:c});}
@@ -158,13 +170,13 @@ function onDone(m){}
 let storyTok=0;
 async function playPanel(P){
   const t=++storyTok;const p=PANELS[P];
-  if(p.n){word2(p.n);await waitDone('narr',p.n);await wait(400);}
-  for(const [c,k] of p.lines){if(t!==storyTok)return;sayLine(c,k,{cap:1});await waitDone(c,k);await wait(700);}
+  if(p.n){set({lit:p.n});say('narr',p.n,{nb:1});await waitDone('narr',p.n);await wait(400);}
+  for(const [c,k] of p.lines){if(t!==storyTok)return;bbSay(c,k);await waitDone(c,k);await wait(650);}
 }
 function word2(k){say('narr',k,{cap:1,nb:1});}
 function stepsFor(n,c,N){
   if(n===1){const [a,b]=stageCast();return[
-    {l:'You ask "What are they doing?"',q:1,f:()=>word('n_doing'),m:'Or say it yourself'},
+    {l:'"What are they doing?"',q:1,f:()=>word('n_doing'),m:'Or say it yourself'},
     {l:'Light up the paint',f:()=>set({hl:S.hl==='pot'?null:'pot'}),on:S.hl==='pot'},
     {l:'"They are making pictures. They both want to use the paint."',f:()=>{set({hl:'pot'});word('n_making');}},
     {l:'"Can they share?"',q:1,f:()=>word('n_canshare')},
@@ -175,24 +187,24 @@ function stepsFor(n,c,N){
     {l:'Light up what they found',btns:REVIEW.map(([w])=>({t:w,on:S.hl===w,f:()=>set({hl:S.hl===w?null:w})}))},
     {l:'"These are the paints. They can share."',f:()=>word('n_paints')}];
   if(n===3)return[
-    {l:'Alex: "This is my paint."',f:()=>{set({pot:'alex'});sayLine('alex','mypaint',{cap:1});}},
-    {l:'Pause. You ask "What does he have?"',q:1,f:()=>word('n_whathave')},
-    {l:'Isla: "This is my paint, too!"',f:()=>sayLine('isla','mypainttoo',{cap:1})},
-    {l:'Isla: "Hey!" (surprised face)',f:()=>sayLine('isla','hey',{cap:1}),m:'Not a target'},
+    {l:'Alex: "This is my paint."',f:()=>{set({pot:'alex'});sayL('alex','mypaint');}},
+    {l:'"What does he have?"',q:1,f:()=>word('n_whathave')},
+    {l:'Isla: "This is my paint, too!"',f:()=>sayL('isla','mypainttoo')},
+    {l:'Isla: "Hey!" (surprised face)',f:()=>sayL('isla','hey',{cap:1}),m:'Not a target'},
     {l:'Invite them: "This is my paint." (cue card)',f:()=>set({cue:S.cue?null:'This is my paint.'}),on:!!S.cue}];
   if(n===4)return[
-    {l:'Alex: "Let\'s share." (paint moves to the middle)',f:()=>{set({pot:'mid',cue:null});sayLine('alex','letsshare',{cap:1});}},
-    {l:'Wait for the child. Then Isla: "OK."',f:()=>sayLine('isla','ok',{cap:1})},
+    {l:'Alex: "Let\'s share." (paint moves to the middle)',f:()=>{set({pot:'mid',cue:null});sayL('alex','letsshare');}},
+    {l:'Wait for the child. Then Isla: "OK."',f:()=>sayL('isla','ok')},
     {l:'Your turn with a real object. Cue card for the child',btns:[{t:'"OK."',on:S.cue==='OK.',f:()=>set({cue:S.cue==='OK.'?null:'OK.'})},{t:'"Let\'s share."',on:S.cue==="Let's share.",f:()=>set({cue:S.cue==="Let's share."?null:"Let's share."})}]},
-    {l:'Replay a line',btns:[['alex','letsshare'],['isla','ok']].map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))},
-    {l:'Start again (paint back with Alex)',f:()=>set({pot:'alex',cue:null})}];
+    {l:'Replay a line',btns:[['alex','letsshare'],['isla','ok']].map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayL(cc,k)}))},
+    {l:'Start again (paint back with Alex)',f:()=>set({pot:'alex',cue:null,last:{},lit:null})}];
   if(n===5){const P=S.panel,p=PANELS[P];return[
-    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
+    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i,lit:null});}}))},
     {l:P===4?'▶ Play: "Look!" "Cool!"':`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
-    ...(P===3?[{l:'PAUSE before the last picture: "What can you say?"',q:1,f:()=>word('n_whatsay')}]:[]),
-    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))}]:[]),
-    ...(P===4?[{l:'After: "Which picture do you like?"',q:1,f:()=>word('n_whichlike'),m:'Optional'}]:[]),
-    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
+    ...(P===3?[{l:'"What can you say?" (pause before the last picture)',q:1,f:()=>word('n_whatsay')}]:[]),
+    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayL(cc,k)}))}]:[]),
+    ...(P===4?[{l:'"Which picture do you like?"',q:1,f:()=>word('n_whichlike'),m:'Optional'}]:[]),
+    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1,lit:null});}}}];}
   if(n===6){return[
     {l:'You ask',row:['n_first','n_next','n_firstpp'],c:'narr'},
     {l:'Place a picture for them (1st, 2nd, 3rd)',btns:[].concat(...SEQ.map(k=>[0,1,2].map(i=>({t:`${SEQ_T[k]} → ${i+1}`,on:S.place[i]===k,f:()=>placeCard(k,i)}))))},
@@ -202,7 +214,7 @@ function stepsFor(n,c,N){
     {l:'Reveal the right order',f:()=>set({place:SEQ.slice(),check:true})},
     {l:'Reset and mix',f:()=>set({place:[null,null,null],order:shuffle(SEQ),check:false})}];}
   if(n===7){const N2=N;return[
-    {l:`${N2}: "Let's make a picture together."`,f:()=>sayLine(c,'makepic')},
+    {l:`${N2}: "Let's make a picture together."`,f:()=>sayL(c,'makepic')},
     {l:'Whose turn?',btns:[{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me'})},{t:'Your turn',on:S.turn==='you',f:()=>set({turn:'you'})}]},
     {l:`${N2} says`,row:['letsshare','ok','look','cool','whatcolor','canuse']},
     {l:'Paint a part (choose a color, then a part)',btns:CORE.map(x=>({t:x,on:S.color===x,f:()=>set({color:x})})).concat([{t:'—',f:()=>{}}])},
@@ -211,3 +223,8 @@ function stepsFor(n,c,N){
     {l:'New picture',f:()=>set({fills:{},color:null})}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look! What are they doing?'],2:['listen','Find the paint and the colors!'],3:['listen','Listen. Who has the paint?'],4:['talk','"Let\'s share." Say "OK."'],5:['story','Story: The Blue Paint'],6:['play','Put the story in order!'],7:['talk',"Let's make a picture together!"],8:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

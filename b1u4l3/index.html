@@ -603,6 +603,7 @@ function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x
 .bbc .num{position:absolute;left:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:#FF8C1A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
 .bbc.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.04)}
 .bbc.ok{border-color:#29965C;box-shadow:0 0 0 8px #29965C}
+.bbc.bbdim{opacity:.35}
 .bbc .tick,.bbk{position:absolute;z-index:7;width:76px;height:76px;border-radius:50%;background:#29965C;color:#fff;font:700 50px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
 .bbc .tick{right:-20px;top:-20px}
 .bbn{position:absolute;top:150px;width:740px;height:620px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:#EAF3FB;z-index:2}
@@ -645,7 +646,8 @@ const bbWaves=(x,y,s)=>`<div class="waves on" style="left:${x}px;top:${y}px;widt
 const bbBub=(k,x,y,o)=>{o=o||{};const t=o.t||LINES[k].t;return `<div class="bbb${o.r?' r':''}${S.hl===k?' on':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px${o.fs?';font-size:'+o.fs+'px':''}${o.tx?';--tx:'+o.tx+'px':''}"><span class="bt">${T(t)}</span></div>`;};
 const bbSent=t=>`<div class="bbs">${/<span/.test(t)?t:T(t)}</div>`;
 const bbBg=f=>{let s='';f(x=>s+=x);return s;};
-const bbStars=(n,of,x,y)=>`<div class="bbstars" style="left:${x}px;top:${y}px">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}">${STAR}</i>`).join('')}</div>`;
+const BB_STAR='<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14l25 54 59 7-44 40 12 58-52-30-52 30 12-58-44-40 59-7z" fill="#FFC83D" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/></svg>';
+const bbStars=(n,of,x,y)=>`<div class="bbstars" style="left:${x}px;top:${y}px">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}">${BB_STAR}</i>`).join('')}</div>`;
 // Header, question / praise caption: every Unit 8 slide 1..last-1 (slides set type + line).
 function bbAfter(n){const st=document.getElementById('stage');if(!st)return;const sl=SLIDES[S.slide];const on=n>0&&n<LAST&&!!sl.type;st.classList.toggle('bb',on);
   const ov=st.querySelector('#ov');if(!ov||!on)return;
@@ -682,6 +684,28 @@ function autoToolbox(n,steps,o){o=o||{};const sl=SLIDES[S.slide];const g={ask:[]
   if(g.stuck.length)out.push({g:'stuck',items:g.stuck});
   return out;}
 
+/* ---------- Shared basic helpers for the Book 1 roll-out (2026-12-18) ---------- */
+// A plain room: soft wall, wooden floor (floor starts at y 700). Nothing busy behind the picture.
+function bbRoom(add,wall,floor){add(`<div style="position:absolute;inset:0;background:${wall||'#FFF4E6'}"></div><div style="position:absolute;left:0;right:0;top:700px;bottom:0;background:${floor||'repeating-linear-gradient(90deg,#E3B27A 0 160px,#D9A56C 160px 320px)'};border-top:6px solid #1A1A1A"></div>`);}
+// A picture card: picture + word. o: t (word), html (picture), hid (hide word), on, ok, num, act, id, fs, col.
+function bbCard(k,x,y,w,h,o){o=o||{};const t=o.t!=null?o.t:CSObj.word(k);return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}${o.dim?' bbdim':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${o.html||CSObj.svg(k,'',o.col)}</div>${t===''?'':`<div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(t)}</div>`}</div>`;}
+// A sentence pill at a set height (bbSent sits at the bottom). x: left edge, or centred when left out.
+function bbPill(t,y,fs,x){return `<div class="bbs" style="bottom:auto;top:${y}px;font-size:${fs||48}px${x!=null?`;left:${x}px;transform:none`:''}">${/<span/.test(t)?t:T(t)}</div>`;}
+// A bubble lit while its line plays (S.lit holds the line key).
+function bbLit(k,x,y,o){return bbBub(k,x,y,Object.assign({fs:40,cls:S.lit===k?'on':''},o||{}));}
+// Say a line and light its bubble.
+function bbSay(c,k){set({lit:k});sayLine(c,k,{nb:1});}
+function bbSeq(c,ks){ks.forEach((k,i)=>setTimeout(()=>bbSay(c,k),i*1800));}
+// "You can say:" strip along the bottom (150px).
+const bbSayStrip=a=>`<div class="bbsay">You can say:${a.map(t=>`<span>${T(t)}</span>`).join('')}</div>`;
+// Toolbox from steps, turning line rows (["whatneed","whatwant"]) into buttons that light the character's bubble.
+function bbRows(steps,c){return steps.map(s=>s.row?{l:s.l,btns:s.row.filter(k=>LINES[k]).map(k=>({t:LINES[k].t,f:()=>{if(s.c==='narr'||LINES[k].who==='narr'){if(LINES[k].q)set({cap:{t:LINES[k].t,k:'ask'}});word(k);}else bbSay(s.c||c,k);}}))}:s);}
+// "Teacher's turn / Your turn" chips (S.turn = 'me' or 'you').
+const bbTurn=(x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;z-index:6;display:flex;gap:8px">${['me','you'].map(t=>`<span style="padding:6px 18px;border-radius:99px;font:700 30px Fredoka,system-ui,sans-serif;border:4px solid #16223F;${S.turn===t?'background:#16223F;color:#fff':'background:#fff;color:#16223F;opacity:.5'}">${t==='me'?"Teacher's turn":'Your turn'}</span>`).join('')}</div>`;
+// A bubble for a friend on the right: right edge near x=right (default 1575), tail on the right.
+function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=t.length*o.fs*.52+70;return bbLit(k,Math.max(20,(o.right||1575)-w),y,Object.assign({r:1,tx:Math.min(110,Math.max(40,w/2-30))},o));}
+// Play a narrator question and show it in the top bar.
+function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: polite phrases Here you are. Thank you. You're welcome., cookies, an original story about two friends sharing cookies, a pass-the-cookie game where each handoff needs the right phrase, a pretend sharing role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.

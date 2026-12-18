@@ -25,8 +25,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const randColl=(lo,hi)=>{const o={};ITEMS.forEach(k=>o[k]=rnd(lo,hi));return o;};
 const makeBoard=()=>{const b=[];for(let i=0;i<10;i++)b.push({k:ITEMS[i%4],n:rnd(1,4)});return shuffle(b);};
 // Board path: 12 places (0 start, 11 finish), two rows.
-const SQ=Array.from({length:12},(_,i)=>i<6?{x:70+i*205,y:160}:{x:70+(11-i)*205,y:430});
-const STATE0=()=>({open:false,hl:null,clue:null,res:null,item:'game',n:2,fr:0,mine:{k:'card',n:1},coll:randColl(1,8),ask:null,
+const SQ=Array.from({length:12},(_,i)=>i<6?{x:60+i*190,y:200}:{x:60+(11-i)*190,y:450});
+const STATE0=()=>({cap:null,lit:null,open:false,hl:null,clue:null,res:null,item:'game',n:2,fr:0,mine:{k:'card',n:1},coll:randColl(1,8),ask:null,
   board:makeBoard(),pos:{s:0,t:0},turn:'you',roll:null,rolls:0,ghost:null,mycol:{},tcoll:randColl(1,6),lids:{},rc:{a:'marble',an:3,b:'card',bn:2},rfr:0,rq:null});
 
 const SLIDES=[
@@ -70,74 +70,83 @@ const GUIDE=GUIDE_U3;
 const RECAP=[{k:'toybox',t:'Showed a collection'},{k:'marble',t:'Said "I have…"'},{k:'ask',t:'Asked "How many?"'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'"Tell me about your collection."',q:1,f:()=>{set({rfr:1});word('n_tell');}},
-  {l:'Model it',btns:[[S.rc.a,S.rc.an],[S.rc.b,S.rc.bn]].map(([k,n])=>({t:`I have ${qty(n,k)}.`,f:()=>sayLine(c,`ih_${n}_${k}`)}))},
-  {l:`${N} asks the final question`,btns:[S.rc.a,S.rc.b].map(k=>({t:`How many ${k}s?`,q:1,f:()=>{set({rfr:2,rq:k});sayLine(c,'hm_'+k);}}))},
+  {l:'Model it',btns:[[S.rc.a,S.rc.an],[S.rc.b,S.rc.bn]].map(([k,n])=>({t:`I have ${qty(n,k)}.`,f:()=>sayL(c,`ih_${n}_${k}`)}))},
+  {l:`${N} asks the final question`,btns:[S.rc.a,S.rc.b].map(k=>({t:`How many ${k}s?`,q:1,f:()=>{set({rfr:2,rq:k});sayL(c,'hm_'+k);}}))},
   {l:'New collection',f:()=>{const [a,b]=shuffle(ITEMS);set({rc:{a,an:rnd(1,6),b,bn:rnd(1,6)},rfr:0});}}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=bbSay,seqL=bbSeq;
+const WALL='#FFF1F6';
 function itemGroup(k,n,x,y,w,h,o){o=o||{};const per=o.per||Math.min(n,k==='marble'?6:4),rows=Math.ceil(n/per),s=Math.min(w/per,h/rows)*.92;let out='';
   for(let i=0;i<n;i++){const r=Math.floor(i/per),cI=i%per,inRow=Math.min(per,n-r*per);
     out+=`<div class="gi${o.pop&&fresh(o.pop+'_'+i)?' pop':''}" style="left:${x+w/2-inRow*s/2+cI*s}px;top:${y+h/2-rows*s/2+r*s}px;width:${s}px;height:${s}px"${o.attr?' '+o.attr:''}>${CSObj.svg(k,'',ic(k,i))}</div>`;}
   return out;}
-function iCard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${o.ok?' ok':''}${o.dim?' dim':''}" id="${o.id||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${o.fs||48}px"${o.attr?' '+o.attr:''}>${CSObj.svg(k,'',ic(k))}${o.lab===false?'':`<span>${k}</span>`}</div>`;}
+function iCard(k,x,y,w,h,o){o=o||{};return bbCard(k,x,y,w,h,{html:CSObj.svg(k,'',ic(k)),t:o.lab===false?'':k,on:o.hl,ok:o.ok,id:o.id,act:o.act,fs:o.fs});}
 function pawn(who,p,ghost){const s=SQ[p],off=who==='s'?0:70;
   return `<div class="pawn${ghost?' ghost':''}" style="left:${s.x+4+off}px;top:${s.y-40}px;background:${who==='s'?'#EF8A68':'#2C4A85'}">${who==='s'?`<div style="position:absolute;inset:8px">${STAR}</div>`:'<b style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 34px Fredoka,system-ui,sans-serif">T</b>'}</div>`;}
 function recapStage(add,makeFig,cast,nm){
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  add(`<div class="tray" style="left:440px;top:200px;width:820px;height:400px"></div>`);
-  add(itemGroup(S.rc.a,S.rc.an,460,215,780,180,{pop:'ra'+S.rc.a+S.rc.an}));add(itemGroup(S.rc.b,S.rc.bn,460,405,780,180,{pop:'rb'+S.rc.b+S.rc.bn}));
-  if(S.rfr===1)add(cFrame(`I have ${GAP}.`,640,{q:1,left:440,w:1300}));
-  if(S.rfr===2&&S.rq)add(cFrame(`How many ${S.rq}s?`,640,{q:1,left:440,w:1300}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,1380,160+i*200,120,{card:1,h:120,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),20,860,500));
+  if(S.lit)add(bbLit(S.lit,20,160,{tx:80,fs:34}));
+  add(`<div class="tray" style="left:420px;top:250px;width:900px;height:420px"></div>`);
+  add(itemGroup(S.rc.a,S.rc.an,440,265,860,190,{pop:'ra'+S.rc.a+S.rc.an}));add(itemGroup(S.rc.b,S.rc.bn,440,465,860,190,{pop:'rb'+S.rc.b+S.rc.bn}));
+  if(S.rfr===1)add(bbSent(`I have ${GAP}.`));
+  if(S.rfr===2&&S.rq)add(bbSent(`I have ${GAP} ${S.rq}s.`));
 }
 const SPILL=[['game',560,470,190],['marble',820,190,90],['marble',900,240,80],['marble',780,260,80],['puzzle',1040,420,150],['puzzle',1180,500,120],['card',1180,200,130],['card',1290,250,130],['ball',480,240,120],['car',1300,470,170]];
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add,WALL);
   if(n===1){
-    makeFig(cast[0],240,150,480);
+    add(bbFig(face(cast[0],S.open?'excited':'happy'),30,860,540));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:80}));
     add(objHtml('toybox',S.open?760:620,S.open?400:230,S.open?260:400,{attr:'id="tbox" data-act="box"',z:2}));
     if(S.open)SPILL.forEach(([k,x,y,w],i)=>add(`<div class="gi${fresh('sp'+i)?' pop':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;cursor:pointer;animation-delay:${i*.08}s${S.hl===k?';filter:drop-shadow(0 0 10px #EF8A68) drop-shadow(0 0 4px #EF8A68)':''}" data-act="i:${k}">${CSObj.svg(k,'',ic(k,i))}</div>`));
   }else if(n===2){
-    makeFig(cast[0],200,150,460);
-    ITEMS.forEach((k,i)=>add(iCard(k,410+i*290,200,260,340,{id:'c_'+k,hl:S.hl===k,ok:S.res===k,attr:`data-act="c:${k}"`})));
-    if(S.clue)add(`<div class="idea" style="left:700px;top:600px;font-size:40px">Listen and find it!</div>`);
+    add(bbFig(face(cast[0],'happy'),20,860,500));
+    ITEMS.forEach((k,i)=>add(iCard(k,330+i*300,230,270,340,{id:'c_'+k,hl:S.hl===k,ok:S.res===k,act:'c:'+k})));
   }else if(n===3){
-    makeFig(cast[0],230,150,470);
-    add(`<div class="tray" style="left:450px;top:160px;width:560px;height:420px"><div class="tl">${CH[cast[0]].name}</div></div>`);
-    add(itemGroup(S.item,S.n,470,180,520,380,{pop:'a'+S.item+S.n}));
-    add(`<div class="tray hl" style="left:1070px;top:160px;width:480px;height:420px"><div class="tl">${T(nm||'You')}</div></div>`);
-    add(itemGroup(S.mine.k,S.mine.n,1090,180,440,380,{pop:'m'+S.mine.k+S.mine.n}));
-    if(S.fr)add(cFrame(S.fr===1?`I have ${GAP}.`:`I have ${qty(S.mine.n,S.mine.k)}.`,700,{a:S.fr===2}));
+    add(bbFig(face(cast[0],'happy'),20,860,500));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80,fs:34}));
+    add(`<div class="tray" style="left:420px;top:230px;width:520px;height:400px"><div class="tl">${CH[cast[0]].name}</div></div>`);
+    add(itemGroup(S.item,S.n,440,250,480,360,{pop:'a'+S.item+S.n}));
+    add(`<div class="tray hl" style="left:990px;top:230px;width:560px;height:400px"><div class="tl">${T(nm||'You')}</div></div>`);
+    add(itemGroup(S.mine.k,S.mine.n,1010,250,520,360,{pop:'m'+S.mine.k+S.mine.n}));
+    if(S.fr)add(bbSent(S.fr===1?`I have ${GAP}.`:`I have ${qty(S.mine.n,S.mine.k)}.`));
   }else if(n===4){
-    makeFig(cast[0],200,150,440);makeFig(cast[1],1400,150,440);
-    ITEMS.forEach((k,i)=>{const x=400+(i%2)*410,y=130+Math.floor(i/2)*270;
-      add(`<div class="tray${S.ask===k?' hl':''}" style="left:${x}px;top:${y}px;width:380px;height:240px"></div>`+itemGroup(k,S.coll[k],x+10,y+10,360,220));});
-    if(S.fr)add(cFrame(S.fr===1?`How many ${GAP}?`:`How many ${S.ask||'card'}s?`,690,{q:1}));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),20,860,460)+bbFig(face(b,'happy'),1330,860,460));
+    if(S.lit&&/^hm_/.test(S.lit))add(bbLit(S.lit,20,160,{tx:80,fs:32}));
+    if(S.lit&&/^ih_/.test(S.lit))add(bbLitR(S.lit,160,{fs:32}));
+    ITEMS.forEach((k,i)=>{const x=410+(i%2)*395,y=180+Math.floor(i/2)*270;
+      add(`<div class="tray${S.ask===k?' hl':''}" style="left:${x}px;top:${y}px;width:370px;height:240px"></div>`+itemGroup(k,S.coll[k],x+10,y+10,350,220));});
+    if(S.fr)add(bbSent(S.fr===1?`How many ${GAP}?`:`How many ${S.ask||'card'}s?`));
   }else if(n===5){
-    makeFig(cast[0],1470,150,300,{tag:false});
-    add(turnHtml(60,670));
+    add(bbTurn(60,640));
     SQ.forEach((s,i)=>{const hl=S.ghost===i;
       if(i===0)add(`<div class="sq start" style="left:${s.x}px;top:${s.y}px">START</div>`);
       else if(i===11)add(`<div class="sq finish" style="left:${s.x}px;top:${s.y}px">${STAR.replace('<svg','<svg style="width:90px;height:90px"')}</div>`);
       else{const b=S.board[i-1];add(`<div class="sq${hl?' hl':''}" style="left:${s.x}px;top:${s.y}px"><span class="no">${i}</span></div>`+itemGroup(b.k,b.n,s.x+12,s.y+18,126,120,{per:2}));}});
     add(pawn('t',S.pos.t));add(pawn('s',S.pos.s));
     if(S.ghost!=null)add(pawn(S.turn==='you'?'s':'t',S.ghost,1));
-    add(`<div class="die${S.roll&&fresh('roll'+S.rolls)?' roll':''}" style="left:735px;top:650px" data-act="roll">${S.roll||'?'}</div>`);
-    if(S.ghost!=null){const b=S.board[S.ghost-1];if(b)add(cFrame(`I have ${GAP}.`,795,{q:1,fs:46}));}
+    add(`<div class="die${S.roll&&fresh('roll'+S.rolls)?' roll':''}" style="left:1180px;top:600px" data-act="roll">${S.roll||'?'}</div>`);
+    add(bbFig(face(cast[0],'happy'),1340,860,420));
+    if(S.lit)add(bbLitR(S.lit,330,{fs:30}));
+    if(S.ghost!=null&&S.board[S.ghost-1])add(bbSent(`I have ${GAP}.`));
   }else if(n===6){
-    add(`<div class="tray" style="left:50px;top:140px;width:760px;height:520px"><div class="tl">${T(nm?nm+'\'s collection':'My collection')}</div></div>`);
+    add(`<div class="tray" style="left:40px;top:180px;width:740px;height:460px"><div class="tl">${T(nm?nm+'\'s collection':'My collection')}</div></div>`);
     ITEMS.forEach((k,i)=>{const c=S.mycol[k]||0;
-      if(c)add(itemGroup(k,c,80,150+i*126,Math.min(620,c*112),120,{per:c,attr:`data-act="rm:${k}"`}));
-      if(c)add(`<div class="cnt" style="left:725px;top:${180+i*126}px">${c}</div>`);
-      add(iCard(k,70+i*185,680,165,120,{lab:false,attr:`data-act="add:${k}"`}));});
-    add(`<div class="title" style="left:860px;right:40px;top:100px;font-size:40px">Teacher's collection</div>`);
-    ITEMS.forEach((k,i)=>{const x=860+(i%2)*355,y=160+Math.floor(i/2)*300,op=!!S.lids[k];
-      add(`<div class="comp" style="left:${x}px;top:${y}px;width:330px;height:270px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
-      if(op){add(itemGroup(k,S.tcoll[k],x+12,y+12,306,246,{per:k==='marble'?4:3,pop:'t'+k}));add(`<div class="cnt" style="left:${x+250}px;top:${y+200}px">${S.tcoll[k]}</div>`);}
-      else add(`<div style="position:absolute;left:${x+110}px;top:${y+180}px;width:110px;height:80px;z-index:5;opacity:.9">${CSObj.svg(k,'',ic(k))}</div>`);});
+      if(c)add(itemGroup(k,c,70,195+i*110,Math.min(610,c*104),104,{per:c,attr:`data-act="rm:${k}"`}));
+      if(c)add(`<div class="cnt" style="left:700px;top:${215+i*110}px">${c}</div>`);
+      add(iCard(k,60+i*180,655,160,95,{lab:false,act:'add:'+k}));});
+    add(`<div class="tray" style="left:820px;top:180px;width:740px;height:540px"><div class="tl">Teacher's collection</div></div>`);
+    ITEMS.forEach((k,i)=>{const x=845+(i%2)*350,y=205+Math.floor(i/2)*255,op=!!S.lids[k];
+      add(`<div class="comp" style="left:${x}px;top:${y}px;width:330px;height:240px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
+      if(op){add(itemGroup(k,S.tcoll[k],x+12,y+12,306,216,{per:k==='marble'?4:3,pop:'t'+k}));add(`<div class="cnt" style="left:${x+250}px;top:${y+170}px">${S.tcoll[k]}</div>`);}
+      else add(`<div style="position:absolute;left:${x+110}px;top:${y+150}px;width:110px;height:80px;z-index:5;opacity:.9">${CSObj.svg(k,'',ic(k))}</div>`);});
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;return n===2&&S.clue?{t:`Find the ${S.clue}.`,k:'ask'}:null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function addMy(k,d){const m=Object.assign({},S.mycol);m[k]=Math.max(0,Math.min(12,(m[k]||0)+d));set({mycol:m});}
@@ -157,7 +166,7 @@ function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
     {l:'Open the toy box (or the child taps it)',f:()=>set({open:true}),on:S.open},
-    {l:'You ask "What can you see?"',q:1,f:()=>word('n_see'),m:'Accept ball, car, anything'},
+    {l:'"What can you see?"',q:1,f:()=>word('n_see'),m:'Accept ball, car, anything'},
     {l:'Play a word (lights it up)',btns:ITEMS.concat(['ball','car']).map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
     {l:`${N} reacts`,row:['wow','cool']},
     {l:'Close the box',f:()=>set({open:false,hl:null})}];
@@ -167,17 +176,17 @@ function stepsFor0(n,c,N){
     {l:S.clue?`Waiting: the clue is "${S.clue}"`:S.res?`Found: ${S.res} ✓ Ask them to say it`:'Give a clue',note:S.res?'"What is it?" Wait for the word.':'Wrong taps shake. Replay the clue if needed.'},
     {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}}];}
   if(n===3)return[
-    {l:`${N}: "I have ${qty(S.n,S.item)}."`,f:()=>sayLine(c,`ih_${S.n}_${S.item}`)},
+    {l:`${N}: "I have ${qty(S.n,S.item)}."`,f:()=>sayL(c,`ih_${S.n}_${S.item}`)},
     {l:`${N}'s collection`,btns:ITEMS.map(k=>({t:k,on:S.item===k,f:()=>set({item:k})})).concat([1,2].map(x=>({t:String(x),on:S.n===x,f:()=>set({n:x})})))},
-    {l:`${N} asks the child: "What do you have?"`,q:1,f:()=>{set({fr:Math.max(1,S.fr)});sayLine(c,'whathave');}},
+    {l:`${N} asks the child: "What do you have?"`,q:1,f:()=>{set({fr:Math.max(1,S.fr)});sayL(c,'whathave');}},
     {l:'Frame for the child',btns:[{t:'Hide',on:!S.fr,f:()=>set({fr:0})},{t:'"I have ___."',on:S.fr===1,f:()=>set({fr:1})},{t:`"I have ${qty(S.mine.n,S.mine.k)}."`,on:S.fr===2,f:()=>set({fr:2})}]},
     {l:'New collection for the child',btns:[{t:'Random',hot:1,f:()=>set({mine:{k:pick(ITEMS),n:rnd(1,2)},fr:0})}].concat(ITEMS.map(k=>({t:k,f:()=>set({mine:{k,n:S.mine.n},fr:0})}))).concat([1,2].map(x=>({t:String(x),on:S.mine.n===x,f:()=>set({mine:{k:S.mine.k,n:x},fr:0})})))},
     {l:`${N} reacts`,row:['great','cool']}];
   if(n===4){const [a,b]=cast;return[
-    {l:`${nm(a)} asks "How many …?"`,btns:ITEMS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({ask:k});sayLine(a,'hm_'+k);}}))},
-    {l:`${nm(b)} answers "I have …"`,btns:ITEMS.map(k=>({t:`${S.coll[k]} ${pl(S.coll[k],k)}`,on:S.ask===k,f:()=>{set({ask:k});sayLine(b,`ih_${S.coll[k]}_${k}`);}}))},
+    {l:`${nm(a)} asks "How many …?"`,btns:ITEMS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({ask:k});sayL(a,'hm_'+k);}}))},
+    {l:`${nm(b)} answers "I have …"`,btns:ITEMS.map(k=>({t:`${S.coll[k]} ${pl(S.coll[k],k)}`,on:S.ask===k,f:()=>{set({ask:k});sayL(b,`ih_${S.coll[k]}_${k}`);}}))},
     {l:'Now the child asks. Question frame (if needed)',btns:[{t:'Hide',on:!S.fr,f:()=>set({fr:0})},{t:'"How many ___?"',on:S.fr===1,f:()=>set({fr:1})},{t:'Full question',on:S.fr===2,f:()=>set({fr:2})}]},
-    {l:`${nm(b)} asks the child to count`,btns:ITEMS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({ask:k});sayLine(b,'hm_'+k);}}))},
+    {l:`${nm(b)} asks the child to count`,btns:ITEMS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({ask:k});sayL(b,'hm_'+k);}}))},
     {l:'"Let\'s count!"',f:()=>word('n_count')},
     {l:'New collection',f:()=>set({coll:randColl(1,8),ask:null})}];}
   if(n===5){const who=S.turn==='you'?'child':'you';const g=S.ghost!=null?S.board[S.ghost-1]:null;return[
@@ -185,9 +194,9 @@ function stepsFor0(n,c,N){
     {l:`Roll the dice (${who})`,f:rollDie,m:S.turn==='you'?'Or the child taps the dice':''},
     {l:g?`Landing on: ${qty(g.n,g.k)}`:(S.ghost===11?'Landing on: FINISH':'Roll first'),note:g?`Wait for "I have ${qty(g.n,g.k)}."`:'A spoken sentence earns the move.'},
     {l:'Sentence said ✓ Move!',f:earnMove,m:'Only words move the pawn. The dice just picks the picture'},
-    {l:'Not yet: stay, model once, let them try again',f:()=>{if(g)sayLine(c,`ih_${g.n}_${g.k}`);}},
+    {l:'Not yet: stay, model once, let them try again',f:()=>{if(g)sayL(c,`ih_${g.n}_${g.k}`);}},
     {l:'React to what they said',row:['great','cool','wow','metoo']},
-    {l:`${N}: "It's your turn."`,f:()=>sayLine(c,'yourturn')},
+    {l:`${N}: "It's your turn."`,f:()=>sayL(c,'yourturn')},
     {l:'New game',f:()=>set({board:makeBoard(),pos:{s:0,t:0},ghost:null,roll:null,turn:'you'})}];}
   if(n===6)return[
     {l:'"Tell me about your collection."',q:1,f:()=>word('n_tell')},
@@ -198,3 +207,8 @@ function stepsFor0(n,c,N){
     {l:'Start again',f:()=>set({mycol:{},lids:{}})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look',"What's in the toy box?"],2:['listen','Listen and find it!'],3:['talk','What do you have? Say "I have…"'],4:['talk','Ask "How many…?" Then count!'],5:['play','Say "I have…" to move!'],6:['talk','Show me your collection!'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
