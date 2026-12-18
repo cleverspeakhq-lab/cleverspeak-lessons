@@ -36,37 +36,37 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'What happens when colors mix?',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:1,
-  say:'"What colors can you see?" Then: "What do you think will happen if we mix them?" Accept any guess, even "I don\'t know."',does:'Names blue and yellow, then guesses (or picks one of two).',goal:'Names the two colors and tries a guess. It doesn\'t need to be right.',
-  br:[['Guesses green','"Let\'s see!" Mix. "Blue and yellow make green!"'],['Guesses another color','"Maybe! Let\'s see." Mix. No "wrong".'],['"I don\'t know"','That\'s a real answer. Offer two choices, or just mix.'],['Names only one color','"Yes, blue! And this one?"']],
-  tips:['The child guesses first. Then you can model "I think it\'s green." Then mix.','We want their own prediction, not repetition.']},
+  say:"Read the bubble. The child names the colors and guesses. Tap the bowl to mix.",does:'Names blue and yellow, then guesses (or picks one of two).',goal:"Blue and yellow make green.",
+  br:[["Guesses green", "\"Let's see!\" Tap the bowl. \"Blue and yellow make green!\""], ["Guesses another color", "\"Maybe! Let's see.\" Tap the bowl."], ["\"I don't know\"", "That's fine. \"Green or red?\" Then mix."], ["Names only one color", "\"Yes, blue! And this one?\""]],
+  tips:["Any guess is good."]},
  {n:2,title:'Six more colors',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
-  say:'Play and say each: "Green." "Can you say it?" Then mix them up: "Where is pink?"',does:'Listens, repeats, finds each new color.',goal:'Says or finds at least four of the six (aim for all six).',
-  br:[['Says it','"Yes, purple!" Next one.'],['Mixes up two','"That\'s pink. This is purple." Light up both.'],['No answer','Play it again and say it together.'],['Says a Lesson 2 color','"Yes, that\'s blue too!" Don\'t reteach the first five.']],
-  tips:['"Blue and yellow make green." fits nicely at the green card.','Gray is spelled the American way.']},
+  say:"Point and say each color. The child says it after you. Then: \"Where is pink?\" The child points.",does:'Listens, repeats, finds each new color.',goal:"green, purple, orange, pink, gray, brown",
+  br:[["Says it", "\"Yes, purple!\" Next one."], ["Mixes up two", "\"That's pink. This is purple.\""], ["No answer", "Say it together."], ["Says an older color", "\"Yes, that's red! Now the new ones.\""]],
+  tips:["Tap a color to light it up."]},
  {n:3,title:'Blue and yellow make green',stage:'Stage 3 · Language modeling · 4 min',min:4,slots:1,
-  say:'"Blue and yellow make green." Point to each color as you say it. Say it once together. "What makes green?" "What color do they make?"',does:'Says the sentence with you, answers "Blue and yellow." or "Green."',goal:'Says or builds "Blue and yellow make green." with support.',
-  br:[['Says "Green."','"Yes! Blue and yellow make green." Invite the full sentence once.'],['Says "Blue and yellow."','"Yes! They make green."'],['Says the whole sentence','Celebrate! Light up all three parts.'],['No answer','Point to each part as you say it. Try once together.']],
-  tips:['No grammar talk about "make".','Light up the three parts in reading order.']},
+  say:"Point to each color: \"Blue and yellow make green.\" Say it together. Ask \"What makes green?\"",does:'Says the sentence with you, answers "Blue and yellow." or "Green."',goal:"Blue and yellow make green.",
+  br:[["Says \"Green.\"", "\"Yes! Blue and yellow make green.\""], ["Says \"Blue and yellow.\"", "\"Yes! They make green.\""], ["Says the whole sentence", "Celebrate!"], ["No answer", "Point to each color and say it together."]],
+  tips:["No grammar talk."]},
  {n:4,title:'What color is it? Review and extend',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
-  say:'"What color is it?" for several objects. If they say only the color: "It\'s green." Then: "Your turn. Ask me."',does:'Answers three with "It\'s ___." and asks once if ready.',goal:'Names new colors in answers and tries the question.',
-  br:[['Says "It\'s pink."','"Yes, it\'s pink!" Next.'],['Says only "pink"','"It\'s pink. Yes!" Invite the full phrase once.'],['No answer','Two color choices.'],['Asks you','Answer it, then let them choose the next one.']],
-  tips:['Same question as Lesson 2. Retrieval, not new grammar.']},
+  say:"Point to a thing: \"What color is it?\" The child says \"It's pink.\" Then the child asks you.",does:'Answers three with "It\'s ___." and asks once if ready.',goal:"What color is it? / It's pink.",
+  br:[["Says \"It's pink.\"", "\"Yes, it's pink!\" Next."], ["Says only \"pink\"", "\"It's pink. Yes!\""], ["No answer", "\"Pink or green?\""], ["Asks you", "Answer it, then let them pick the next one."]],
+  tips:["Tap a picture to light it up."]},
  {n:5,title:'Game: Color Mix Wheel',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'"Spin the wheel." "What colors do you see?" "What do you think they make?" The mix opens only after the child says a guess. The star comes when they say the result: "Blue and yellow make green."',
   rules:'Rule: a spoken guess opens the mix, the spoken result wins the star.',does:'Names the two colors, guesses before the reveal, then says the result.',goal:'At least one spoken guess and the result color. For blue and yellow: "Blue and yellow make green."',
   br:[['Guesses right','"Let\'s see… yes!" Show it. Say the sentence together.'],['Guesses another color','"Good idea! Let\'s see." Show it. Not a test.'],['No guess','Show two choices: "Green or orange?"'],['Says only the result','"Yes, purple! Red and blue make purple."']],
   tips:['Only three mixes: blue + yellow, red + yellow, red + blue.','Skip a spin or show the answer any time. Not a speed game.']},
  {n:6,title:'Build a color recipe',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
-  say:'"Choose two colors." Known mix: "Blue and yellow make…?" Other mix: "What do you think?" Accept the idea.',does:'Chooses two colors and tries "___ and ___ make ___." or "I think ___."',goal:'One spoken color combination or one "I think ___." guess.',
-  br:[['Says a full sentence','"Yes! Red and blue make purple."'],['A guess for a new mix','"Nice idea!" Show it as their idea, not a fact.'],['Says only colors','Point to the frame and say it together once.'],['No answer','Offer the blue and yellow recipe again.']],
-  tips:['Only the three known mixes show a real result. Other mixes show "Your idea".']},
+  say:"The child taps two colors. Ask \"What do you think they make?\" The child says \"I think green.\" or \"Red and blue make purple.\"",does:'Chooses two colors and tries "___ and ___ make ___." or "I think ___."',goal:"I think green.",
+  br:[["Says a full sentence", "\"Yes! Red and blue make purple.\""], ["A guess for a new mix", "\"Nice idea!\""], ["Says only colors", "Point to the sentence and say it together."]],
+  tips:["Any idea is fine."]},
  {n:7,title:'Challenge: Tell me your color recipe',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
-  say:'"Tell me your color recipe." Ask one: "What color do they make?" or "Do you like that color?" End: "Tell me a new color."',does:'Explains one recipe and names one new color.',goal:'One color recipe aloud and one new color. Chunks are fine.',
-  br:[['Says the sentence','React for real: "Wow, you\'re a color scientist!"'],['Says chunks','Accept: "Blue, yellow… green!" Then say the sentence once.'],['Wants a new mix','Fine: treat it as their idea.'],['No answer','Point to the three parts of the card one by one.']],
-  tips:['Not a quiz: the child explains aloud. The sentence appears only after they try.']},
+  say:"\"Tell me your color recipe.\" The child says \"Blue and yellow make green.\" Tap the recipe to change it. End: \"Tell me a new color.\"",does:'Explains one recipe and names one new color.',goal:"Red and blue make purple.",
+  br:[["Says the sentence", "\"Wow, you're a color scientist!\""], ["Says bits", "\"Blue, yellow… green!\" Then say the sentence once."], ["Wants a new mix", "Fine: \"Nice idea!\""]],
+  tips:["Tap a color at the bottom to light it up."]},
  {n:8,title:'Look what you can do!',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"You know six new colors! You mixed colors! You told me a color recipe!" Then one last color.',does:'Names one more color and hears what they did well.',goal:'Celebrate. Record the assessment below.',
-  br:[['Says it alone','"You said that by yourself!"'],['Needs help','One short model, then celebrate.']],
+  say:"\"You know six new colors! You mixed colors!\" Point to one: \"What color is it?\"",does:'Names one more color and hears what they did well.',goal:"It's purple.",
+  br:[["Says it alone", "\"You said that by yourself!\""], ["Needs help", "Say it once, then celebrate."]],
   tips:['Record independent, prompted or modeled below.']},
  {n:9,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.']},
@@ -111,35 +111,32 @@ const sayL=bbSay,seqL=bbSeq;
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add);
   add(bbFig(face(cast[0],'excited'),60,860,560));
-  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
-  if(S.obj){add(swatch(S.obj,600,190,380,420,{}));add(bbSent(S.reveal?`It's ${S.obj}.`:`It's ${GAP}.`));}
-  else MORE.forEach((c,i)=>add(swatch(c,440+i*180,260,160,260,{lab:true})));
+  add(bbLit('whatcolor',60,160,{tx:80}));
+  MORE.forEach((c,i)=>add(swatch(c,440+i*180,260,160,260,{lab:true})));
+  add(bbSent(`It's ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add);
   if(n===1){
     add(mixer('blue','yellow','green',S.mixed,-250));
     add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1300,860,520));
-    if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1010+i*150,560,130,130,{})));
-    if(S.lit)add(bbLit(S.lit,S.lit==='whathappen'?640:1000,150,{r:1,tx:110,fs:34}));
-    if(S.mixed)add(bbSent('Blue and yellow make green.'));
+    add(`<div data-act="mix" style="position:absolute;left:370px;top:470px;width:360px;height:260px;z-index:9;cursor:pointer"></div>`);
+    add(bbLitR('x',150,{fs:30,t:'What do you think will happen if we mix them?'}));
+    add(bbSent(`Blue and yellow make ${S.mixed?'green':GAP}.`));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),20,860,500));
-    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
-    if(S.mode==='cards')MORE.forEach((c,i)=>{const x=300+i*210;add(swatch(c,x,260,185,320,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+46,610,'play:'+c));});
-    else S.mix.forEach((c,i)=>add(swatch(c,300+i*210,280,185,280,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
+    add(bbLit('where_pink',20,160,{tx:80}));
+    MORE.forEach((c,i)=>{const x=300+i*210;add(swatch(c,x,260,185,320,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));});
   }else if(n===3){
     add(mixer('blue','yellow','green',S.mixed,-250));
     add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1300,860,520));
-    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:36}));
-    const ch=['Blue and yellow','make','green.'];
-    if(S.chunks)add(bbSent(ch.map((t,i)=>`<span style="${i<S.chunks?'':'opacity:.2'}">${T(t)}</span>`).join(' ')));
+    add(bbLitR('whatmakesgreen',150,{fs:36}));
+    add(bbSent('Blue and yellow make green.'));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),20,860,520));
-    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
-    OBJ4.forEach(([k,c],i)=>{const r=i<3?0:1,col=i%3;add(bbCard(k,470+col*350,175+r*285,300,255,{html:CSObj.svg(k,'',COL[c]),t:'',on:S.hl===i,dim:S.hl!=null&&S.hl!==i,act:'obj:'+i}));});
-    if(S.hl!=null){const c=OBJ4[S.hl][1];add(bbSent(S.reveal?`It's ${c}.`:`It's ${GAP}.`));}
-    else if(S.ask)add(bbSent('What color is it?'));
+    add(bbLit('whatcolor',20,160,{tx:80}));
+    OBJ4.forEach(([k,c],i)=>{const r=i<3?0:1,col=i%3;add(bbCard(k,470+col*350,175+r*285,300,255,{html:CSObj.svg(k,'',COL[c]),t:'',on:S.hl===i,act:'obj:'+i}));});
+    add(bbSent(`It's ${GAP}.`));
   }else if(n===5){
     add(`<div class="wheel" style="left:50px;top:170px;width:540px;height:540px"><div class="disc" id="disc">${wheelSvg()}</div><svg class="ptr" viewBox="0 0 60 70"><path d="M30 66L6 10h48z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/></svg></div>`);
     if(S.combo){const [a,b,r]=MIX[S.combo],late=S.spin&&!animSeen.has('cmb'+S.spin)?' style="animation:popin .5s 3s both"':'';
@@ -160,18 +157,19 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bowl(970,290,300,res&&res!=='real'?res:null));
     if(S.idea&&S.idea!=='real')add(`<div class="idea" style="left:1010px;top:510px">Your idea!</div>`);
     add(bbFig(face(cast[0],'happy'),1330,860,480));
-    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
+    add(bbLitR('whatthink',150,{fs:30}));
     add(bbPill(S.sent&&res?`${cap(S.a)} and ${S.b} make ${res}.`:`${S.a?T(cap(S.a)):GAP} and ${S.b?T(S.b):GAP} make ${GAP}.`,590,46,400));
-    if(S.think)add(bbSent(`I think ${GAP}.`));
+    add(bbSent(`I think ${GAP}.`));
   }else if(n===7){
     add(`<div style="position:absolute;left:40px;top:170px;width:1000px;height:400px;background:#fff;border:6px solid var(--navy);border-radius:36px;box-shadow:0 10px 0 rgba(22,34,63,.18);z-index:2"></div>`);
     const circ=(c,x,q)=>`<div style="position:absolute;left:${x}px;top:240px;width:230px;height:230px;border-radius:50%;border:8px solid var(--navy);background:${c?COL[c]:'#EEF2F9'};z-index:3;display:grid;place-items:center;font:700 100px Fredoka,system-ui,sans-serif;color:#5b6785">${c?'':q}</div>`;
     const m=S.combo?MIX[S.combo]:null;
     add(circ(m&&m[0],90,'?')+`<div style="position:absolute;left:335px;top:280px;font:700 100px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+circ(m&&m[1],420,'?')+`<div style="position:absolute;left:665px;top:280px;font:700 100px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">=</div>`+circ(m&&S.mixed?m[2]:null,760,'?'));
-    if(S.newc)add(`<div class="pal" style="left:60px;top:610px">${MORE.map(c=>`<div class="dab${S.hl===c?' on':''}" style="background:${COL[c]}" data-act="new:${c}"></div>`).join('')}</div>`);
+    add(`<div data-act="rc" style="position:absolute;left:40px;top:170px;width:1000px;height:400px;z-index:6;cursor:pointer"></div>`);
+    add(`<div class="pal" style="left:60px;top:610px">${MORE.map(c=>`<div class="dab${S.hl===c?' on':''}" style="background:${COL[c]}" data-act="new:${c}"></div>`).join('')}</div>`);
     add(bbFig(face(cast[0],'happy'),1310,860,520));
-    if(S.lit)add(bbLit(S.lit,1060,150,{r:1,tx:110,fs:34}));
-    if(m&&S.sent)add(bbSent(`${cap(m[0])} and ${m[1]} make ${m[2]}.`));
+    add(bbLitR('recipe',150,{fs:30}));
+    add(bbSent(`${GAP} and ${GAP} make ${GAP}.`));
   }
 }
 function bbQ(){return null;}
@@ -191,6 +189,8 @@ function pickCol(c,slot){slot=slot||S.next;const o={idea:null,sent:false};o[slot
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===2){if(t==='play')word('w_'+k);if(t==='sw')set({hl:S.hl===k?null:k});}
+  if(n===1&&t==='mix')set({mixed:S.mixed?null:uid()});
+  if(n===7&&t==='rc'){const i=MIXK.indexOf(S.combo);set({combo:MIXK[(i+1)%3],mixed:uid()});}
   if(n===4&&t==='obj')set({hl:S.hl===+k?null:+k,reveal:false});
   if(n===6){if(t==='col')pickCol(k);if(t==='pot')set({next:k});}
   if(n===7&&t==='new')set({hl:S.hl===k?null:k});
@@ -262,3 +262,4 @@ function stepsFor(n,c,N){
 const BB_TYPE={1:['look','What happens when we mix them?'],2:['listen','Listen and say the color.'],3:['listen','Blue and yellow make green!'],4:['talk',"What color is it? Say \"It's…\""],5:['play','Spin! Guess the color. Then say it.'],6:['choose','Choose two colors. What do they make?'],7:['talk','Tell me your color recipe!'],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={3:{mixed:'m3'},7:{combo:'by',mixed:'m7'}};
