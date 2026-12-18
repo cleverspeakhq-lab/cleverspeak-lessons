@@ -48,7 +48,7 @@ const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Story opening',stage:'Stage 1 · Story opening · 2 min',min:2,slots:0,
   say:"\"Look at Zoe. What happened?\" \"How does she feel?\" \"What can Alex say?\"",does:'Says what happened, how Zoe feels, guesses what Alex says.',goal:"sad",
   br:[["Says \"Sad.\"", "\"Yes! Zoe feels sad.\""], ["Says \"Picture.\"", "\"Yes! Her picture is torn.\""], ["No answer", "\"Sad or excited?\""]],
@@ -75,7 +75,7 @@ const SLIDES=[
   br:[["Asks", "Answer as Alex."], ["Helps without words", "\"What can you say?\" Point to the sentences."], ["No answer", "Point to \"Can I help?\""]],
   tips:['Keep it open and conversational. No matching.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Today you learned how to help a friend. What can you say when someone needs help?" (Can I help?) Finish with "Thank you!"',does:'Says "Can I help?"',goal:'Celebrate. Record the assessment below.',
+  say:'"Today you learned how to help a friend. What can you say when someone needs help?" (Can I help?) Finish with "Thank you!"',does:'Says "Can I help?"',goal:"What's wrong? / Can I help?",
   br:[['Does it alone','"You did it all by yourself!"'],['Needs help','"Can I…?" then celebrate.']],
   tips:['Praise kindness and talking.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',

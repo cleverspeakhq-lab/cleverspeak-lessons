@@ -1027,7 +1027,7 @@ const MAKERS={alex:{toy:'drum',fx:'drum',who:'alex'},zoe:{toy:'car',fx:'horn',wh
 const GPOS={alex:[60,200],zoe:[1120,200],isla:[60,470],robot:[1120,470]};
 const STATE0=()=>({hl:null,hide:0,said:[],pick:null,ok:0,gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0,tk:'boom',fx:null,cap:null});
 
-const bbCard=(k,x,y,w,h,o)=>{o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${U8.svg(PHI[k]||k)}</div><div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(o.t||PHT[k]||k)}</div></div>`;};
+const bbCard3=(k,x,y,w,h,o)=>{o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${U8.svg(PHI[k]||k)}</div><div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(o.t||PHT[k]||k)}</div></div>`;};
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:0,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
@@ -1082,7 +1082,7 @@ const RECAP_STEPS=(c,N)=>[];
 function recapStage(add,makeFig,cast,nm){
   add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(SLIDES[S.slide]));
   add(bbFig(face('isla','excited'),60,870,560));
-  PH.forEach(([k],i)=>add(bbCard(k,500+(i%2)*560,170+Math.floor(i/2)*370,i%2?480:520,330,{on:S.hl===k,ok:S.badges.includes(i),act:'rp:'+i})));
+  PH.forEach(([k],i)=>add(bbCard3(k,500+(i%2)*560,170+Math.floor(i/2)*370,i%2?480:520,330,{on:S.hl===k,ok:S.badges.includes(i),act:'rp:'+i})));
 }
 function panel(x,num,inner,capKey){return `<div class="bbn" style="left:${x}px"><div class="pn">${num}</div>${bbBg(readBg)}${inner}<div class="cap${S.hl===capKey?' on':''}">${T(LINES[capKey].t)}</div></div>`;}
 function renderSlide(n,add,makeFig,cast,nm){
@@ -1091,10 +1091,10 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbBg(readBg));add(bbHead(sl));
     add(bbFig(LEO_BOOK,330,760,470)+bbFig(face('alex','excited'),830,760,470)+bbObj('drum',1080,470,220,230,{act:'drum',id:'drum'}));
     add(bbWaves(1310,360,170)+bbWaves(1000,330,110)+bbBub('boom',1070,190,{tx:120}));
-    add(bbCard('snd_quiet',40,620,300,250,{t:'quiet',act:'w:quiet',on:S.pick==='quiet'})+bbCard('snd_noisy',1260,620,300,250,{t:'noisy',act:'w:noisy',on:S.pick==='noisy'}));
+    add(bbCard3('snd_quiet',40,620,300,250,{t:'quiet',act:'w:quiet',on:S.pick==='quiet'})+bbCard3('snd_noisy',1260,620,300,250,{t:'noisy',act:'w:noisy',on:S.pick==='noisy'}));
   }else if(n===2){
     add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(sl));
-    PH.forEach(([k],i)=>add(bbCard(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,act:'ph:'+k})));
+    PH.forEach(([k],i)=>add(bbCard3(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,act:'ph:'+k})));
     add(bbFig(face('zoe','happy'),1120,880,640));
     {const k=S.hl&&PHT[S.hl]?S.hl:PH[0][0];add(bbBub(k,1020,220,{fs:40,tx:170,t:PHT[k],cls:'on'}));}
   }else if(n===3){
@@ -1114,12 +1114,12 @@ function renderSlide(n,add,makeFig,cast,nm){
       add(bbFig(face('zoe',S.ok?'ok':'excited'),820,575,400)+bbObj('car',1100,400,280,190,{cls:noisy?'rumble':''}));
       if(noisy&&S.hl==='beep')add(bbWaves(1360,300,140));
       if(noisy)add(bbBub('beep',1040,190,{fs:40,tx:110}));else add(bbBub('oksorry',940,190,{fs:40,tx:110,cls:'new'}));
-      [['please',60,560],['thanks',660,400],['ok',1100,440]].forEach(([k,x,w],i)=>add(bbCard(k,x,620,w,250,{num:i+1,fs:42,on:S.pick===k,ok:S.ok&&k==='please',act:'pk:'+k})));
+      [['please',60,560],['thanks',660,400],['ok',1100,440]].forEach(([k,x,w],i)=>add(bbCard3(k,x,620,w,250,{num:i+1,fs:42,on:S.pick===k,ok:S.ok&&k==='please',act:'pk:'+k})));
     }else{
       add(bbObj('robot',280,200,300,360,{cls:noisy?'rumble':''}));if(noisy&&S.hl==='beep')add(bbWaves(560,220,140));
       add(bbFig(face('zoe',S.ok?'happy':'ok'),980,575,400));
       add(S.ok?bbBub('thanks',700,200,{fs:44,r:1,tx:30,cls:'new'}):bbBub('please',560,200,{fs:44,r:1,tx:30}));
-      [['thanks',60,440,'Thanks.'],['oksorry',540,560,"OK. I'm sorry."],['please',1140,420,'Please be quiet.']].forEach(([k,x,w,t],i)=>add(bbCard(k==='oksorry'?'g_sorry':PHI[k],x,620,w,250,{t,num:i+1,fs:k==='please'?36:42,on:S.pick===k,ok:S.ok&&k==='oksorry',act:'pk:'+k})));
+      [['thanks',60,440,'Thanks.'],['oksorry',540,560,"OK. I'm sorry."],['please',1140,420,'Please be quiet.']].forEach(([k,x,w,t],i)=>add(bbCard3(k==='oksorry'?'g_sorry':PHI[k],x,620,w,250,{t,num:i+1,fs:k==='please'?36:42,on:S.pick===k,ok:S.ok&&k==='oksorry',act:'pk:'+k})));
     }
   }else if(n===7){
     const left=Object.values(S.gs).filter(v=>v===0).length;

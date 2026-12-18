@@ -39,7 +39,7 @@ const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},pg:null,
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
+  tips:['Character voices are off: you read the speech bubbles.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Set the scene',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:0,
   say:"Read the bubbles. \"What are Zoe and Alex looking at?\" Point to the boy: \"How does he feel?\"",does:'Names what they see and guesses a feeling.',goal:"tired, calm",
   br:[["Says a feeling", "\"Yes! Maybe!\""], ["Says \"book\"", "\"Yes! A book with pictures.\""], ["No answer", "Point to the boy: \"Happy? Tired?\""]],
