@@ -1003,7 +1003,7 @@ const acardB=(k,x,y,w,h,o)=>{o=o||{};const h2=wC(SCI.svg(k),APH[k],x,y,w,h,Objec
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  add(bbLit('whatmorning',30,160,{tx:80,fs:30}));
+  add(bbLit('whatmorning',30,160,{tx:80,fs:26}));
   AK.forEach((k,i)=>add(acardB(k,520+(i%2)*400,160+Math.floor(i/2)*280,360,250,{hl:S.rw===k,act:'rk:'+k})));
   add(bbSent(S.rw?`I ${APH[S.rw]}.`:`I ${GAP} my ${GAP}.`));
 }
@@ -1046,7 +1046,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     AK.forEach((k,i)=>add(acardB(k,60+i*250,470,230,190,{fs:22,dim:S.mine.includes(k),act:'add:'+k})));
     add(bbSent(`I ${GAP} my ${GAP}.`));
     add(bbFig(face(cast[0],'happy'),1310,860,420));
-    add(bbLitR('n_tell',330,{fs:28,t:'Tell me about your morning!'}));
+    add(bbLitR('n_tell',330,{fs:24,t:'Your morning? Tell me!'}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
