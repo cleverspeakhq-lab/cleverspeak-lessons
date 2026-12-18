@@ -755,34 +755,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Welcome home',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Isla\'s family photo. "Who can you see?" Accept pointing, names or short answers. Isla can say "This is my mother."',does:'Points, names a person or a friend.',goal:'Curious about the family picture.',
-  br:[['Says "Isla"','"Yes! Isla is at home."'],['Says "mom" or "grandma"','"Yes! Mother. Grandmother."'],['Points','Light up that person and play the word.'],['No answer','Light up one person at a time.']],
-  tips:['Don\'t teach yet. Just meet the people.']},
+  say:"Look at Isla's family photo. Ask \"Who can you see?\" Tap a person to light them up.",does:'Points, names a person or a friend.',goal:"This is my family.",
+  br:[["Names one", "\"Yes! Her mother!\""], ["No answer", "Point: \"This is her father.\""]],
+  tips:[]},
  {n:2,title:'Family words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each word (words show). Then mix it up: "Find the grandfather." The words hide, so the child must listen. They find the person and say the word.',does:'Listens, finds the person and names them.',goal:'Recognizes and says the six family words.',
-  br:[['Finds it and says it','"Yes! Grandfather!" Next clue.'],['Finds it, says nothing','"Who\'s this?" Wait for the word.'],['Finds the wrong one','"That\'s the father. Find the grandfather."'],['Says "grandpa" / "mom"','"Yes! Grandfather." Accept it and model.']],
-  tips:['Families are all different. These are just pictures.']},
+  say:"Point to each card and say it. The child says it after you. Then: \"Find the sister.\" The child points and says it.",does:'Listens, finds the person and names them.',goal:"mother, father, brother, sister, grandmother, grandfather",
+  br:[["Says it", "\"Yes!\""], ["Points, says nothing", "\"Who's this?\" Wait."]],
+  tips:[]},
  {n:3,title:'This is my…',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Alex shows his family: "This is my mother." "This is my father." Then the child completes the sentence with a picture choice: "This is my ___."',does:'Chooses a picture and says "This is my ___."',goal:'Hears and says "This is my ___."',
-  br:[['Says "Mother."','"This is my mother!" Show the full frame.'],['Says the full sentence','Celebrate. New pair.'],['Taps a picture only','"This is my…?" Wait.'],['No answer','Model once with the frame, then offer the choice again.']],
-  tips:['Model two examples only, then hand it over.']},
+  say:"Read Alex's bubble. Tap a person in the photo or a card on the right. The child says \"This is my ___.\"",does:'Chooses a picture and says "This is my ___."',goal:"This is my ___.",
+  br:[["Says \"Mother.\"", "\"This is my mother!\" Point to the sentence."], ["Full sentence", "Great! Next person."]],
+  tips:[]},
  {n:4,title:"Who's this?",stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'A parent appears. Leo: "Who\'s this?" The child answers. Then swap: the child asks and Leo answers. Switch to another friend\'s family to keep it fresh.',does:'Answers, then asks "Who\'s this?"',goal:'Asks and answers "Who\'s this?"',
-  br:[['Says "Grandma."','"Yes, this is my grandmother!" Accept it, model the target.'],['Says "This is grandmother."','"Yes! This is my grandmother."'],['Asks "Who\'s this?"','Leo answers at once. Praise the question.'],['No answer','Show the frame. Give two choices.']],
-  tips:['Take both roles. Accept natural wording while you model.']},
+  say:"Read Leo's question. The child answers. Tap the picture for the next person. Then the child asks you \"Who's this?\"",does:'Answers, then asks "Who\'s this?"',goal:"Who's this? This is my ___.",
+  br:[["Answers", "Great! Next person."], ["Asks you", "Answer with the full sentence."]],
+  tips:[]},
  {n:5,title:'Family Picture Detective',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'Give a clue: "Find the grandmother." The child opens a window. Ask "Who\'s this?" Naming the person earns the star.',does:'Opens a window and names who they find.',goal:'Understands a family word and names the person.',
   rules:'Rule: name the person to get the star.',
   br:[['Finds the right one and names them','Star! Next clue.'],['Opens the wrong window','"Who\'s this?" They name that person too. Then "Find the…" again.'],['Opens it, says nothing','"Who\'s this?" Wait. No words, no star.'],['Says "grandma"','Accept it: "Yes, the grandmother!" Star.']],
   tips:['Every opened window is a speaking chance, right or wrong.','6 stars finishes the game.']},
  {n:6,title:'Meet My People',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child chooses whose picture: their own pretend picture or a Cleverspeak friend\'s. They put people in and introduce two: "This is my…" Ask "Who\'s this?" about one.',does:'Chooses people and introduces two of them.',goal:'Introduces two people by choice. Real family is never required.',
-  br:[['Introduces someone','"Wow! Who\'s this?" (point to another)'],['Picks a friend\'s family','Great. They speak as that friend.'],['Asks you "Who\'s this?"','Answer about your pretend picture.'],['Seems unsure about family','Switch to a friend\'s picture or pretend people.']],
-  tips:['Never ask for a real family or a photo.','Any people are fine. No right picture.']},
+  say:"The child taps people to make their family picture. Then they tell you: \"This is my mother.\" You ask \"Who's this?\"",does:'Chooses people and introduces two of them.',goal:"This is my ___. Who's this?",
+  br:[["Tells you", "\"Wow! Who's this?\""], ["Only taps", "\"Who's this?\" Wait."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Who\'s this?" The child names two people. Then they ask you one "Who\'s this?" Praise introducing people and asking a question.',does:'Names two people and asks one question.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the communication, not the family details.']},
+  say:"Point to a person: \"Who's this?\" The child answers. Then the child asks you.",does:'Names two people and asks one question.',goal:"Who's this? This is my ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -807,9 +807,8 @@ function recapStage(add,makeFig,cast,nm){
   add(bbFig(face(cast[0],'excited'),40,860,560));
   add(`<div class="fframe" style="left:420px;top:170px;width:900px;height:460px"><div class="in"></div></div>`);
   S.rp.forEach((k,i)=>add(pp(k,480+i*420,220,360,{fam:cast[0],hl:S.hl===k,attr:`data-act="p:${k}"`})));
-  if(S.rfr===1&&S.hl)add(bbBub('whosthis',330,150,{fs:40,tx:60,cls:S.lit==='whosthis'?'on':''}));
-  if(S.rfr===1)add(bbSent(`This is my ${GAP}.`));
-  if(S.rfr===2)add(bbSent("Who's this?"));
+  add(bbBub('whosthis',330,150,{fs:40,tx:60}));
+  add(bbSent(`This is my ${GAP}.`));
 }
 // Detective house: six windows with curtains.
 const WIN=Array.from({length:6},(_,i)=>({x:330+(i%3)*250,y:350+Math.floor(i/3)*200}));
@@ -827,26 +826,22 @@ function renderSlide(n,add,makeFig,cast,nm){
   if(n===1){
     add(photo('isla',60,180,1000,{hl:S.hl,act:1,tl:"Isla's family"}));
     add(bbFig(face(cast[0],'excited'),1230,860,620));
-    add(isMine(S.lit)?bbBub(S.lit,1090,150,{fs:40,r:1,tx:120,cls:'on'}):bbBub('n_family',1090,150,{fs:40,r:1,tx:120,t:'This is my family!'}));
+    add(bbBub('n_family',1090,150,{fs:40,r:1,tx:120,t:S.hl&&S.hl!=='self'?`This is my ${S.hl}.`:'This is my family!'}));
   }else if(n===2){
-    FAM.forEach((k,i)=>add(pcard(k,cast[0],50+(i%3)*380,160+Math.floor(i/3)*350,350,320,{num:i+1,on:S.hl===k,ok:S.res===k,id:'c_'+k,act:'c:'+k,hid:S.quiz&&!(S.res===k&&S.rv)})));
+    FAM.forEach((k,i)=>add(pcard(k,cast[0],50+(i%3)*380,160+Math.floor(i/3)*350,350,320,{num:i+1,on:S.hl===k,id:'c_'+k,act:'c:'+k})));
     add(bbFig(face(cast[0],'happy'),1250,880,600));
   }else if(n===3){
     add(bbFig(face(cast[0],'excited'),30,860,560));
-    add(photo(cast[0],330,190,820,{hl:S.fr===1?null:S.hl,act:1,tl:CH[cast[0]].name+"'s family"}));
-    if(isMine(S.lit))add(bbBub(S.lit,40,150,{fs:36,tx:80,cls:'on'}));
-    if(S.fr===1)S.pair.forEach((k,i)=>add(pcard(k,cast[0],1210,170+i*270,340,250,{num:i+1,fs:38,act:'ch:'+k,on:S.hl===k})));
-    if(S.fr===1)add(bbSent(S.hl?`This is my ${S.hl}.`:`This is my ${GAP}.`));
-    else if(S.fr===2&&S.hl)add(bbSent(`This is my ${S.hl}.`));
-    else if(S.hl&&S.hl!=='self')add(bbSent(`This is my ${S.hl}.`));
+    add(photo(cast[0],330,190,820,{hl:S.hl,act:1,tl:CH[cast[0]].name+"'s family"}));
+    add(bbBub('x',40,150,{fs:36,tx:80,t:`This is my ${S.hl&&S.hl!=='self'?S.hl:'father'}.`}));
+    S.pair.forEach((k,i)=>add(pcard(k,cast[0],1210,170+i*270,340,250,{num:i+1,fs:38,act:'ch:'+k,on:S.hl===k})));
+    add(bbSent(`This is my ${GAP}.`));
   }else if(n===4){
-    add(`<div class="fframe" style="left:330px;top:170px;width:560px;height:500px"><div class="in"></div></div>`);
+    add(`<div class="fframe" style="left:330px;top:170px;width:560px;height:500px;cursor:pointer" data-act="nw"><div class="in"></div></div>`);
     add(pp(S.who,420,230,380,{fam:cast[0],pop:'who'+S.who+cast[0]+S.slide}));
     add(bbFig(face(cast[0],S.wfr===2?'excited':'happy'),1180,860,600));
-    if(isMine(S.lit))add(bbBub(S.lit,930,150,{fs:40,r:1,tx:150,cls:'on'}));
-    else if(S.wfr===1&&S.lit!=='ask')add(bbBub('whosthis',1000,150,{fs:44,r:1,tx:150,cls:S.lit==='whosthis'?'on':''}));
-    if(S.wfr===1)add(bbSent(S.lit==='ask'?"Who's this?":`This is my ${GAP}.`));
-    if(S.wfr===2)add(bbSent(`This is my ${S.who}.`));
+    add(bbBub('whosthis',1000,150,{fs:44,r:1,tx:150}));
+    add(bbSent(`This is my ${GAP}.`));
   }else if(n===5){
     house(add);
     add(bbStars(S.found.length,6,1100,150));
@@ -876,6 +871,7 @@ function onAct(a){
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
   if(n===3&&t==='p'&&k!=='self')set({hl:k});
   if(n===3&&t==='ch')set({hl:k});
+  if(n===4&&t==='nw')set({who:FAM[(FAM.indexOf(S.who)+1)%FAM.length]});
   if(n===5&&t==='w'){const i=+k;if(!S.found.includes(S.pos[i]))set({open:i});}
   if(n===6){if(t==='add'&&!S.mine.includes(k)&&S.mine.length<4)set({mine:S.mine.concat([k])});if(t==='rm')set({mine:S.mine.filter(x=>x!==k),intro:S.intro.filter(x=>x!==k)});if(t==='p')set({hl:k});}
   if(n===7&&t==='p')set({hl:k});
