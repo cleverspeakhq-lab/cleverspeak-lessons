@@ -37,36 +37,36 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Two artists, one table',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:2,
-  say:'"What are they doing?" Accept "painting" or a gesture. "They are making pictures. They both want to use the paint." "Can they share?"',does:'Answers with a word, a phrase or a gesture.',goal:'Understands that two friends are using the same paint.',
-  br:[['Says "painting"','"Yes! They are painting." Light up the paint.'],['Gestures','Say it for them: "Painting!" Move on.'],['No answer','Point to the brush and model: "Painting."'],['Says something else','React to it, then point to the paint.']],
-  tips:['No need to explain sharing yet. The story does that.']},
+  say:"\"What are they doing?\" Accept \"painting\" or a gesture. \"They both want the paint. Can they share?\"",does:'Answers with a word, a phrase or a gesture.',goal:"painting",
+  br:[["Says \"painting\"", "\"Yes! They are painting.\""], ["Gestures", "Say it for them: \"Painting!\""], ["No answer", "Point to the brush: \"Painting.\""], ["Says something else", "React to it, then point to the paint."]],
+  tips:["Tap the paint to light it up."]},
  {n:2,title:'Useful words in the story',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
-  say:'Point: "paint." "Find blue." "Find red." "Find black." Then: "These are the paints. They can share."',does:'Points to paint and finds the colors. Says "paint" and a color.',goal:'Recognizes paint and at least one color before the story.',
-  br:[['Finds it','"Yes, blue!" Next one, keep it quick.'],['Finds the wrong one','"That\'s red. Where is blue?"'],['No answer','Play the word and point together.']],
-  tips:['A quick reminder, not a new word list. Don\'t reteach all six art supplies.']},
+  say:"Point and say each word. Then: \"Find blue.\" \"Find red.\" \"Find black.\" The child points.",does:'Points to paint and finds the colors. Says "paint" and a color.',goal:"paint, blue, red, black, paper",
+  br:[["Finds it", "\"Yes, blue!\" Next one."], ["Finds the wrong one", "\"That's red. Where is blue?\""], ["No answer", "Say the word and point together."]],
+  tips:["Keep it quick."]},
  {n:3,title:'This is my paint',stage:'Stage 3 · Language modeling · 4 min',min:4,slots:0,
-  say:'Alex: "This is my paint." Pause. "What does he have?" Then Isla: "This is my paint, too!" "Hey!" Show with your hands: both want it.',does:'Answers your question. Says "This is my paint." if invited.',goal:'Understands, and with support says, "This is my paint."',
-  br:[['Says "paint"','"Yes! He has paint. This is my paint."'],['Says "This is my paint."','Great! Hold up something of yours and say it too.'],['No answer','Point to the paint: "Paint!" Then move on.']],
-  tips:['One bubble at a time. Each line plays only when you press it.','"Hey!" is just for the story. Don\'t teach it.']},
+  say:"Read the bubbles: Alex \"This is my paint.\" Isla \"This is my paint, too!\" Ask \"What does he have?\" Then the child says \"This is my paint.\"",does:'Answers your question. Says "This is my paint." if invited.',goal:"This is my paint.",
+  br:[["Says \"paint\"", "\"Yes! He has paint. This is my paint.\""], ["Says \"This is my paint.\"", "Great! Hold up something of yours and say it too."], ["No answer", "Point to the paint: \"Paint!\""]],
+  tips:["Show with your hands: both want it."]},
  {n:4,title:"Let's share. OK.",stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
-  say:'Alex: "Let\'s share." Wait. Isla: "OK." Then you, with a real object: "Let\'s share." (child: "OK.") Swap: the child says "Let\'s share."',does:'Says "OK." Then tries "Let\'s share."',goal:'Says "OK." as an answer and tries "Let\'s share." in the swap.',
-  br:[['Says "OK."','Share the object for real. "Thank you!"'],['Nods only','"OK!" (thumbs up). Invite them to say it.'],['Says "Let\'s share."','"OK!" Hand it over. Celebrate.'],['Says "No!"','Smile, it\'s honest: "No? OK, my turn later." Try again with a fun object.']],
-  tips:['Press each line separately. The child needs time before the answer appears.','Use any safe object near you: a pen, a toy, a book.']},
+  say:"Read the bubbles: Alex \"Let's share.\" Isla \"OK.\" Then you, with a real object: \"Let's share.\" The child says \"OK.\" Then swap.",does:'Says "OK." Then tries "Let\'s share."',goal:"Let's share. / OK.",
+  br:[["Says \"OK.\"", "Share the object for real. \"Thank you!\""], ["Nods only", "\"OK!\" (thumbs up). Invite them to say it."], ["Says \"Let's share.\"", "\"OK!\" Hand it over. Celebrate."], ["Says \"No!\"", "Smile: \"No? OK, my turn later.\""]],
+  tips:["Use a real pencil or toy."]},
  {n:5,title:'Story: The Blue Paint',stage:'Stage 5 · Game: animated storybook · 4 min',min:4,slots:0,
-  say:'Play each picture. Pause before the last one: "What can you say?" Model "Look!" and "Cool!" Then: "Which picture do you like?"',does:'Listens, answers at the pauses, says "Look!" or "Cool!"',goal:'Uses at least one reaction phrase in the right moment.',
-  br:[['Says "Look!" or "Cool!"','React with real joy: "Cool! I like it too!"'],['Says "I like…" or a color','"Yes, the blue one! Cool!" Accept it.'],['No answer','Model "Cool!" with a thumbs up. Invite it once.']],
-  tips:['Narration plays only when you press it. The words light up as they are spoken.','One picture at a time. Before the last picture, stop and ask.']},
+  say:"Read each picture. Tap › for the next one. Before the last: \"What can you say?\" The child says \"Look!\" or \"Cool!\"",does:'Listens, answers at the pauses, says "Look!" or "Cool!"',goal:"Look! / Cool!",
+  br:[["Says \"Look!\" or \"Cool!\"", "\"Cool! I like it too!\""], ["Says a color", "\"Yes, the blue one! Cool!\""], ["No answer", "Say \"Cool!\" with a thumbs up. Invite it once."]],
+  tips:["Read with feeling. Act the voices."]},
  {n:6,title:'Story check: what happened?',stage:'Stage 5 · Game: story sequencing · 5 min',min:5,slots:1,
   say:'"What happened first?" Help them put the pictures in order. After each one: "What did they say?" If needed: "First, paint or pictures?"',does:'Puts the three pictures in order and says a phrase for two of them.',goal:'Puts the story in order and tells two moments aloud.',
   br:[['Says a story line','"Yes! \'Let\'s share.\'" Next picture.'],['Orders but says nothing','Point to one: "What did Alex say?" Model if needed.'],['Wrong order','"Hmm, first Alex has the paint." Check together, no "wrong".'],['One word ("paint")','"Yes! This is my paint." Move on.']],
   tips:['Keep it simple: three pictures, a short phrase for each.','The child can drag the pictures, or tell you and you place them.','Full sentences are not needed.']},
  {n:7,title:'Challenge: Make something together',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
-  say:'"Let\'s make a picture together." Take turns: "Let\'s share." (wait for "OK.") They show their part: "Look!" You: "Cool!" "What color do you want?"',does:'Takes two turns, answers "OK.", makes or accepts a request, says "Look!" or "Cool!"',goal:'A short shared exchange with at least two of: Let\'s share, OK, Look!, Cool!',
-  br:[['Uses a phrase','React for real and take your turn.'],['Says "Can I use it?"','Wonderful! "Yes, here you are!" (optional extra, not assessed)'],['Just clicks','"Look! What color is it?" Ask for words before your turn.'],['No answer','Light up the "OK." card as a cue.']],
-  tips:['Don\'t skip this one: it is the most important part of the lesson.','No script and no score. Follow the child.','The cards at the bottom are small reminders. Light one up only if needed.']},
+  say:"Take turns painting. Say \"Let's share.\" The child says \"OK.\" They paint: \"Look!\" You: \"Cool!\" Ask \"What color do you want?\"",does:'Takes two turns, answers "OK.", makes or accepts a request, says "Look!" or "Cool!"',goal:"Let's share. / OK. / Look! / Cool!",
+  br:[["Uses a phrase", "React for real and take your turn."], ["Says \"Can I use it?\"", "\"Yes, here you are!\""], ["Just taps", "\"Look! What color is it?\""], ["No answer", "Point to \"OK.\" at the bottom."]],
+  tips:["Turn badge at the top shows whose turn."]},
  {n:8,title:'Look what you can do!',stage:'Quick wrap-up · not timed (the 25 minutes end with the challenge)',min:0,slots:1,
-  say:'"You shared! You said OK! You said Look! and Cool!" One last time: "Let\'s share." (child: "OK.")',does:'Answers "OK." and hears what they did well.',goal:'Celebrate. Record the assessment below.',
-  br:[['Says it alone','"You said that by yourself!"'],['Needs help','One short model, then celebrate.']],
+  say:"\"You shared! You said OK! You said Look! and Cool!\" One last time: \"Let's share.\" The child says \"OK.\"",does:'Answers "OK." and hears what they did well.',goal:"Let's share. / OK.",
+  br:[["Says it alone", "\"You said that by yourself!\""], ["Needs help", "Say it once, then celebrate."]],
   tips:['"Can I use it?" is an extra. Don\'t assess it.']},
  {n:9,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.']},
@@ -122,8 +122,8 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbFig(face(cast[0],'happy'),30,860,520));
     REVIEW.forEach(([w,d],i)=>add(bbCard(d,330+i*250,250,220,280,{html:CSObj.svg(d,'',d==='pot'?COL[w]:null),t:w,fs:40,on:S.hl===w,act:'w:'+w})));
   }else if(n===3||n===4){
-    duo(add,S.pot==='alex'?560:(S.pot==='mid'?700:840),{ie:S.last.isla==='hey'?'surprised':'happy'});
-    if(S.cue)add(bbSent(S.cue));
+    duo(add,n===3?560:700,{ie:n===3?'surprised':'happy'});
+    if(n===3)add(bbSent('This is my paint.'));
   }else if(n===5){
     const P=S.panel,p=PANELS[P],nl=p.n;
     add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;background:#FFF8EE;z-index:1"></div>`);
@@ -135,6 +135,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(P>=3){add(picture(500,330,280,ALEX_PIC));add(picture(820,330,280,PIC_I));}
     const slot={alex:[[100,0]],isla:[[1080,1],[720,1]]},used={alex:0,isla:0};
     p.lines.forEach(([c,k])=>{const [x,r]=slot[c][used[c]++];add(bbLit(k,x,225,{fs:40,r,tx:r?90:70}));});
+    add(bbPager(P,PANELS.length,440));
     if(nl)add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===6){
     const placed=S.place.filter(Boolean);
@@ -149,7 +150,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div style="position:absolute;left:60px;top:215px;width:760px;height:521px;z-index:3">${picSvg(S.fills)}</div>`);
     add(`<div class="pal" style="left:850px;top:215px;flex-direction:column;gap:8px">${CORE.map(c=>`<div class="dab${S.color===c?' on':''}" style="background:${COL[c]}" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
     add(bbFig(face(cast[0],'happy'),1290,740,560));
-    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
+    add(bbLitR('x',150,{fs:30,t:"Let's make a picture together!"}));
     add(`<div class="bbsay">You can say:${["Let's share.",'OK.','Look!','Cool!'].map((t,i)=>`<span${S.chip===i?' style="border-color:#EF8A68;box-shadow:0 0 0 6px #EF8A68"':''}>${T(t)}</span>`).join('')}</div>`);
   }
 }
@@ -162,6 +163,7 @@ function placeCard(k,slot){const p=S.place.map(x=>x===k?null:x);p[slot]=k;set({p
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='pot')set({hl:S.hl==='pot'?null:'pot'});
+  if(n===5&&t==='pg'){const P=Math.max(0,Math.min(PANELS.length-1,S.panel+(+k)));if(P!==S.panel){storyTok++;stopSpeechAll();set({panel:P,lit:null});}}
   if(n===2&&t==='w'){set({hl:k});word('w_'+k);}
   if(n===6&&a.t==='drop'){if(a.to!=null)placeCard(a.v,+a.to);else set({place:S.place.map(x=>x===a.v?null:x),check:false});}
   if(n===7){if(t==='area'){if(S.color)fillArea(k,S.color);}if(t==='col')set({color:k});}
@@ -228,3 +230,4 @@ function stepsFor(n,c,N){
 const BB_TYPE={1:['look','Look! What are they doing?'],2:['listen','Find the paint and the colors!'],3:['listen','Listen. Who has the paint?'],4:['talk','"Let\'s share." Say "OK."'],5:['story','Story: The Blue Paint'],6:['play','Put the story in order!'],7:['talk',"Let's make a picture together!"],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={3:{last:{alex:'mypaint',isla:'mypainttoo'},pot:'alex'},4:{last:{alex:'letsshare',isla:'ok'},pot:'mid'},8:{last:{alex:'letsshare',isla:'ok'}}};
