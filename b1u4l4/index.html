@@ -1002,7 +1002,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -1121,7 +1121,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 4 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1160,7 +1160,7 @@ async function stageEvent(e,playSound){
   else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
   else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
-  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage);for(const c in figs)hop(figs[c]);}
+  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage,S.sound==='off');for(const c in figs)hop(figs[c]);}
 }
 
 /* ---- the child (or the teacher) can also click and drag on the student screen ---- */
@@ -1326,7 +1326,7 @@ function drawTeacher(){
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
       <p class="lbl">Character voices</p>
-      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: computer voices on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
+      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: no sounds, I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: voices and sounds on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
     </details>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>

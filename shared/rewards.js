@@ -42,14 +42,14 @@
   function confetti(l,n){for(var i=0;i<n;i++)add(l,'<i class="cf" style="left:'+(Math.random()*1600)+'px;background:'+COLS[i%6]+';animation-duration:'+(1.6+Math.random()*1.4)+'s;animation-delay:'+(Math.random()*.5)+'s;transform:rotate('+(Math.random()*180)+'deg)"></i>');}
   function badge(text){var pts='';for(var i=0;i<24;i++){var r=i%2?220:250,a=i/24*Math.PI*2;pts+=(260+r*Math.cos(a))+','+(260+r*Math.sin(a))+' ';}
     return '<div class="badge"><svg viewBox="0 0 520 520"><polygon points="'+pts+'" fill="#EF8A68" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/><circle cx="260" cy="260" r="170" fill="#FFC83D" stroke="#1A1A1A" stroke-width="8"/><circle cx="260" cy="260" r="150" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 12"/></svg><b>'+text+'</b></div>';}
-  function play(kind,stage){
+  function play(kind,stage,mute){
     if(!stage)return;var l=layer(stage),i;
     if(kind==='stars'){for(i=0;i<14;i++)add(l,'<span class="st" style="left:'+(100+Math.random()*1400)+'px;top:'+(140+Math.random()*600)+'px;animation-delay:'+(Math.random()*.6)+'s;opacity:0">⭐</span>');}
     if(kind==='applause'){for(i=0;i<7;i++)add(l,'<span class="em" style="left:'+(120+i*200+Math.random()*60)+'px;top:'+(420+Math.random()*260)+'px;animation-delay:'+(i*.15)+'s;opacity:0">👏</span>');}
     if(kind==='confetti')confetti(l,120);
     if(kind==='sticker')add(l,badge(STICKERS[Math.floor(Math.random()*STICKERS.length)]));
     if(kind==='bigwin'){add(l,'<span class="trophy">🏆</span>');confetti(l,90);}
-    try{SND[kind]&&SND[kind]();}catch(e){}
+    if(!mute)try{SND[kind]&&SND[kind]();}catch(e){}
   }
   window.CSRewards={KINDS:KINDS,play:play};
 })();
