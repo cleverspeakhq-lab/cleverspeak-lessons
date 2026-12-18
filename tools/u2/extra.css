@@ -83,3 +83,18 @@
 .tally button b{margin-left:6px;font:700 17px Fredoka,system-ui,sans-serif}
 .tally button.ti{border-color:#29965C}.tally button.tp{border-color:#2467C9}.tally button.tm{border-color:var(--coral)}
 .stg{font:700 13px Nunito,system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:-8px 0 0}
+/* Toolbox teacher panel (lessons that define toolbox(n)) */
+.tbx{display:grid;gap:12px;margin:6px 0 12px}
+.tbgoal{background:#fff;border-radius:14px;padding:12px 14px;font:700 15px Nunito,system-ui,sans-serif;color:#5b6785}
+.tbgoal b{display:block;color:#16223F;font:700 20px Fredoka,system-ui,sans-serif;margin-top:2px}
+.tbt{margin:0 0 6px;font:800 12px Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a93a8}
+.tbc{display:flex;flex-wrap:wrap;gap:8px}
+.tbb{background:#fff;border:2px solid var(--c,#d8e0ee);border-radius:14px;padding:8px 12px;min-height:44px;font:700 17px Fredoka,system-ui,sans-serif;color:#16223F;cursor:pointer;text-align:left}
+.tbb:hover{background:#f4f7fc}.tbb.on{background:var(--c);color:#fff}
+.tbb.ask:before{content:"? ";color:var(--c);font-weight:800}.tbb.ask.on:before{color:#fff}
+.tbb.play:before{content:"🔊 ";font-size:14px}
+.tbb.praise{background:#F0FAF4}.tbb.stuck{background:#FFF9E8}
+.tbb.tip{cursor:default;font-weight:600;border-style:dashed;background:transparent}
+.tbrw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.tbb.rw{border-color:#FFC83D;background:#FFF6DB;text-align:center;display:flex;flex-direction:column;align-items:center;padding:8px 6px}
+.tbb.rw i{font-style:normal;font-size:30px;line-height:1.1}

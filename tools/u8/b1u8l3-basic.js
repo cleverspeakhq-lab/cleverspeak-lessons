@@ -36,7 +36,7 @@ const PANELS=[
 // Game: noisy friends. Who makes the noise, with what, and its sound.
 const MAKERS={alex:{toy:'drum',fx:'drum',who:'alex'},zoe:{toy:'car',fx:'horn',who:'zoe'},isla:{toy:null,fx:'la',who:'isla'},robot:{toy:'robot',fx:'beep',who:null}};
 const GPOS={alex:[60,200],zoe:[1120,200],isla:[60,470],robot:[1120,470]};
-const STATE0=()=>({hl:null,hide:0,said:[],pick:null,ok:0,gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0,tk:'boom',fx:null});
+const STATE0=()=>({hl:null,hide:0,said:[],pick:null,ok:0,gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0,tk:'boom',fx:null,cap:null});
 
 /* ---------- basic book-page look (student screen only) ---------- */
 (function(){const css=`
@@ -79,6 +79,9 @@ const STATE0=()=>({hl:null,hide:0,said:[],pick:null,ok:0,gs:{alex:0,zoe:0,isla:0
 .bbz{position:absolute;z-index:4;font:700 70px Fredoka,system-ui,sans-serif;color:#2C4A85;pointer-events:none}
 .bbnote{position:absolute;z-index:4;font:700 90px Fredoka,system-ui,sans-serif;color:#EF8A68;pointer-events:none}
 .shake{animation:shake .5s}
+.bbcap{position:absolute;left:50%;transform:translateX(-50%);top:132px;white-space:nowrap;z-index:20;max-width:760px;display:flex;align-items:center;gap:16px;background:#fff;border:6px solid #1E9BA8;border-radius:34px;padding:12px 30px 12px 12px;font:700 48px/1.15 Fredoka,system-ui,sans-serif;color:#16223F;box-shadow:0 10px 0 rgba(0,0,0,.15);}
+.bbcap i{flex:none;width:70px;height:70px;border-radius:50%;background:#1E9BA8;color:#fff;display:grid;place-items:center;font:800 46px Fredoka,system-ui,sans-serif;font-style:normal}
+.bbcap.praise{border-color:#29965C}.bbcap.praise i{background:#29965C;font-size:40px}
 `;try{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}catch(e){}})();
 const BB_ICON={
  look:'<svg viewBox="0 0 48 48"><path d="M4 24q20-22 40 0-20 22-40 0z" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="#fff"/></svg>',
@@ -218,7 +221,9 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div class="bbsay">You can say:${['Please be quiet.','Leo is reading.','Thanks!'].map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
-function afterRender(n){const st=document.getElementById('stage');if(st)st.classList.toggle('bb',n>0&&n<LAST);playFx();}
+function afterRender(n){const st=document.getElementById('stage');if(st)st.classList.toggle('bb',n>0&&n<LAST);
+  const ov=st&&st.querySelector('#ov');if(ov&&S.cap)ov.insertAdjacentHTML('beforeend',`<div class="bbcap ${S.cap.k}"><i>${S.cap.k==='praise'?'★':'?'}</i><span>${T(S.cap.t)}</span></div>`);
+  playFx();}
 
 /* ---------- teacher panel ---------- */
 let storyTok=0;
@@ -294,4 +299,68 @@ function stepsFor0(n,c,N){
     {l:'Point to a card: they say it ✓',btns:PH.map(([k,t],i)=>({t,on:S.badges.includes(i),f:()=>set({badges:tog(S.badges,i),hl:k})}))},
     {l:'★ Celebrate',f:()=>{set({badges:[0,1,2,3]});fire({t:'celebrate'});}}];
   return[];
+}
+
+/* ---------- Toolbox teacher panel (2026-12-18, Marc: a guide of what you CAN do, not orders) ---------- */
+// ask: shows the question on the student screen (tap again to hide) and plays its recording if there is one.
+// praise: shows the praise with a little sparkle. stuck: ideas only (no button). Rewards are added by the player.
+const ask=(t,k)=>({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});if(k)word(k);}});
+let praiseT=null;
+const praise=(t,extra)=>({t,f:()=>{clearTimeout(praiseT);set({cap:{t,k:'praise'}});fire({t:'celebrate'});if(extra)extra();praiseT=setTimeout(()=>{if(S.cap&&S.cap.k==='praise'){set({cap:null});drawTeacher();}},4000);}});
+const tip=t=>({t});
+const playIt=(t,f,on)=>({t,f,on});
+function toolbox(n){
+  const setG=(k,v)=>{const g=Object.assign({},S.gs);g[k]=v;return g;};
+  if(n===0)return[
+    {g:'ask',items:[ask('Hello! How are you?'),ask('Are you ready?')]},
+    {g:'play',items:[playIt('Everyone waves',()=>ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250))),playIt('Isla: "Hello!"',()=>{wave('isla');sayLine('isla','hello');})]}];
+  if(n===LAST)return[
+    {g:'play',items:[playIt('Everyone waves',()=>ORDER.forEach((x,i)=>setTimeout(()=>wave(x),300+i*250))),playIt('Each friend says "Goodbye!"',()=>byes()),playIt('Isla: "See you next time!"',()=>{wave('isla');sayLine('isla','seeyou');})]},
+    {g:'ask',items:[ask('Did you have fun?'),ask('What can you say now?')]}];
+  if(n===1)return[
+    {g:'ask',items:[ask('Is it noisy or quiet?','n_nq'),ask('What can you see?','n_see'),ask('What can Leo say?','n_leo')]},
+    {g:'play',items:[playIt('Drum',()=>{set({hl:'drum'});fx('drum');}),playIt('"noisy"',()=>{set({pick:'noisy'});word('p_noisy');},S.pick==='noisy'),playIt('"quiet"',()=>{set({pick:'quiet'});word('p_quiet');},S.pick==='quiet')]},
+    {g:'praise',items:[praise("Yes! It's noisy!"),praise('Great listening!')]},
+    {g:'stuck',items:[tip('Cover your ears'),tip('Point to the two cards'),tip('Give a choice: noisy or quiet?')]}];
+  if(n===2)return[
+    {g:'ask',items:[ask("What's this?"),ask('Can you do the action?')]},
+    {g:'play',items:PH.map(([k,t])=>playIt(t,()=>{set({hl:k});word('p_'+k);},S.hl===k)).concat([playIt(S.hide?'Show the words':'Hide the words',()=>set({hide:S.hide?0:1,said:[]}),!!S.hide)])},
+    {g:'praise',t:'You can praise (and tick the card)',items:PH.map(([k,t])=>praise('Yes! '+t,()=>set({said:S.said.includes(k)?S.said:S.said.concat([k]),hl:k})))},
+    {g:'stuck',items:[tip('Do the action together'),tip('Say it slowly, they copy'),tip('Show the words again')]}];
+  if(n===3)return[
+    {g:'ask',items:[ask('Is it noisy or quiet?','n_nq'),ask('What can Leo say?','n_leo'),ask('How does Leo feel?')]},
+    {g:'play',items:[playIt('Read picture 1',()=>playPanel(0)),playIt('Read picture 2',()=>playPanel(1)),playIt('Drum',()=>fx('drum'))]},
+    {g:'praise',items:[praise("Yes! It's noisy!"),praise('Good idea!')]},
+    {g:'stuck',items:[tip("Point to Leo's face"),tip('Read the bubble again'),tip('Play the drum and cover your ears')]}];
+  if(n===4)return[
+    {g:'ask',items:[ask('What does Leo say?'),ask('What does Alex say?'),ask('Is it quiet now?')]},
+    {g:'play',items:[playIt('Read picture 3',()=>playPanel(2)),playIt('Read picture 4',()=>playPanel(3)),playIt('Alex: "Oops! I\'m sorry."',()=>sayLine('alex','oops',{nb:1}))]},
+    {g:'praise',items:[praise('Yes! Leo says that!'),praise('Kind words!')]},
+    {g:'stuck',items:[tip('Point to the bubble and read it'),tip('They copy you, one bubble at a time')]}];
+  if(n===5)return[
+    {g:'ask',items:[ask('The baby is sleeping. What do you say?','n_whatsay'),ask('And now?')]},
+    {g:'play',items:[playIt('Car noise',()=>{set({hl:'beep',ok:0});fx('horn');}),playIt('Zoe: "OK. I\'m sorry."',()=>{set({ok:1});lit('zoe','oksorry');},!!S.ok)]},
+    {g:'praise',items:[praise('Yes! Please be quiet.',()=>set({pick:'please'})),praise('Thanks! Great!')]},
+    {g:'stuck',items:[tip('Point to card 1'),tip('Say it together, softly'),tip('Pointing is fine, then they say it')]}];
+  if(n===6)return[
+    {g:'ask',items:[ask('What do you say?','n_whatsay'),ask('Is your robot noisy?')]},
+    {g:'play',items:[playIt('Robot noise',()=>{set({hl:'beep',ok:0});fx('beep');}),playIt('Zoe: "Please be quiet."',()=>lit('zoe','please')),playIt('Zoe: "Thanks!"',()=>{set({ok:1});lit('zoe','thanks');},!!S.ok)]},
+    {g:'praise',items:[praise("Yes! OK. I'm sorry.",()=>set({pick:'oksorry'})),praise('Kind words!')]},
+    {g:'stuck',items:[tip('Point to card 2'),tip('"Oops! Sorry!" is fine too')]}];
+  if(n===7){const noisy=Object.keys(MAKERS).filter(k=>S.gs[k]===0),name=k=>MAKERS[k].who?nm(k):'the robot';return[
+    {g:'ask',items:[ask('Who is noisy?'),ask('What do you say?','n_whatsay')]},
+    {g:'game',t:'Game: when they say it, make that friend quiet',items:(noisy.length?noisy.map(k=>playIt(`✓ Make ${name(k)} quiet`,()=>{const g=setG(k,1);set({gs:g,gcur:k,stars:Math.min(4,S.stars+1)});fire({t:'celebrate'});if(!Object.values(g).some(v=>v===0))setTimeout(()=>{fx('ding');word('n_now');},900);})):[]).concat([playIt('Make it noisy again',()=>set({gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0}))])},
+    {g:'play',items:Object.keys(MAKERS).filter(k=>S.gs[k]===0).map(k=>playIt(`${MAKERS[k].who?nm(k):'Robot'} noise`,()=>{set({gcur:k});fx(MAKERS[k].fx);},S.gcur===k))},
+    {g:'praise',items:[praise('Yes! Please be quiet!'),praise("Shh… now it's quiet!")]},
+    {g:'stuck',items:[tip('Say it together'),tip('Tapping makes more noise. Words make it quiet!')]}];}
+  if(n===8)return[
+    {g:'ask',items:[ask('Leo is reading. What do you say?','n_whatsay'),ask('Why?'),ask('What can you say now?')]},
+    {g:'play',t:'You can play Alex',items:[playIt('Drum',()=>{set({ok:0,tk:'boom'});fx('drum');})].concat([['why','Why?'],['butfun',"But it's fun!"],['oksorry',"OK. I'm sorry."],['ohok','Oh! OK.']].map(([k,t])=>playIt('Alex: "'+t+'"',()=>{set({tk:k,hl:k,ok:k==='oksorry'||k==='ohok'?1:0});sayLine('alex',k,{nb:1});},S.tk===k)))},
+    {g:'praise',items:[praise('Kind words!'),praise('Good reason!'),praise('Thanks!')]},
+    {g:'stuck',items:[tip('Point to "You can say" at the bottom'),tip('Any simple reason is great: "Leo is reading."')]}];
+  if(n===9)return[
+    {g:'ask',items:[ask("What's this?"),ask('What do you say?')]},
+    {g:'praise',t:'You can praise (and tick the card)',items:PH.map(([k,t],i)=>praise('Yes! '+t,()=>set({badges:S.badges.includes(i)?S.badges:S.badges.concat([i]),hl:k})))},
+    {g:'stuck',items:[tip('Do the action'),tip('Say the first word, they finish')]}];
+  return null;
 }
