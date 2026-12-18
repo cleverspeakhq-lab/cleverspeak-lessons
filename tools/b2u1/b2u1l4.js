@@ -46,20 +46,20 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Set the scene',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:0,
-  say:'The friends decide what to do. Zoe: "Let\'s play!" Leo: "I\'m tired." Alex: "What can we do?" Ask: "How does Leo feel?" "What does Zoe want to do?" "Can we help Leo?"',does:'Names feelings and ideas.',goal:'Notices different feelings and possible actions.',
-  br:[['Says "Tired."','"Yes! Leo is tired."'],['Says "Play."','"Yes! Zoe wants to play!"'],['Says "Rest." / "Sleep."','Great idea! Accept it.'],['No answer','Yawn like Leo and point.']],
-  tips:['No action words on screen before the child tries.']},
+  say:"Read the bubbles. \"Look at the friends. How do they feel?\"",does:'Names feelings and ideas.',goal:"I'm tired.",
+  br:[["Says a feeling", "\"Yes! Leo is tired.\""], ["No answer", "\"Tired or excited?\""]],
+  tips:["Accept any feeling word."]},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'Five action cards, one at a time: sit, rest, drink water, play, talk. Then connect: show a tired person ("What can this person do?" Rest.) and a thirsty person (Drink water.)',does:'Says or repeats the five actions.',goal:'Recognizes sit, rest, drink water, play, talk.',
-  br:[['Says it','Show the word. Next card.'],['Does the action','Great! "And the word?"'],['No answer','Say it with the gesture, wait.']],
-  tips:['No extra action words.','The word appears after the child tries.']},
+  say:"Point and say each word. The child says it after you. Act it out: sit, rest, drink, play, talk.",does:'Says or repeats the five actions.',goal:"sit, rest, drink water, play, talk",
+  br:[["Says it", "\"Yes! Rest!\" Next one."], ["Acts it, no word", "\"Yes! Can you say rest?\""], ["No answer", "Act it and say it together."]],
+  tips:["Act every word. Kids love it."]},
  {n:3,title:"I'm tired. Let's rest.",stage:'Stage 3 · Language in context · 4 min',min:4,slots:0,
-  say:'One bubble at a time. Pause after Leo: "I\'m tired." Ask "What can we do?" (Let\'s rest.) Then show Zoe thirsty: "What can we do?" (Let\'s drink water.)',does:'Says a feeling or suggests an action.',goal:'Hears and uses I\'m ___ / Let\'s ___.',
-  br:[['Says "Rest."','"Let\'s rest! Good idea!"'],['Says "Let\'s rest."','Celebrate.'],['Says "Sleep."','"Good idea! Let\'s rest."'],['No answer','"Let\'s…" and wait.']],
+  say:"Read the bubbles. The child says \"I'm tired.\" and \"Let's rest.\" Swap roles.",does:'Says a feeling or suggests an action.',goal:"I'm tired. / Let's rest.",
+  br:[["Says \"Rest.\"", "\"Yes! Let's rest.\""], ["Full sentence", "Celebrate."], ["No answer", "Point to the sentence."]],
   tips:['Keep it natural. No grammar talk.']},
  {n:4,title:'What can we do?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
-  say:'Leo (tired), Zoe (thirsty), Alex (alone). "How does ___ feel?" "What can we do?" Keep the frame "Let\'s ___." at first, hide it for the last turn.',does:'Says the feeling and suggests an action.',goal:'Suggests an action with Let\'s ___.',
-  br:[['Says "Rest."','"Let\'s rest!" Accept, expand.'],['Another sensible idea','Acknowledge it, then return to the five actions.'],['Alex: play or talk','Both are right!'],['No answer','"Let\'s…" and wait.']],
+  say:"Read the bubble. Ask \"What can we do?\" The child says \"Let's rest.\" Tap the picture for the next friend.",does:'Says the feeling and suggests an action.',goal:"Let's rest. / Let's drink water.",
+  br:[["One word", "\"Rest? Let's rest!\""], ["Full sentence", "Celebrate. Next one."], ["A new idea", "\"Good idea!\""], ["No answer", "\"Rest or play?\""]],
   tips:['Accept the action without the full sentence at first.']},
  {n:5,title:'Feel Better Plan',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
   say:'Four friends need a plan. "Leo feels tired. What can we do?" The child suggests an action ("Let\'s rest.") and only then the scene changes: Leo rests. Then Zoe (drink water), Alex (play), Isla (talk).',does:'Suggests an action before each scene changes.',goal:'Suggests a matching action for each feeling.',
@@ -67,12 +67,12 @@ const SLIDES=[
   br:[['Suggests it','The scene changes. Star!'],['Says only the action','Star! Model "Let\'s rest."'],['Taps, says nothing','It shakes. "What can we do?"'],['Stuck','Offer two spoken choices.']],
   tips:['Praise the idea and its meaning, not speed.']},
  {n:6,title:'Make a plan together',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:0,
-  say:'"Let\'s make a plan together!" Leo: "How does Leo feel?" (I\'m tired.) "What can we do?" (Let\'s rest.) Zoe: excited, let\'s play. Then: "Now you choose. What can we do together?" The child picks any action: "Great idea! Let\'s do that!"',does:'Says a feeling and suggests an action, then chooses freely.',goal:'Combines a feeling and an action in a short exchange.',
-  br:[['Chooses an action','"Great idea! Let\'s do that!"'],['Gives a reason','React to the reason.'],['Suggests two actions','Wonderful: that\'s the stretch.'],['No answer','Point to the pictures at the bottom.']],
+  say:"Pick a friend. \"How do they feel? What can we do?\" The child taps an idea and says \"Let's play!\"",does:'Says a feeling and suggests an action, then chooses freely.',goal:"I'm tired. / Let's rest.",
+  br:[["Makes a plan", "\"Good idea!\" Act it out."], ["One word", "\"Play? Let's play!\""], ["No answer", "Point to the sentences at the bottom."]],
   tips:['More than one answer is right. Let the child choose.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Today we talked about feelings and what we can do. How do you feel?" (personal or pretend answer) "What can we do?" One final idea.',does:'Says a feeling and an idea.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','"I\'m…" / "Let\'s…" then celebrate.']],
+  say:"\"Today you helped your friends feel better!\" Ask \"What can we do?\"",does:'Says a feeling and an idea.',goal:"Let's rest.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Point to a picture, then celebrate."]],
   tips:['Personal answers are optional. A pretend answer is fine.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
@@ -96,7 +96,7 @@ function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL2);
   ACT.forEach((a,i)=>add(pcardB(40+i*225,160,210,260,actPic(a.k,170,170),{t:a.t,on:S.rk===a.k,fs:28})));
   [['leo','tired'],['zoe','excited'],['zoe','hot'],['alex','sad']].forEach(([c,e],i)=>add(fp(c,e,100,{x:60+i*120,y:460})));
-  add(bbPill("I'm "+GAP+'.',600,44,80)+bbPill("Let's "+GAP+'.',600,44,560));
+  add(bbPill("I'm tired.",600,44,80)+bbPill("Let's rest.",600,44,560));
   recapBadgesB(add,1180,160,390);
 }
 function renderSlide(n,add,makeFig,cast,nm){
@@ -107,23 +107,19 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(litC('alex',30,150,{fs:32,tx:120})+litC('leo',400,150,{fs:32,tx:120})+litC('zoe',770,150,{fs:32,tx:120}));
   }else if(n===2){
     add(figB('isla',1290,420));
-    if(S.rev){const r=S.rev===1?['leo','tired','rest']:['zoe','hot','glassE'];
-      add(pcardB(330,150,800,560,scene([[r[0],r[1]]],r[2],680,420),{t:''}));}
-    else{const a=ACT[S.ak];if(a)add(pcardB(330,150,800,560,actPic(a.k,680,420),{t:S.alab.includes(S.ak)?a.t:'',fs:56}));}
+    ACT.forEach((a,i)=>add(pcardB(60+(i%3)*400,160+Math.floor(i/3)*290,370,270,actPic(a.k,300,180),{t:a.t,fs:40})));
   }else if(n===3){
     add(figB('zoe',60,440)+figB('leo',600,460)+figB('alex',1160,440));
     if(S.thirsty)add(prop('glassE',380,560,120,{pop:'gl'}));
     add(litC('zoe',30,150,{fs:34,tx:140})+litC('leo',560,150,{fs:34,tx:150})+litCR('alex',150,{fs:34}));
-    if(S.fr===1)add(bbSent("Let's "+GAP+'.'));if(S.fr===2)add(bbSent(S.thirsty?"Let's drink water.":"Let's rest."));
+    add(bbSent("I'm tired. / Let's rest."));
   }else if(n===4){
     const g=GS[S.gi];
     add(figB(g.c,100,600));
-    add(litC(g.c,60,150,{fs:36}));
-    add(prop(g.p,760,320,280,{pop:'g'+S.gi}));
-    add(bbStars(GS.filter((x,i)=>i<S.gi||(i===S.gi&&S.gfr===2)).length,3,1200,170));
-    if(S.gfr===1&&g.feel)add(bbSent(g.feel));
-    if(S.gfr===2)add(bbSent(`Let's ${AK[S.pick||g.act].t}.`));
-    else if(S.frame&&S.gfr!==1)add(bbSent("Let's "+GAP+'.'));
+    add(bbLit('x',60,150,{fs:36,tx:80,t:g.feel||"I'm sad."}));
+    add(prop(g.p,760,320,280,{pop:'g'+S.gi,attr:'data-act="gn"'}));
+    add(`<div class="dots5" style="left:1200px;top:300px;flex-direction:column">${GS.map((x,i)=>`<i class="${i===S.gi?'on':''}"></i>`).join('')}</div>`);
+    add(bbSent("What can we do? / Let's "+GAP+'.'));
   }else if(n===5){
     const r=RD[S.ri],done=S.rdone.includes(S.ri);
     add(`<div class="mom on" id="rc" data-act="rc" style="left:330px;top:160px;width:940px;height:520px;cursor:pointer;background:#FFF8F1"><div style="position:absolute;left:70px;top:40px">${done?actPic(r.act,800,440):scene([[r.c,r.e]],r.p,800,440)}</div></div>`);
@@ -131,7 +127,8 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(done)add(bbSent(`Let's ${AK[r.act].t}!`));
   }else if(n===6){
     four(add,{sel:S.who});
-    if(S.sup)ACT.forEach((a,i)=>add(`<div class="spot${S.pick===a.k?' hl':''}" style="left:${200+i*250}px;top:160px;width:200px;height:190px;border-radius:26px;padding:6px;z-index:6;background:#fff" data-act="pk:${a.k}">${actPic(a.k,180,170)}</div>`));
+    ACT.forEach((a,i)=>add(`<div class="spot${S.pick===a.k?' hl':''}" style="left:${120+i*275}px;top:150px;width:230px;height:200px;border-radius:26px;padding:6px;z-index:6;background:#fff;text-align:center" data-act="pk:${a.k}">${actPic(a.k,200,140)}<div style="font:700 30px Fredoka,system-ui,sans-serif;color:#16223F">${T(a.t)}</div></div>`));
+    add(bbSayStrip(["I'm tired.","Let's rest.","Let's play!",'Good idea!']));
   }
 }
 function bbQ(){return null;}
@@ -140,7 +137,8 @@ function afterRender(n){bbAfter(n);}
 /* ---------- teacher panel ---------- */
 function onAct(a){const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===5&&t==='rc'&&!S.rdone.includes(S.ri))fire({t:'shake',sel:'#rc'});
-  if(n===6&&t==='pk')set({pick:k});}
+  if(n===6&&t==='pk')set({pick:k});
+  if(n===4&&a.v==='gn'){const gi=(S.gi+1)%GS.length,g=GS[gi];const E=Object.assign({},S.expr);E[g.c]=g.e;set({gi,expr:E});}}
 function onDone(m){}
 const DIA=[['zoe','ok_leo'],['leo','imtired'],['alex','letsrest'],['leo','goodidea'],['zoe','nowplay'],['leo','okk']];
 function stepsFor0(n,c,N){
@@ -193,3 +191,4 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Look at the friends. How do they feel?'],2:['listen','What can we do? Look and say.'],3:['listen',"Leo is tired. Let's rest!"],4:['talk','How do they feel? What can we do?'],5:['play','Feel Better Plan! Say what we can do.'],6:['talk',"Let's make a plan together!"],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:{last:{zoe:'letsplay',leo:'imtired',alex:'whatcando'}},3:{last:{zoe:'ok_leo',leo:'imtired',alex:'letsrest'}},4:()=>({gi:0,expr:Object.assign({},S.expr,{leo:'tired'})})};
