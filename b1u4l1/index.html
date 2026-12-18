@@ -807,7 +807,7 @@ function recapStage(add,makeFig,cast,nm){
   add(bbFig(face(cast[0],'excited'),40,860,560));
   add(`<div class="fframe" style="left:420px;top:170px;width:900px;height:460px"><div class="in"></div></div>`);
   S.rp.forEach((k,i)=>add(pp(k,480+i*420,220,360,{fam:cast[0],hl:S.hl===k,attr:`data-act="p:${k}"`})));
-  add(bbBub('whosthis',330,150,{fs:40,tx:60}));
+  add(bbBub('whosthis',30,160,{fs:40,tx:60}));
   add(bbSent(`This is my ${GAP}.`));
 }
 // Detective house: six windows with curtains.
@@ -832,8 +832,8 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbFig(face(cast[0],'happy'),1250,880,600));
   }else if(n===3){
     add(bbFig(face(cast[0],'excited'),30,860,560));
-    add(photo(cast[0],330,190,820,{hl:S.hl,act:1,tl:CH[cast[0]].name+"'s family"}));
-    add(bbBub('x',40,150,{fs:36,tx:80,t:`This is my ${S.hl&&S.hl!=='self'?S.hl:'father'}.`}));
+    add(photo(cast[0],370,190,800,{hl:S.hl,act:1,tl:CH[cast[0]].name+"'s family"}));
+    add(bbBub('x',30,150,{fs:30,tx:80,t:`This is my ${S.hl&&S.hl!=='self'?S.hl:'father'}.`}));
     S.pair.forEach((k,i)=>add(pcard(k,cast[0],1210,170+i*270,340,250,{num:i+1,fs:38,act:'ch:'+k,on:S.hl===k})));
     add(bbSent(`This is my ${GAP}.`));
   }else if(n===4){
