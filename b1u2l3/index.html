@@ -975,7 +975,6 @@ function drawTeacher(){
     <img src="${A}logo-white.png" alt="Cleverspeak">
     <span class="sp"></span>
     <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
-    <div class="clock" title="Time on this slide. It restarts on every slide."><b id="tClock">0:00</b><small id="tLesson">this slide</small></div>
     <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}${window.CSTrans?CSTrans.button():''}
     <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
     <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
