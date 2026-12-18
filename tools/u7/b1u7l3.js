@@ -47,34 +47,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'The science show',stage:'Stage 1 · Introduction · 2 min',min:2,slots:0,
-  say:'It\'s Science Day: a science show with bubbles! Zoe sits behind Alex. "What can you see? Can Zoe see?" Invite a guess: what can Zoe do?',does:'Names what they see, says Zoe can\'t see, guesses.',goal:'Notices a problem: Zoe can\'t see.',
-  br:[['Says "No!"','"No! Zoe can\'t see. What can she say?"'],['Says "Bubbles!"','"Yes! Bubbles! Can Zoe see them?"'],['Says "Move!"','"Good idea! Let\'s ask nicely." Smile.'],['No answer','Point to Zoe: "Can Zoe see? Yes or no?"']],
-  tips:['Keep it light: a small problem with a kind fix.']},
+  say:"Look at the science show. Ask \"What can you see?\" and \"Can Zoe see?\" Read the bubbles.",does:'Names what they see, says Zoe can\'t see, guesses.',goal:"I can't see.",
+  br:[["Says \"No!\"", "\"No! She can't see!\""], ["No answer", "Point to Zoe: \"Can she see?\""]],
+  tips:[]},
  {n:2,title:'Polite words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Tap each card: Isla says it with a gesture. The child copies voice and gesture. Then hide the words: point to a picture, the child says it. Quick review: "Point to your eyes!"',does:'Copies each phrase with the gesture, then says it from the picture.',goal:'Says the four phrases with gestures.',
-  br:[['Says it with the gesture','"Yes! Excuse me!" Show the words.'],['Says "Thanks!"','Great! "Thank you." Both are fine.'],['Mixes two phrases','Show the picture again. Play it once.'],['No answer','Do the gesture together, then say it.']],
-  tips:['Gestures: hand up = Excuse me. Hand near eyes = I can\'t see. Thumbs up = Sure. Hand on heart = Thank you.','Review: point to your own eyes, ears, nose, hands.']},
+  say:"Point to each card and read it with an action. The child says it with you. Then \"Point to your eyes!\" with the cards on the right.",does:'Copies each phrase with the gesture, then says it from the picture.',goal:"Excuse me. I can't see. Sure. Thank you.",
+  br:[["Says it", "\"Yes!\""], ["No answer", "Do the action and say it together."]],
+  tips:[]},
  {n:3,title:'Zoe can\'t see',stage:'Stage 3 · Language model · 4 min',min:4,slots:0,
-  say:'Play the story picture by picture. Pause at picture 2: "What can Zoe say?" Picture 5 shows another answer: "Oh, sorry! Sure."',does:'Listens, answers "What can Zoe say?"',goal:'Hears the phrases in a short, kind exchange.',
-  br:[['Says "Excuse me."','"Yes! Zoe says Excuse me."'],['Says "I can\'t see!"','"Yes! First: Excuse me." Model both.'],['Says "Move!"','"Hmm, a kind way? Excuse me…"'],['No answer','Replay the line, then ask again.']],
-  tips:['"I\'m sorry" may come up. It is fine, not a target.']},
+  say:"Read the story picture by picture. You read the bubbles and the line at the bottom. Tap › for the next picture.",does:'Listens, answers "What can Zoe say?"',goal:"Excuse me. I can't see.",
+  br:[["Says a line with you", "Great! Next picture."], ["Just listens", "Fine. Point to each bubble as you read."]],
+  tips:[]},
  {n:4,title:'What do you say?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Something is in the way. "What can you say?" The child says "Excuse me. I can\'t see." Leo (or Isla) says "Sure." and it moves. The child says "Thank you." Then swap: Isla can\'t see, and the child answers "Sure."',does:'Asks politely and explains, then answers "Sure."',goal:'Uses all four phrases by choice.',
-  br:[['Says both phrases','"Sure!" Move it. Wait for "Thank you."'],['Says only "Excuse me."','"Yes?" Wait. Then "I can…"'],['Says "Thank you" first','Smile. Model the order once.'],['No answer','Do the hand up gesture. Offer the first word.']],
-  tips:['Let the child choose: "Thanks!" and "OK!" are fine answers too.']},
+  say:"Tap a picture at the top. The child says \"Excuse me. I can't see.\" You say \"Sure.\" and tap the thing to move it. The child says \"Thank you.\"",does:'Asks politely and explains, then answers "Sure."',goal:"Excuse me. I can't see.",
+  br:[["Says it", "Move it! Next picture."], ["Says only \"Excuse me\"", "Point to the sentence. Say it together."]],
+  tips:["Then swap: you ask, the child says \"Sure.\""]},
  {n:5,title:'Help Me See',stage:'Stage 5 · Game · 5 min',min:5,slots:0,
   say:'Four pictures on the wall. A friend stands in front of each one. The child must say "Excuse me. I can\'t see." Then the friend says "Sure." and moves, and the picture (a body or face part) appears. The child names it for a star, then says "Thank you."',does:'Asks politely, explains, names the picture, thanks.',goal:'Says "Excuse me" and the problem before the clue appears.',
   rules:'Rule: ask politely to see the picture. Tapping does nothing.',
   br:[['Says both phrases','The friend moves! "What are these?"'],['Says only "Excuse me."','The friend: "Yes?" Wait for "I can\'t see."'],['Names the part','Star! Wait for "Thank you."'],['Taps, says nothing','The friend shakes. "What can you say?"']],
   tips:['The pictures review body and face words from Lessons 1 and 2.']},
  {n:6,title:'Role play',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'Real role play on camera. Stand or put your hand in front of the camera: the child says "Excuse me. I can\'t see." You say "Sure." and move. Then swap: the child blocks the view and you ask. Try all three scenes.',does:'Asks for help politely, then helps you.',goal:'A real polite exchange in both roles.',
-  br:[['Asks politely','"Oh! Sure!" Move away. Wait for thanks.'],['Says "Move!"','"Hmm, can you ask nicely?" Smile.'],['Answers your request','"Thank you!" Celebrate the help.'],['Laughs and blocks more','Play along once, then ask again.']],
-  tips:['Keep it playful. Use your hand or a book in front of the camera.']},
+  say:"Act it out! Tap a picture. The child asks, you say \"Sure.\" and tap to move the cover. Then swap.",does:'Asks for help politely, then helps you.',goal:"Excuse me. I can't see. Sure. Thank you.",
+  br:[["Says it", "Move it! Next one."], ["No answer", "Read the sentence together."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"You can\'t see. What can you say?" The child says it on their own. You answer "Sure." Then they thank you. Praise polite words.',does:'Says the phrases on their own.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise kindness and asking politely.']},
+  say:"Tap a card and ask \"What do you say?\" The child says it.",does:'Says the phrases on their own.',goal:"Excuse me. I can't see.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read it together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -101,8 +101,8 @@ function blocker(k,x,y,h,o){o=o||{};if(FRIENDS.includes(k))return chImg(k,o.e||'
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-  PH.forEach(([k],i)=>add(phCard(k,520+(i%2)*400,160+Math.floor(i/2)*290,360,260,{hl:S.rph===k,fs:34,nolab:S.rph===k&&!S.rfr,act:'rp:'+k})));
+  add(bbLit('n_whatsay',30,160,{tx:80}));
+  PH.forEach(([k],i)=>add(phCard(k,520+(i%2)*400,160+Math.floor(i/2)*290,360,260,{hl:S.rph===k,fs:34,act:'rp:'+k})));
 }
 // Story bubbles per picture: [x,y] = left-anchored, {r,y} = right-anchored.
 const SBUB=[{bubbles:[150,250]},{ohno:[880,300]},{excuse:[800,230],cantsee:[1110,230],yes:{r:700,y:250}},{sure:[250,230],thanks:[760,250]},{both:[880,220],sorrysure:[150,250],thanks:[1180,300]}];
@@ -110,13 +110,13 @@ function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL);
   if(n===1){
     sciShow(add,980,600);
-    add(bbFig(face('isla','excited'),200,860,420)+bbFig(face('leo','happy'),420,860,440)+bbFig(face('zoe',S.last.zoe?'sad':'ok'),960,860,420)+bbFig(face('alex','happy'),800,860,520));
-    if(S.last.isla)add(bbLit(S.last.isla,120,300,{fs:38}));
-    if(S.last.zoe)add(bbLitR(S.last.zoe,300,{fs:38,right:1560}));
+    add(bbFig(face('isla','excited'),200,860,420)+bbFig(face('leo','happy'),420,860,440)+bbFig(face('zoe','sad'),960,860,420)+bbFig(face('alex','happy'),800,860,520));
+    add(bbLit('bubbles',120,300,{fs:38}));
+    add(bbLitR('cantsee',300,{fs:38,right:1560}));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    const sp=S.active&&S.last[S.active]?S.active:cast[0];if(S.last[sp])add(bbLit(S.last[sp],30,160,{tx:80}));
-    PH.forEach(([k],i)=>add(phCard(k,420+(i%2)*330,150+Math.floor(i/2)*290,310,260,{hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),act:'ph:'+k,fs:32})));
+    add(bbLit('n_whatsay',30,160,{tx:80}));
+    PH.forEach(([k],i)=>add(phCard(k,420+(i%2)*330,150+Math.floor(i/2)*290,310,260,{hl:S.hl===k,act:'ph:'+k,fs:32})));
     add(chipL('Point to your…',1110,150));
     ['eyes','ears','nose','hands'].forEach((w,i)=>add(wC(partSvg(w),w,1110+(i%2)*225,215+Math.floor(i/2)*240,205,220,{fs:28,hl:S.hl==='r_'+w,act:'rv:'+w})));
   }else if(n===3){
@@ -130,17 +130,17 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(P===4){sciShow(add,1150,560);F('leo','surprised',380,440);F('isla','ok',860,400);add(`<div class="blk7" style="left:640px;top:300px;width:300px;height:300px;z-index:7">${SCI.svg('easel')}</div>`);}
     p.lines.forEach(([c,k])=>{const b=SBUB[P][k];if(!b)return;add(Array.isArray(b)?bbLit(k,b[0],b[1],{fs:38,tx:70}):bbLitR(k,b.y,{fs:38,right:b.r}));});
     add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
+    add(bbPager(P,PANELS.length,440));
   }else if(n===4){
     const b=BLOCK[S.bi];
     BLOCK.forEach((x,i)=>add(`<div class="scard" style="left:${40+i*180}px;top:150px;width:160px;height:120px;cursor:pointer${S.bi===i?';border-color:var(--coral);box-shadow:0 0 0 7px var(--coral)':''}" data-act="b:${i}"><div class="sciobj" style="left:30px;top:6px;width:100px;height:100px">${FRIENDS.includes(x.k)?`<img src="${faceImg(x.k,'ok')}" style="height:100%" alt="">`:SCI.svg(x.k)}</div></div>`));
     sciShow(add,780,620);
     add(blocker(b.k,b.k==='leo'?820:780,b.k==='leo'?250:270,b.k==='leo'?440:340,{id:'blk',cls:S.bst?(FRIENDS.includes(b.k)?'aside':'away'):'',z:7}));
-    if(b.k==='leo'&&S.last.leo)add(bbLit(S.last.leo,S.bst?1010:820,S.bst?380:160,{fs:36}));
+    add(`<div data-act="mv" style="position:absolute;left:760px;top:240px;width:480px;height:460px;z-index:9;cursor:pointer"></div>`);
     add(tBox(S.brole==='child'?b.t:`${CH[cast[0]].name} can't see!`,40,310,500,38));
-    if(S.bst===1)add(bbSent(S.brole==='child'?"Excuse me. I can't see.":'Sure.'));
-    if(S.bst===2)add(bbSent('Thank you.'));
+    add(`<div class="bbs" style="font-size:40px">${T("Excuse me. I can't see.")} <span style="color:#EF8A68">→</span> ${T('Sure.')} <span style="color:#EF8A68">→</span> ${T('Thank you.')}</div>`);
     add(bbFig(face(cast[0],S.bst?'happy':'ok'),1300,860,500));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],230,{fs:36}));
+    add(bbLitR('both',230,{fs:34}));
   }else if(n===5){
     S.hs.forEach((w,i)=>{const x=60+i*350,open=i<S.at||(i===S.at&&S.hst>=1),f=FRIENDS[i];
       add(`<div class="frame7${i<S.at?' ok':''}" style="left:${x}px;top:150px;width:300px;height:300px">${open?partSvg(w):''}</div>`);
@@ -152,10 +152,11 @@ function renderSlide(n,add,makeFig,cast,nm){
     const s=SCENES[S.sc];
     SCENES.forEach((x,i)=>add(`<div class="scard" style="left:${40+i*200}px;top:150px;width:180px;height:130px;cursor:pointer${S.sc===i?';border-color:var(--coral);box-shadow:0 0 0 7px var(--coral)':''}" data-act="sc:${i}"><div class="sciobj" style="left:40px;top:10px;width:100px;height:100px">${SCI.svg(x.k)}</div></div>`));
     add(`<div class="frame7" style="left:330px;top:300px;width:560px;height:420px">${SCI.svg(s.k)}</div>`);
+    add(`<div data-act="rv2" style="position:absolute;left:330px;top:300px;width:560px;height:420px;z-index:9;cursor:pointer"></div>`);
     if(!S.rst)add(`<div style="position:absolute;left:520px;top:320px;width:420px;height:420px;z-index:6;background:#2C4A85;border:6px solid #1A1A1A;border-radius:200px 200px 40px 40px;opacity:.92"></div>`);
     add(tBox(s.t,960,300,360,34));
     add(tBox(S.rrole==='child'?(nm||'You')+" can't see.":"Teacher can't see.",960,440,360,32));
-    if(S.rst===1)add(bbSent(S.rrole==='child'?'Sure.':'Thank you.'));
+    add(`<div class="bbs" style="font-size:40px">${T("Excuse me. I can't see.")} <span style="color:#EF8A68">→</span> ${T('Sure.')} <span style="color:#EF8A68">→</span> ${T('Thank you.')}</div>`);
     add(bbFig(face(cast[0],'happy'),1335,860,380));
   }
 }
@@ -175,6 +176,9 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k))sayL(S.active,k);}
   if(n===2&&t==='rv'){set({hl:'r_'+k});word('pt_'+k);}
+  if(n===3&&t==='pg'){const P=Math.max(0,Math.min(PANELS.length-1,S.panel+(+k)));if(P!==S.panel){if(typeof storyTok!=='undefined')storyTok++;stopSpeechAll();set({panel:P,lit:null});}}
+  if(n===4&&t==='mv')set({bst:S.bst?0:1});
+  if(n===6&&t==='rv2')set({rst:S.rst?0:1});
   if(n===4&&t==='b')set({bi:+k,bst:0});
   if(n===5&&t==='fr'&&+k===S.at&&S.hst===0)fire({t:'shake',sel:'#f'+k}); // tapping alone never moves the friend
   if(n===6&&t==='sc')set({sc:+k,rst:0});

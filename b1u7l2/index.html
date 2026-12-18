@@ -1017,7 +1017,8 @@ function renderSlide(n,add,makeFig,cast,nm){
     const X=440,Y=150,PW=700,PH=620;
     add(facePoster(X,Y,PW,PH,{hl:S.hl?[S.hl]:[]}));
     ['eyes','nose','mouth','ears'].forEach(w=>{const pts=w==='eyes'?[[170,124],[230,124]]:w==='ears'?[[122,130],[278,130]]:[PPOS[w]];
-      pts.forEach((p,i)=>{const [px,py]=vpt(X,Y,PW,PH,FVB7,...p);add(`<div class="note7${S.notes[w]?' open':''}" style="left:${px-55}px;top:${py-50}px;width:110px;height:100px" data-act="note:${w}">?</div>`);if(S.notes[w]&&i===pts.length-1)add(`<div class="chip" style="left:${px+60}px;top:${py-30}px;font-size:40px;padding:2px 20px;opacity:1;z-index:6">${T(w)}</div>`);});});
+      pts.forEach((p,i)=>{const [px,py]=vpt(X,Y,PW,PH,FVB7,...p);add(`<div class="note7${S.notes[w]?' open':''}" style="left:${px-55}px;top:${py-50}px;width:110px;height:100px" data-act="note:${w}">?</div>`);});});
+    ['eyes','nose','mouth','ears'].forEach((w,i)=>{if(S.notes[w])add(`<div class="chip" style="left:150px;top:${230+i*120}px;font-size:46px;padding:4px 26px;opacity:1;z-index:6" data-act="note:${w}">${T(w)}</div>`);});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
     add(bbLitR('look',180));
   }else if(n===2){
@@ -1054,7 +1055,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     ORDER.forEach((c,i)=>add(`<div style="position:absolute;left:60px;top:${150+i*150}px;width:130px;height:130px;cursor:pointer;z-index:5;border-radius:50%${S.fc===c?';box-shadow:0 0 0 9px #EF8A68':''}" data-act="fc:${c}">${faceDot(c,0,0,130,'happy')}</div>`));
     add(bbStars(S.cq,2,980,150));
     add(bbFig(face(cast[0],'happy'),1290,860,520));
-    add(bbLitR('n_tell',160,{fs:32,t:'Tell me about the face!'}));
+    add(bbLitR('n_tell',250,{fs:32,t:'Tell me about the face!'}));
     add(bbPill(S.hot?thisIs(S.hot):`This is my ${GAP}. These are my ${GAP}.`,715,44,200));
   }
 }
