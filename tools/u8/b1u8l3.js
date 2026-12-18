@@ -101,13 +101,13 @@ function renderSlide(n,add,makeFig,cast,nm){
   if(n===1){
     add(bbBg(readBg));add(bbHead(sl));
     add(bbFig(LEO_BOOK,330,760,470)+bbFig(face('alex','excited'),830,760,470)+bbObj('drum',1080,470,220,230,{act:'drum',id:'drum'}));
-    if(S.hl==='drum')add(bbWaves(1310,360,170)+bbWaves(1000,330,110)+bbBub('boom',1070,190,{tx:120}));
+    add(bbWaves(1310,360,170)+bbWaves(1000,330,110)+bbBub('boom',1070,190,{tx:120}));
     add(bbCard('snd_quiet',40,620,300,250,{t:'quiet',act:'w:quiet',on:S.pick==='quiet'})+bbCard('snd_noisy',1260,620,300,250,{t:'noisy',act:'w:noisy',on:S.pick==='noisy'}));
   }else if(n===2){
     add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(sl));
-    PH.forEach(([k],i)=>add(bbCard(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,ok:S.said.includes(k),hid:S.hide&&!S.said.includes(k),act:'ph:'+k})));
+    PH.forEach(([k],i)=>add(bbCard(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,act:'ph:'+k})));
     add(bbFig(face('zoe','happy'),1120,880,640));
-    if(S.hl&&PHT[S.hl])add(bbBub(S.hl,1020,220,{fs:40,tx:170,t:PHT[S.hl],cls:'on'}));
+    {const k=S.hl&&PHT[S.hl]?S.hl:PH[0][0];add(bbBub(k,1020,220,{fs:40,tx:170,t:PHT[k],cls:'on'}));}
   }else if(n===3){
     add(`<div style="position:absolute;inset:0;background:#FFF3F8"></div>`);add(bbHead(sl));
     add(panel(40,1,bbFig(LEO_BOOK,70,530,330)+bbFig(face('alex','excited'),400,530,330)+bbObj('drum',560,380,130,140)+bbBub('lookdrum',330,90,{fs:36,tx:110}),'s1'));
