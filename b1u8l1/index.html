@@ -844,6 +844,7 @@ function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x
 .bbb.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.06)}.bbb.on:after{border-color:#EF8A68}
 .bbb.new{animation:bbpop .3s ease-out}@keyframes bbpop{from{transform:scale(.6);opacity:0}}
 .bbs{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#fff;border:6px solid #16223F;border-radius:40px;padding:14px 50px;font:700 64px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 10px 0 rgba(22,34,63,.15)}
+.bbs .gap{display:inline-block;min-width:120px;height:.9em;border-bottom:6px solid #EF8A68;vertical-align:baseline;margin:0 6px}
 .bbc{position:absolute;z-index:5;background:#fff;border:6px solid #1A1A1A;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;box-sizing:border-box;box-shadow:0 10px 0 rgba(0,0,0,.12);cursor:pointer;transition:transform .2s}
 .bbc .pic{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}.bbc .pic svg{max-width:100%;max-height:100%;height:100%}
 .bbc .lab{font:700 46px Fredoka,system-ui,sans-serif;color:#16223F;margin-top:10px;white-space:nowrap}.bbc .lab.hid{visibility:hidden}
@@ -889,7 +890,7 @@ const bbObj=(k,x,y,w,h,o)=>`<div class="bbo${o&&o.cls?' '+o.cls:''}" style="left
 const bbWaves=(x,y,s)=>`<div class="waves on" style="left:${x}px;top:${y}px;width:${s*.85}px;height:${s}px">${BB_WAVES}</div>`;
 // A speech bubble. key = the line it shows; it lights up while that line plays.
 const bbBub=(k,x,y,o)=>{o=o||{};const t=o.t||LINES[k].t;return `<div class="bbb${o.r?' r':''}${S.hl===k?' on':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px${o.fs?';font-size:'+o.fs+'px':''}${o.tx?';--tx:'+o.tx+'px':''}">${T(t)}</div>`;};
-const bbSent=t=>`<div class="bbs">${T(t)}</div>`;
+const bbSent=t=>`<div class="bbs">${/<span/.test(t)?t:T(t)}</div>`;
 const bbBg=f=>{let s='';f(x=>s+=x);return s;};
 const bbStars=(n,of,x,y)=>`<div class="bbstars" style="left:${x}px;top:${y}px">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}">${STAR}</i>`).join('')}</div>`;
 // Header, question / praise caption: every Unit 8 slide 1..last-1 (slides set type + line).
@@ -1034,74 +1035,88 @@ const GUIDE=[['"Big!"','"Yes! It\'s a big teddy bear!" Accept the word, expand i
 const RECAP=[{k:'teddy',t:'Big and small'},{k:'block',t:'Old and new'},{k:'trainL',t:'Long and short'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Toy (or the child taps one)',btns:RTOYS.map(id=>({t:id.replace(/_p$/,'s').replace('_',' '),on:S.rk===id,f:()=>set({rk:id,rfr:0})}))},
-  {l:`${N}: "Tell me about it."`,q:1,f:()=>{set({rfr:1});sayLine(c,IT[S.rk].n>1?'tellp':'tell');}},
+  {l:`${N}: "Tell me about it."`,q:1,f:()=>{set({rfr:1});sayL(c,IT[S.rk].n>1?'tellp':'tell');}},
   {l:'They said it ✓ show the sentence',f:()=>{set({rfr:2});fire({t:'celebrate'});}},
   {l:'Not yet: model once, they try again',f:()=>{set({rfr:1});word('m_'+S.rk);}}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+// A picture card: the toy drawn to size, its word underneath (hidden in a quiz).
+function icd(id,t,x,y,w,h,o){o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${pic(id,w-60,h-(t!=null?110:50))}</div>${t!=null?`<div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(t)}</div>`:''}</div>`;}
+const STORE=b=>storeBg(b,{noShelves:1,plain:1});
+const shelf=(x,y,w)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:34px;background:#C98B4E;border:5px solid #1A1A1A;border-radius:8px;z-index:2"></div>`;
+const FACE={isla:'excited',zoe:'happy',alex:'happy',leo:'happy'};
 function recapStage(add,makeFig,cast,nm){
-  storeBg(add,{noShelves:1,plain:1});
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  RTOYS.forEach((id,i)=>{const x=470+(i%3)*270,y=200+Math.floor(i/3)*230;add(`<div class="spot${S.rk===id?' hl':''}" style="left:${x}px;top:${y}px;width:230px;height:200px;border-radius:30px" data-act="rk:${id}">${pic(id,190,160)}</div>`);});
-  if(S.rfr===1)add(cFrame(sentGap(IT[S.rk]),680,{q:1,left:450,w:1300}));
-  if(S.rfr===2)add(cFrame(T(sent(IT[S.rk])),680,{a:1,left:450,w:1300}));
-  recapBadges(add);
+  add(bbBg(STORE));
+  add(bbFig(face(cast[0],'excited'),40,800,560));
+  RTOYS.forEach((id,i)=>add(icd(id,null,480+(i%3)*360,150+Math.floor(i/3)*300,330,270,{on:S.rk===id,act:'rk:'+id})));
+  if(S.rfr===1)add(bbSent(sentGap(IT[S.rk])));
+  if(S.rfr===2)add(bbSent(sent(IT[S.rk])));
 }
 function giftBox(x,y,w,h,act){return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:4;cursor:pointer" data-act="${act}" id="${act.replace(':','_')}"><svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%;overflow:visible" preserveAspectRatio="none"><rect x="3" y="3" width="${w-6}" height="${h-6}" rx="12" fill="#5FA8E6" stroke="#1A1A1A" stroke-width="6"/><rect x="${w/2-14}" y="3" width="28" height="${h-6}" fill="#EF8A68" stroke="#1A1A1A" stroke-width="4"/><rect x="3" y="${h/2-12}" width="${w-6}" height="24" fill="#EF8A68" stroke="#1A1A1A" stroke-width="4"/><path d="M${w/2} 6q-34-34-40-6t40 6q34-34 40-6t-40 6z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="4"/><text x="${w/2}" y="${h/2+(h>140?60:44)}" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="${Math.min(70,h*.4)}" fill="#fff" stroke="#1A1A1A" stroke-width="3">?</text></svg></div>`;}
 function renderSlide(n,add,makeFig,cast,nm){
-  storeBg(add,{noShelves:n!==1,plain:n===5});
   if(n===1){
-    makeFig(cast[0],1475,150,400);
-    add(`<div class="table" style="left:60px;top:600px;width:1300px"></div>`);
-    let x=90;BOXES.forEach(b=>{const open=!!S.bx[b.id],y=600-b.h;
+    add(bbBg(b=>storeBg(b,{noShelves:1})));
+    add(shelf(40,640,1250));
+    let x=60;BOXES.forEach(b=>{const open=!!S.bx[b.id],y=640-b.h;
       if(open)add(itemAt(b.id,x-10,y-10,b.w+20,b.h+10,{hl:S.hl===b.id,pop:'bx'+b.id}));
-      else add(giftBox(x,y,b.w,b.h,'bx:'+b.id));x+=b.w+30;});
+      else add(giftBox(x,y,b.w,b.h,'bx:'+b.id));x+=b.w+20;});
+    add(bbFig(face(cast[0],'excited'),1300,840,600));
+    add(bbBub('n_welcome',640,170,{r:1,tx:60,t:"Welcome to the toy store! What's in the box?",fs:40}));
   }else if(n===2){
-    makeFig(cast[0],1440,150,420);
-    CARDS.forEach((id,i)=>{const adj=IT[id].adj;add(icard(null,60+(i%3)*400,130+Math.floor(i/3)*330,370,300,{html:pic(id,320,190),t:adj,hl:S.hl===id,ok:S.res===id,id:'c_'+id,attr:`data-act="c:${id}"`,nolab:S.quiz&&!(S.res===id&&S.rv)}));});
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+    add(bbBg(STORE));
+    [0,1,2].forEach(p=>add(`<div style="position:absolute;left:${40+p*410}px;top:150px;width:390px;height:720px;border-radius:40px;background:rgba(255,255,255,.55);border:4px dashed #C98B4E;z-index:1"></div>`));
+    CARDS.forEach((id,i)=>{const adj=IT[id].adj;add(icd(id,adj,55+Math.floor(i/2)*410,i%2?520:170,360,330,{num:i+1,on:S.hl===id,ok:S.res===id,id:'c_'+id,act:'c:'+id,hid:S.quiz&&!(S.res===id&&S.rv)}));});
+    add(bbFig(face(cast[0],'happy'),1265,880,560));
+    if(S.clue)add(bbBub('find_'+S.clue,1080,170,{r:1,tx:120,fs:40}));
   }else if(n===3){
-    makeFig(cast[0],230,150,440);makeFig(cast[1],1370,150,440);
-    const m=MODEL[S.md];
-    add(`<div class="shelf" style="left:420px;top:560px;width:760px"></div>`);
-    add(itemAt(m.A,430,170,350,380,{hl:S.mfr===1||S.mfr===3,pop:'A'+m.A}));
-    add(itemAt(m.B,820,170,350,380,{hl:S.mfr===2,pop:'B'+m.B}));
-    if(S.mfr===1)add(cFrame(T(LINES[m.a].t),640));
-    if(S.mfr===2)add(cFrame(T(LINES[m.b].t),640,{a:1}));
-    if(S.mfr===3)add(cFrame(sentGap(IT[m.A]),640,{q:1}));
+    const m=MODEL[S.md],[a,b]=cast,alt=S.hl===m.alt;
+    add(bbBg(STORE));
+    add(bbFig(face(a,'excited'),60,800,500)+bbFig(face(b,alt?'surprised':'happy'),1260,800,500));
+    add(shelf(400,600,800));
+    add(itemAt(m.A,420,230,360,370,{hl:S.mfr===1||S.mfr===3,pop:'A'+m.A}));
+    add(itemAt(m.B,820,230,360,370,{hl:S.mfr===2,pop:'B'+m.B}));
+    add(bbBub(m.a,150,150,{fs:40,tx:60}));
+    add(bbBub(alt?m.alt:m.b,880,150,{fs:40,r:1,tx:60}));
+    add(S.mfr===3?bbSent(sentGap(IT[m.A])):bbSent(sent(IT[S.mfr===2?m.B:m.A])));
   }else if(n===4){
-    makeFig(cast[0],1350,150,470);
-    const it=IT[S.gi];
-    add(`<div class="encl on" style="left:300px;top:150px;width:700px;height:470px"></div>`);
-    add(itemAt(S.gi,340,170,620,420,{pop:'g'+S.gi}));
+    const it=IT[S.gi],d=DIM_OF[it.adj],qk='q_'+d+(it.n>1&&d==='age'?'p':''),tk=it.n>1?'tellp':'tell';
+    add(bbBg(STORE));
+    add(`<div class="bbspot" style="left:330px;top:160px;width:680px;height:470px"></div>`);
+    add(itemAt(S.gi,380,190,580,410,{pop:'g'+S.gi}));
+    DIMS[d].forEach((adj,i)=>{const ex=CARDS.find(id=>IT[id].adj===adj);add(icd(ex,adj,40,180+i*330,250,300,{fs:44,on:S.gfr>=2&&it.adj===adj}));});
+    add(bbFig(face(cast[0],'happy'),1180,800,560));
     const fr=S.gfr;
-    if(fr===1)add(cFrame(T(LINES['q_'+DIM_OF[it.adj]+(it.n>1&&DIM_OF[it.adj]==='age'?'p':'')].t),690,{q:1,left:300,w:1100}));
-    if(fr===2)add(cFrame(it.n>1?`They're ${T(it.adj)}.`:`It's ${T(it.adj)}.`,690,{a:1,left:300,w:1100}));
-    if(fr===3)add(cFrame(sentGap(it),690,{q:1,left:300,w:1100}));
-    if(fr===4)add(cFrame(T(sent(it)),690,{a:1,left:300,w:1100}));
+    add(bbBub(fr>=3?tk:qk,1000,170,{fs:40,r:1,tx:150}));
+    if(fr===2)add(bbSent(it.n>1?`They're ${it.adj}.`:`It's ${it.adj}.`));
+    if(fr===3)add(bbSent(sentGap(it)));
+    if(fr===4)add(bbSent(sent(it)));
   }else if(n===5){
-    makeFig(cast[0],1500,150,300,{tag:false});
+    add(bbBg(STORE));
     const q=ROUND[S.sr],[a,b]=DIMS[S.sr],cur=q[S.si];
-    add(starsRow(S.stars,560,110,{of:q.length}));
-    [[a,60],[b,980]].forEach(([adj,x])=>{const inb=(S.bins[S.sr]||[]).filter(id=>IT[id].adj===adj);const ex=ROUND[S.sr].find(id=>IT[id].adj===adj);
-      add(`<div class="bin${cur&&S.sst&&IT[cur].adj===adj?' on':''}" style="left:${x}px;top:330px;width:420px;height:380px"><div class="bi">${pic(ex,140,100)}</div>${inb.length?`<span class="tl">${T(adj)}</span>`:''}</div>`);
-      inb.forEach((id,i)=>add(itemAt(id,x+20+(i%3)*130,350+Math.floor(i/3)*150,120,120,{pop:'in'+id})));});
-    add(`<div class="belt" style="left:500px;top:640px;width:460px"></div>`);
-    if(cur&&!S.sst)add(itemAt(cur,520,250,420,390,{id:'gt',attr:'data-act="gt"',pop:'gt'+cur}));
-    if(!cur)add(`<div class="idea" style="left:560px;top:420px">All sorted! ★</div>`);
-    else if(!S.sst)add(`<div class="idea" style="left:540px;top:200px;background:#fff">Tell me about it!</div>`);
-    if(cur&&S.sst)add(cFrame(T(sent(IT[cur])),760,{a:1,left:300,w:1000}));
+    add(bbStars(S.stars,q.length,800-q.length*39,140));
+    [[a,50],[b,1150]].forEach(([adj,x])=>{const inb=(S.bins[S.sr]||[]).filter(id=>IT[id].adj===adj);const ex=ROUND[S.sr].find(id=>IT[id].adj===adj);
+      add(`<div class="bin${cur&&S.sst&&IT[cur].adj===adj?' on':''}" style="left:${x}px;top:330px;width:400px;height:360px"><div class="bi">${pic(ex,140,100)}</div>${inb.length?`<span class="tl">${T(adj)}</span>`:''}</div>`);
+      inb.forEach((id,i)=>add(itemAt(id,x+15+(i%3)*125,350+Math.floor(i/3)*150,120,120,{pop:'in'+id})));});
+    add(`<div class="belt" style="left:520px;top:640px;width:560px"></div>`);
+    if(cur&&!S.sst)add(itemAt(cur,540,240,520,400,{id:'gt',attr:'data-act="gt"',pop:'gt'+cur}));
+    if(!cur)add(bbSent('All sorted! ★'));
+    else add(S.sst?bbSent(sent(IT[cur])):bbSent(sentGap(IT[cur])));
   }else if(n===6){
-    makeFig(cast[0],1460,150,400,{tag:false});
-    [['zoe',60],['alex',600]].forEach(([f,x])=>{const id=f==='zoe'?S.gz:S.ga;const has=id.length;
-      add(`<div class="gift${has?' on':''}" style="left:${x}px;top:200px;width:480px;height:330px" data-act="to:${f}"><div class="gf"><img src="${faceImg(f,has&&S.said.includes(f)?'excited':'happy')}" alt=""></div></div>`);
-      add(`<div class="idea" style="left:${x+150}px;top:480px;background:#fff;font-size:30px">For ${CH[f].name}</div>`);
-      if(has)add(itemAt(id[0],x+40,240,400,230,{ok:S.said.includes(f),pop:'gift'+f+id[0]}));});
-    SHOP.forEach((id,i)=>add(`<div class="spot${S.cur===id?' hl':''}" style="left:${40+i*170}px;top:600px;width:150px;height:150px;border-radius:24px;padding:8px" data-act="pk:${id}">${pic(id,122,122)}</div>`));
-    if(S.dfr)add(cFrame(S.cur?sentGap(IT[S.cur]):`It's a ${GAP} ${GAP}.`,790,{q:1,left:60,w:1300,fs:40}));
+    add(bbBg(STORE));
+    [['zoe',60],['alex',560]].forEach(([f,x])=>{const id=(f==='zoe'?S.gz:S.ga)[0],ok=S.said.includes(f);
+      add(`<div class="bbspot${id?' sel':''}" style="left:${x}px;top:150px;width:460px;height:340px" data-act="to:${f}"></div>`);
+      add(bbFig(face(f,ok?'excited':'happy'),x+20,480,310));
+      if(id)add(itemAt(id,x+210,190,230,270,{ok,pop:'gift'+f+id}));
+      else add(`<div style="position:absolute;left:${x+280}px;top:200px;font:700 140px Fredoka,system-ui,sans-serif;color:#EF8A68;z-index:3;pointer-events:none">?</div>`);
+      add(`<div class="chip" style="left:${x+130}px;top:455px;font-size:34px;padding:6px 22px;z-index:4;opacity:1">For ${CH[f].name}</div>`);
+      if(ok)add(bbBub('thanks',x+40,160,{fs:30,tx:60,cls:'new'}));});
+    add(bbFig(face(cast[0],'happy'),1220,740,560));
+    SHOP.forEach((id,i)=>add(`<div class="bbspot${S.cur===id?' sel':''}" style="left:${40+i*145}px;top:540px;width:130px;height:150px;border-radius:24px" data-act="pk:${id}"></div>`+itemAt(id,50+i*145,552,110,126)));
+    const say=[S.cur?sent(IT[S.cur]):"It's a big teddy bear.",'For Zoe!','For Alex!'];
+    add(`<div class="bbsay">You can say:${say.map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
+function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
 function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
@@ -1121,10 +1136,10 @@ function sortNow(){const q=ROUND[S.sr],cur=q[S.si];if(!cur||S.sst)return;const b
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
-    {l:'"Welcome to the toy store! What\'s in the box?"',q:1,f:()=>{word('n_box');},m:'Accept guesses, pointing, any word'},
-    {l:`${N}: "Look!"`,f:()=>sayLine(c,'look')},
+    {l:'"Welcome to the toy store! What\'s in the box?"',q:1,f:()=>{set({hl:'n_welcome'});word('n_box');},m:'Accept guesses, pointing, any word'},
+    {l:`${N}: "Look!"`,f:()=>sayL(c,'look')},
     {l:'Open a box (or the child taps one)',btns:BOXES.map(b=>({t:b.id.replace('_',' '),on:!!S.bx[b.id],f:()=>{const x=Object.assign({},S.bx);x[b.id]=!x[b.id];set({bx:x,hl:x[b.id]?b.id:null});if(x[b.id])word('n_'+IT[b.id].k);}}))},
-    {l:`${N}: "Wow!"`,f:()=>sayLine(c,'wow')},
+    {l:`${N}: "Wow!"`,f:()=>sayL(c,'wow')},
     {l:'Close them all again',f:()=>set({bx:{},hl:null})}];
   if(n===2)return[
     {l:'Play a word (in pairs)',btns:CARDS.map(id=>({t:'▶ '+IT[id].adj,on:S.hl===id,f:()=>{set({hl:id,clue:null,quiz:0});word('w_'+IT[id].adj);}}))},
@@ -1135,17 +1150,17 @@ function stepsFor0(n,c,N){
     {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
   if(n===3){const [a,b]=cast,m=MODEL[S.md];return[
     {l:'Pair',btns:[['size','big / small'],['age','old / new'],['len','long / short']].map(([k,t])=>({t,on:S.md===k,f:()=>set({md:k,mfr:0})}))},
-    {l:`▶ Play the talk: ${nm(a)}, then ${nm(b)}`,q:1,f:()=>{(async()=>{const t=++seqTok;set({mfr:1});const pt=!!CH[a].poses.point;if(pt)fire({t:'pose',c:a,pose:'point'});sayLine(a,m.a);await waitDone(a,m.a);if(t!==seqTok)return;if(pt)fire({t:'pose',c:a,pose:'point'});await wait(300);set({mfr:2});sayLine(b,m.b);})();}},
-    {l:`Another answer: ${nm(b)} "${LINES[m.alt].t}"`,f:()=>{set({mfr:1});sayLine(b,m.alt);}},
-    {l:'One line at a time',btns:[{t:`${nm(a)}: ${LINES[m.a].t}`,f:()=>{set({mfr:1});sayLine(a,m.a);}},{t:`${nm(b)}: ${LINES[m.b].t}`,f:()=>{set({mfr:2});sayLine(b,m.b);}}]},
+    {l:`▶ Play the talk: ${nm(a)}, then ${nm(b)}`,q:1,f:()=>{(async()=>{const t=++seqTok;set({mfr:1});const pt=!!CH[a].poses.point;if(pt)fire({t:'pose',c:a,pose:'point'});sayL(a,m.a);await waitDone(a,m.a);if(t!==seqTok)return;if(pt)fire({t:'pose',c:a,pose:'point'});await wait(300);set({mfr:2});sayL(b,m.b);})();}},
+    {l:`Another answer: ${nm(b)} "${LINES[m.alt].t}"`,f:()=>{set({mfr:1});sayL(b,m.alt);}},
+    {l:'One line at a time',btns:[{t:`${nm(a)}: ${LINES[m.a].t}`,f:()=>{set({mfr:1});sayL(a,m.a);}},{t:`${nm(b)}: ${LINES[m.b].t}`,f:()=>{set({mfr:2});sayL(b,m.b);}}]},
     {l:`Child's turn: frame "${sentGap(IT[m.A]).replace(/<[^>]+>&nbsp;<\/span>/g,'___')}"`,q:1,f:()=>set({mfr:3})},
     {l:'They said it ✓ show the full sentence',f:()=>{set({mfr:1});fire({t:'celebrate'});}},
     {l:'Not yet: model once, they try again',f:()=>{set({mfr:3});word('m_'+m.A);}}];}
   if(n===4){const it=IT[S.gi],d=DIM_OF[it.adj],qk='q_'+d+(it.n>1&&d==='age'?'p':'');return[
     {l:'Toy',btns:[{t:'Random',hot:1,f:()=>set({gi:pick(ITEMS.map(iid).filter(x=>x!==S.gi)),gfr:0})}].concat(['big_ball','small_robot','old_teddy','new_kite','new_car_p','long_pencil'].map(id=>({t:id.replace(/_p$/,'s').replace('_',' '),on:S.gi===id,f:()=>set({gi:id,gfr:0})})))},
-    {l:`${N}: "${LINES[qk].t}"`,q:1,f:()=>{set({gfr:1});sayLine(c,qk);}},
+    {l:`${N}: "${LINES[qk].t}"`,q:1,f:()=>{set({gfr:1});sayL(c,qk);}},
     {l:`They answered ✓ show "${it.n>1?"They're":"It's"} ${it.adj}."`,f:()=>set({gfr:2})},
-    {l:`${N}: "${LINES[it.n>1?'tellp':'tell'].t}" (frame)`,q:1,f:()=>{set({gfr:3});sayLine(c,it.n>1?'tellp':'tell');}},
+    {l:`${N}: "${LINES[it.n>1?'tellp':'tell'].t}" (frame)`,q:1,f:()=>{set({gfr:3});sayL(c,it.n>1?'tellp':'tell');}},
     {l:'They said it ✓ show the full sentence',f:()=>{set({gfr:4});fire({t:'celebrate'});},m:sent(it)},
     {l:'Not yet: model once, they try again',f:()=>{set({gfr:3});word('m_'+S.gi);}}];}
   if(n===5){const q=ROUND[S.sr],cur=q[S.si];return[
@@ -1160,14 +1175,14 @@ function stepsFor0(n,c,N){
     {l:'"Choose a present. Who is it for?"',q:1,f:()=>word('n_who'),m:'The child taps a toy, then a box (or you do it)'},
     {l:'Put the chosen toy in a box',btns:[{t:'For Zoe',f:()=>{if(S.cur)set({gz:[S.cur]});}},{t:'For Alex',f:()=>{if(S.cur)set({ga:[S.cur]});}}]},
     {l:'"Tell me about it." (frame on/off)',q:1,f:()=>{set({dfr:S.dfr?0:1});if(!S.dfr)word('n_tell');},on:!!S.dfr},
-    {l:'They described it ✓ the friend says thank you',btns:placed.map(([f,id])=>({t:`${CH[f].name}: ${sent(IT[id])}`,on:S.said.includes(f),f:()=>{if(!S.said.includes(f)){set({said:S.said.concat([f])});fire({t:'celebrate'});}word('m_'+id);setTimeout(()=>sayLine(f,'thanks'),2200);}}))},
+    {l:'They described it ✓ the friend says thank you',btns:placed.map(([f,id])=>({t:`${CH[f].name}: ${sent(IT[id])}`,on:S.said.includes(f),f:()=>{if(!S.said.includes(f)){set({said:S.said.concat([f])});fire({t:'celebrate'});}word('m_'+id);setTimeout(()=>sayL(f,'thanks'),2200);}}))},
     {l:'Not yet: model the sentence, they try again',btns:placed.map(([f,id])=>({t:'▶ '+sent(IT[id]),f:()=>word('m_'+id)}))},
     {l:'Empty the presents',f:()=>set({gz:[],ga:[],said:[],cur:null})}];}
   return[];
 }
 
 /* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
-const BB_TYPE={"1": ["look", "Look! What's in the box?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you say it."], "4": ["talk", "Is it big or small? Tell me about it."], "5": ["play", "Tell me about it! Then it goes in the basket."], "6": ["talk", "Choose a present for Zoe and Alex."], "7": ["review", "Look what you can do! Tell me about it."]};
+const BB_TYPE={"1": ["look", "Look! What's in the box?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you say it."], "4": ["choose", "Look at the toy. Answer Leo."], "5": ["play", "Tell me about it! Then it goes in the basket."], "6": ["talk", "Choose a present for Zoe and Alex."], "7": ["review", "Look what you can do! Point and tell me about it."]};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return autoToolbox(n,stepsAll(n));}
 

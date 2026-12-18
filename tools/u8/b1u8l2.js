@@ -90,22 +90,28 @@ const GUIDE=[['"Yes."','"Yes, it is!" Accept it, model the full answer.'],['"No.
 const RECAP=[{k:'car',t:'Fast and slow'},{k:'snd_noisy',t:'Noisy and quiet'},{k:'yes',t:'Asked and answered'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Car(s)',btns:ADJ.map(a=>({t:a,on:S.rk===a,f:()=>set({rk:a,rfr:0})})).concat([{t:S.rn>1?'many cars':'one car',f:()=>set({rn:S.rn>1?1:3,rfr:0})}])},
-  {l:`${N} asks`,btns:[S.rk,OPP[S.rk]].map(q=>({t:qT(q,S.rn),q:1,f:()=>{set({rfr:1});sayLine(c,`q_${S.rn>1?'p':'s'}_${q}`);}}))},
+  {l:`${N} asks`,btns:[S.rk,OPP[S.rk]].map(q=>({t:qT(q,S.rn),q:1,f:()=>{set({rfr:1});sayL(c,`q_${S.rn>1?'p':'s'}_${q}`);}}))},
   {l:'They answered ✓ show the answer',f:()=>{set({rfr:2});fire({t:'celebrate'});}},
   {l:'Child asks you: show the question frame',f:()=>set({rfr:3})},
-  {l:`${N} answers: "${ansT(1,S.rn)} ${factT(S.rk,S.rn)}"`,f:()=>{const s=S.rn>1?'p':'s';seqLines(c,['yes_'+s,`f_${s}_${S.rk}`]);}}];
+  {l:`${N} answers: "${ansT(1,S.rn)} ${factT(S.rk,S.rn)}"`,f:()=>{const s=S.rn>1?'p':'s';seqL(c,['yes_'+s,`f_${s}_${S.rk}`]);}}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const STORE=b=>storeBg(b,{noShelves:1,plain:1});
+const ANS_FR=n=>n>1?"Yes, they are. / No, they aren't.":"Yes, it is. / No, it isn't.";
+const ASK_FR=n=>n>1?`Are those ${GAP} cars?`:`Is that a ${GAP} car?`;
+const isAns=k=>/^(yes|no|f)_/.test(k||'');
+// An empty picture card (the car is drawn on top of it, so it can drive).
+const ccard=(a,x,y,w,h,o)=>{o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic"></div>${o.nolab?'':`<div class="lab${o.hid?' hid':''}">${T(a)}</div>`}</div>`;};
 function recapStage(add,makeFig,cast,nm){
-  storeBg(add,{noShelves:1,plain:1});
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  ADJ.forEach((a,i)=>add(`<div class="spot${S.rk===a?' hl':''}" style="left:${470+(i%2)*400}px;top:${190+Math.floor(i/2)*230}px;width:360px;height:200px;border-radius:30px;padding:0" data-act="rk:${a}"></div>`+carHtml(a,CARD_COL[a],(S.rk===a&&S.rn>1?500:540)+(i%2)*400,190+Math.floor(i/2)*230,S.rk===a&&S.rn>1?300:220,{n:S.rk===a?S.rn:1,nocue:1,z:4})));
-  const s=S.rn>1;
-  if(S.rfr===1)add(cFrame(s?`Yes, they are. / No, they aren't.`:`Yes, it is. / No, it isn't.`,680,{q:1,left:450,w:1300,fs:44}));
-  if(S.rfr===2)add(cFrame(T(ansT(true,S.rn)+' '+factT(S.rk,S.rn)),680,{a:1,left:450,w:1300}));
-  if(S.rfr===3)add(cFrame(s?`Are those ${GAP} cars?`:`Is that a ${GAP} car?`,680,{q:1,left:450,w:1300}));
-  recapBadges(add);
+  add(bbBg(STORE));
+  add(bbFig(face(cast[0],'excited'),40,800,560));
+  ADJ.forEach((a,i)=>{const x=480+(i%2)*520,y=150+Math.floor(i/2)*300,many=S.rk===a&&S.rn>1;
+    add(ccard(a,x,y,480,270,{on:S.rk===a,act:'rk:'+a,nolab:1}));
+    add(carHtml(a,CARD_COL[a],x+(many?60:110),y+40,many?360:260,{n:S.rk===a?S.rn:1,z:6,attr:`data-act="rk:${a}"`}));});
+  if(S.rfr===1)add(bbSent(ANS_FR(S.rn)));
+  if(S.rfr===2)add(bbSent(ansT(true,S.rn)+' '+factT(S.rk,S.rn)));
+  if(S.rfr===3)add(bbSent(ASK_FR(S.rn)));
+  if(isAns(S.hl))add(bbBub(S.hl,140,170,{fs:40,tx:80}));
 }
 function garage(add,x,y,w,h,open,inner){
   add(`<div class="gin" style="left:${x+20}px;top:${y+60}px;width:${w-40}px;height:${h-60}px"></div>`);
@@ -113,58 +119,66 @@ function garage(add,x,y,w,h,open,inner){
   add(`<div class="gar" style="left:${x-20}px;top:${y-50}px;width:${w+40}px;height:${h+50}px"><svg viewBox="0 0 ${w+40} ${h+50}" preserveAspectRatio="none"><path d="M4 70L${(w+40)/2} 4L${w+36} 70z" fill="#16223F" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/><rect x="12" y="66" width="34" height="${h-16}" fill="#EF8A68" stroke="#1A1A1A" stroke-width="6"/><rect x="${w-6}" y="66" width="34" height="${h-16}" fill="#EF8A68" stroke="#1A1A1A" stroke-width="6"/></svg></div>`);
   add(`<div class="gdoor${open?' open':''}" id="gd" data-act="gd" style="left:${x+20}px;top:${y+60}px;width:${w-40}px;height:${h-60}px"></div>`);}
 function renderSlide(n,add,makeFig,cast,nm){
-  storeBg(add,{noShelves:1,plain:n===5||n===6});
+  add(bbBg(STORE));
   if(n===1){
-    makeFig(cast[0],1470,150,420);
+    add(bbFig(face(cast[0],S.go?'surprised':'excited'),1270,840,600));
     const L=[['fast','car'],['slow','car_g'],['noisy','car_b']];
     const g=goState(S.go?'race'+S.go:0);
-    L.forEach(([a,col],i)=>{const y=170+i*170;add(`<div class="track" style="left:60px;top:${y+60}px;width:1240px;height:120px"><div class="fin"></div></div>`);
-      add(carHtml(a,col,80,y-20,190,{go:g,dx:1000,nocue:!S.go,hl:S.hl===a,attr:`data-act="r:${a}"`}));});
+    L.forEach(([a,col],i)=>{const y=200+i*190;add(`<div class="track" style="left:40px;top:${y+60}px;width:1200px;height:120px"><div class="fin"></div></div>`);
+      add(carHtml(a,col,60,y-20,190,{go:g,dx:960,nocue:!S.go,hl:S.hl===a,attr:`data-act="r:${a}"`}));});
+    add(S.hl==='go'?bbBub('go',900,150,{r:1,tx:120}):bbBub('n_whichfast',900,150,{r:1,tx:120}));
   }else if(n===2){
-    makeFig(cast[0],1440,150,420);
-    ADJ.forEach((a,i)=>{const x=60+(i%2)*640,y=130+Math.floor(i/2)*330;
-      add(`<div class="pcard${S.hl===a?' hl':''}${S.res===a?' ok':''}" id="c_${a}" data-act="c:${a}" style="left:${x}px;top:${y}px;width:600px;height:300px;font-size:44px"><div class="cpic"></div>${S.quiz&&!(S.res===a&&S.rv)?'<span style="visibility:hidden">·</span>':`<span>${a}</span>`}</div>`);
+    add(bbFig(face(cast[0],'happy'),1265,880,560));
+    ADJ.forEach((a,i)=>{const x=50+(i%2)*600,y=160+Math.floor(i/2)*350;
+      add(ccard(a,x,y,560,320,{num:i+1,on:S.hl===a,ok:S.res===a,id:'c_'+a,act:'c:'+a,hid:S.quiz&&!(S.res===a&&S.rv)}));
       const anim=S.hl===a&&S.go?goState('c'+a+S.go):0;
-      add(carHtml(a,CARD_COL[a],x+(a==='quiet'||a==='noisy'?150:200),y+10,240,{z:4,go:anim,dx:a==='fast'?120:a==='slow'?60:0,loud:anim&&a==='noisy',attr:`data-act="c:${a}"`}));});
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+      add(carHtml(a,CARD_COL[a],x+(a==='quiet'||a==='noisy'?130:190),y+30,240,{z:6,go:anim,dx:a==='fast'?120:a==='slow'?60:0,loud:anim&&a==='noisy',attr:`data-act="c:${a}"`}));});
+    if(S.clue)add(bbBub('find_'+S.clue,1060,170,{r:1,tx:120,fs:40}));
   }else if(n===3){
-    makeFig(cast[0],220,150,430);makeFig(cast[1],1380,150,430);
-    const m=MODEL[S.mi],g=goState(S.mgo?'m'+S.mgo:0);
-    add(`<div class="track" style="left:420px;top:420px;width:760px;height:130px"><div class="fin"></div></div>`);
-    add(carHtml(m.a,CARD_COL[m.a],440,m.n>1?300:250,m.n>1?380:250,{n:m.n,go:g,dx:m.n>1?330:460,loud:!!g,nocue:!S.mgo&&m.a!=='slow'&&m.a!=='fast',pop:'m'+S.mi}));
-    const s=m.n>1?'p':'s';
-    if(S.mfr===1)add(cFrame(T(qT(m.q,m.n)),640));
-    if(S.mfr===2)add(cFrame(T(ansT(m.a===m.q,m.n)+(m.a===m.q?'':' '+factT(m.a,m.n))),640,{a:1}));
-    if(S.mfr===3)add(cFrame(m.n>1?`Yes, they are. / No, they aren't.`:`Yes, it is. / No, it isn't.`,640,{q:1,fs:44}));
+    const [a,b]=cast,m=MODEL[S.mi],g=goState(S.mgo?'m'+S.mgo:0),s=m.n>1?'p':'s',yes=m.a===m.q;
+    const ans=yes?['yes_'+s]:['no_'+s,`f_${s}_${m.a}`];
+    add(bbFig(face(a,'surprised'),60,800,500)+bbFig(face(b,yes?'happy':'ok'),1260,800,500));
+    add(`<div class="track" style="left:380px;top:470px;width:840px;height:130px"><div class="fin"></div></div>`);
+    add(carHtml(m.a,CARD_COL[m.a],400,m.n>1?350:300,m.n>1?380:250,{n:m.n,go:g,dx:m.n>1?380:520,loud:!!g,nocue:!S.mgo&&m.a!=='slow'&&m.a!=='fast',pop:'m'+S.mi}));
+    add(bbBub(`q_${s}_${m.q}`,140,160,{fs:40,tx:60}));
+    if(S.mfr!==3)add(bbBub(ans[0],880,160,{fs:40,r:1,tx:60,t:ans.map(k=>LINES[k].t).join(' '),cls:ans.includes(S.hl)?'on':''}));
+    add(S.mfr===3?bbSent(ANS_FR(m.n)):S.mfr===2?bbSent(ans.map(k=>LINES[k].t).join(' ')):bbSent(qT(m.q,m.n)));
   }else if(n===4){
-    makeFig(cast[0],1380,150,460);
-    const g=goState(S.ggo?'g'+S.ggo:0);
-    add(`<div class="track" style="left:60px;top:440px;width:1120px;height:130px"><div class="fin"></div></div>`);
-    add(carHtml(S.ga,S.gcol,90,S.gn>1?320:270,S.gn>1?380:250,{n:S.gn,go:g,dx:S.gn>1?680:820,loud:!!g,nocue:!S.ggo}));
-    const yes=S.ga===S.gq;
-    if(S.gfr===1)add(cFrame(T(qT(S.gq,S.gn)),680,{left:120,w:1100}));
-    if(S.gfr===2)add(cFrame(T(ansT(yes,S.gn)+(yes?'':' '+factT(S.ga,S.gn))),680,{a:1,left:120,w:1100}));
-    if(S.gfr===3)add(cFrame(S.gn>1?`Are those ${GAP} cars?`:`Is that a ${GAP} car?`,680,{q:1,left:120,w:1100}));
+    const g=goState(S.ggo?'g'+S.ggo:0),yes=S.ga===S.gq,s=S.gn>1?'p':'s';
+    add(bbFig(face(cast[0],isAns(S.hl)?'happy':'surprised'),1250,800,540));
+    add(`<div class="track" style="left:40px;top:470px;width:1140px;height:130px"><div class="fin"></div></div>`);
+    add(carHtml(S.ga,S.gcol,70,S.gn>1?350:300,S.gn>1?380:250,{n:S.gn,go:g,dx:S.gn>1?680:820,loud:!!g,nocue:!S.ggo}));
+    if(isAns(S.hl))add(bbBub(S.hl,900,170,{fs:40,r:1,tx:150,t:(LINES[S.hl].t+(S.hl.startsWith('no_')?' '+factT(S.ga,S.gn):''))}));
+    else if(S.gfr===1||S.gfr===2)add(bbBub(`q_${s}_${S.gq}`,900,170,{fs:40,r:1,tx:150}));
+    if(S.gfr===1)add(bbSent(ANS_FR(S.gn)));
+    if(S.gfr===2)add(bbSent(ansT(yes,S.gn)+(yes?'':' '+factT(S.ga,S.gn))));
+    if(S.gfr===3)add(bbSent(ASK_FR(S.gn)));
   }else if(n===5){
-    makeFig(cast[0],200,150,400,{tag:false});
-    add(starsRow(S.stars,1000,110,{of:6}));
+    const s=S.kn>1?'p':'s';
+    add(bbFig(face(cast[0],S.kst?'happy':'surprised'),40,800,520));
+    add(bbStars(S.stars,6,1050,150));
     add(`<div class="track" style="left:560px;top:600px;width:1000px;height:110px"><div class="fin"></div></div>`);
     const g=goState(S.kgo?'k'+S.kgo:0);
-    garage(add,520,200,460,420,S.kst>0,carHtml(S.ka,S.kcol,S.kn>1?560:600,S.kn>1?380:330,S.kn>1?380:270,{n:S.kn,go:g,dx:S.kn>1?560:680,loud:!!g,z:3,nocue:S.kst===0}));
-    if(S.kst===0)add(`<div class="idea" style="left:1030px;top:240px;background:#fff">${S.kmode==='ans'?'Listen and answer!':'Listen and ask!'}</div>`);
-    if(S.kst===0&&S.kmode==='ans')add(cFrame(T(qT(S.kq,S.kn)),760,{q:1,left:520,w:1000}));
-    if(S.kst===0&&S.kmode==='ask')add(cFrame(S.kn>1?`Are those ${GAP} cars?`:`Is that a ${GAP} car?`,760,{q:1,left:520,w:1000}));
-    if(S.kst===1)add(cFrame(T(factT(S.ka,S.kn)),760,{a:1,left:520,w:1000}));
+    garage(add,520,240,460,380,S.kst>0,carHtml(S.ka,S.kcol,S.kn>1?560:600,S.kn>1?380:330,S.kn>1?380:270,{n:S.kn,go:g,dx:S.kn>1?560:680,loud:!!g,z:3,nocue:S.kst===0}));
+    if(isAns(S.hl))add(bbBub(S.hl,220,170,{fs:40,tx:80,t:LINES[S.hl].t}));
+    else if(S.kst===0)add(S.kmode==='ans'?bbBub(`q_${s}_${S.kq}`,220,170,{fs:40,tx:80}):bbBub('n_ask',220,170,{fs:40,tx:80}));
+    if(S.kst===0)add(bbSent(S.kmode==='ans'?ANS_FR(S.kn):ASK_FR(S.kn)));
+    else add(bbSent(factT(S.ka,S.kn)));
   }else if(n===6){
-    makeFig(cast[0],1460,150,400,{tag:false});
-    S.sits.forEach((k,i)=>{const x=60+i*660,on=S.sit===i,pk=S.pickd[k];
-      add(`<div class="gift${on?' on':''}" style="left:${x}px;top:150px;width:620px;height:300px" data-act="sit:${i}"></div>`);
-      add(`<div class="ani" style="left:${x+20}px;top:170px;width:240px;height:240px;z-index:4"><div class="aw">${U8.svg(k)}</div></div>`);
-      if(pk)add(carHtml(pk,CARD_COL[pk],x+300,180,280,{z:4,hl:S.said.includes(k),pop:'pk'+k+pk}));
-      else add(`<div class="idea" style="left:${x+380}px;top:250px;background:#fff;font-size:70px">?</div>`);});
-    ADJ.forEach((a,i)=>add(`<div class="spot" style="left:${60+i*330}px;top:520px;width:300px;height:220px;border-radius:30px" data-act="pk:${a}"></div>`+carHtml(a,CARD_COL[a],120+i*330,520,200,{z:4,attr:`data-act="pk:${a}"`})));
+    add(bbFig(face(cast[0],'happy'),1290,740,540));
+    S.sits.forEach((k,i)=>{const x=50+i*620,on=S.sit===i,pk=S.pickd[k];
+      add(`<div class="bbspot${on?' sel':''}" style="left:${x}px;top:150px;width:590px;height:330px" data-act="sit:${i}"></div>`);
+      add(`<div class="bbo" style="left:${x+20}px;top:170px;width:240px;height:240px;z-index:4;pointer-events:none">${U8.svg(k)}</div>`);
+      add(`<div class="chip" style="left:${x+20}px;top:420px;font-size:30px;padding:4px 18px;opacity:1;z-index:4">${T(LINES['sit_'+k].t)}</div>`);
+      if(pk)add(carHtml(pk,CARD_COL[pk],x+290,200,260,{z:4,hl:S.said.includes(k),pop:'pk'+k+pk}));
+      else add(`<div style="position:absolute;left:${x+370}px;top:180px;font:700 160px Fredoka,system-ui,sans-serif;color:#EF8A68;z-index:3;pointer-events:none">?</div>`);});
+    ADJ.forEach((a,i)=>add(ccard(a,50+i*300,520,270,210,{act:'pk:'+a,nolab:1})+carHtml(a,CARD_COL[a],90+i*300,550,190,{z:6,attr:`data-act="pk:${a}"`})));
+    const pk=S.pickd[S.sits[S.sit]];
+    add(`<div class="bbsay">You can say:${[pk?`The ${pk} car!`:'The quiet car!',pk?qT(pk,1):'Is that a fast car?','Yes, it is.'].map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
+function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
+function seqL(c,ks){set({hl:ks[0]});seqLines(c,ks);}
 function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
@@ -183,9 +197,9 @@ function newGarage(mode){const a=pick(ADJ),q=Math.random()<.5?a:OPP[a];set({ka:a
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
-    {l:'"What can you see? Which car is fast?"',q:1,f:()=>word('n_whichfast'),m:'Let the child guess first'},
-    {l:`${N}: "Ready, set, go!" (cars race)`,hot:1,f:()=>{sayLine(c,'go');setTimeout(()=>{set({go:(S.go||0)+1});fx('roar');},1600);}},
-    {l:`${N}: "Wow!"`,f:()=>sayLine(c,'wow')},
+    {l:'"What can you see? Which car is fast?"',q:1,f:()=>{set({hl:'n_whichfast'});word('n_whichfast');},m:'Let the child guess first'},
+    {l:`${N}: "Ready, set, go!" (cars race)`,hot:1,f:()=>{sayL(c,'go');setTimeout(()=>{set({go:(S.go||0)+1});fx('roar');},1600);}},
+    {l:`${N}: "Wow!"`,f:()=>sayL(c,'wow')},
     {l:'Play a word (after the race)',btns:['fast','slow','noisy'].map(a=>({t:'▶ '+a,f:()=>{set({hl:a});word('w_'+a);}}))},
     {l:'Back to the start',f:()=>set({go:0,hl:null})}];
   if(n===2)return[
@@ -199,27 +213,27 @@ function stepsFor0(n,c,N){
     const ans=yes?['yes_'+s]:['no_'+s,`f_${s}_${m.a}`];return[
     {l:'Example',btns:MODEL.map((x,i)=>({t:`${x.a}${x.n>1?' cars':' car'}`,on:S.mi===i,f:()=>set({mi:i,mfr:0,mgo:0})}))},
     {l:`▶ Play: the car goes, ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{(async()=>{const t=++seqTok;set({mgo:(S.mgo||0)+1,mfr:0});fx(SND[m.a]);await wait(1500);if(t!==seqTok)return;
-      set({mfr:1});sayLine(a,`q_${s}_${m.q}`);await waitDone(a,`q_${s}_${m.q}`);if(t!==seqTok)return;await wait(300);set({mfr:2});
-      for(const k of ans){if(t!==seqTok)return;sayLine(b,k);await waitDone(b,k);await wait(200);}})();}},
-    {l:'One line at a time',btns:[{t:`${nm(a)}: ${qT(m.q,m.n)}`,f:()=>{set({mfr:1});sayLine(a,`q_${s}_${m.q}`);}},{t:`${nm(b)}: ${ans.map(k=>LINES[k].t).join(' ')}`,f:()=>{set({mfr:2});seqLines(b,ans);}}]},
+      set({mfr:1});sayL(a,`q_${s}_${m.q}`);await waitDone(a,`q_${s}_${m.q}`);if(t!==seqTok)return;await wait(300);set({mfr:2});
+      for(const k of ans){if(t!==seqTok)return;sayL(b,k);await waitDone(b,k);await wait(200);}})();}},
+    {l:'One line at a time',btns:[{t:`${nm(a)}: ${qT(m.q,m.n)}`,f:()=>{set({mfr:1});sayL(a,`q_${s}_${m.q}`);}},{t:`${nm(b)}: ${ans.map(k=>LINES[k].t).join(' ')}`,f:()=>{set({mfr:2});seqL(b,ans);}}]},
     {l:'Sound only (the car\'s sound)',f:()=>fx(SND[m.a])},
-    {l:`Child's turn: ${nm(a)} asks, frame for the answer`,q:1,f:()=>{set({mfr:3});sayLine(a,`q_${s}_${m.q}`);}},
+    {l:`Child's turn: ${nm(a)} asks, frame for the answer`,q:1,f:()=>{set({mfr:3});sayL(a,`q_${s}_${m.q}`);}},
     {l:'They said it ✓ show the answer',f:()=>{set({mfr:2});fire({t:'celebrate'});}},
     {l:'Not yet: model once, they try again',f:()=>{set({mfr:3});word(yes?'m_yes_'+s:'m_no_'+s);}}];}
   if(n===4){const s=S.gn>1?'p':'s',yes=S.ga===S.gq;return[
     {l:'Car on the track',btns:[{t:'Random',hot:1,f:()=>{const a=pick(ADJ);set({ga:a,gq:Math.random()<.5?a:OPP[a],gn:Math.random()<.4?3:1,gcol:pick(COLS),gfr:0,ggo:0});}}].concat(ADJ.map(a=>({t:a,on:S.ga===a,f:()=>set({ga:a,gfr:0,ggo:0})}))).concat([{t:S.gn>1?'many cars':'one car',f:()=>set({gn:S.gn>1?1:3,gfr:0,ggo:0})}])},
     {l:'▶ The car goes (with its sound)',f:()=>{set({ggo:(S.ggo||0)+1});fx(SND[S.ga]);}},
-    {l:`${N} asks`,btns:[S.ga,OPP[S.ga]].map(q=>({t:qT(q,S.gn),q:1,on:S.gq===q&&S.gfr===1,f:()=>{set({gq:q,gfr:1});sayLine(c,`q_${s}_${q}`);}}))},
+    {l:`${N} asks`,btns:[S.ga,OPP[S.ga]].map(q=>({t:qT(q,S.gn),q:1,on:S.gq===q&&S.gfr===1,f:()=>{set({gq:q,gfr:1});sayL(c,`q_${s}_${q}`);}}))},
     {l:`They answered ✓ show "${ansT(yes,S.gn)}${yes?'':' '+factT(S.ga,S.gn)}"`,f:()=>{set({gfr:2});fire({t:'celebrate'});}},
     {l:'Not yet: model once, they try again',f:()=>{set({gfr:1});word(yes?'m_yes_'+s:'m_no_'+s);}},
     {l:'Swap: the child asks (frame)',f:()=>set({gfr:3})},
-    {l:`${N} answers the child's question`,btns:ADJ.map(q=>({t:`"${q}?" → ${q===S.ga?'yes':'no'}`,f:()=>{const k=q===S.ga?['yes_'+s]:['no_'+s,`f_${s}_${S.ga}`];seqLines(c,k);}}))}];}
+    {l:`${N} answers the child's question`,btns:ADJ.map(q=>({t:`"${q}?" → ${q===S.ga?'yes':'no'}`,f:()=>{const k=q===S.ga?['yes_'+s]:['no_'+s,`f_${s}_${S.ga}`];seqL(c,k);}}))}];}
   if(n===5){const s=S.kn>1?'p':'s',yes=S.ka===S.kq;return[
     {l:S.kst?`Out: ${factT(S.ka,S.kn)} ✓`:`Hidden: ${S.kn>1?'many':'one'} ${S.ka} ${S.kn>1?'cars':'car'}. ${S.kmode==='ans'?'The child answers.':'The child asks.'}`,note:S.kst?'Star given. Next car!':'Tapping the door only shakes it.'},
     {l:'▶ Play the sound (clue)',hot:1,f:()=>fx(SND[S.ka])},
-    ...(S.kmode==='ans'?[{l:`${N}: "${qT(S.kq,S.kn)}"`,q:1,f:()=>sayLine(c,`q_${s}_${S.kq}`),m:`Answer: ${ansT(yes,S.kn)}`}]:[{l:'"Ask me!"',q:1,f:()=>word('n_ask'),m:'Any "Is that…?" / "Are those…?" question counts'}]),
+    ...(S.kmode==='ans'?[{l:`${N}: "${qT(S.kq,S.kn)}"`,q:1,f:()=>sayL(c,`q_${s}_${S.kq}`),m:`Answer: ${ansT(yes,S.kn)}`}]:[{l:'"Ask me!"',q:1,f:()=>word('n_ask'),m:'Any "Is that…?" / "Are those…?" question counts'}]),
     {l:S.kmode==='ans'?'They answered ✓ open the door + star':'They asked ✓ open the door + star',f:()=>{if(S.kst)return;set({kst:1,kgo:(S.kgo||0)+1,stars:Math.min(6,S.stars+1)});fire({t:'celebrate'});fx(SND[S.ka]);
-      if(S.kmode==='ask')setTimeout(()=>seqLines(c,['yes_'+s,`f_${s}_${S.ka}`]),900);else setTimeout(()=>word(`m_f_${s}_${S.ka}`),900);}},
+      if(S.kmode==='ask')setTimeout(()=>seqL(c,['yes_'+s,`f_${s}_${S.ka}`]),900);else setTimeout(()=>word(`m_f_${s}_${S.ka}`),900);}},
     {l:'Not yet: model, they try again',f:()=>word(S.kmode==='ans'?(yes?'m_yes_'+s:'m_no_'+s):`nq_${s}_${S.ka}`)},
     {l:'Next car (the child answers / asks in turn)',hot:1,f:()=>newGarage()},
     {l:'New game',f:()=>{set({stars:0});newGarage('ans');}}];}
@@ -235,6 +249,6 @@ function stepsFor0(n,c,N){
 }
 
 /* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
-const BB_TYPE={"1": ["look", "Look! Which car is fast?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you answer."], "4": ["talk", "Is that a fast car? Answer, then ask."], "5": ["play", "Listen! Answer to open the garage."], "6": ["choose", "Which car do you choose?"], "7": ["review", "Look what you can do! Ask and answer."]};
+const BB_TYPE={"1": ["look", "Look! Which car is fast?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you answer."], "4": ["talk", "Zoe asks. You answer. Then you ask!"], "5": ["play", "Listen! Answer to open the garage."], "6": ["choose", "Which car do you choose? Tell me about it."], "7": ["review", "Look what you can do! Ask and answer."]};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return autoToolbox(n,stepsAll(n));}
