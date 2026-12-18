@@ -861,6 +861,9 @@ function bbNotes(n){const sl=SLIDES[S.slide],g=[];
   if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
   return g;}
 function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
 
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: asking for help (Please help me. Can you help me? Sure. Thank you. You're welcome.), kite and park words, an original story about a kite stuck in a tree, a Windy Day Rescue game where asking for help brings each kite piece back, a park-problem role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.
@@ -911,34 +914,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'A windy day',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Zoe\'s kite is stuck in the tree. "What happened?" "What can she say?" Accept any idea or language.',does:'Notices the problem, guesses.',goal:'Curious about the problem. Predicts.',
-  br:[['Says "kite" or "tree"','"Yes! The kite is in the tree!"'],['Says "Help!"','"Yes! Zoe needs help!" Great idea.'],['Looks worried','"It\'s OK! Let\'s see." Keep it light.'],['No answer','Zoe: "Oh no! My kite!" Point to the tree.']],
-  tips:['Keep it reassuring. The kite is fine.']},
+  say:"Look: Zoe's kite is in the tree. Ask \"What happened?\" and \"What can she say?\" Read Zoe's bubble together.",does:'Notices the problem, guesses.',goal:"Please help me!",
+  br:[["Says \"Help!\"", "\"Yes! Please help me!\""], ["No answer", "Read the bubble together."]],
+  tips:[]},
  {n:2,title:'Kite and help',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play kite, help and the park words. Gesture: help = hands up. Then mix it up: "Find the kite." The words hide. They find it and say it.',does:'Listens, finds and names.',goal:'Says kite and help; remembers park words.',
-  br:[['Finds it and says it','"Yes! Kite!" Next.'],['Says "Help me!"','"Yes! Help!" Great.'],['Finds the wrong one','"That\'s the rock. Find the lake."'],['No answer','Play the word. Point together.']],
-  tips:['Park words are review. Quick and fun.']},
+  say:"Point to each picture and say it. The child says it after you. Then: \"Find the ladder.\" The child points and says it.",does:'Listens, finds and names.',goal:"Can you help me? Sure!",
+  br:[["Says the word", "\"Yes!\""], ["Points, says nothing", "\"What is it?\" Wait."]],
+  tips:[]},
  {n:3,title:'The story',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Play each picture. Pause at picture 2: "What can she say?" Picture 5 shows the other way to ask: "Can you help me?"',does:'Listens, guesses the words, joins in.',goal:'Hears the help exchange in a story.',
-  br:[['Says "Help!"','"Yes! Please help me!" Model it.'],['Joins in a line','Celebrate. Keep the story going.'],['Worried for Zoe','"Leo can help! It\'s OK."'],['No answer','Replay the line, then ask again.']],
-  tips:['Two ways to ask: "Please help me." and "Can you help me?"']},
+  say:"Read the story picture by picture. You read the bubbles in two voices and the line at the bottom. Tap › for the next picture. Then the child reads Zoe's line with you.",does:'Listens, guesses the words, joins in.',goal:"Please help me. Thank you!",
+  br:[["Says a line with you", "Great! Next picture."], ["Just listens", "Fine. Point to the bubble as you read."]],
+  tips:["Ask \"What happened?\" on each picture."]},
  {n:4,title:'Can you help me?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'A park problem. First the child helps: Isla asks, the child says "Sure!" and "You\'re welcome." Then swap: the child asks Isla for help (they choose how to ask) and says "Thank you."',does:'Answers "Sure!", then asks for help and thanks.',goal:'Uses both roles; chooses how to ask.',
-  br:[['Says "Help!"','"Sure! I can help." Then model "Please help me."'],['Says "OK!"','"Sure!" Accept it. Model once.'],['Says "Thank you"','Isla: "You\'re welcome!" Tick it.'],['No answer','Point to the empty bubble. Model once.']],
-  tips:['Tick each line they say. Empty bubbles show whose turn it is.']},
+  say:"Tap a problem. Read the talk together: the child asks for help, you help. Then swap.",does:'Answers "Sure!", then asks for help and thanks.',goal:"Please help me. Sure. Thank you. You're welcome.",
+  br:[["Says it", "Great! Next problem."], ["Says part of it", "Say the full line, they try again."], ["No answer", "Read it together."]],
+  tips:["The child's lines are the ones with a frame."]},
  {n:5,title:'Windy Day Rescue',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'The wind blew the kite apart. The child points to a piece and asks Alex for help ("Please help me!" or "Can you help me?"). Only then Alex says "Sure!" and the piece comes back.',does:'Asks for help for each piece; says thank you.',goal:'Asks for help politely, every time.',
+  say:'The wind blew the kite apart. The child points to a piece and asks Alex for help ("Please help me!" or "Can you help me?"). Only then Alex says "Sure!" and the piece comes back.',does:'Asks for help for each piece; says thank you.',goal:"Please help me! Thank you!",
   rules:'Rule: ask for help, then the piece comes back.',
   br:[['Asks for help','Piece comes back! Star.'],['Says only "Help!"','Alex: "Sure! I can help." Then model "Please help me." Star.'],['Says "Thank you!"','Alex: "You\'re welcome!"'],['No answer','Not yet: model "Please help me." Try again.']],
   tips:['Tapping a piece only picks it.','5 pieces build the kite.']},
  {n:6,title:'Park Problems',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child chooses a new problem and a friend to ask. They ask, the friend says "Sure!", the child picks how to fix it. Then swap: a friend has a problem and asks the child.',does:'Asks and helps in a new situation.',goal:'Solves a new problem through talk.',
-  br:[['Asks a friend','"Sure!" Let them choose a tool.'],['Chooses a funny tool','It works! Keep it playful.'],['Friend asks them','Wait for "Sure!" Celebrate.'],['Only taps','"What can you say?" Wait.']],
-  tips:['Any tool works. The talk matters, not the fix.']},
+  say:"Tap a problem and a friend. The child asks for help or helps. Read the talk together. Tap a tool to solve it.",does:'Asks and helps in a new situation.',goal:"Can you help me? Sure!",
+  br:[["Asks or helps", "Solve it! Next problem."], ["No answer", "Read the talk together."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'The child asks for help once and says "Thank you." Then Zoe asks them and they answer "Sure!" Praise asking and helping.',does:'Asks, thanks, answers.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise being polite and helping.']},
+  say:"Read the five phrases together. Ask \"Can you help me?\" The child answers \"Sure!\"",does:'Asks, thanks, answers.',goal:"Please help me. Thank you.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read it together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -966,25 +969,25 @@ function probCard(p,x,y,w,h,o){o=o||{};const P=PROB[p],fx=w*.18,fy=h*.08,fw=w*.6
 // The dialogue strip: four turns, the child's turns stay empty until they say them.
 function dlgStrip(turns,kid,said,x,y,names,o){o=o||{};const fs=o.fs||36,gap=o.gap||92;return turns.map(([w,k],i)=>{const isKid=w===kid,done=!isKid||said.includes(i);
   const who=isKid?(names.kid):names.other;
-  return `<div class="frame${isKid?(done?' a':' q'):''}" style="left:${x}px;top:${y+i*gap}px;font-size:${fs}px;padding:4px 26px"><b style="font-size:${Math.round(fs*.66)}px;opacity:.75;margin-right:10px">${T(who)}</b>${done?T(PHT[k]):GAP}</div>`;}).join('');}
+  return `<div class="frame${isKid?(done?' a':' q'):''}" style="left:${x}px;top:${y+i*gap}px;font-size:${fs}px;padding:4px 26px"><b style="font-size:${Math.round(fs*.66)}px;opacity:.75;margin-right:10px">${T(who)}</b>${T(PHT[k])}</div>`;}).join('');}
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,SKY,GRASS);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  add(bbLit('canyouhelp',30,160,{tx:80}));
   if(S.rp)add(probCard(S.rp,520,170,360,300,{}));
-  PHR.forEach(([k,t],i)=>add(`<div class="frame${S.rsaid.includes(k)?' a':''}" style="left:930px;top:${170+i*96}px;font-size:36px;padding:4px 26px">${T(t)}</div>`));
+  PHR.forEach(([k,t],i)=>add(`<div class="frame a" style="left:930px;top:${170+i*96}px;font-size:36px;padding:4px 26px">${T(t)}</div>`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===1||n===5)parkBg(add,{wind:1,sun:false});else bbRoom(add,SKY,GRASS);
   if(n===1){
     add(pk('tree',300,150,520,{h:600}));
     add(`<div class="pp${S.hl==='kite'?' hl':''}" style="left:470px;top:180px;width:200px;height:200px;transform:rotate(-20deg);z-index:4" data-act="kite">${PK('kiteobj')}</div>`);
-    add(bbFig(face(cast[0],S.last[cast[0]]?'sad':'happy'),1250,860,540));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
+    add(bbFig(face(cast[0],'sad'),1250,860,540));
+    add(bbLitR('pleasehelp',180));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-    WORDS3.forEach((k,i)=>add(pcard(k,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
+    add(bbLit('surehelp',30,160,{tx:80}));
+    WORDS3.forEach((k,i)=>add(pcard(k,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{on:S.hl===k,id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
     const P=S.panel,p=PANELS[P],nl=p.n;
     add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:linear-gradient(#E3F3FF 0 62%,#A6D97E 62%);z-index:1"></div>`);
@@ -999,9 +1002,10 @@ function renderSlide(n,add,makeFig,cast,nm){
     const used={leo:0,zoe:0};
     p.lines.forEach(([c,k])=>{const u=used[c]++;add(c==='zoe'?bbLit(k,[90,470][u],230,{fs:38,tx:70}):bbLitR(k,230,{fs:38,right:[1520,1100][u]}));});
     add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
+    add(bbPager(P,PANELS.length,440));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1290,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:38}));
+    add(bbLitR('canyouhelp',160,{fs:38}));
     GUIDED.forEach((p,i)=>add(probCard(p,60+i*230,150,210,170,{hl:S.gp===p,attr:`data-act="gp:${p}"`})));
     add(probCard(S.gp,60,345,500,400,{solved:S.said.includes(2)||S.said.includes(3)}));
     const kid=S.role==='help'?'h':'a';
@@ -1021,7 +1025,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     CHAL.forEach((p,i)=>add(probCard(p,40+i*200,150,180,140,{hl:S.cp===p,attr:`data-act="cp:${p}"`})));
     ORDER.forEach((c,i)=>add(faceDot(c,660+i*130,160,110,{hl:h===c,attr:`data-act="hp:${c}"`})));
     if(S.crole==='help')add(chipL(CH[h].name+' needs help!',1180,190));
-    if(S.last[h])add(bbLitR(S.last[h],360,{fs:34,right:1570}));
+    add(bbLitR('pleasehelp',360,{fs:34,right:1570}));
     if(S.cp){add(probCard(S.cp,40,320,520,420,{solved:S.csolved}));
       if(S.csolved)add(`<div class="pp pop" style="left:400px;top:580px;width:140px;height:140px;z-index:6">${PK(PROB[S.cp].it)}</div>`);
       TOOLS.forEach((t,i)=>add(pk(t,620+i*190,590,150,{hl:S.ctool===t,attr:`data-act="tool:${t}"`})));
@@ -1046,6 +1050,7 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='kite'){set({hl:'kite'});word('w_kiteobj');}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
+  if(n===3&&t==='pg'){const P=Math.max(0,Math.min(PANELS.length-1,S.panel+(+k)));if(P!==S.panel){storyTok++;stopSpeechAll();set({panel:P,lit:null});}}
   if(n===4&&t==='gp')set({gp:k,said:[]});
   if(n===5&&t==='kp'&&!S.have.includes(k))set({sel:k,wstate:0});
   if(n===6&&t==='cp')set({cp:k,ctool:null,csolved:false,csaid:[]});
@@ -1119,6 +1124,7 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','What happened? What can she say?'],2:['listen','Listen, find and say!'],3:['story','Listen to the story.'],4:['talk','Can you help me? Sure!'],5:['play','Ask for help. Build the kite!'],6:['talk','Park problems! Ask and help.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={6:c=>({cp:'car'}),7:c=>({rp:'kite'})};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye

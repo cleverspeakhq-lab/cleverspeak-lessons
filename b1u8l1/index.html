@@ -982,6 +982,9 @@ function bbNotes(n){const sl=SLIDES[S.slide],g=[];
   if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
   return g;}
 function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
 
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: describing toys with big, small, old, new, long, short, It's a big teddy bear. It's small. That's an old car. Those are new balls., a toy store with mystery boxes, a Toy Shop Sort game where the child describes each toy before it is sorted, a presents-for-friends challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
