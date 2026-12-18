@@ -761,7 +761,7 @@ function basketHtml(x,y,w,h,b,lab){let o=`<div class="tray" style="left:${x}px;t
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),20,860,500));
-  add(bbLit('n_favtoy',20,160,{tx:80,fs:30}));
+  add(bbLit('n_favtoy',20,160,{tx:80,fs:26,t:'Your favorite toy?'}));
   TOYS.forEach((k,i)=>add(bbCard(k,400+i*240,190,210,220,{fs:36,on:S.fav===k,act:'fav:'+k})));
   if(S.fav)add(`<div class="tray" style="left:400px;top:450px;width:930px;height:200px"></div>`+toyGroup(S.fav,S.rn,410,460,910,180,{pop:'r'+S.fav+S.rn}));
   add(bbSent(S.fav?`I like ${S.fav}s! ${capQ(S.rn,S.fav)}.`:`I like ${GAP}s!`));
