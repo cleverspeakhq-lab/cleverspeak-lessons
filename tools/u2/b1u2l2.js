@@ -34,37 +34,37 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'A colorful art room',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:1,
-  say:'"Look at all these colors!" "What colors can you see?" If they don\'t know one, point and model it.',does:'Points and names any color they know. One word is fine.',goal:'Names or tries to name at least one color.',
-  br:[['Names a color','"Yes, red! The house is red." Light it up.'],['Names a color from Lesson 4 (green…)','"Yes!" Accept it naturally. Today\'s five come next.'],['No answer','Light up the sun and model: "Yellow." Invite a repeat.'],['Points only','Say the color as they point. Invite them to say it.']],
-  tips:['No color labels on this slide.','You or the child can click part of the picture to light it up.']},
+  say:"Read the bubble. The child points and says a color: \"I can see red.\" Tap a part of the picture to light it up.",does:'Points and names any color they know. One word is fine.',goal:"I can see red.",
+  br:[["Names a color", "\"Yes, red! The house is red.\""], ["Names another color (green…)", "\"Yes!\" Accept it. Today's five come next."], ["No answer", "Point to the sun: \"Yellow.\" Invite them to say it."], ["Points only", "Say the color as they point."]],
+  tips:["Any color they know is fine."]},
  {n:2,title:'Five core colors',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
-  say:'Play each word, say it once: "Red." "Can you say it?" Then mix them up: "Where is blue?"',does:'Listens, repeats, then points to the color you name.',goal:'Says or finds all five colors.',
-  br:[['Says it','"Yes! Red." Next one.'],['Points to the wrong one','"That\'s yellow. Where is blue?" Light up both.'],['No answer','Play it again and say it together.'],['Says a Lesson 4 color','"Yes, that\'s green! Today: red, yellow, blue, white, black."']],
-  tips:['Only these five today. Green, purple and the rest are in Lesson 4.','"Mix them up" hides the words for the pointing check.']},
+  say:"Point and say each color. The child says it after you. Then: \"Where is blue?\" The child points.",does:'Listens, repeats, then points to the color you name.',goal:"red, yellow, blue, white, black",
+  br:[["Says it", "\"Yes! Red.\" Next one."], ["Points to the wrong one", "\"That's yellow. Where is blue?\""], ["No answer", "Say it together."], ["Says another color", "\"Yes, that's green! Today: red, yellow, blue, white, black.\""]],
+  tips:["Only these five today."]},
  {n:3,title:'What color is it?',stage:'Stage 3 · Language modeling · 4 min',min:4,slots:1,
-  say:'Model red: "What color is it? It\'s red." Then yellow, blue, white, black: ask first, show the answer after. Swap once: "Your turn. Ask me."',does:'Answers "It\'s ___." Then asks "What color is it?" once.',goal:'Answers at least three: "It\'s ___."',
-  br:[['Says "It\'s blue."','"Yes, it\'s blue!" Show the words.'],['Says only "blue"','"It\'s blue. Yes!" Invite the full phrase once.'],['No answer','Two color choices. Don\'t play the answer first.'],['Says the wrong color','"Hmm, look again. Is it red or black?"']],
-  tips:['The question stays on screen. The answer shows only when you press it.']},
+  say:"Ask \"What color is it?\" The child says \"It's red.\" Tap the balloon for the next color. Then swap: the child asks you.",does:'Answers "It\'s ___." Then asks "What color is it?" once.',goal:"What color is it? / It's red.",
+  br:[["Says \"It's blue.\"", "\"Yes, it's blue!\" Next one."], ["Says only \"blue\"", "\"It's blue. Yes!\" Point to the sentence."], ["No answer", "\"Is it red or black?\""], ["Says the wrong color", "\"Hmm, look again. Is it red or black?\""]],
+  tips:["Three or four colors is enough."]},
  {n:4,title:'My ___ is ___',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
-  say:'Model: "My pencil is red." Then light up another: "Tell me about it." Ask about real things nearby too.',does:'Describes two things: "My bag is blue."',goal:'At least two descriptions with "My ___ is ___."',
-  br:[['Says "My bag is blue."','"Yes! Your bag is blue." Next one.'],['Says "The bag is blue."','Perfect, accept it.'],['Says only "blue"','"Yes, my bag is blue." Invite the full sentence once.'],['Shows a real object','"Your pencil is yellow! Cool." Use it.']],
-  tips:['The child doesn\'t need to own it. "The pencil is red." is fine too.']},
+  say:"Read the bubble. The child taps a thing and says \"My bag is blue.\" Ask about real things nearby too.",does:'Describes two things: "My bag is blue."',goal:"My bag is blue.",
+  br:[["Says \"My bag is blue.\"", "\"Yes! Your bag is blue.\" Next one."], ["Says \"The bag is blue.\"", "Perfect, accept it."], ["Says only \"blue\"", "\"Yes, my bag is blue.\""], ["Shows a real object", "\"Your pencil is yellow! Cool.\""]],
+  tips:["\"The pencil is red.\" is fine too."]},
  {n:5,title:'Color question practice',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
-  say:'Ask about one: "What color is it?" React: "Yes, it is blue." Then: "Your turn. Ask me." Change the object each turn.',does:'Answers, asks "What color is it?", describes one thing: "My ___ is ___."',goal:'Two question-and-answer turns and one description.',
-  br:[['Answers','"Yes, it is blue!" Optional: "Do you like blue?"'],['Asks you','Answer: "It\'s yellow." Let them pick the next one.'],['Doesn\'t ask','Whisper "What color…?" and wait.'],['Talks about something else','Follow it, then back to the objects.']],
-  tips:['Only the current prompt is on screen, not a script.','"Do you like blue?" only if they are comfortable.']},
+  say:"Point to one thing: \"What color is it?\" The child says \"It's blue.\" Then the child asks you.",does:'Answers, asks "What color is it?", describes one thing: "My ___ is ___."',goal:"What color is it? / It's blue.",
+  br:[["Answers", "\"Yes, it is blue!\" \"Do you like blue?\""], ["Asks you", "Answer: \"It's yellow.\" Let them pick the next one."], ["Doesn't ask", "Whisper \"What color…?\" and wait."], ["Talks about something else", "Follow it, then back to the pictures."]],
+  tips:["Tap a picture to light it up."]},
  {n:6,title:'Game: Listen and Click',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'Play the color. "Listen and click!" After the click: "What color is it?" The round ends only when the child says "It\'s ___." Then the star and the next round.',does:'Listens, clicks the color, then says "It\'s ___."',goal:'Finds four of five by ear, and says the color after every click.',
   rules:'Rule: click it, then say it. Saying it wins the star.',
   br:[['Clicks right and says it','Tap Independent, Prompted or After a model: star, then next round.'],['Clicks right, says nothing','"What color is it?" Wait. Then model.'],['Clicks wrong','It wobbles. Play it once more and let them try again.'],['Can\'t click','They point or say it; you click on the panel.']],
   tips:['No timer, no speed. Five rounds if there is time.','The word isn\'t shown until you choose to.']},
  {n:7,title:'Challenge: Choose colors for my picture',stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
-  say:'"What color do you want?" for two or three parts. Prompt: "The sun is ___." or "I want ___." Optional: "Why?"',does:'Chooses colors and says two sentences: "The sun is yellow." "I want a blue house."',goal:'At least two spoken color choices or descriptions.',
-  br:[['Says a sentence','Color it. React: "A blue house! I like it!"'],['Says only a color','"Blue? The house is blue." Color it.'],['Picks an unusual color','Accept it happily. Never "wrong" here.'],['No answer','"Red or yellow?" Then let them choose.']],
-  tips:['Not a coloring test: any color is a good choice, no score.','The child can click a part and a color, or tell you.']},
+  say:"Ask \"What color do you want?\" The child taps a part and a color and says \"The sun is yellow.\" or \"I want blue.\"",does:'Chooses colors and says two sentences: "The sun is yellow." "I want a blue house."',goal:"I want blue. / The sun is yellow.",
+  br:[["Says a sentence", "Color it. \"A blue house! I like it!\""], ["Says only a color", "\"Blue? The house is blue.\" Color it."], ["Picks an unusual color", "Accept it happily. Never \"wrong\" here."], ["No answer", "\"Red or yellow?\""]],
+  tips:["Any color is a good choice, no score."]},
  {n:8,title:'Look what you can do!',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"You know five colors! You asked \'What color is it?\' You told me about your things!" Then one last color.',does:'Names one more color and hears what they did well.',goal:'Celebrate. Record the assessment below.',
-  br:[['Says it alone','"You said that by yourself!"'],['Needs help','One short model, then celebrate.']],
+  say:"\"You know five colors!\" Point to one color: \"What color is it?\"",does:'Names one more color and hears what they did well.',goal:"It's red.",
+  br:[["Says it alone", "\"You said that by yourself!\""], ["Needs help", "Say it once, then celebrate."]],
   tips:['Record independent, prompted or modeled below.']},
  {n:9,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.']},
@@ -104,43 +104,41 @@ const sayL=bbSay,seqL=bbSeq;
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add);
   add(bbFig(face(cast[0],'excited'),60,860,560));
-  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
-  if(S.obj)add(bbCard('balloon',560,170,460,470,{html:CSObj.svg('balloon','',COL[S.obj]),t:S.reveal?S.obj:'',fs:54}));
-  else CORE.forEach((c,i)=>add(swatch(c,470+i*210,240,180,260,{lab:true})));
-  if(S.obj)add(bbSent(S.reveal?`It's ${S.obj}.`:`It's ${GAP}.`));
+  add(bbLit('whatcolor',60,160,{tx:80}));
+  CORE.forEach((c,i)=>add(swatch(c,470+i*210,240,180,260,{lab:true})));
+  add(bbSent(`It's ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add);
   if(n===1){
     add(`<div style="position:absolute;left:60px;top:160px;width:820px;height:562px;z-index:3">${picSvg(Object.assign({},PIC1,{crown:'white'}),S.hl,1,['sky','sun','cloud','walls','roof','door'])}</div>`);
     add(bbFig(face(cast[0],'excited'),1240,860,600));
-    if(S.lit)add(bbLit(S.lit,920,160,{r:1,tx:140}));
+    add(bbLitR('x',160,{fs:28,t:'Look at all these colors! What colors can you see?'}));
+    add(bbSent(`I can see ${GAP}.`));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,500));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
-    if(S.mode==='cards')CORE.forEach((c,i)=>{const x=430+i*225;add(swatch(c,x,270,195,330,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+52,620,'play:'+c));});
-    else S.mix.forEach((c,i)=>add(swatch(c,430+i*225,290,195,280,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
+    add(bbLit('x',30,160,{tx:90,t:'Where is blue?'}));
+    CORE.forEach((c,i)=>{const x=430+i*225;add(swatch(c,x,270,195,330,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));});
   }else if(n===3){
     add(bbFig(face(cast[0],'happy'),30,860,540));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
-    if(S.obj){
-      add(bbCard('balloon',580,170,440,470,{html:CSObj.svg('balloon','',COL[S.obj]),t:S.reveal?S.obj:'',fs:54}));
-      if(S.choice&&!S.reveal)S.choice.forEach((c,i)=>add(swatch(c,1150,190+i*230,180,190,{})));
-      add(bbSent(S.reveal?`It's ${S.obj}.`:(S.ask&&S.lit!=='yourturn'?'What color is it?':`It's ${GAP}.`)));
-    }else if(S.ask)add(bbSent('What color is it?'));
+    const o=S.obj||'red';
+    add(bbLit('whatcolor',30,160,{tx:90}));
+    add(bbCard('balloon',580,170,440,470,{html:CSObj.svg('balloon','',COL[o]),t:o,fs:54,act:'next'}));
+    add(`<div class="dots5" style="left:1080px;top:300px;flex-direction:column">${CORE.map(x=>`<i class="${x===o?'on':''}"></i>`).join('')}</div>`);
+    add(bbSent(`It's ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),20,860,520));
-    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    add(bbLit('my_pencil',20,160,{tx:80}));
     const o=S.hl,oc=o?MYOBJ.find(m=>m[0]===o)[1]:null;
-    MYOBJ.forEach(([k,c],i)=>add(bbCard(DRAW[k],320+i*250,270,220,260,{html:CSObj.svg(DRAW[k],'',COL[c]),t:'',on:o===k,dim:!!o&&o!==k,act:'obj:'+k})));
+    MYOBJ.forEach(([k,c],i)=>add(bbCard(DRAW[k],320+i*250,270,220,260,{html:CSObj.svg(DRAW[k],'',COL[c]),t:k,fs:34,on:o===k,act:'obj:'+k})));
     const w=S.the?'The':'My';
-    add(bbSent(S.frameOn&&o?`${w} ${o} is ${oc}.`:`${w} ${GAP} is ${GAP}.`));
+    add(bbSent(`${w} ${GAP} is ${GAP}.`));
   }else if(n===5){
     add(bbFig(face(cast[0],'happy'),30,860,540));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:80}));
+    add(bbLit('whatcolor',30,160,{tx:80}));
     add(bbTurn(1150,150));
     S.set.forEach(([k,c],i)=>{const r=i<3?0:1,col=r?i-3:i;add(bbCard(k,(r?660:490)+col*350,230+r*250,310,225,{html:CSObj.svg(k,'',COL[c]),t:'',on:S.hl===i,act:'obj:'+i}));});
-    if(S.frameOn)add(bbSent(`My ${GAP} is ${GAP}.`));
+    add(bbSent(`It's ${GAP}.`));
   }else if(n===6){
     const R=S.rounds[S.round];
     add(bbFig(face(cast[0],S.got?'excited':'happy'),30,860,500));
@@ -153,7 +151,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div style="position:absolute;left:40px;top:160px;width:820px;height:562px;z-index:3">${picSvg(S.fills,S.sel,1,PIC7)}</div>`);
     add(`<div class="pal" style="left:900px;top:190px;flex-direction:column;gap:12px">${CORE.map(c=>`<div class="dab${S.color===c?' on':''}" style="background:${COL[c]}" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
     add(bbFig(face(cast[0],'happy'),1290,860,600));
-    if(S.lit)add(bbLit(S.lit,1060,160,{r:1,tx:110,fs:36}));
+    add(bbLitR('whatwant',160,{fs:32}));
     add(bbSent(S.sel?`The ${AREA_WORD[S.sel]} is ${GAP}.`:`I want ${GAP}.`));
   }
 }
@@ -171,6 +169,7 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='area')set({hl:S.hl===k?null:k});
   if(n===2){if(t==='play')word('w_'+k);if(t==='sw')set({hl:S.hl===k?null:k});}
+  if(n===3&&a.v==='next'){const i=CORE.indexOf(S.obj||'red');set({obj:CORE[(i+1)%CORE.length]});}
   if(n===4&&t==='obj')set({hl:S.hl===k?null:k,frameOn:false});
   if(n===5&&t==='obj')set({hl:S.hl===+k?null:+k});
   if(n===6){if(t==='pick')pick(k);if(t==='replay')word('w_'+S.rounds[S.round].c);}
