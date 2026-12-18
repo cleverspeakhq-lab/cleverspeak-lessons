@@ -656,8 +656,7 @@ function recapStage(add,makeFig,cast,nm){
   const c=cast[0];
   add(bbFig(face(c,fx(c)),120,860,600));
   add(litC(c,60,160));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,700,160+i*130,620,110,{fs:40,on,ok:on}));});
-  if(S.hint)add(bbSent(LINES[S.hint].t));
+  ['Hi!',"What's your name?","I'm ___.",'How are you?'].forEach((t,i)=>{const on=S.badges.includes(i);add(tcard(t,700,160+i*130,620,110,{fs:48,on,ok:on}));});
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL1);

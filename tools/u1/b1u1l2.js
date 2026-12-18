@@ -24,26 +24,26 @@ const STATE0=()=>({cap:null,lit:null,last:{},hl:null,showName:false,feel:null,ct
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from Lesson 1. Check it at the top.']},
- {n:1,title:'Welcome back',min:2,slots:1,say:'"Hi! It\'s good to see you. What\'s your name?" Then: "Let\'s remember. How are you?"',does:'Greets Isla, says their name, tries "I\'m fine."',
+ {n:1,title:'Welcome back',goal:"I'm Marc. / I'm fine.",br:[["Says only their name", "\"Hi, Marc! I'm happy to see you.\""], ["Says \"I forgot\"", "\"That's OK. I'm Isla. What's your name?\""], ["Says \"I'm fine.\"", "\"Great. You remember!\""]],min:2,slots:1,say:"Read the bubble. The child says their name and \"I'm fine.\"",does:'Greets Isla, says their name, tries "I\'m fine."',
   br:[['Says only their name','"Hi, [name]! I\'m happy to see you." Continue.'],['Says "I forgot"','"That\'s okay. I\'m Isla. What\'s your name?" Model only if needed.'],['Says "I\'m fine."','"Great. You remember!" Move on, no drilling.']],
-  tips:['A quick reminder, not the whole Lesson 1 again.']},
- {n:2,title:'How do you feel?',min:3,slots:1,say:'"Look at Alex. Alex is happy. Can you say happy?"',does:'Points first, then says the word.',
-  br:[['Says the word','"Yes, happy! What makes Alex happy?" Accept an idea or a gesture.'],['Says another word','"Let\'s look at the face. Alex has a big smile. Happy." Try again, no "wrong".'],['Unsure','Give two spoken choices, then model the word.']],
-  tips:['Accept pointing first, then invite speech.','Any character works: each one shows all four faces.']},
- {n:3,title:'Answering the question',min:4,slots:1,say:'Zoe asks. You model: "I\'m happy." "I\'m tired." "I\'m fine." Then: "How are you today?"',does:'Chooses an answer and says it.',
-  br:[['"happy"','"I\'m happy. Nice! What about you?"'],['"fine"','"I\'m fine. That\'s a good answer too."'],['"I\'m good" / "I\'m great"','Accept it: "You\'re great! That\'s a good answer too." (No card needed.)'],['"I don\'t know"','"That\'s okay. Are you happy, tired, or somewhere in between?" Don\'t force it.'],['Something else','Acknowledge, then connect: "Oh, you played outside. Are you tired now?"']],
-  tips:['A single word is fine first. Then gently expand.','Every card is a good answer. Highlight only what the student said.']},
- {n:4,title:'Ask me too',min:4,slots:1,say:'"I\'m excited today. What about you?" Then: "Ask me: How are you?"',does:'Asks "How are you?" and reacts to Leo.',
-  br:[['Asks by themselves','Answer naturally: "I\'m good, thanks for asking!"'],['Repeats with help','"That\'s it. You asked me!" Then answer.'],['Doesn\'t ask','Point to Leo. Model only the first word: "How…"'],['After Leo says "I\'m tired."','"Oh, you\'re tired. Let\'s have a quiet moment."']],
+  tips:["A quick reminder of Lesson 1."]},
+ {n:2,title:'How do you feel?',goal:"happy, sad, tired, excited",min:3,slots:1,say:"Point to each face and say it: \"happy\", \"sad\", \"tired\", \"excited\". The child says it. Tap a card to change Alex's face.",does:'Points first, then says the word.',
+  br:[["Says it", "\"Yes! Happy!\" Next one."], ["Points only", "Say the word. Invite them to say it."], ["No answer", "Act the feeling with your face."]],
+  tips:["Make the faces yourself. Kids love it."]},
+ {n:3,title:'Answering the question',goal:"How are you? / I'm happy.",min:4,slots:1,say:"Ask \"How are you today?\" The child taps a card and says \"I'm happy.\"",does:'Chooses an answer and says it.',
+  br:[["Says \"I'm tired.\"", "\"Oh, you're tired.\" Accept it."], ["Says only \"happy\"", "\"I'm happy!\" Point to the sentence."], ["No answer", "Point to two cards: \"Happy? Tired?\""]],
+  tips:["Any honest answer is right."]},
+ {n:4,title:'Ask me too',goal:"How are you? / What about you?",min:4,slots:1,say:"Read the bubble. The child answers, then asks you \"How are you?\"",does:'Asks "How are you?" and reacts to Leo.',
+  br:[["Asks you", "Answer with feeling: \"I'm excited!\""], ["Answers but doesn't ask", "Point to the sentence and wait."], ["No answer", "Say it together."]],
   tips:['Pick Leo\'s answer below. Wait after he answers.','"What about you?" is an extra, not a must.']},
  {n:5,title:'Game: Feeling Switch',min:5,slots:1,say:'"Listen to Alex!"',does:'Reacts: "You\'re happy!" / "That\'s great!" / "Oh, you\'re tired." Then answers round 3.',
   br:[['Says "Good!"','"Yes, that\'s friendly. Can you tell me, \'That\'s great!\'?"'],['Repeats only the feeling','"You\'re happy. I heard you! Can you add \'That\'s great\'?"'],['Gives a different feeling','"You feel tired, and Alex feels happy. That\'s okay. We can feel differently."'],['Alex says "I\'m sad."','Any kind reaction counts: "Oh, you\'re sad." "I\'m sorry." "Are you OK?" "Do you want to tell me?"'],['Quiet','Show one or two reactions on screen. Let them choose aloud.']],
   tips:['No right or wrong for the student\'s own feeling.','Reward listening and a reaction that fits, not repeating or picking a card.','Use "More rounds" for sad, excited or great.']},
- {n:6,title:'Challenge: How are you today?',min:4,slots:1,say:'Very little. Let the character and the student talk.',does:'Answers, asks "How are you?", reacts.',
-  br:[['"I\'m happy."','"What made you happy today?" If no answer, accept and go on.'],['"I\'m sad."','"I\'m sorry you\'re feeling sad. Would you like to tell me about it, or should we talk about something fun?" Respect the choice.'],['Asks "How are you?"','Pick a feeling below for the character, so the child can react.'],['Only answers','A gesture or a tiny cue to ask back. Cue card only if needed.']],
+ {n:6,title:'Challenge: How are you today?',goal:"I'm happy. How are you?",min:4,slots:1,say:"Read the bubble. Then stay quiet. The child answers and asks back.",does:'Answers, asks "How are you?", reacts.',
+  br:[["Answers and asks", "Answer as Isla. Celebrate."], ["Answers only", "Point to \"How are you?\""], ["No answer", "Point to the sentence."]],
   tips:['No fixed script: pick any line below.','Ask "Why?" only if the student already gave a reason.','Goal: at least one question and one answer from the student.']},
- {n:7,title:'What can you say now?',min:3,slots:1,say:'"Today you told me how you feel. You asked me how I feel too. Well done!" Then: "How are you now?"',does:'One final answer, or picks a phrase to remember.',
-  br:[['Answers alone','"You said that all by yourself!"'],['Needs help','Offer two choices. Celebrate the try.'],['Doesn\'t want to share','"That\'s okay. You can say \'I\'m OK\' or choose not to answer."']],
+ {n:7,title:'What can you say now?',goal:"I'm happy.",min:3,slots:1,say:"\"Today you told me how you feel. You asked me too.\" Ask once more: \"How are you?\"",does:'One final answer, or picks a phrase to remember.',
+  br:[["Says it alone", "\"You said that by yourself!\""], ["Needs help", "Say it once, then celebrate."]],
   tips:['Record below: independent, with help, or not yet.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.','Record what the student said without you saying it first.']},
@@ -67,15 +67,16 @@ function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL1);const c=cast[0];
   add(bbFig(face(c,S.pick&&FEEL_ART.includes(S.pick)?S.pick:fx(c)),40,860,560));
   add(litC(c,40,160,{fs:36}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,500+i*360,160,340,100,{fs:32,on,ok:on}));});
+  ['How are you?',"I'm happy.",'What about you?'].forEach((t,i)=>{const on=S.badges.includes(i);add(tcard(t,500+i*360,160,340,100,{fs:34,on,ok:on}));});
   [...FEEL,...FAMILIAR].forEach((k,i)=>add(fcard(k,c,500+(i%4)*265,295+Math.floor(i/4)*205,245,190,{on:S.pick===k,fs:30})));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL1);const c=cast[0];
   if(n===1){
     add(bbFig(face(c,fx(c)),80,860,600));
-    add(litC(c,40,160));
-    add(youBox(880,170,500,470,S.showName&&nm?nm:'You'));
+    add(bbLit('x',40,160,{tx:80,fs:32,t:"Hi! What's your name? How are you?"}));
+    add(youBox(880,170,500,470,nm||'You'));
+    add(bbSent(`I'm ${GAP}.`));
   }else if(n===2){
     add(bbFig(face(c,S.feel||fx(c)),40,860,600));
     add(litC(c,40,160,{fs:36}));
@@ -83,24 +84,26 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===3){
     add(bbFig(face(c,S.pick&&FEEL_ART.includes(S.pick)?S.pick:fx(c)),40,860,600));
     add(litC(c,40,160,{fs:34}));
+    add(bbSent(`I'm ${GAP}.`));
     CHOICES3.forEach((k,i)=>add(fcard(k,c,500+(i%3)*360,160+Math.floor(i/3)*275,330,255,{on:S.pick===k,act:'p:'+k})));
   }else if(n===4){
     add(bbFig(face(c,fx(c)),80,860,600));
-    add(litC(c,40,160));
-    add(youBox(880,170,500,470,nm||'You',{on:!!S.youFr}));
-    if(S.youFr)add(bbSent('How…?'));
+    add(bbLit('x',40,160,{tx:80,fs:32,t:"I'm excited today. What about you?"}));
+    add(youBox(880,170,500,470,nm||'You',{on:true}));
+    add(bbSent('How are you?'));
   }else if(n===5){
     add(bbFig(face(c,S.feel||fx(c)),60,860,600));
     add(litC(c,40,160));
     add(`<div style="position:absolute;left:640px;top:170px;z-index:4;padding:8px 28px;border-radius:99px;background:#FF8C1A;color:#fff;font:700 40px Fredoka,system-ui,sans-serif">${S.round>3?'Bonus round':'Round '+S.round}</div>`);
     add(tcard(S.round===3?'Listen and answer!':'Listen! Then say something kind.',640,260,820,130,{fs:48}));
     S.reacts.slice(0,3).forEach((r,i)=>add(tcard(r,640+i*280,420,260,120,{fs:34,on:true})));
+    add(bbSayStrip(["That's great!","Oh, you're sad.","I'm sorry."]));
     add(bbStars(S.stars,6,700,600));
   }else if(n===6){
     add(bbFig(face(c,fx(c)),80,860,600));
     add(litC(c,40,160));
     add(youBox(880,170,500,470,nm||'You'));
-    if(S.hint)add(bbSent(LINES[S.hint].t));
+    add(bbSent(`I'm ${GAP}. How are you?`));
   }
 }
 function bbQ(){return null;}
@@ -157,3 +160,4 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Hello again! How are you?'],2:['listen','How does Alex feel? Say it!'],3:['listen','How are you today? Choose and say.'],4:['talk','Ask Leo: "How are you?"'],5:['play','Listen to Alex. Say something kind!'],6:['talk','How are you today? Talk with Isla!'],7:['review','Look what you can say now!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={2:c=>({last:{[c[0]]:'happy'},feel:'happy'}),3:c=>({last:{[c[0]]:'howtoday'}}),6:c=>({last:{[c[0]]:'hitoday'}}),7:c=>({last:{[c[0]]:'how'}})};
