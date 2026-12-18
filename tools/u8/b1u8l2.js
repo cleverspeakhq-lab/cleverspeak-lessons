@@ -29,7 +29,7 @@ const CARD_COL={fast:'car',slow:'car_g',noisy:'car_b',quiet:'car_p'};
 // Model talk: what is on the track, the question and the answer.
 const MODEL=[{a:'fast',n:1,q:'fast'},{a:'slow',n:1,q:'fast'},{a:'noisy',n:3,q:'noisy'},{a:'quiet',n:3,q:'noisy'}];
 const SITS=[{k:'baby',best:['quiet','slow']},{k:'flag',best:['fast']},{k:'books',best:['quiet']},{k:'party',best:['noisy','fast']}];
-const STATE0=()=>({hl:null,go:0,quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,hl:null,go:0,quiz:0,clue:null,res:null,rv:0,
   mi:0,mfr:0,mgo:0,
   ga:'slow',gn:1,gq:'fast',gfr:0,ggo:0,gcol:'car_y',
   ka:'noisy',kn:3,kcol:'car_b',kq:'quiet',kmode:'ans',kst:0,kgo:0,stars:0,
@@ -165,7 +165,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     ADJ.forEach((a,i)=>add(`<div class="spot" style="left:${60+i*330}px;top:520px;width:300px;height:220px;border-radius:30px" data-act="pk:${a}"></div>`+carHtml(a,CARD_COL[a],120+i*330,520,200,{z:4,attr:`data-act="pk:${a}"`})));
   }
 }
-function afterRender(n){playFx();}
+function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -233,3 +233,8 @@ function stepsFor0(n,c,N){
     {l:'Next situation →',f:()=>set({sit:S.sit?0:1})}];}
   return[];
 }
+
+/* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={"1": ["look", "Look! Which car is fast?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you answer."], "4": ["talk", "Is that a fast car? Answer, then ask."], "5": ["play", "Listen! Answer to open the garage."], "6": ["choose", "Which car do you choose?"], "7": ["review", "Look what you can do! Ask and answer."]};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,stepsAll(n));}

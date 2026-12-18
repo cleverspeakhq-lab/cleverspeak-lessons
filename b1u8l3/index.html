@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Please Be Quiet Book 1 Unit 8 Lesson 3</title>
-<meta name="claude:search" content="An interactive online English lesson for young children: polite requests, Please be quiet. OK. I'm sorry. Thanks., noisy and quiet, a calm original story in a reading corner, a Sound Level Switch game where a kind spoken request makes each noise stop, a library role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.">
+<meta name="claude:search" content="An interactive online English lesson for young children in the basic book style: polite requests, Please be quiet. OK. I'm sorry. Thanks., noisy and quiet, a two-page comic story, choose-what-you-say practice, a Make it quiet game, a library talk, a review and a goodbye slide, with a student screen and a floating teacher panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -825,247 +825,401 @@ function playFx(){const f=S.fx;if(!f||f.id===lastFx)return;lastFx=f.id;if(Date.n
 const REACT=['great','cool','wow','metoo'];
 function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}
 
+/* =================== BASIC BOOK-PAGE STYLE + TOOLBOX (Unit 8, 2026-12-18) =================== */
+/* ---------- basic book-page look (student screen only) ---------- */
+(function(){const css=`
+.stage.bb .top,.stage.bb .title{display:none!important}
+.stage.bb .turnb{left:auto;right:30px;bottom:auto;top:128px;transform:none}
+.bbh{position:absolute;left:0;right:0;top:0;height:118px;background:#fff;border-bottom:6px solid #FF8C1A;display:flex;align-items:center;gap:28px;padding:0 44px;z-index:8;box-sizing:border-box}
+.bbt{display:flex;align-items:center;gap:12px;color:#fff;font:700 30px Fredoka,system-ui,sans-serif;letter-spacing:1px;padding:12px 26px 12px 18px;border-radius:99px;white-space:nowrap}
+.bbt svg{width:44px;height:44px}
+.bbi{font:700 52px/1.05 Fredoka,system-ui,sans-serif;color:#16223F;flex:1}
+.bbp{font:600 22px Nunito,system-ui,sans-serif;color:#8a93a8;text-align:right;white-space:nowrap}.bbp b{display:block;font:700 40px Fredoka,system-ui,sans-serif;color:#16223F}
+.bbt.look{background:#2E86DE}.bbt.listen{background:#8E44AD}.bbt.story{background:#E0559A}.bbt.choose{background:#1FA67A}.bbt.play{background:#F39C12}.bbt.talk{background:#EF6A4C}.bbt.review{background:#2C4A85}
+.bbf{position:absolute;z-index:3;pointer-events:none}.bbf img{height:100%;display:block}
+.bbo{position:absolute;z-index:3}.bbo svg{width:100%;height:100%;display:block}
+.bbb{position:absolute;z-index:6;background:#fff;border:5px solid #1A1A1A;border-radius:36px;padding:14px 30px;font:700 44px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}
+.bbb:after{content:"";position:absolute;width:34px;height:34px;background:#fff;border:5px solid #1A1A1A;border-top:0;border-left:0;bottom:-21px;left:var(--tx,50px);transform:rotate(45deg)}
+.bbb.r:after{left:auto;right:var(--tx,50px)}
+.bbb.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.06)}.bbb.on:after{border-color:#EF8A68}
+.bbb.new{animation:bbpop .3s ease-out}@keyframes bbpop{from{transform:scale(.6);opacity:0}}
+.bbs{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#fff;border:6px solid #16223F;border-radius:40px;padding:14px 50px;font:700 64px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 10px 0 rgba(22,34,63,.15)}
+.bbc{position:absolute;z-index:5;background:#fff;border:6px solid #1A1A1A;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;box-sizing:border-box;box-shadow:0 10px 0 rgba(0,0,0,.12);cursor:pointer;transition:transform .2s}
+.bbc .pic{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}.bbc .pic svg{max-width:100%;max-height:100%;height:100%}
+.bbc .lab{font:700 46px Fredoka,system-ui,sans-serif;color:#16223F;margin-top:10px;white-space:nowrap}.bbc .lab.hid{visibility:hidden}
+.bbc .num{position:absolute;left:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:#FF8C1A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbc.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.04)}
+.bbc.ok{border-color:#29965C;box-shadow:0 0 0 8px #29965C}
+.bbc .tick,.bbk{position:absolute;z-index:7;width:76px;height:76px;border-radius:50%;background:#29965C;color:#fff;font:700 50px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbc .tick{right:-20px;top:-20px}
+.bbn{position:absolute;top:150px;width:740px;height:620px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:#EAF3FB;z-index:2}
+.bbn .room{position:absolute;inset:0}
+.bbn .cap{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:5px solid #1A1A1A;font:700 34px Nunito,system-ui,sans-serif;color:#16223F;padding:14px 22px;z-index:8;text-align:center}
+.bbn .cap.on{background:#FFE9DF}
+.bbn .pn{position:absolute;left:16px;top:16px;z-index:9;width:62px;height:62px;border-radius:50%;background:#E0559A;color:#fff;font:700 38px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbn .bbb{font-size:34px;padding:10px 22px}
+.bbspot{position:absolute;z-index:2;background:rgba(255,255,255,.85);border:5px solid #1A1A1A;border-radius:36px}
+.bbspot.noisy{background:rgba(255,236,224,.95)}.bbspot.sel{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68}
+.bbspot[data-act]{cursor:pointer}
+.bbstars{position:absolute;z-index:7;display:flex;gap:8px}.bbstars i{width:70px;height:70px;display:block;opacity:.25;filter:grayscale(1)}.bbstars i.on{opacity:1;filter:none}.bbstars svg{width:100%;height:100%}
+.bbsay{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:6px solid #FF8C1A;z-index:8;display:flex;align-items:center;gap:22px;padding:0 44px;font:700 34px Nunito,system-ui,sans-serif;color:#8a93a8}
+.bbsay span{border:5px solid #16223F;border-radius:26px;padding:10px 26px;font:700 42px Fredoka,system-ui,sans-serif;color:#16223F}
+.bbz{position:absolute;z-index:4;font:700 70px Fredoka,system-ui,sans-serif;color:#2C4A85;pointer-events:none}
+.bbnote{position:absolute;z-index:4;font:700 90px Fredoka,system-ui,sans-serif;color:#EF8A68;pointer-events:none}
+.shake{animation:shake .5s}
+.bbcap{position:absolute;left:50%;transform:translateX(-50%);top:132px;white-space:nowrap;z-index:20;max-width:760px;display:flex;align-items:center;gap:16px;background:#fff;border:6px solid #1E9BA8;border-radius:34px;padding:12px 30px 12px 12px;font:700 48px/1.15 Fredoka,system-ui,sans-serif;color:#16223F;box-shadow:0 10px 0 rgba(0,0,0,.15);}
+.bbcap i{flex:none;width:70px;height:70px;border-radius:50%;background:#1E9BA8;color:#fff;display:grid;place-items:center;font:800 46px Fredoka,system-ui,sans-serif;font-style:normal}
+.bbcap.praise{border-color:#29965C}.bbcap.praise i{background:#29965C;font-size:40px}
+`;try{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}catch(e){}})();
+const BB_ICON={
+ look:'<svg viewBox="0 0 48 48"><path d="M4 24q20-22 40 0-20 22-40 0z" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="#fff"/></svg>',
+ listen:'<svg viewBox="0 0 48 48"><path d="M14 20a10 10 0 1 1 20 0c0 7-8 9-8 16a6 6 0 0 1-11 2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M20 21a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ story:'<svg viewBox="0 0 48 48"><path d="M24 12q-9-5-19-3v28q10-2 19 3 9-5 19-3V9q-10-2-19 3zM24 12v28" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>',
+ choose:'<svg viewBox="0 0 48 48"><path d="M18 6v22l-5-4q-4-3-6 1l10 14q3 4 8 4h8q7 0 8-7l2-12q0-4-4-4h-12V6q0-4-4-4t-5 4z" fill="#fff"/></svg>',
+ play:'<svg viewBox="0 0 48 48"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="#fff"/></svg>',
+ talk:'<svg viewBox="0 0 48 48"><path d="M4 8h26v16H14l-7 6v-6H4z" fill="#fff"/><path d="M34 18h10v16h-3v6l-7-6H20v-6h14z" fill="#fff" opacity=".8"/></svg>',
+ review:'<svg viewBox="0 0 48 48"><path d="M8 25l10 10L40 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const BB_NAME={look:'LOOK',listen:'LISTEN',story:'STORY',choose:'CHOOSE',play:'GAME',talk:'TALK',review:'REVIEW'};
+const BB_WAVES='<svg viewBox="0 0 110 130"><path d="M20 40q20 25 0 50" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M48 22q34 43 0 86" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M76 6q48 59 0 118" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/></svg>';
+const LEO_BOOK=A+'leo_book.png';
+const face=(c,e)=>EXPR_DIR+c+'_'+e+'.png';
+function bbHead(sl){return `<div class="bbh"><div class="bbt ${sl.type}">${BB_ICON[sl.type]}${BB_NAME[sl.type]}</div><div class="bbi">${T(sl.line)}</div><div class="bbp"><b>${S.slide+1}</b>of ${SLIDES.length}</div></div>`;}
+const bbFig=(src,x,bot,h)=>`<div class="bbf" style="left:${x}px;top:${bot-h}px;height:${h}px"><img src="${src}" alt=""></div>`;
+const bbObj=(k,x,y,w,h,o)=>`<div class="bbo${o&&o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o&&o.act?` data-act="${o.act}"`:''}${o&&o.id?` id="${o.id}"`:''}>${U8.svg(k)}</div>`;
+const bbWaves=(x,y,s)=>`<div class="waves on" style="left:${x}px;top:${y}px;width:${s*.85}px;height:${s}px">${BB_WAVES}</div>`;
+// A speech bubble. key = the line it shows; it lights up while that line plays.
+const bbBub=(k,x,y,o)=>{o=o||{};const t=o.t||LINES[k].t;return `<div class="bbb${o.r?' r':''}${S.hl===k?' on':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px${o.fs?';font-size:'+o.fs+'px':''}${o.tx?';--tx:'+o.tx+'px':''}">${T(t)}</div>`;};
+const bbSent=t=>`<div class="bbs">${T(t)}</div>`;
+const bbBg=f=>{let s='';f(x=>s+=x);return s;};
+const bbStars=(n,of,x,y)=>`<div class="bbstars" style="left:${x}px;top:${y}px">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}">${STAR}</i>`).join('')}</div>`;
+// Header, question / praise caption: every Unit 8 slide 1..last-1 (slides set type + line).
+function bbAfter(n){const st=document.getElementById('stage');if(!st)return;const sl=SLIDES[S.slide];const on=n>0&&n<LAST&&!!sl.type;st.classList.toggle('bb',on);
+  const ov=st.querySelector('#ov');if(!ov)return;
+  if(on&&!ov.querySelector('.bbh'))ov.insertAdjacentHTML('beforeend',bbHead(sl));
+  if(S.cap)ov.insertAdjacentHTML('beforeend',`<div class="bbcap ${S.cap.k}"><i>${S.cap.k==='praise'?'★':'?'}</i><span>${T(S.cap.t)}</span></div>`);}
+/* ---------- Toolbox teacher panel (2026-12-18, Marc: a guide of what you CAN do, not orders) ---------- */
+// ask: shows the question on the student screen (tap again to hide) and plays its recording if there is one.
+// praise: shows the praise with a little sparkle. stuck: ideas only (no button). Rewards are added by the player.
+const ask=(t,k)=>({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});if(k)word(k);}});
+let praiseT=null;
+const praise=(t,extra)=>({t,f:()=>{clearTimeout(praiseT);set({cap:{t,k:'praise'}});fire({t:'celebrate'});if(extra)extra();praiseT=setTimeout(()=>{if(S.cap&&S.cap.k==='praise'){set({cap:null});drawTeacher();}},4000);}});
+const tip=t=>({t});
+const playIt=(t,f,on)=>({t,f,on});
+// Toolbox made from a lesson's step list (lessons built before the Toolbox): questions -> You can ask, buttons and actions -> You can play,
+// "✓" steps -> When they say it, "Not yet" -> If they're stuck. The lesson's "no answer" help and tips are added as ideas.
+const BB_PRAISE=['Great job!','Well done!','Good try!'];
+function autoToolbox(n,steps,o){o=o||{};const sl=SLIDES[S.slide];const g={ask:[],play:[],game:[],praise:[],stuck:[]},extra=[];
+  const clean=l=>String(l).replace(/^▶\s*/,'').replace(/\s*\((?:or|frame)[^)]*\)\s*$/,'').trim();
+  steps.forEach(s=>{const l=s.l||'';
+    if(s.btns){if(!s.btns.length)return;const isQ=s.btns.every(b=>b.q);extra.push({g:isQ?'ask':'play',t:clean(l.replace(/\s*\(.*\)\s*$/,'')),items:s.btns.map(b=>({t:String(b.t).replace(/^▶\s*/,''),on:b.on,f:b.f}))});return;}
+    if(s.row||!s.f)return;
+    if(/✓/.test(l)){g.game.push({t:'✓ '+clean(l.replace(/\s*✓\s*/,': ')).replace(/:\s*$/,''),f:s.f});return;}
+    if(/^Not yet/i.test(l)){g.stuck.push({t:clean(l.replace(/^Not yet:?\s*/i,'')).replace(/^./,c=>c.toUpperCase()),f:s.f});return;}
+    if(s.q&&/^"/.test(l)){const t=l.replace(/^"/,'').replace(/".*$/,'');g.ask.push({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});s.f();}});return;}
+    g.play.push({t:clean(l),on:s.on,f:s.f});});
+  (o.ask||[]).forEach(t=>g.ask.push(ask(t)));
+  (o.praise||BB_PRAISE).forEach(t=>g.praise.push(praise(t)));
+  (sl.br||[]).filter(b=>/no answer|silen/i.test(b[0])).map(b=>b[1]).concat(o.tips||[]).forEach(t=>g.stuck.push(tip(t)));
+  const out=[];
+  if(g.ask.length)out.push({g:'ask',items:g.ask});
+  if(g.play.length)out.push({g:'play',items:g.play});
+  extra.forEach(x=>out.push(x));
+  if(g.game.length)out.push({g:'game',t:'When they say it',items:g.game});
+  out.push({g:'praise',items:g.praise});
+  if(g.stuck.length)out.push({g:'stuck',items:g.stuck});
+  return out;}
+
+
 /* =================== THIS LESSON =================== */
-// SEARCH: An interactive online English lesson for young children: polite requests, Please be quiet. OK. I'm sorry. Thanks., noisy and quiet, a calm original story in a reading corner, a Sound Level Switch game where a kind spoken request makes each noise stop, a library role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// SEARCH: An interactive online English lesson for young children in the basic book style: polite requests, Please be quiet. OK. I'm sorry. Thanks., noisy and quiet, a two-page comic story, choose-what-you-say practice, a Make it quiet game, a library talk, a review and a goodbye slide, with a student screen and a floating teacher panel.
+// BASIC STYLE (2026-12-18, Marc): every student slide is a clean book page with a type label, one English
+// instruction, one big picture, speech bubbles and the words the child needs. The teacher panel (pen, text box,
+// translate, notes) stays the same. Lines show as fixed bubbles on the slide; the panel lights them up and plays audio.
 const LESSON={id:'b1u8l3',title:"Please Be Quiet",num:3};
 const PH=[['please','Please be quiet.','g_quiet'],['ok','OK.','g_ok'],['sorry',"I'm sorry.",'g_sorry'],['thanks','Thanks.','g_thanks']];
-const REV=[['noisy','noisy','snd_noisy'],['quiet','quiet','snd_quiet']];
-const PHT={},PHI={};PH.concat(REV).forEach(([k,t,i])=>{PHT[k]=t;PHI[k]=i;});
+const PHT={},PHI={};PH.forEach(([k,t,i])=>{PHT[k]=t;PHI[k]=i;});
 const LINES={
   hi:{t:'Hi!'},hello:{t:'Hello!'},bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},lookwhat:{t:'Look what you can do!',f:'excited'},
   wow:{t:'Wow!',f:'surprised'},cool:{t:'Cool!',f:'excited'},great:{t:'Great!',f:'happy'},metoo:{t:'Me too!',f:'excited'},
-  please:{t:'Please be quiet.',r:1,f:'happy'},please_a:{t:'Alex, please be quiet.',r:1,f:'happy'},ok:{t:'OK.',r:1,f:'ok'},sorry:{t:"I'm sorry.",r:1,f:'ok'},
-  oksorry:{t:"OK. I'm sorry.",r:1,f:'ok'},oops:{t:"Oops! I'm sorry.",f:'surprised'},thanks:{t:'Thanks!',r:1,f:'happy'},
-  lookdrum:{t:'Look! A drum!',f:'excited'},fun:{t:'This is fun!',f:'excited'},readtoo:{t:'Can I read too?',q:1,f:'happy'},sure:{t:'Sure!',f:'happy'},
-  why:{t:'Why?',q:1,f:'surprised'},butfun:{t:"But it's fun!",f:'excited'},ohok:{t:'Oh! OK.',f:'ok'},
+  please:{t:'Please be quiet.',r:1},please_a:{t:'Alex, please be quiet.',r:1},ok:{t:'OK.',r:1},sorry:{t:"I'm sorry.",r:1},
+  oksorry:{t:"OK. I'm sorry.",r:1},oops:{t:"Oops! I'm sorry."},thanks:{t:'Thanks!',r:1},
+  lookdrum:{t:'Look! A drum!'},fun:{t:'This is fun!'},readtoo:{t:'Can I read too?',q:1},sure:{t:'Sure!'},
+  why:{t:'Why?',q:1},butfun:{t:"But it's fun!"},ohok:{t:'Oh! OK.'},boom:{t:'Boom, boom!'},beep:{t:'Beep, beep!'},
   // narrator (American English)
   s1:{t:'Leo is reading a book. Alex has a drum.',who:'narr'},s2:{t:"Alex plays the drum. Boom, boom! It's noisy.",who:'narr'},
   s3:{t:'Leo smiles. He asks Alex kindly.',who:'narr'},s4:{t:"Now it's quiet. Leo says thanks.",who:'narr'},
-  n_see:{t:'What can you see?',q:1,who:'narr'},n_nq:{t:'Is it noisy or quiet?',q:1,who:'narr'},n_whatsay:{t:'What can you say?',q:1,who:'narr'},
-  n_now:{t:"Now it's quiet!",who:'narr'},r_ok:{t:"Beep! OK. I'm sorry.",who:'narr'},
-  n_reading:{t:'Leo is reading.',who:'narr'},n_baby:{t:'The baby is sleeping.',who:'narr'},
-  t_please:{t:'Please be quiet.',who:'narr'},t_thanks:{t:'Thanks!',who:'narr'},
+  n_see:{t:'What can you see?',q:1,who:'narr'},n_nq:{t:'Is it noisy or quiet?',q:1,who:'narr'},n_whatsay:{t:'What do you say?',q:1,who:'narr'},
+  n_leo:{t:'What can Leo say?',q:1,who:'narr'},n_baby:{t:'The baby is sleeping.',who:'narr'},n_now:{t:"Now it's quiet!",who:'narr'},
+  n_reading:{t:'Leo is reading.',who:'narr'},t_please:{t:'Please be quiet.',who:'narr'},t_thanks:{t:'Thanks!',who:'narr'},
+  p_noisy:{t:'noisy',who:'narr'},p_quiet:{t:'quiet',who:'narr'},r_ok:{t:"Beep! OK. I'm sorry.",who:'narr'},
 };
-PH.concat(REV).forEach(([k,t])=>{LINES['p_'+k]={t,who:'narr'};});
+PH.forEach(([k,t])=>{LINES['p_'+k]={t,who:'narr'};});
 LINES.p_oksorry={t:"OK. I'm sorry.",who:'narr'};
-const LINE_ORDER=['hello','please','please_a','ok','sorry','oksorry','thanks','oops','lookdrum','fun','readtoo','sure','why','butfun','great','lookwhat','bye','seeyou'];
+const LINE_ORDER=['hello','please','please_a','ok','sorry','oksorry','thanks','oops','lookdrum','fun','readtoo','sure','why','butfun','ohok','great','lookwhat','bye','seeyou'];
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
-const STORY_SLIDE=3;
-const CAST={0:['isla','alex','leo','zoe'],1:['zoe'],2:['zoe'],3:['leo','alex'],4:['isla'],5:['zoe'],6:['alex'],7:['zoe'],8:['isla','alex','leo','zoe']};
+const STORY_SLIDE=-1;
+const CAST={0:['isla','alex','leo','zoe'],1:['alex'],2:['zoe'],3:['alex','leo'],4:['leo','alex'],5:['zoe'],6:['zoe'],7:['leo'],8:['alex'],9:['isla'],10:['isla','alex','leo','zoe']};
+// The story: two pages, two pictures each. Bubble keys light up as the lines play.
 const PANELS=[
   {n:'s1',fx:null,lines:[['alex','lookdrum']]},
   {n:'s2',fx:'drum',lines:[['alex','fun']]},
   {n:'s3',fx:null,lines:[['leo','please_a'],['alex','oksorry']]},
   {n:'s4',fx:null,lines:[['leo','thanks'],['alex','readtoo'],['leo','sure']]},
 ];
-// Noisy things: who makes the noise, with what, and its sound.
+// Game: noisy friends. Who makes the noise, with what, and its sound.
 const MAKERS={alex:{toy:'drum',fx:'drum',who:'alex'},zoe:{toy:'car',fx:'horn',who:'zoe'},isla:{toy:null,fx:'la',who:'isla'},robot:{toy:'robot',fx:'beep',who:null}};
-// Guided practice moments: someone needs quiet.
-const MOM=[{k:'read',need:'book',needT:'Leo is reading.',mk:'alex'},{k:'baby',need:'baby',needT:'The baby is sleeping.',mk:'zoe'},{k:'lib',need:'books',needT:'This is the library.',mk:'isla'},{k:'swap',need:'book',needT:'You are noisy!',mk:'robot',swap:1}];
-const GPOS={alex:[90,200],zoe:[1000,200],isla:[90,520],robot:[1000,520]};
-const STATE0=()=>({hl:null,hide:0,said:[],panel:0,
-  mom:0,mst:0,mfx:0,
-  gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0,
-  cmk:'drum',cmode:'child',cst:0,
-  rph:'please',rfr:0,fx:null});
+const GPOS={alex:[60,200],zoe:[1120,200],isla:[60,470],robot:[1120,470]};
+const STATE0=()=>({hl:null,hide:0,said:[],pick:null,ok:0,gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0,tk:'boom',fx:null,cap:null});
 
-const WAVES='<svg viewBox="0 0 110 130"><path d="M20 40q20 25 0 50" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M48 22q34 43 0 86" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M76 6q48 59 0 118" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/></svg>';
-function noiseMark(x,y,s,sing){return sing?`<div class="noise" style="left:${x}px;top:${y}px;font-size:${s*.6}px">♪ ♫</div>`:`<div class="waves on" style="left:${x}px;top:${y}px;width:${s*.7}px;height:${s*.8}px">${WAVES}</div>`;}
-// A noisy maker: the friend's face (or the robot), the toy, and noise marks while noisy.
-function maker(m,x,y,noisy,o){o=o||{};const M=MAKERS[m];let s='';
-  if(M.who)s+=faceDot(M.who,x,y,130,noisy?'excited':o.face||'ok');
-  if(M.toy)s+=toy(M.toy,x+(M.who?140:20),y+(M.who?10:-10),M.who?130:170,{cls:noisy?'rumble':'',attr:o.attr});
-  if(noisy)s+=noiseMark(x+(M.who?(M.toy?280:140):200),y,120,!M.toy);
-  else if(o.zz)s+=`<div class="zz" style="left:${x+(M.who?(M.toy?270:140):190)}px;top:${y}px">✓</div>`;
-  return s;}
-function phCard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${o.ok?' ok':''}"${o.id?` id="${o.id}"`:''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${o.fs||36}px"${o.attr?' '+o.attr:''}><div class="cpic">${U8.svg(PHI[k])}</div>${o.nolab?'<span style="visibility:hidden">·</span>':`<span>${T(PHT[k])}</span>`}</div>`;}
+const bbCard=(k,x,y,w,h,o)=>{o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${U8.svg(PHI[k]||k)}</div><div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(o.t||PHT[k]||k)}</div></div>`;};
 
 const SLIDES=[
- {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
-  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
- {n:1,title:'Reading time',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'The reading corner. Leo is reading. Alex has a drum. "What can you see? Is it noisy or quiet?" Play the drum. "How does Leo feel?" Invite a guess about what Leo can say.',does:'Names things, says noisy or quiet, guesses.',goal:'Notices that someone needs quiet.',
-  br:[['Says "Noisy!"','"Yes! It\'s noisy!" Cover your ears.'],['Says "Drum!"','"Yes! A drum! Boom, boom!"'],['Says "Leo sad."','"Hmm, Leo is reading. What can he say?"'],['No answer','Play the drum, cover your ears, point to Leo.']],
-  tips:['Keep it light and kind. Nobody is in trouble.']},
- {n:2,title:'Kind words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Tap each card: Zoe says it with a gesture (please: hands together, be quiet: finger on lips, OK: thumbs up, I\'m sorry: hand on heart, thanks: smile and hand out). The child copies. Then hide the words: point to a picture, the child says it.',does:'Copies each phrase with the gesture, then says it from the picture.',goal:'Says Please be quiet. / OK. / I\'m sorry. / Thanks.',
-  br:[['Says it with the gesture','"Yes! Thanks!" Show the words.'],['Says "Quiet!"','"Please be quiet." Add "please" with the gesture.'],['Mixes OK and thanks','Show both pictures. Play them once.'],['No answer','Do the gesture together, then say it.']],
-  tips:['A soft, smiling voice for "Please be quiet." Not a shout.','Noisy and quiet are review words. Use them for a quick warm-up.']},
- {n:3,title:'Leo is reading',stage:'Stage 3 · Language model · 4 min',min:4,slots:0,
-  say:'Play the story picture by picture. Pause at picture 2: "Is it noisy or quiet? What can Leo say?" Picture 3: Leo asks kindly, Alex says sorry. Picture 4: thanks. Play the other answer: "Oops! I\'m sorry."',does:'Listens, answers "What can Leo say?"',goal:'Hears a kind request, an apology and thanks.',
-  br:[['Says "Please be quiet."','"Yes! Leo says that!" Play picture 3.'],['Says "Stop!"','"Hmm. A kind way? Please be quiet."'],['Says "Sorry."','"Yes! Alex says I\'m sorry."'],['No answer','Replay the line, then ask again.']],
-  tips:['Leo smiles when he asks. Kind voices, kind faces.']},
- {n:4,title:'What do you say?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Show a moment: someone is reading, a baby is sleeping, the library. Play the noise. "What can you say?" The child asks kindly. The friend says "OK. I\'m sorry." The child says "Thanks." Moment 4 swaps: the robot is the child\'s, and you ask them to be quiet.',does:'Asks kindly, says thanks, then says sorry when asked.',goal:'Chooses the right phrase for the moment.',
-  br:[['Says "Please be quiet."','The friend says sorry. "And now?" (Thanks!)'],['Says "Shh!"','Smile: "Please be quiet." Model, they try.'],['Says "Thank you."','Great! Accept it.'],['No answer','Give two pictures to choose from.']],
-  tips:['More than one kind answer is right. "Oops! Sorry!" is great.']},
- {n:5,title:'Sound Level Switch',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'Everything is noisy and Leo is reading. The child chooses a noisy friend and asks: "Please be quiet." Only then the noise stops ("OK. I\'m sorry."). The child says "Thanks." and earns a star. When everything is quiet, the scene changes.',does:'Asks each friend kindly, then says thanks.',goal:'Makes polite requests that change the scene.',
-  rules:'Rule: a kind request makes the noise stop. Tapping only makes more noise!',
-  br:[['Asks kindly','The noise stops. "Thanks!" Star.'],['Says only "Quiet!"','Stop it anyway, then model "Please be quiet."'],['Taps, says nothing','More noise! "What can you say?"'],['Forgets "Thanks"','The friend waits. "What do you say?"']],
-  tips:['Use a whisper voice as the room gets quieter.']},
- {n:6,title:'Quiet, please!',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The library. Leo is reading. You play a noisy friend. The child solves it: they ask kindly, you answer in different ways (OK / Why? / But it\'s fun!), and they keep it kind. Then swap: the child is noisy and you ask them.',does:'Solves the problem with kind words in a real exchange.',goal:'Requests, responds and thanks in a short exchange.',
-  br:[['Asks kindly','React: "OK. I\'m sorry." or "Why?"'],['Explains why','"Leo is reading." Great! "Oh! OK."'],['Asks again after "But it\'s fun!"','"Oh, OK. I\'m sorry." Smile, it worked.'],['When asked, says "OK. I\'m sorry."','"Thanks!" Celebrate.']],
-  tips:['Never scold. The goal is kind words that work.','"Why?" is a bonus. Accept any simple reason.']},
- {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'Choose a phrase. Set the moment: "Your friend is reading. Your brother is noisy. What do you say?" The child says it on their own. Praise kind words.',does:'Says one phrase for a moment on their own.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Do the gesture, then celebrate.']],
-  tips:['Finish with the idea: kind words help everyone.']},
- {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
+ {n:0,title:'Welcome',min:0,slots:0,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
+  tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.']},
+ {n:1,type:'look',line:'Look. Is it noisy or quiet?',title:'Noisy or quiet?',stage:'Warm-up · 2 min',min:2,slots:0,floor:false,
+  say:'Play the drum. "Is it noisy or quiet?" Then: "Leo is reading. What can Leo say?"',does:'Says noisy or quiet, guesses.',goal:'Notices that someone needs quiet.',
+  br:[['Says "Noisy!"','"Yes! It\'s noisy!" Cover your ears.'],['Says "Leo sad."','"Hmm, Leo is reading. What can he say?"'],['No answer','Play the drum, cover your ears, point to Leo.']],
+  tips:['Keep it light. Nobody is in trouble.']},
+ {n:2,type:'listen',line:'Listen and say. Do the action.',title:'Kind words',stage:'New words · 4 min',min:4,slots:0,floor:false,
+  say:'Say each card with its action (please be quiet: finger on lips, OK: thumbs up, I\'m sorry: hand on heart, thanks: hand out). The child copies. Then hide the words.',does:'Copies each phrase with the action.',goal:'Says Please be quiet. / OK. / I\'m sorry. / Thanks.',
+  br:[['Says it with the action','"Yes!" Next card.'],['Says "Quiet!"','"Please be quiet." Add "please".'],['No answer','Do the action together, then say it.']],
+  tips:['A soft, smiling voice for "Please be quiet." Not a shout.']},
+ {n:3,type:'story',line:'Listen to the story.',title:'Story, page 1',stage:'Story · 2 min',min:2,slots:0,floor:false,
+  say:'Read picture 1, then picture 2. Pause: "Is it noisy or quiet? What can Leo say?"',does:'Listens and guesses.',goal:'Hears that the drum is noisy.',
+  br:[['Says "Please be quiet."','"Yes! Let\'s see." Next page.'],['Says "Stop!"','"Hmm. A kind way?"'],['No answer','Point to Leo\'s face. Read it again.']],
+  tips:['Read the bubbles in two voices. Point to each one as you read.']},
+ {n:4,type:'story',line:'Listen to the story.',title:'Story, page 2',stage:'Story · 2 min',min:2,slots:0,floor:false,
+  say:'Read picture 3, then picture 4. Ask: "What does Leo say? What does Alex say?"',does:'Listens, says the lines.',goal:'Hears a kind request, a sorry and a thanks.',
+  br:[['Says the line','"Yes! Leo says that!"'],['Says "Sorry."','"Yes! Alex says I\'m sorry."'],['No answer','Read the bubble again, they copy.']],
+  tips:['Leo smiles when he asks. Kind voice, kind face.']},
+ {n:5,type:'choose',line:'The baby is sleeping. What do you say?',title:'The baby is sleeping',stage:'Practice · 2 min',min:2,slots:0,floor:false,
+  say:'Play the noise. "The baby is sleeping. What do you say?" The child says (or points to) "Please be quiet." Zoe says sorry. The child says thanks.',does:'Asks kindly, then says thanks.',goal:'Chooses the right phrase.',
+  br:[['Says "Please be quiet."','Zoe says sorry. "And now?" (Thanks!)'],['Points to Thanks','"Hmm. The baby is sleeping. Zoe is noisy."'],['Says "Thank you."','Great! Accept it.']],
+  tips:['Pointing is fine, then ask them to say it.']},
+ {n:6,type:'choose',line:'Zoe asks you. What do you say?',title:'Your robot is noisy',stage:'Practice · 2 min',min:2,slots:0,floor:false,
+  say:'Play the robot. Zoe: "Please be quiet." The child answers "OK. I\'m sorry." Zoe says thanks.',does:'Says "OK. I\'m sorry."',goal:'Answers a kind request.',
+  br:[['Says "OK. I\'m sorry."','Zoe: "Thanks!" Celebrate.'],['Says "Sorry."','Accept it, model "OK. I\'m sorry."'],['No answer','Point to the card, say it together.']],
+  tips:['"Oops! Sorry!" is great too.']},
+ {n:7,type:'play',line:'Make it quiet! Say "Please be quiet."',title:'Make it quiet!',stage:'Game · 5 min',min:5,slots:0,floor:false,
+  say:'Leo is reading. The child chooses a noisy friend and says "Please be quiet." Then it goes quiet and they get a star.',does:'Asks each friend kindly.',goal:'Makes polite requests that change the scene.',
+  rules:'A kind request makes the noise stop. Tapping only makes more noise.',
+  br:[['Asks kindly','✓ The noise stops. Star.'],['Says only "Quiet!"','Model "Please be quiet.", they try again.'],['Taps, says nothing','More noise! "What do you say?"']],
+  tips:['Whisper more as the room gets quieter.']},
+ {n:8,type:'talk',line:'Leo is reading. Alex is noisy. Help Leo!',title:'Help Leo!',stage:'Talk · 3 min',min:3,slots:0,floor:false,
+  say:'You are Alex. The child asks kindly. Answer in different ways: "OK. I\'m sorry." / "Why?" / "But it\'s fun!" The child keeps it kind.',does:'Solves it with kind words.',goal:'Requests, responds and thanks in a short talk.',
+  br:[['Asks kindly','Answer "Why?" or "OK. I\'m sorry."'],['Explains ("Leo is reading.")','Great! "Oh! OK."'],['Asks again after "But it\'s fun!"','"Oh, OK. I\'m sorry." It worked!']],
+  tips:['"Why?" is a bonus. Accept any simple reason.']},
+ {n:9,type:'review',line:'Look what you can do! Point and say.',title:'Review',stage:'Review · 1 min',min:1,slots:0,floor:false,
+  say:'Point to a card. The child says it on their own. Tick each one.',does:'Says each phrase on their own.',goal:'Celebrate. Record the assessment below.',
+  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Do the action, then celebrate.']],
+  tips:['Kind words help everyone.']},
+ {n:10,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
-const SKILLS=['Says "Please be quiet." kindly','Answers "OK. I\'m sorry."','Says "Thanks." after a request','Uses noisy / quiet to describe a situation','Solves a quiet problem in a role play'];
+const SKILLS=['Says "Please be quiet." kindly','Answers "OK. I\'m sorry."','Says "Thanks." after a request','Uses noisy / quiet','Solves a quiet problem in a talk'];
 const WORD_LIST=['Please be quiet.','OK.',"I'm sorry.",'Thanks.','noisy','quiet'];
-const GUIDE=[['"Quiet!"','"Please be quiet." Smile, add "please" with the gesture.'],['"Shh!"','"Yes! Please be quiet." Accept the idea, model the phrase.'],['"Sorry."','"Yes! I\'m sorry." Accept it, model the full phrase.'],['"Thank you."','Great! Same meaning. Accept it.'],['Sounds bossy','"Let\'s say it in a kind voice." Model it softly.'],['Silence or unsure','Do the gesture. Offer a choice of two pictures.']];
-const RECAP=[{k:'g_quiet',t:'Asked kindly'},{k:'g_sorry',t:'Said sorry'},{k:'g_thanks',t:'Said thanks'}];
-const RECAP_STEPS=(c,N)=>[
-  {l:'Phrase',btns:PH.map(([k,t])=>({t,on:S.rph===k,f:()=>set({rph:k,rfr:0})}))},
-  {l:'"What can you say?"',q:1,f:()=>{set({rfr:0});word('n_whatsay');}},
-  {l:'They said it ✓ show the words',f:()=>{set({rfr:1});fire({t:'celebrate'});}},
-  {l:`${N} answers`,f:()=>sayLine(c,S.rph==='please'?'oksorry':S.rph==='sorry'||S.rph==='ok'?'thanks':'great')}];
+const GUIDE=[['"Quiet!"','"Please be quiet." Smile, add "please".'],['"Shh!"','"Yes! Please be quiet." Model the phrase.'],['"Sorry."','"Yes! I\'m sorry." Accept it.'],['"Thank you."','Great! Same meaning.'],['Sounds bossy','"Let\'s say it in a kind voice."'],['Silence','Do the action. Offer two cards.']];
+const RECAP=[{k:'g_quiet',t:'Please be quiet.'},{k:'g_ok',t:'OK.'},{k:'g_sorry',t:"I'm sorry."},{k:'g_thanks',t:'Thanks.'}];
+const RECAP_STEPS=(c,N)=>[];
 
 /* ---------- student screen ---------- */
 function recapStage(add,makeFig,cast,nm){
-  storeBg(add,{noShelves:1,plain:1});
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  PH.forEach(([k],i)=>add(phCard(k,450+(i%2)*400,200+Math.floor(i/2)*270,370,240,{hl:S.rph===k,fs:34,nolab:S.rph===k&&!S.rfr,attr:`data-act="rp:${k}"`})));
-  recapBadges(add);
+  add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(SLIDES[S.slide]));
+  add(bbFig(face('isla','excited'),60,870,560));
+  PH.forEach(([k],i)=>add(bbCard(k,500+(i%2)*560,170+Math.floor(i/2)*370,i%2?480:520,330,{on:S.hl===k,ok:S.badges.includes(i),act:'rp:'+i})));
 }
-function storyScene(add,makeFig,P){
-  if(P===0){makeFig('leo',500,170,420,{pose:'book'});makeFig('alex',1050,170,420);add(toy('drum',1180,420,170,{pop:'d0'}));}
-  if(P===1){makeFig('leo',500,170,420,{pose:'book'});makeFig('alex',1050,170,420);add(toy('drum',1180,420,170,{cls:'rumble'}));add(noiseMark(1340,330,150));add(noiseMark(1000,280,110));}
-  if(P===2){makeFig('leo',560,170,420);makeFig('alex',1050,170,420);add(toy('drum',1180,440,150));}
-  if(P===3){makeFig('leo',560,170,420,{pose:'book'});makeFig('alex',900,170,420);add(toy('drum',1300,560,110));add(toy('book',1040,430,120));}
-}
+function panel(x,num,inner,capKey){return `<div class="bbn" style="left:${x}px"><div class="pn">${num}</div>${bbBg(readBg)}${inner}<div class="cap${S.hl===capKey?' on':''}">${T(LINES[capKey].t)}</div></div>`;}
 function renderSlide(n,add,makeFig,cast,nm){
-  if(n===1||n===3||n===6)readBg(add);else storeBg(add,{noShelves:1,plain:n===5});
+  const sl=SLIDES[S.slide];
   if(n===1){
-    makeFig(cast[0],1460,150,380,{tag:false});
-    makeFig('leo',420,170,420,{pose:'book'});makeFig('alex',900,170,420);
-    add(toy('drum',1020,420,170,{cls:S.hl==='drum'?'rumble':'',attr:'data-act="drum"',id:'drum'}));
-    if(S.hl==='drum')add(noiseMark(1190,330,150));
+    add(bbBg(readBg));add(bbHead(sl));
+    add(bbFig(LEO_BOOK,330,760,470)+bbFig(face('alex','excited'),830,760,470)+bbObj('drum',1080,470,220,230,{act:'drum',id:'drum'}));
+    if(S.hl==='drum')add(bbWaves(1310,360,170)+bbWaves(1000,330,110)+bbBub('boom',1070,190,{tx:120}));
+    add(bbCard('snd_quiet',40,620,300,250,{t:'quiet',act:'w:quiet',on:S.pick==='quiet'})+bbCard('snd_noisy',1260,620,300,250,{t:'noisy',act:'w:noisy',on:S.pick==='noisy'}));
   }else if(n===2){
-    makeFig(cast[0],1440,150,400);
-    PH.forEach(([k],i)=>add(phCard(k,40+(i%2)*420,120+Math.floor(i/2)*320,390,290,{hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),attr:`data-act="ph:${k}"`})));
-    REV.forEach(([k],i)=>add(phCard(k,900+(i%2)*0,120+i*320,300,290,{fs:40,hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),attr:`data-act="ph:${k}"`})));
+    add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(sl));
+    PH.forEach(([k],i)=>add(bbCard(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,ok:S.said.includes(k),hid:S.hide&&!S.said.includes(k),act:'ph:'+k})));
+    add(bbFig(face('zoe','happy'),1120,880,640));
+    if(S.hl&&PHT[S.hl])add(bbBub(S.hl,1020,220,{fs:40,tx:170,t:PHT[S.hl],cls:'on'}));
   }else if(n===3){
-    const P=S.panel;add(`<div class="pno">${P+1} / 4</div>`);storyScene(add,makeFig,P);
-    add(`<div class="cap" id="cap">${T(LINES[PANELS[P].n].t)}</div>`);
+    add(`<div style="position:absolute;inset:0;background:#FFF3F8"></div>`);add(bbHead(sl));
+    add(panel(40,1,bbFig(LEO_BOOK,70,530,330)+bbFig(face('alex','excited'),400,530,330)+bbObj('drum',560,380,130,140)+bbBub('lookdrum',330,90,{fs:36,tx:110}),'s1'));
+    add(panel(820,2,bbFig(face('leo','tired'),70,530,330)+bbFig(face('alex','excited'),400,530,330)+bbObj('drum',560,380,130,140)+bbWaves(640,300,110)+bbWaves(20,110,80)+bbBub('fun',330,90,{fs:36,tx:110}),'s2'));
   }else if(n===4){
-    makeFig(cast[0],1470,150,320,{tag:false});
-    MOM.forEach((m,i)=>add(`<div class="scard" style="left:${40+i*330}px;top:110px;width:300px;height:130px${S.mom===i?';border-color:var(--coral);box-shadow:0 0 0 8px var(--coral)':''};cursor:pointer" data-act="m:${i}"><div class="mini" style="transform:scale(.55);transform-origin:0 0">${momMini(m,i===S.mom&&S.mfx&&S.mst===0)}</div></div>`));
-    const m=MOM[S.mom];
-    add(`<div class="scard" style="left:120px;top:290px;width:560px;height:240px"><div class="mini">${momMini(m,S.mfx&&S.mst===0)}</div></div>`);
-    add(`<div class="idea" style="left:740px;top:300px;white-space:normal;width:600px;font-size:40px">${T(m.needT)}</div>`);
-    if(S.mst===0)add(`<div class="idea" style="left:740px;top:440px;background:#fff">${m.swap?'Listen!':'What can you say?'}</div>`);
-    const fr=m.swap?[[1,"OK. I'm sorry."],[2,'']]:[[1,'Please be quiet.'],[2,'Thanks.']];
-    if(S.mst>=1)add(cFrame(T(fr[0][1]),600,{a:1,left:120,w:1300}));
-    if(S.mst>=2&&!m.swap)add(cFrame(T(fr[1][1]),720,{a:1,left:120,w:1300}));
-  }else if(n===5){
-    const left=Object.values(S.gs).filter(v=>v===0).length,all=!left;
-    if(all)add(`<div class="night"></div>`);
-    add(`<div class="ani" style="left:560px;top:300px;width:300px;height:300px;z-index:2"><div class="aw">${U8.svg('book')}</div></div>`);
-    add(faceDot('leo',620,200,180,all?'happy':left>2?'tired':'ok'));
-    Object.keys(MAKERS).forEach(m=>{const [x,y]=GPOS[m],st=S.gs[m];
-      add(`<div class="spot${S.gcur===m?' hl':''}" style="left:${x-20}px;top:${y-20}px;width:${MAKERS[m].who&&MAKERS[m].toy?440:320}px;height:200px;border-radius:30px;background:rgba(255,255,255,${st?'.9':'.6'})" data-act="g:${m}" id="g_${m}"></div>`);
-      add(maker(m,x,y,st===0,{zz:st>0,face:st===2?'happy':'ok'}));});
-    add(`<div class="meter" style="left:1470px;top:150px"><div class="mi">${U8.svg('snd_noisy')}</div>${[0,1,2,3].map(i=>`<i class="${i<left?'on':''}" style="--c:${['#29965C','#FFC83D','#FF8C1A','#E5533A'][i]}"></i>`).join('')}<div class="mi">${U8.svg('snd_quiet')}</div></div>`);
-    add(starsRow(S.stars,560,110,{of:4}));
-    if(all)add(`<div class="idea" style="left:540px;top:640px;font-size:44px">Now it's quiet! ★</div>`);
-    else if(S.gcur&&S.gs[S.gcur]===1)add(cFrame('Thanks!',720,{q:1,left:300,w:1000}));
-    else add(`<div class="idea" style="left:520px;top:640px;background:#fff">What can you say?</div>`);
-  }else if(n===6){
-    makeFig('leo',1380,170,400,{pose:'book'});
-    makeFig(cast[0],700,170,420);
-    const noisy=S.cst===0,you=S.cmode==='you',bx=you?300:870,by=you?420:440;
-    if(you)add(`<div class="spot" style="left:${bx-30}px;top:${by-40}px;width:240px;height:240px"></div>`);
-    if(S.cmk==='sing'){if(noisy)add(noiseMark(bx,by-120,140,1));}
-    else{add(toy(S.cmk,bx,by,170,{cls:noisy?'rumble':''}));if(noisy)add(noiseMark(bx+170,by-90,130));}
-    add(`<div class="idea" style="left:60px;top:130px;background:#fff;white-space:normal;width:460px;font-size:34px">${S.cmode==='child'?'Leo is reading. Help him!':'Now you are noisy!'}</div>`);
-    if(S.cst===1)add(cFrame(S.cmode==='child'?'Please be quiet.':"OK. I'm sorry.",740,{a:1,left:60,w:1100}));
-    if(S.cst===2)add(cFrame('Thanks!',740,{a:1,left:60,w:1100}));
+    add(`<div style="position:absolute;inset:0;background:#FFF3F8"></div>`);add(bbHead(sl));
+    add(panel(40,3,bbFig(face('leo','happy'),80,530,330)+bbFig(face('alex','ok'),400,530,330)+bbObj('drum',560,410,110,120)+bbBub('please_a',95,30,{fs:32,tx:90})+bbBub('oksorry',380,150,{fs:32,r:1,tx:150}),'s3'));
+    add(panel(820,4,bbFig(LEO_BOOK,70,530,330)+bbFig(face('alex','happy'),380,530,330)+bbObj('book',560,330,100,100)+bbBub('thanks',40,60,{fs:36,tx:80})+bbBub('sure',230,60,{fs:30,tx:40})+bbBub('readtoo',330,150,{fs:32,r:1,tx:140}),'s4'));
+  }else if(n===5||n===6){
+    add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(sl));
+    add(`<div class="bbspot" style="left:120px;top:160px;width:1360px;height:420px"></div>`);
+    const noisy=!S.ok;
+    if(n===5){
+      add(bbObj('baby',230,200,330,330)+`<div class="bbz" style="left:470px;top:190px">z z z</div>`);
+      add(bbFig(face('zoe',S.ok?'ok':'excited'),820,575,400)+bbObj('car',1100,400,280,190,{cls:noisy?'rumble':''}));
+      if(noisy&&S.hl==='beep')add(bbWaves(1360,300,140));
+      if(noisy)add(bbBub('beep',1040,190,{fs:40,tx:110}));else add(bbBub('oksorry',940,190,{fs:40,tx:110,cls:'new'}));
+      [['please',60,560],['thanks',660,400],['ok',1100,440]].forEach(([k,x,w],i)=>add(bbCard(k,x,620,w,250,{num:i+1,fs:42,on:S.pick===k,ok:S.ok&&k==='please',act:'pk:'+k})));
+    }else{
+      add(bbObj('robot',280,200,300,360,{cls:noisy?'rumble':''}));if(noisy&&S.hl==='beep')add(bbWaves(560,220,140));
+      add(bbFig(face('zoe',S.ok?'happy':'ok'),980,575,400));
+      add(S.ok?bbBub('thanks',700,200,{fs:44,r:1,tx:30,cls:'new'}):bbBub('please',560,200,{fs:44,r:1,tx:30}));
+      [['thanks',60,440,'Thanks.'],['oksorry',540,560,"OK. I'm sorry."],['please',1140,420,'Please be quiet.']].forEach(([k,x,w,t],i)=>add(bbCard(k==='oksorry'?'g_sorry':PHI[k],x,620,w,250,{t,num:i+1,fs:k==='please'?36:42,on:S.pick===k,ok:S.ok&&k==='oksorry',act:'pk:'+k})));
+    }
+  }else if(n===7){
+    const left=Object.values(S.gs).filter(v=>v===0).length;
+    add(bbBg(readBg));add(bbHead(sl));
+    add(bbStars(S.stars,4,620,140));
+    add(bbFig(LEO_BOOK,680,700,470).replace('z-index:3','z-index:4'));
+    Object.keys(MAKERS).forEach(m=>{const [x,y]=GPOS[m],q=S.gs[m]>0,M=MAKERS[m];
+      add(`<div class="bbspot${q?'':' noisy'}${S.gcur===m?' sel':''}" id="g_${m}" style="left:${x}px;top:${y}px;width:420px;height:230px" data-act="g:${m}"></div>`);
+      if(M.who)add(bbFig(face(M.who,q?'happy':'excited'),x+30,y+220,200));
+      if(m==='alex')add(bbObj('drum',x+190,y+100,110,110,{cls:q?'':'rumble'}));
+      if(m==='zoe')add(bbObj('car',x+170,y+130,160,90,{cls:q?'':'rumble'}));
+      if(m==='isla'&&!q)add(`<div class="bbnote" style="left:${x+170}px;top:${y+30}px">♪ ♫</div>`);
+      if(m==='robot')add(bbObj('robot',x+50,y+20,150,180,{cls:q?'':'rumble'}));
+      if(!q&&(m==='alex'||m==='zoe'||m==='robot'))add(bbWaves(x+(m==='robot'?220:320),y+30,150));
+      if(q)add(`<div class="bbk" style="left:${x+340}px;top:${y-22}px">✓</div>`);});
+    add(bbSent(left?'Please be quiet.':"Now it's quiet! ★"));
+  }else if(n===8){
+    add(bbBg(readBg));add(bbHead(sl));
+    add(bbFig(LEO_BOOK,330,730,460)+bbFig(face('alex',S.ok?'ok':'excited'),820,730,460)+bbObj('drum',1060,450,200,210,{cls:S.ok?'':'rumble'}));
+    if(!S.ok)add(bbWaves(1280,350,160));
+    add(bbBub(S.tk,1050,170,{tx:110,cls:S.hl===S.tk?'on':''}));
+    add(`<div class="bbsay">You can say:${['Please be quiet.','Leo is reading.','Thanks!'].map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
-function momMini(m,loud){let s=`<div class="ani" style="left:330px;top:20px;width:200px;height:200px"><div class="aw">${U8.svg(m.need)}</div></div>`;
-  if(m.need==='book')s+=faceDot('leo',380,-10,110,'ok');
-  if(m.swap)s+=toy('robot',40,20,190,{cls:loud?'rumble':''})+(loud?noiseMark(220,20,120):'');
-  else s+=maker(m.mk,10,40,!!loud);
-  return s;}
-function afterRender(n){playFx();}
+function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
 let storyTok=0;
 async function playPanel(P){const t=++storyTok;const p=PANELS[P];
-  say('narr',p.n,{cap:1,nb:1});if(p.fx)setTimeout(()=>fx(p.fx),1800);await waitDone('narr',p.n);await wait(p.fx?1500:400);
-  for(const [c,k] of p.lines){if(t!==storyTok)return;sayLine(c,k,{cap:1});await waitDone(c,k);await wait(650);}}
+  set({hl:p.n});say('narr',p.n,{nb:1});if(p.fx)setTimeout(()=>fx(p.fx),1800);await waitDone('narr',p.n);await wait(p.fx?1500:400);
+  for(const [c,k] of p.lines){if(t!==storyTok)return;set({hl:k});sayLine(c,k,{nb:1});await waitDone(c,k);await wait(650);}
+  if(t===storyTok)set({hl:null});}
+// Say a line that is drawn on the slide: light its bubble, play its audio (the engine shows no second bubble).
+function lit(c,k){set({hl:k});sayLine(c,k,{nb:1});}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='drum'){set({hl:'drum'});fx('drum');}
-  if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k)){if(k==='noisy'||k==='quiet')word('p_'+k);else sayLine(S.active,k);}}
-  if(n===4&&t==='m')set({mom:+k,mst:0,mfx:0});
-  if(n===5&&t==='g'){set({gcur:k});if(S.gs[k]===0){fx(MAKERS[k].fx);fire({t:'shake',sel:'#g_'+k});}} // tapping only makes more noise
-  if(n===7&&t==='rp')set({rph:k,rfr:0});
+  if(n===1&&t==='w'){set({pick:k});word('p_'+k);}
+  if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k))word('p_'+k);}
+  if((n===5||n===6)&&t==='pk')set({pick:k});
+  if(n===7&&t==='g'){set({gcur:k});if(S.gs[k]===0){fx(MAKERS[k].fx);fire({t:'shake',sel:'#g_'+k});}}
+  if(n===9&&t==='rp'){const i=+k;set({hl:PH[i][0]});}
 }
 function onDone(m){}
-function makerSays(m,k){const who=MAKERS[m].who;if(who)sayLine(who,k);else word(k==='oksorry'?'r_ok':'t_thanks');}
 function stepsFor0(n,c,N){
-  const cast=stageCast();
   if(n===1)return[
-    {l:'"What can you see?"',q:1,f:()=>word('n_see')},
     {l:'Play the drum (or the child taps it)',f:()=>{set({hl:'drum'});fx('drum');}},
     {l:'"Is it noisy or quiet?"',q:1,f:()=>word('n_nq')},
-    {l:'"What can Leo say?" (guess)',q:1,f:()=>word('n_whatsay')},
-    {l:'Stop the drum',f:()=>set({hl:null})}];
+    {l:'They said "Noisy!" ✓',f:()=>{set({pick:'noisy'});fire({t:'celebrate'});}},
+    {l:'Not yet: point to the card, say "noisy"',f:()=>word('p_noisy')},
+    {l:'"Leo is reading. What can Leo say?"',q:1,f:()=>word('n_leo')}];
   if(n===2)return[
-    {l:`${N} says it (do the gesture too)`,btns:PH.map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayLine(c,k);}})).concat(REV.map(([k,t])=>({t:'▶ '+t,on:S.hl===k,f:()=>{set({hl:k});word('p_'+k);fx(k==='noisy'?'drum':'hum');}})))},
-    {l:S.hide?'Words are hidden: point, child says it':'Hide the words (say it from the picture)',f:()=>set({hide:S.hide?0:1,said:[]}),on:!!S.hide},
-    {l:'They said it ✓ show the words',btns:PH.concat(REV).map(([k,t])=>({t,on:S.said.includes(k),f:()=>set({said:tog(S.said,k),hl:k})}))},
-    {l:'Not yet: play it, they try again',btns:PH.concat(REV).map(([k,t])=>({t:'▶ '+t,f:()=>{set({hl:k});word('p_'+k);}}))}];
-  if(n===3){const P=S.panel,p=PANELS[P];return[
-    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
-    {l:`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
-    ...(P===1?[{l:'PAUSE: "Is it noisy or quiet? What can Leo say?"',q:1,f:()=>word('n_whatsay')}]:[]),
-    ...(P===2?[{l:'Another answer: Alex "Oops! I\'m sorry."',f:()=>sayLine('alex','oops',{cap:1})}]:[]),
-    {l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))},
-    {l:P<3?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<3){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
-  if(n===4){const m=MOM[S.mom];return[
-    {l:'Moment (or the child taps one)',btns:MOM.map((x,i)=>({t:`${i+1}${x.swap?' (swap)':''}`,on:S.mom===i,f:()=>set({mom:i,mst:0,mfx:0})}))},
-    {l:'▶ Play the noise',f:()=>{set({mfx:1,mst:0});fx(MAKERS[m.mk].fx);}},
-    ...(m.swap?[
-      {l:`${N}: "Please be quiet." (kindly)`,q:1,f:()=>sayLine(c,'please')},
-      {l:'They said "OK. I\'m sorry." ✓',f:()=>{set({mst:1,mfx:0});fire({t:'celebrate'});}},
-      {l:`${N}: "Thanks!"`,f:()=>{set({mst:1});sayLine(c,'thanks');}},
-      {l:'Not yet: model "OK. I\'m sorry."',f:()=>word('p_oksorry')}]:[
-      {l:'"What can you say?"',q:1,f:()=>word('n_whatsay')},
-      {l:'They asked kindly ✓ the friend says sorry',f:()=>{set({mst:1,mfx:0});makerSays(m.mk,'oksorry');}},
-      {l:'They said "Thanks." ✓',f:()=>{set({mst:2});fire({t:'celebrate'});}},
-      {l:'Not yet: model, they try again',btns:[{t:'▶ Please be quiet.',f:()=>word('p_please')},{t:'▶ Thanks.',f:()=>word('p_thanks')}]}]),
-    {l:'Next moment →',f:()=>set({mom:(S.mom+1)%MOM.length,mst:0,mfx:0})}];}
-  if(n===5){const m=S.gcur,st=m?S.gs[m]:-1,setG=(k,v)=>{const g=Object.assign({},S.gs);g[k]=v;return g;};
-    const left=Object.values(S.gs).filter(v=>v===0).length;return[
+    {l:'You say each card with its action',btns:PH.map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});word('p_'+k);}}))},
+    {l:S.hide?'Show the words again':'Hide the words (say it from the picture)',f:()=>set({hide:S.hide?0:1,said:[]}),on:!!S.hide},
+    {l:'They said it ✓ show the words',btns:PH.map(([k,t])=>({t,on:S.said.includes(k),f:()=>set({said:tog(S.said,k),hl:k})}))},
+    {l:'Not yet: say it with the action, they try again',btns:PH.map(([k,t])=>({t:'▶ '+t,f:()=>{set({hl:k});word('p_'+k);}}))}];
+  if(n===3)return[
+    {l:'▶ Read picture 1',f:()=>playPanel(0),m:'The words light up'},
+    {l:'▶ Read picture 2',f:()=>playPanel(1),m:'The drum plays'},
+    {l:'"Is it noisy or quiet? What can Leo say?"',q:1,f:()=>word('n_leo')},
+    {l:'They answered ✓',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: read picture 2 again',f:()=>playPanel(1)}];
+  if(n===4)return[
+    {l:'▶ Read picture 3',f:()=>playPanel(2),m:'The words light up'},
+    {l:'▶ Read picture 4',f:()=>playPanel(3)},
+    {l:'Alex: "Oops! I\'m sorry." (another way)',f:()=>sayLine('alex','oops',{nb:1})},
+    {l:'"What does Leo say?"',q:1,f:()=>set({hl:'please_a'})},
+    {l:'They said "Please be quiet." ✓',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: read Leo\'s bubble, they copy',f:()=>lit('leo','please_a')}];
+  if(n===5)return[
+    {l:'▶ Play the noise',f:()=>{set({hl:'beep',ok:0});fx('horn');}},
+    {l:'"The baby is sleeping. What do you say?"',q:1,f:()=>word('n_whatsay')},
+    {l:'They said "Please be quiet." ✓',f:()=>{set({ok:1,pick:'please'});lit('zoe','oksorry');}},
+    {l:'Not yet: say "Please be quiet.", they try again',f:()=>word('p_please')},
+    {l:'"And now?"',q:1,f:()=>{}},
+    {l:'They said "Thanks." ✓',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: say "Thanks.", they try again',f:()=>word('p_thanks')}];
+  if(n===6)return[
+    {l:'▶ Play the robot',f:()=>{set({hl:'beep',ok:0});fx('beep');}},
+    {l:'Zoe: "Please be quiet."',f:()=>lit('zoe','please')},
+    {l:'"What do you say?"',q:1,f:()=>word('n_whatsay')},
+    {l:'They said "OK. I\'m sorry." ✓',f:()=>{set({ok:1,pick:'oksorry'});lit('zoe','thanks');fire({t:'celebrate'});}},
+    {l:'Not yet: say "OK. I\'m sorry.", they try again',f:()=>word('p_oksorry')}];
+  if(n===7){const m=S.gcur,setG=(k,v)=>{const g=Object.assign({},S.gs);g[k]=v;return g;};const left=Object.values(S.gs).filter(v=>v===0).length;return[
     {l:'Noisy friend (or the child taps one)',btns:Object.keys(MAKERS).map(k=>({t:(MAKERS[k].who?nm(k):'Robot')+(S.gs[k]?' ✓':''),on:m===k,f:()=>{set({gcur:k});if(S.gs[k]===0)fx(MAKERS[k].fx);}}))},
-    {l:!m?'Choose a noisy friend':st===0?`Waiting: "Please be quiet." to ${MAKERS[m].who?nm(m):'the robot'}`:st===1?'Waiting: "Thanks."':'Done ✓',note:left?`${left} still noisy`:'All quiet! The scene has changed.'},
-    {l:'"What can you say?"',q:1,f:()=>word('n_whatsay')},
-    {l:'They asked kindly ✓ the noise stops',hot:1,f:()=>{if(!m||st!==0)return;set({gs:setG(m,1)});makerSays(m,'oksorry');}},
-    {l:'They said "Thanks." ✓ star',f:()=>{if(!m||st!==1)return;const g=setG(m,2);const done=!Object.values(g).some(v=>v===0);set({gs:g,stars:Math.min(4,S.stars+1)});fire({t:'celebrate'});if(done)setTimeout(()=>{fx('ding');word('n_now');},900);}},
-    {l:'Not yet: model, they try again',f:()=>word(st===1?'p_thanks':'p_please')},
+    {l:left?`Play: ${left} still noisy. The child chooses one and says it.`:'All quiet! Game done.',note:'',loop:1},
+    {l:'They said "Please be quiet." ✓ it goes quiet',f:()=>{let k=m&&S.gs[m]===0?m:Object.keys(S.gs).find(x=>S.gs[x]===0);if(!k)return;const g=setG(k,1);set({gs:g,gcur:k,stars:Math.min(4,S.stars+1)});fire({t:'celebrate'});if(!Object.values(g).some(v=>v===0))setTimeout(()=>{fx('ding');word('n_now');},900);}},
+    {l:'Not yet: say "Please be quiet.", they try again',f:()=>word('p_please')},
     {l:'Make it noisy again (new game)',f:()=>set({gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0})}];}
-  if(n===6){const you=S.cmode==='you';return[
-    {l:'Noise',btns:[['drum','drum'],['car','toy car'],['robot','robot'],['sing','singing']].map(([k,t])=>({t,on:S.cmk===k,f:()=>set({cmk:k,cst:0})}))},
-    {l:'Who is noisy?',btns:[{t:`${N} (the child asks)`,on:!you,f:()=>set({cmode:'child',cst:0})},{t:'The child (you ask)',on:you,f:()=>set({cmode:'you',cst:0})}]},
-    {l:'▶ Make noise',f:()=>{set({cst:0});fx({drum:'drum',car:'horn',robot:'beep',sing:'la'}[S.cmk]);}},
-    ...(!you?[
-      {l:'They asked kindly ✓ show it',f:()=>set({cst:1})},
-      {l:`${N} answers (choose)`,btns:[['oksorry',"OK. I'm sorry."],['why','Why?'],['butfun',"But it's fun!"],['ohok','Oh! OK.'],['oops',"Oops! I'm sorry."]].map(([k,t])=>({t,f:()=>sayLine(c,k)}))},
-      {l:'They said "Thanks." ✓',f:()=>{set({cst:2});fire({t:'celebrate'});}},
-      {l:'Not yet: model a kind request',btns:[{t:'▶ Please be quiet.',f:()=>word('p_please')},{t:'▶ Leo is reading.',f:()=>word('n_reading')},{t:'▶ Thanks.',f:()=>word('p_thanks')}]}]:[
-      {l:'You: "Please be quiet." (kindly)',q:1,f:()=>word('t_please')},
-      {l:'They said "OK. I\'m sorry." ✓',f:()=>set({cst:1})},
-      {l:'You: "Thanks!"',f:()=>{set({cst:2});word('t_thanks');fire({t:'celebrate'});}},
-      {l:'Not yet: model "OK. I\'m sorry."',f:()=>word('p_oksorry')}])];}
+  if(n===8)return[
+    {l:'▶ Make noise',f:()=>{set({ok:0,tk:'boom'});fx('drum');}},
+    {l:'"Leo is reading. What do you say?"',q:1,f:()=>word('n_whatsay')},
+    {l:'They asked kindly ✓',f:()=>fire({t:'celebrate'})},
+    {l:'Not yet: say "Please be quiet.", they try again',f:()=>word('p_please')},
+    {l:'You are Alex. Choose an answer',btns:[['why','Why?'],['butfun',"But it's fun!"],['oksorry',"OK. I'm sorry."],['ohok','Oh! OK.']].map(([k,t])=>({t,on:S.tk===k,f:()=>{set({tk:k,hl:k,ok:k==='oksorry'||k==='ohok'?1:0});sayLine('alex',k,{nb:1});}}))},
+    {l:'They said "Thanks!" ✓',f:()=>fire({t:'celebrate'})}];
+  if(n===9)return[
+    {l:'Point to a card: they say it ✓',btns:PH.map(([k,t],i)=>({t,on:S.badges.includes(i),f:()=>set({badges:tog(S.badges,i),hl:k})}))},
+    {l:'★ Celebrate',f:()=>{set({badges:[0,1,2,3]});fire({t:'celebrate'});}}];
   return[];
+}
+
+function toolbox(n){
+  const setG=(k,v)=>{const g=Object.assign({},S.gs);g[k]=v;return g;};
+  if(n===0)return[
+    {g:'ask',items:[ask('Hello! How are you?'),ask('Are you ready?')]},
+    {g:'play',items:[playIt('Everyone waves',()=>ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250))),playIt('Isla: "Hello!"',()=>{wave('isla');sayLine('isla','hello');})]}];
+  if(n===LAST)return[
+    {g:'play',items:[playIt('Everyone waves',()=>ORDER.forEach((x,i)=>setTimeout(()=>wave(x),300+i*250))),playIt('Each friend says "Goodbye!"',()=>byes()),playIt('Isla: "See you next time!"',()=>{wave('isla');sayLine('isla','seeyou');})]},
+    {g:'ask',items:[ask('Did you have fun?'),ask('What can you say now?')]}];
+  if(n===1)return[
+    {g:'ask',items:[ask('Is it noisy or quiet?','n_nq'),ask('What can you see?','n_see'),ask('What can Leo say?','n_leo')]},
+    {g:'play',items:[playIt('Drum',()=>{set({hl:'drum'});fx('drum');}),playIt('"noisy"',()=>{set({pick:'noisy'});word('p_noisy');},S.pick==='noisy'),playIt('"quiet"',()=>{set({pick:'quiet'});word('p_quiet');},S.pick==='quiet')]},
+    {g:'praise',items:[praise("Yes! It's noisy!"),praise('Great listening!')]},
+    {g:'stuck',items:[tip('Cover your ears'),tip('Point to the two cards'),tip('Give a choice: noisy or quiet?')]}];
+  if(n===2)return[
+    {g:'ask',items:[ask("What's this?"),ask('Can you do the action?')]},
+    {g:'play',items:PH.map(([k,t])=>playIt(t,()=>{set({hl:k});word('p_'+k);},S.hl===k)).concat([playIt(S.hide?'Show the words':'Hide the words',()=>set({hide:S.hide?0:1,said:[]}),!!S.hide)])},
+    {g:'praise',t:'You can praise (and tick the card)',items:PH.map(([k,t])=>praise('Yes! '+t,()=>set({said:S.said.includes(k)?S.said:S.said.concat([k]),hl:k})))},
+    {g:'stuck',items:[tip('Do the action together'),tip('Say it slowly, they copy'),tip('Show the words again')]}];
+  if(n===3)return[
+    {g:'ask',items:[ask('Is it noisy or quiet?','n_nq'),ask('What can Leo say?','n_leo'),ask('How does Leo feel?')]},
+    {g:'play',items:[playIt('Read picture 1',()=>playPanel(0)),playIt('Read picture 2',()=>playPanel(1)),playIt('Drum',()=>fx('drum'))]},
+    {g:'praise',items:[praise("Yes! It's noisy!"),praise('Good idea!')]},
+    {g:'stuck',items:[tip("Point to Leo's face"),tip('Read the bubble again'),tip('Play the drum and cover your ears')]}];
+  if(n===4)return[
+    {g:'ask',items:[ask('What does Leo say?'),ask('What does Alex say?'),ask('Is it quiet now?')]},
+    {g:'play',items:[playIt('Read picture 3',()=>playPanel(2)),playIt('Read picture 4',()=>playPanel(3)),playIt('Alex: "Oops! I\'m sorry."',()=>sayLine('alex','oops',{nb:1}))]},
+    {g:'praise',items:[praise('Yes! Leo says that!'),praise('Kind words!')]},
+    {g:'stuck',items:[tip('Point to the bubble and read it'),tip('They copy you, one bubble at a time')]}];
+  if(n===5)return[
+    {g:'ask',items:[ask('The baby is sleeping. What do you say?','n_whatsay'),ask('And now?')]},
+    {g:'play',items:[playIt('Car noise',()=>{set({hl:'beep',ok:0});fx('horn');}),playIt('Zoe: "OK. I\'m sorry."',()=>{set({ok:1});lit('zoe','oksorry');},!!S.ok)]},
+    {g:'praise',items:[praise('Yes! Please be quiet.',()=>set({pick:'please'})),praise('Thanks! Great!')]},
+    {g:'stuck',items:[tip('Point to card 1'),tip('Say it together, softly'),tip('Pointing is fine, then they say it')]}];
+  if(n===6)return[
+    {g:'ask',items:[ask('What do you say?','n_whatsay'),ask('Is your robot noisy?')]},
+    {g:'play',items:[playIt('Robot noise',()=>{set({hl:'beep',ok:0});fx('beep');}),playIt('Zoe: "Please be quiet."',()=>lit('zoe','please')),playIt('Zoe: "Thanks!"',()=>{set({ok:1});lit('zoe','thanks');},!!S.ok)]},
+    {g:'praise',items:[praise("Yes! OK. I'm sorry.",()=>set({pick:'oksorry'})),praise('Kind words!')]},
+    {g:'stuck',items:[tip('Point to card 2'),tip('"Oops! Sorry!" is fine too')]}];
+  if(n===7){const noisy=Object.keys(MAKERS).filter(k=>S.gs[k]===0),name=k=>MAKERS[k].who?nm(k):'the robot';return[
+    {g:'ask',items:[ask('Who is noisy?'),ask('What do you say?','n_whatsay')]},
+    {g:'game',t:'Game: when they say it, make that friend quiet',items:(noisy.length?noisy.map(k=>playIt(`✓ Make ${name(k)} quiet`,()=>{const g=setG(k,1);set({gs:g,gcur:k,stars:Math.min(4,S.stars+1)});fire({t:'celebrate'});if(!Object.values(g).some(v=>v===0))setTimeout(()=>{fx('ding');word('n_now');},900);})):[]).concat([playIt('Make it noisy again',()=>set({gs:{alex:0,zoe:0,isla:0,robot:0},gcur:null,stars:0}))])},
+    {g:'play',items:Object.keys(MAKERS).filter(k=>S.gs[k]===0).map(k=>playIt(`${MAKERS[k].who?nm(k):'Robot'} noise`,()=>{set({gcur:k});fx(MAKERS[k].fx);},S.gcur===k))},
+    {g:'praise',items:[praise('Yes! Please be quiet!'),praise("Shh… now it's quiet!")]},
+    {g:'stuck',items:[tip('Say it together'),tip('Tapping makes more noise. Words make it quiet!')]}];}
+  if(n===8)return[
+    {g:'ask',items:[ask('Leo is reading. What do you say?','n_whatsay'),ask('Why?'),ask('What can you say now?')]},
+    {g:'play',t:'You can play Alex',items:[playIt('Drum',()=>{set({ok:0,tk:'boom'});fx('drum');})].concat([['why','Why?'],['butfun',"But it's fun!"],['oksorry',"OK. I'm sorry."],['ohok','Oh! OK.']].map(([k,t])=>playIt('Alex: "'+t+'"',()=>{set({tk:k,hl:k,ok:k==='oksorry'||k==='ohok'?1:0});sayLine('alex',k,{nb:1});},S.tk===k)))},
+    {g:'praise',items:[praise('Kind words!'),praise('Good reason!'),praise('Thanks!')]},
+    {g:'stuck',items:[tip('Point to "You can say" at the bottom'),tip('Any simple reason is great: "Leo is reading."')]}];
+  if(n===9)return[
+    {g:'ask',items:[ask("What's this?"),ask('What do you say?')]},
+    {g:'praise',t:'You can praise (and tick the card)',items:PH.map(([k,t],i)=>praise('Yes! '+t,()=>set({badges:S.badges.includes(i)?S.badges:S.badges.concat([i]),hl:k})))},
+    {g:'stuck',items:[tip('Do the action'),tip('Say the first word, they finish')]}];
+  return null;
 }
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */

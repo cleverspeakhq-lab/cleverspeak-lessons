@@ -26,7 +26,7 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['alex'],3:['isla','alex'],4:['leo'],5:['leo'],6:['zoe'],7:['zoe'],8:['isla','alex','leo','zoe']};
 const MODEL={this:{v:'bus',far:0,many:0},that:{v:'truck',far:1,many:0},these:{v:'boat',far:0,many:1},those:{v:'train',far:1,many:1}};
-const STATE0=()=>({hl:null,go:{},quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,hl:null,go:{},quiz:0,clue:null,res:null,rv:0,
   mk:'this',mfr:0,
   gv:'boat',gfar:0,gmany:0,gfr:0,
   cards:newCards(),ride:'boat',stars:0,rfound:0,cfr:null,
@@ -153,7 +153,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(S.said)add(cFrame(T(`A ${S.legs[0]||'___'} and a ${S.legs[1]||'___'}.`),110,{a:1,left:300,w:900,fs:44}));
   }
 }
-function afterRender(n){playFx();}
+function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -219,3 +219,8 @@ function stepsFor0(n,c,N){
     {l:'Plan a new trip',f:()=>set({dest:null,legs:[],tp:0,tpf:0,said:0})}];
   return[];
 }
+
+/* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={"1": ["look", "Look outside! What can you see?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Near or far? Listen, then you say it."], "4": ["talk", "What's this? What's that? Answer, then ask."], "5": ["play", "Find my ride! Ask the right question."], "6": ["talk", "Plan a trip! How do you get there?"], "7": ["review", "Look what you can do! Ask and answer."]};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,stepsAll(n));}
