@@ -9,21 +9,23 @@
    Keep this file ES2017 (older Safari). */
 (function(){
   var LANGS=[
-    {k:'zh-Hant',name:'Traditional Chinese',chrome:'zh-Hant',mm:'zh-TW'},
-    {k:'zh-Hans',name:'Simplified Chinese',chrome:'zh',mm:'zh-CN'},
-    {k:'ja',name:'Japanese',chrome:'ja',mm:'ja'},
-    {k:'ko',name:'Korean',chrome:'ko',mm:'ko'},
-    {k:'vi',name:'Vietnamese',chrome:'vi',mm:'vi'}
+    {k:'zh-Hant',name:'Traditional Chinese',chrome:'zh-Hant',mm:'zh-TW',tts:'zh-TW'},
+    {k:'zh-Hans',name:'Simplified Chinese',chrome:'zh',mm:'zh-CN',tts:'zh-CN'},
+    {k:'ja',name:'Japanese',chrome:'ja',mm:'ja',tts:'ja-JP'},
+    {k:'ko',name:'Korean',chrome:'ko',mm:'ko',tts:'ko-KR'},
+    {k:'vi',name:'Vietnamese',chrome:'vi',mm:'vi',tts:'vi-VN'}
   ];
   var FONT='Fredoka,Nunito,"Noto Sans TC","Noto Sans SC","Noto Sans JP","Noto Sans KR","PingFang TC","PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Microsoft JhengHei","Microsoft YaHei","Yu Gothic","Malgun Gothic",system-ui,sans-serif';
   var css=
    /* student caption, in 1600x900 stage pixels */
-   '.cstr-cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:1420px;z-index:14;background:#fff;border:6px solid #16223F;border-radius:30px;padding:16px 32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center;box-shadow:0 10px 0 rgba(22,34,63,.18);animation:cstrpop .25s ease-out;pointer-events:none}'+
+   '.cstr-cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:1420px;z-index:14;background:#fff;border:6px solid #16223F;border-radius:30px;padding:16px 32px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 20px;align-items:center;box-shadow:0 10px 0 rgba(22,34,63,.18);animation:cstrpop .25s ease-out;pointer-events:none}'+
    '.cstr-cap[hidden]{display:none!important}'+
    '.cstr-cap .k{font:800 20px/1 Nunito,system-ui,sans-serif;color:#fff;background:#16223F;border-radius:999px;padding:8px 16px;text-align:center;white-space:nowrap}'+
    '.cstr-cap .k.t{background:#EF8A68}'+
    '.cstr-cap .en,.cstr-cap .tx{font:700 50px/1.2 '+FONT+';color:#16223F}'+
    '.cstr-cap .tx{color:#b4532f}'+
+   '.cstr-cap .say{pointer-events:auto;cursor:pointer;width:72px;height:72px;border-radius:50%;border:5px solid #16223F;background:#fff;display:grid;place-items:center;padding:0}'+
+   '.cstr-cap .say svg{width:40px;height:40px}.cstr-cap .say.t{border-color:#EF8A68}.cstr-cap .say.on{background:#FFE9DF}'+
    '.cstr-cap hr{grid-column:1/-1;margin:0;border:0;border-top:3px dashed #cdd8ee}'+
    '@keyframes cstrpop{from{opacity:0;transform:translate(-50%,14px)}}'+
    '@media(prefers-reduced-motion:reduce){.cstr-cap{animation:none}}'+
@@ -82,7 +84,7 @@
   var T={open:false,lang:store('cs-trans-lang')||LANGS[0].k,en:'',out:'',via:'',err:'',busy:false,recent:[]};
   try{T.recent=JSON.parse(store('cs-trans-recent')||'[]').slice(0,6);}catch(e){}
   if(!LANGS.some(function(l){return l.k===T.lang;}))T.lang=LANGS[0].k;
-  var sendFn=null,getWin=null,reqNo=0,deb=null;
+  var sendFn=null,getWin=null,reqNo=0,deb=null,lastShown=null;
 
   function button(){return '<button class="tb'+(T.open?' on':'')+'" id="tTrans" title="Type English, show it with a translation on the student screen">Translate</button>';}
   function outHtml(){
@@ -98,7 +100,7 @@
       '<span class="via" id="trVia">'+(T.via?'Translated by '+esc(T.via):'Free translation')+'</span></div>'+
       '<input id="trEn" value="'+esc(T.en)+'" placeholder="Type in English, then press Enter" aria-label="English text" autocomplete="off" maxlength="300">'+
       outHtml()+
-      '<div class="r"><button class="btn trgo" id="trShow">Show on student screen</button><button class="btn" id="trHide">✕ Remove from student screen</button></div>'+
+      '<div class="r"><button class="btn trgo" id="trShow">Show on student screen</button><button class="btn" id="trSayTx" title="The student screen reads the translation out loud">🔊 Read translation aloud</button><button class="btn" id="trSayEn" title="The student screen reads the English out loud">🔊 Read English aloud</button><button class="btn" id="trHide">✕ Remove from student screen</button></div>'+
       (T.recent.length?'<div class="chips">'+T.recent.map(function(p,i){return '<button data-trp="'+i+'" title="Show again">'+esc(p)+'</button>';}).join('')+'</div>':'')+
     '</div></div>';
   }
@@ -124,7 +126,7 @@
     clearTimeout(deb);
     var en=T.en.trim();if(!en)return;
     var tx=await run(doc);if(tx==null||T.en.trim()!==en)return;
-    sendFn&&sendFn({k:'trans',cmd:'show',en:en,tx:tx,lang:langOf(T.lang).name});
+    lastShown={en:en};sendFn&&sendFn({k:'trans',cmd:'show',en:en,tx:tx,lang:langOf(T.lang).name,tts:langOf(T.lang).tts});
     T.recent=[en].concat(T.recent.filter(function(p){return p!==en;})).slice(0,6);store('cs-trans-recent',JSON.stringify(T.recent));
   }
   function bind(host,send,win){
@@ -138,6 +140,7 @@
         return;}
       if(b.id==='trShow'){showNow(doc);return;}
       if(b.id==='trHide'){sendFn&&sendFn({k:'trans',cmd:'hide'});return;}
+      if(b.id==='trSayTx'||b.id==='trSayEn'){var w=b.id==='trSayTx'?'tx':'en';var hasCap=lastShown&&lastShown.en===T.en.trim();if(!hasCap)showNow(doc).then(function(){sendFn&&sendFn({k:'trans',cmd:'speak',which:w});});else sendFn&&sendFn({k:'trans',cmd:'speak',which:w});return;}
       if(b.dataset.trp!==undefined){var p=T.recent[+b.dataset.trp];if(!p)return;T.en=p;var i2=doc.getElementById('trEn');if(i2)i2.value=p;showNow(doc);return;}
     });
     host.addEventListener('input',function(e){
@@ -160,23 +163,44 @@
   }
 
   /* ---------- student side ---------- */
-  var cap=null;
+  var cap=null,capLang='';
+  var SPK='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h9l11-9v30l-11-9H6z" fill="#16223F"/><path d="M32 17q5 7 0 14M37 12q9 12 0 24" fill="none" stroke="#EF8A68" stroke-width="4" stroke-linecap="round"/></svg>';
   function attachStudent(wrap){
     if(cap||!wrap)return;
     cap=document.createElement('div');cap.className='cstr-cap';cap.hidden=true;cap.setAttribute('aria-live','polite');
-    cap.innerHTML='<button class="cstr-x" title="Remove" aria-label="Remove the caption">✕</button><span class="k">English</span><span class="en"></span><hr><span class="k t"></span><span class="tx"></span>';
+    cap.innerHTML='<button class="cstr-x" title="Remove" aria-label="Remove the caption">✕</button><span class="k">English</span><span class="en"></span><button class="say" data-w="en" title="Read it out loud" aria-label="Read the English out loud">'+SPK+'</button><hr><span class="k t"></span><span class="tx"></span><button class="say t" data-w="tx" title="Read it out loud" aria-label="Read the translation out loud">'+SPK+'</button>';
     wrap.appendChild(cap);
-    cap.querySelector('.cstr-x').addEventListener('click',function(e){e.stopPropagation();cap.hidden=true;});
+    cap.querySelector('.cstr-x').addEventListener('click',function(e){e.stopPropagation();cap.hidden=true;try{speechSynthesis.cancel();}catch(x){}});
+    cap.querySelectorAll('.say').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();speak(b.dataset.w);});});
   }
   function receive(m){
     if(!cap||!m)return;
-    if(m.cmd==='hide'){cap.hidden=true;return;}
+    if(m.cmd==='hide'){cap.hidden=true;try{speechSynthesis.cancel();}catch(x){}return;}
+    if(m.cmd==='speak'){speak(m.which);return;}
     if(m.cmd==='show'){
-      cap.querySelector('.en').textContent=m.en||'';cap.querySelector('.tx').textContent=m.tx||'';cap.querySelector('.k.t').textContent=m.lang||'';
+      cap.querySelector('.en').textContent=m.en||'';cap.querySelector('.tx').textContent=m.tx||'';cap.querySelector('.k.t').textContent=m.lang||'';capLang=m.tts||'';
       cap.hidden=false;cap.style.animation='none';void cap.offsetWidth;cap.style.animation='';
     }
   }
   function page(){if(cap)cap.hidden=true;}
+  /* Read the caption out loud on the student screen (2026-12-18, Marc: young children can't read the translation).
+     Uses the browser's voices: English (en-US) or the student's language. A computer without that language's voice
+     reads with its default voice, so check once on the teaching computer. */
+  function pickVoice(lang){var vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}var lo=lang.toLowerCase(),base=lo.split('-')[0];
+    var exact=vs.filter(function(v){return v.lang&&v.lang.replace('_','-').toLowerCase()===lo;});
+    var near=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(base)===0;});
+    var list=exact.length?exact:near;
+    return list.filter(function(v){return /natural|online|google|premium|enhanced/i.test(v.name);})[0]||list[0]||null;}
+  function speak(w){
+    if(!cap||cap.hidden||!window.speechSynthesis)return;
+    var text=cap.querySelector(w==='tx'?'.tx':'.en').textContent;if(!text)return;
+    var lang=w==='tx'?(capLang||'en-US'):'en-US';
+    try{speechSynthesis.cancel();}catch(e){}
+    var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.85;var v=pickVoice(lang);if(v)u.voice=v;
+    var b=cap.querySelector('.say'+(w==='tx'?'.t':':not(.t)'));if(b)b.classList.add('on');
+    u.onend=u.onerror=function(){if(b)b.classList.remove('on');};
+    speechSynthesis.speak(u);
+  }
 
   window.CSTrans={LANGS:LANGS,button:button,panel:panel,bind:bind,keepFocus:keepFocus,attachStudent:attachStudent,receive:receive,page:page,translate:translate};
 })();

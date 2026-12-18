@@ -12,7 +12,7 @@ UNITS=sorted([(1,int(x[1:]),x) for x in os.listdir(os.path.join(R,'tools')) if r
 for book,unit,d in UNITS:
   U=os.path.join(R,'tools',d)
   for f in sorted(os.listdir(U)):
-    m=re.match(r'(b%du%dl(\d))\.js$'%(book,unit),f)
+    m=re.match(r'(b%du%dl(\d)(?:-[a-z]+)?)\.js$'%(book,unit),f)
     if not m:continue
     lid,num=m.group(1),m.group(2);src=rd(U,f)
     title=re.search(r"title:\s*\"([^\"]+)\"",src).group(1)
