@@ -978,7 +978,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     ANIS.forEach((k,i)=>add(ani(k,90+i*190,690,150,{dim:S.dz.includes(k),attr:`data-act="add:${k}"`})));
     add(bbPill(S.hl?`I like ${T(PLW(S.hl))}.`:`I like ${GAP}.`,515,46,60));
     add(bbFig(face(cast[0],'happy'),1330,860,400));
-    add(bbLitR('n_tell',370,{fs:30,right:1570}));
+    add(bbLitR('n_tell',370,{fs:30,right:1570,t:'Your zoo? Tell me!'}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;

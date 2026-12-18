@@ -40,34 +40,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Back at the zoo',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"Look at the zoo! What can you see?" Point and wonder: "Where is the monkey?" Accept pointing. Don\'t teach in/on/under yet.',does:'Names animals, points to where they are.',goal:'Notices where the animals are.',
-  br:[['Names an animal','"Yes! A monkey!" Light it up.'],['Points to it','"There! Yes!" Play the word.'],['Says "tree"','"Yes! The monkey is in the tree!"'],['No answer','Light up one animal at a time.']],
-  tips:['The animals from Lesson 1 come back. Praise every word they remember.']},
+  say:"Look at the zoo map together. Ask \"What can you see?\" Tap an animal to light it up.",does:'Names animals, points to where they are.',goal:"What can you see?",
+  br:[["Names one", "\"Yes! A monkey!\""], ["No answer", "Point: \"Look! A snake!\""]],
+  tips:[]},
  {n:2,title:'New animals',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play snake, giraffe, lion, zebra with gestures (snake: wiggle arm, giraffe: tall neck). Then "Find the …" with the words hidden. Then in, on, under with your hand and a cup.',does:'Listens, copies the gesture, finds and names the animal.',goal:'Recognizes and says snake, giraffe, lion, zebra.',
-  br:[['Finds it and says it','"Yes! Zebra!" Next clue.'],['Finds it, says nothing','"What\'s this?" Wait for the word.'],['Finds the wrong one','"That\'s a lion. Find the zebra."'],['Says an old animal','"Yes! A monkey! Good memory!"']],
-  tips:['Show in, on and under with a real object at home too (cup, book).']},
+  say:"Point to each new animal and say it: snake, giraffe, lion, zebra. The child says it after you. Then: \"Find the zebra.\" The child points and says it.",does:'Listens, copies the gesture, finds and names the animal.',goal:"snake, giraffe, lion, zebra",
+  br:[["Says it", "\"Yes!\""], ["Points, says nothing", "\"What's this?\" Wait."]],
+  tips:[]},
  {n:3,title:'Where is it?',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Alex: "Where is the penguin?" Leo: "It\'s on the bench." Move it: under the bench, in the box. Then two: "Where are the penguins?" "They\'re in the water." Another answer: "Look! It\'s in the box!"',does:'Listens, points, then answers.',goal:'Hears in / on / under, "Where is…?" and "Where are…?"',
-  br:[['Points','"Yes! It\'s on the bench." Show the frame.'],['Says "Bench."','"It\'s on the bench!" Recast.'],['Says "It\'s on the bench."','Celebrate. Move the animal.'],['Mixes is / are','Model once: "Two penguins: They\'re…"']],
-  tips:['One animal: "It\'s…". Two animals: "They\'re…". Hold up one or two fingers.']},
+  say:"Read the bubbles: Alex asks \"Where is it?\", Leo answers. Then you ask, the child answers. Tap the picture for a new one.",does:'Listens, points, then answers.',goal:"Where is the ___? It's in / on / under the ___.",
+  br:[["Says \"Tree.\"", "\"It's under the tree!\" Point to the sentence."], ["Full sentence", "Great! New picture."], ["No answer", "Read Leo's bubble together."]],
+  tips:["One animal: It's. Two animals: They're."]},
  {n:4,title:'Tell me where',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'An animal (or two) appears somewhere. Zoe: "Where is the zebra?" The child answers. Then the child decides: they say where it goes and you move it there.',does:'Says where the animal is, then chooses a place.',goal:'Says "It\'s / They\'re in / on / under the ___."',
-  br:[['Says "Zebra tree."','"The zebra is under the tree." Recast, point.'],['Says "Under the tree."','"Yes! It\'s under the tree!"'],['Chooses a place','Move it there at once. "Wow!"'],['No answer','Give two choices: "In the water or under the tree?"']],
-  tips:['Use clear positions. Point while you say the place.']},
+  say:"Read Zoe's question. The child answers. Then the child asks you. Tap the picture for a new one.",does:'Says where the animal is, then chooses a place.',goal:"It's ___ the ___.",
+  br:[["Says it", "Great! New picture."], ["Says only \"under\"", "\"It's under the tree!\" Point to the sentence."]],
+  tips:[]},
  {n:5,title:'Zoo Map Mystery',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'The animals hide under the clouds. "Where is the lion?" The child says a place: "It\'s under the tree!" Open the cloud they said. Found it: star! Another animal: name it and say where it is, then keep looking.',does:'Says a place before the cloud opens.',goal:'Gives a location clue: "It\'s in / on / under the ___."',
+  say:'The animals hide under the clouds. "Where is the lion?" The child says a place: "It\'s under the tree!" Open the cloud they said. Found it: star! Another animal: name it and say where it is, then keep looking.',does:'Says a place before the cloud opens.',goal:"It's under the tree!",
   rules:'Rule: say a place to open a cloud. Tapping does nothing.',
   br:[['Says a place','Open that cloud.'],['Found it','Star! "It\'s under the tree!"'],['Another animal is there','"It\'s a zebra! Where is the zebra?" Then keep looking.'],['Only points','"Under the…?" Wait for the place word.']],
   tips:['Accept "Tree!" then recast: "Under the tree?" and open it.','6 stars finishes the game.']},
  {n:6,title:'Guide Me!',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'You are lost in the zoo (the hat). "I want to see the giraffe. Where is the giraffe?" The child tells you and your hat goes there. Then the child asks you, and you sometimes get it wrong so they can help.',does:'Tells you where animals are and asks you.',goal:'Guides someone with real location answers and questions.',
-  br:[['Tells you the place','Go there! "Thank you! Wow, a giraffe!"'],['Says "There!"','"Where? In the water?" Let them say it.'],['Asks "Where is the lion?"','Answer, sometimes wrong: "In the box?"'],['Corrects you','Celebrate! That\'s real communication.']],
-  tips:['Let the child lead. Their questions count more than yours.']},
+  say:"The child is the zoo guide. Ask \"Where is the lion?\" The child answers and taps the place. The hat goes there. Then the child asks you.",does:'Tells you where animals are and asks you.',goal:"Where is the ___? It's ___ the ___.",
+  br:[["Answers", "The hat goes there. Ask another."], ["Asks you", "Answer and tap the place."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Where is the giraffe?" The child answers. Change to two animals: "Where are the giraffes?" Then the child asks you one. Praise saying where things are.',does:'Answers about one and two animals, asks one question.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the communication, not speed.']},
+  say:"Ask the question in the bubble. The child answers. Tap the picture for a new one.",does:'Answers about one and two animals, asks one question.',goal:"Where is the ___? It's ___ the ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -94,10 +94,10 @@ function mapLayout(add,lay,o){o=o||{};const M=o.m||MAP;lay.forEach((g,i)=>{const
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,SKY,GRASS);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80,fs:36}));
+  add(bbLit('x',30,160,{tx:80,fs:36,t:ques(S.rk,S.rn)}));
   const p=S.rl.split('_')[1];add(placeScene(p,600,160,440,Array(S.rn).fill(S.rk),{prep:S.rl.split('_')[0]}));
-  if(S.rfr===1)add(bbSent(ques(S.rk,S.rn)));
-  if(S.rfr===2)add(bbSent(sent(S.rk,S.rn,S.rl)));
+  add(`<div style="position:absolute;left:600px;top:160px;width:440px;height:440px;z-index:9;cursor:pointer" data-act="nr"></div>`);
+  add(bbSent(`${S.rn>1?"They're":"It's"} ${GAP} the ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,SKY,GRASS);
@@ -105,28 +105,26 @@ function renderSlide(n,add,makeFig,cast,nm){
     mapLayout(add,S.lay1,{hl:S.hl,m:MAP1});
     S.lay1.forEach(g=>{const p=g[2].split('_')[1],m=MAP1[p];add(`<div style="position:absolute;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.w}px;z-index:7;cursor:pointer" data-act="a:${g[0]}"></div>`);});
     add(bbFig(face(cast[0],'happy'),1260,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],170,{fs:38}));
+    add(bbLitR('n_see',170,{fs:38}));
   }else if(n===2){
-    NEW.forEach((k,i)=>add(zcard(k,40+i*310,150,290,300,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
-    ANI1.forEach((k,i)=>add(ani(k,50+i*200,500,170,{hl:S.hl===k,id:'c_'+k,attr:`data-act="c:${k}"`,lab:!S.quiz})));
+    NEW.forEach((k,i)=>add(zcard(k,40+i*310,150,290,300,{on:S.hl===k,id:'c_'+k,act:'c:'+k})));
+    ANI1.forEach((k,i)=>add(ani(k,50+i*200,500,170,{hl:S.hl===k,id:'c_'+k,attr:`data-act="c:${k}"`,lab:1})));
     add(bbFig(face(cast[0],'happy'),1300,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],230));
+    add(bbLitR('n_whatsthis',230));
   }else if(n===3){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
-    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80,fs:36}));
-    if(S.last[b])add(bbLitR(S.last[b],250,{fs:36}));
+    add(bbLit('x',40,160,{tx:80,fs:36,t:ques(S.dk,S.dn)}));
+    add(bbLitR('x',250,{fs:36,t:sent(S.dk,S.dn,S.dl)}));
     const p=S.dl.split('_')[1];add(placeScene(p,570,160,450,Array(S.dn).fill(S.dk),{prep:S.dl.split('_')[0]}));
-    if(S.dfr===1)add(bbSent(ques(S.dk,S.dn)));
-    if(S.dfr===2)add(bbSent(sent(S.dk,S.dn,S.dl)));
-    if(S.dfr===3)add(bbSent(`${S.dn>1?"They're":"It's"} ${GAP} the ${GAP}.`));
+    add(`<div style="position:absolute;left:570px;top:160px;width:450px;height:450px;z-index:9;cursor:pointer" data-act="nd"></div>`);
+    add(bbSent(`${S.dn>1?"They're":"It's"} in / on / under the ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1290,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:36}));
+    add(bbLitR('x',160,{fs:36,t:ques(S.gk,S.gn)}));
     const p=S.gl.split('_')[1];add(placeScene(p,380,160,470,Array(S.gn).fill(S.gk),{prep:S.gl.split('_')[0]}));
-    if(S.gfr===1)add(bbSent(ques(S.gk,S.gn)));
-    if(S.gfr===2)add(bbSent(sent(S.gk,S.gn,S.gl)));
-    if(S.gfr===3)add(bbSent(`${S.gn>1?"They're":"It's"} ${GAP} the ${GAP}.`));
+    add(`<div style="position:absolute;left:380px;top:160px;width:470px;height:470px;z-index:9;cursor:pointer" data-act="ng"></div>`);
+    add(bbSent(`${S.gn>1?"They're":"It's"} ${GAP} the ${GAP}.`));
   }else if(n===5){
     mapLayout(add,S.mlay,{hidden:i=>S.open.includes(i)});
     S.mlay.forEach((g,i)=>{const p=g[2].split('_')[1],m=MAP[p];add(`<div class="cloud${S.open.includes(i)?' open':''}" id="cl_${i}" style="left:${m.x+m.w*.1}px;top:${m.y+m.w*.1}px;width:${m.w*.8}px;height:${m.w*.8}px" data-act="cl:${i}">?</div>`);});
@@ -136,7 +134,9 @@ function renderSlide(n,add,makeFig,cast,nm){
     mapLayout(add,S.tlay,{hl:S.tq});
     const at=S.tat?MAP[S.tat]:{x:1160,y:640,w:160};
     add(`<div class="mk" style="left:${at.x+at.w/2-55}px;top:${S.tat?at.y-60:at.y}px">${ZOO.svg('hat')}</div>`);
+    S.tlay.forEach(g=>{const p=g[2].split('_')[1],m=MAP[p];add(`<div style="position:absolute;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.w}px;z-index:7;cursor:pointer" data-act="ta:${g[0]}"></div>`);});
     add(bbFig(face(cast[0],'happy'),1325,860,400));
+    {const g=S.tlay.find(x=>x[0]===S.tq)||S.tlay[0];add(bbLitR('x',128,{fs:26,t:ques(g[0],g[1])}));add(bbSent(`${g[1]>1?"They're":"It's"} ${GAP} the ${GAP}.`));}
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
@@ -151,6 +151,11 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='a'){set({hl:k});if(LINES['w_'+k])word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else if(!S.quiz){set({hl:k});if(LINES['w_'+k])word('w_'+k);}}
+  const rk=()=>[pick(ANIS),Math.random()<.4?2:1,pick(LOCS)];
+  if(n===3&&t==='nd'){const [a,b,c]=rk();set({dk:a,dn:b,dl:c});}
+  if(n===4&&t==='ng'){const [a,b,c]=rk();set({gk:a,gn:b,gl:c});}
+  if(n===7&&t==='nr'){const [a,b,c]=rk();set({rk:a,rn:b,rl:c});}
+  if(n===6&&t==='ta'){const g=S.tlay.find(x=>x[0]===k);if(g)set({tq:k,tat:g[2].split('_')[1]});}
   if(n===5&&t==='cl')fire({t:'shake',sel:'#cl_'+k}); // tapping alone never opens a cloud
 }
 function onDone(m){}
