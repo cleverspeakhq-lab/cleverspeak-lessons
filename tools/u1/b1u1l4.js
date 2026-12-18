@@ -34,26 +34,26 @@ const STATE0=()=>({cap:null,lit:null,last:{},hl:null,obj:null,reveal:false,choic
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
- {n:1,title:'Ready to find it?',min:2,slots:1,say:'"Hi, [name]! Do you remember this?" (show the pencil) Leo: "What is it?" Then: "Today we\'re going to find things!"',does:'Greets, names the pencil, joins the search.',
-  br:[['Names it','"Yes, it\'s a pencil. Let\'s find more!"'],['Forgets','Show two choices, then move on.'],['Brings a real object','Use it as the first find! (The pen\'s text tool can write its name.)']],
+ {n:1,title:'Ready to find it?',goal:"It's a pencil.",min:2,slots:1,say:"Read the bubble. The child says \"It's a pencil.\" Then: \"Today we're going to find things!\"",does:'Greets, names the pencil, joins the search.',
+  br:[["Names it", "\"Yes, it's a pencil. Let's find more!\""], ["Forgets", "\"Pen or pencil?\""], ["Brings a real object", "Use it as the first find!"]],
   tips:['A quick reminder of Lesson 3, not a review.']},
- {n:2,title:"It's a… / It isn't a…",min:4,slots:1,say:'Light up the pencil: "Is this a pen?" "No, it isn\'t a pen. It\'s a pencil." Then the ruler: "It\'s a ruler."',does:'Listens and answers: yes, no, or the word.',
-  br:[['Says yes to the wrong one','"Let\'s check. Is it a pen? No, it\'s a pencil." Keep it playful.'],['Says the word only','"A ruler. Yes, it\'s a ruler."'],['Unsure','Show two pictures side by side and compare.']],
+ {n:2,title:"It's a… / It isn't a…",goal:"Yes, it is. / No, it isn't.",min:4,slots:1,say:"Read the bubble and the sentence. Tap a picture to change it. Ask \"Is this a pen?\" The child says \"No, it isn't.\"",does:'Listens and answers: yes, no, or the word.',
+  br:[["Says yes to the wrong one", "\"Let's check. Is it a pen? No, it isn't.\""], ["Says the word only", "\"A ruler. Yes, it's a ruler.\""], ["Unsure", "Point to two pictures."]],
   tips:['Two or three objects at a time. Light up the one you mean.','No grammar talk and no written rule.']},
- {n:3,title:'What is it?',min:4,slots:1,say:'Zoe: "What is it?" You: "It\'s a notebook." Show the desk. You: "Is it a chair?" Zoe: "No, it isn\'t. It\'s a desk."',does:'Asks or answers. Hears how "It isn\'t a…" helps.',
-  br:[['Gets it right','"Yes, it\'s a chair!"'],['A fair mistake','"Good try. It isn\'t a chair. It\'s a desk." Repeat only if they want to.'],['Says only "no"','Expand: "No, it isn\'t a pen."']],
+ {n:3,title:'What is it?',goal:"No, it isn't. It's a desk.",min:4,slots:1,say:"Read the bubble. The child answers \"No, it isn't. It's a desk.\" Tap the picture for the next one.",does:'Asks or answers. Hears how "It isn\'t a…" helps.',
+  br:[["Gets it right", "\"Yes!\""], ["A fair mistake", "\"Good try. It isn't a chair. It's a desk.\""], ["Says only \"no\"", "\"No, it isn't a chair.\""]],
   tips:['They don\'t need to say "It isn\'t…" perfectly. Understanding is the goal.','The words appear only when you press "Show the words".']},
- {n:4,title:'Your turn to ask',min:4,slots:1,say:'"I\'ve got something. What do you want to ask?" They ask, you reveal: "It\'s a notebook." Then ask about one they choose.',does:'Asks "What is it?" and answers about an object they pick.',
-  br:[['Asks by themselves','Answer clearly and let them choose the next object.'],['Needs a cue','Say "What…" and wait.'],['Asks a different question','Answer if you can, then back to the object.']],
+ {n:4,title:'Your turn to ask',goal:"What is it?",min:4,slots:1,say:"Read the bubble. The child asks \"What is it?\" Tap the ? to show it: \"It's a notebook.\" Then swap.",does:'Asks "What is it?" and answers about an object they pick.',
+  br:[["Asks by themselves", "Tap the ? and answer."], ["Needs a cue", "Say \"What…\" and wait."], ["Asks a different question", "Answer if you can, then back to the object."]],
   tips:['Pick your hidden object first. Only you can see it.','Wait for the question before you reveal.']},
  {n:5,title:'Game: Find It!',min:4,slots:1,say:'"Find the ruler." Then: "What is it?" Next round: name one wrong on purpose.',does:'Finds it, names it, can correct you: "It isn\'t a pen. It\'s a pencil."',
   br:[['Finds it','"You found it! How did you know?"'],['Points at another one','"That\'s a pencil. Can you find the ruler?"'],['Corrects you','Celebrate the correction! Ask how they knew.'],['Stuck','Light up the area as a clue, not the answer.']],
   tips:['Pointing is fine for finding. Then ask "What is it?" for the words.','Stars for listening, finding and correcting, not for clicking.']},
- {n:6,title:"Challenge: You're the teacher",min:4,slots:1,say:'"Now you\'re the teacher. Tell me what to find." Then pick the wrong one: "Is this a ruler?"',does:'Tells you what to find, checks, corrects you.',
-  br:[['One-word instruction','Do it, then model naturally: "Find the ruler."'],['Corrects you','"You\'re right! I found the wrong thing."'],['Doesn\'t correct','A playful pause: "Is this the one?" Don\'t push for a sentence.']],
+ {n:6,title:"Challenge: You're the teacher",goal:"Find the ruler. / No, it isn't.",min:4,slots:1,say:"Read the bubble. The child says \"Find the ruler.\" Tap the wrong thing on purpose: \"Is this a ruler?\" The child corrects you.",does:'Tells you what to find, checks, corrects you.',
+  br:[["One-word instruction", "Do it, then say \"Find the ruler.\""], ["Corrects you", "\"You're right! I found the wrong thing.\""], ["Doesn't correct", "\"Is this the one?\""]],
   tips:['Follow the child\'s lead. The mistake is a game, not a test.']},
- {n:7,title:'Look what you can do!',min:3,slots:1,say:'"You found the objects. You asked questions. You even helped me find the right thing!" Then: "What is this?"',does:'Names one last object, says what they can do.',
-  br:[['Does it alone','"You did that by yourself!"'],['Needs help','One short model, then celebrate the try.'],['Wants to show a real object','Let them show it before goodbye.']],
+ {n:7,title:'Look what you can do!',goal:"It's a ruler. / It isn't a pen.",min:3,slots:1,say:"\"You found the things! You asked questions!\" Point to one: \"What is this?\"",does:'Names one last object, says what they can do.',
+  br:[["Does it alone", "\"You did that by yourself!\""], ["Needs help", "Say it once, then celebrate."]],
   tips:['Record below whether they can ask, find and correct.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.','Record what the student said without you saying it first.']},
@@ -78,41 +78,41 @@ const GPOS=OBJ_ALL.map((k,i)=>[520+(i%4)*265,250+Math.floor(i/4)*235]);
 // The 7 objects on a board (game slides). Lit = the one being pointed at; spot = a yellow ring as a hint.
 function board(add,o){OBJ_ALL.forEach((k,i)=>{const [x,y]=GPOS[i];
   if(o.spot===k)add(`<div class="bbspot" style="position:absolute;left:${x-18}px;top:${y-18}px;width:276px;height:251px;border:8px dashed #FFC83D;border-radius:44px;z-index:4"></div>`);
-  add(bbCard(k,x,y,240,215,{t:S.label.includes(k)&&o.hl===k?W(k):'',on:o.hl===k,ok:o.ok===k,act:'o:'+k,id:'o_'+k}));});}
+  add(bbCard(k,x,y,240,215,{t:o.lab||(S.label.includes(k)&&o.hl===k)?W(k):'',on:o.hl===k,ok:o.ok===k,act:'o:'+k,id:'o_'+k}));});}
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,560));
   add(litC(c,40,160,{fs:30}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,500+i*360,270,340,100,{fs:32,on,ok:on}));});
-  if(S.obj)add(bbCard(S.obj,830,400,300,290,{t:''}));
-  if(S.obj&&S.reveal)add(bbSent(`It's ${AN(S.obj)}.`));
+  OBJ_ALL.forEach((k,i)=>{const [x,y]=GPOS[i];add(bbCard(k,x,y-40,240,200,{t:W(k),on:S.hl===k,act:'o:'+k}));});
+  add(bbSent(`It's a ${GAP}. / It isn't a ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,580));
   const big=t=>add(bbSent(t));
   if(n===1){
-    add(litC(c,40,160,{fs:34}));
-    if(S.obj&&!S.choice)add(bbCard(S.obj,640,255,400,400,{t:''}));
-    if(S.choice)S.choice.forEach((k,i)=>add(bbCard(k,560+i*400,255,360,380,{t:W(k)})));
-    if(S.reveal&&S.obj)big(`It's ${AN(S.obj)}.`);else if(S.mission)big('Let\'s find things!');
+    add(bbLit('x',40,160,{fs:32,tx:80,t:'Do you remember this? What is it?'}));
+    add(bbCard('pencil',640,200,400,400,{t:W('pencil')}));
+    big(`It's a ${GAP}.`);
   }else if(n===2){
-    add(litC(c,40,160,{fs:38}));
-    const s3=S.set||SETS[0];
-    s3.forEach((k,i)=>add(bbCard(k,520+i*340,240,310,330,{t:S.label.includes(k)?W(k):'',on:S.hl===k,act:'o:'+k})));
+    const s3=S.set||SETS[0],h=S.hl&&s3.includes(S.hl)?S.hl:s3[0],w=s3.find(x=>x!==h);
+    add(bbLit('x',40,160,{fs:38,tx:80,t:`Is this ${AN(w)}?`}));
+    s3.forEach((k,i)=>add(bbCard(k,520+i*340,200,310,330,{t:W(k),on:h===k,act:'o:'+k})));
+    big(`No, it isn't ${AN(w)}. It's ${AN(h)}.`);
   }else if(n===3){
-    add(litC(c,40,160,{fs:38}));
-    if(S.obj&&!S.choice)add(bbCard(S.obj,640,190,420,420,{t:''}));
-    if(S.choice)S.choice.forEach((k,i)=>add(bbCard(k,560+i*400,200,360,380,{t:W(k)})));
-    if(S.reveal&&S.obj)big(`It's ${AN(S.obj)}.`);
+    const o=S.obj||'desk',w=OBJ[(OBJ.indexOf(o)+1)%OBJ.length];
+    add(bbLit('x',40,160,{fs:38,tx:80,t:`What is it? Is it ${AN(w)}?`}));
+    add(bbCard(o,640,190,420,420,{t:W(o),act:'next'}));
+    big(`No, it isn't. It's ${AN(o)}.`);
   }else if(n===4){
-    add(litC(c,40,160,{fs:30}));
-    if(S.mode==='choose')OBJ_ALL.forEach((k,i)=>{const [x,y]=GPOS[i];add(bbCard(k,x,y+10,240,200,{t:'',on:S.hl===k,act:'o:'+k}));});
-    else{if(S.reveal&&S.mystery)add(bbCard(S.mystery,640,260,400,400,{t:'',ok:true}));else add(qbox(640,260,400,400));
-      if(S.reveal&&S.mystery)big(`It's ${AN(S.mystery)}.`);else if(S.hint)big('What…?');}
+    add(bbLit('gotsomething',40,160,{fs:30,tx:80}));
+    if(S.reveal&&S.mystery)add(bbCard(S.mystery,640,260,400,400,{t:W(S.mystery),ok:true}));else add(qbox(640,260,400,400));
+    add(`<div data-act="rv" style="position:absolute;left:640px;top:260px;width:400px;height:400px;z-index:9;cursor:pointer"></div>`);
+    big(S.reveal&&S.mystery?`It's ${AN(S.mystery)}.`:'What is it?');
   }else if(n===5||n===6){
-    add(litC(c,40,140,{fs:34}));
-    board(add,{hl:S.hl,spot:S.spot?S.target:null,ok:n===5&&S.hl&&S.hl===S.target&&!S.mag?S.hl:null});
+    if(n===6)add(bbLit('youteacher',40,140,{fs:30,tx:80}));else add(litC(c,40,140,{fs:34}));
+    if(n===6)big(`Find the ${GAP}.`);
+    board(add,{lab:n===6,hl:S.hl,spot:S.spot?S.target:null,ok:n===5&&S.hl&&S.hl===S.target&&!S.mag?S.hl:null});
     if(n===5)add(bbStars(S.stars,6,1010,730));
   }
 }
@@ -122,6 +122,8 @@ function afterRender(n){bbAfter(n);}
 /* ---------- teacher panel ---------- */
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
+  if(n===3&&a.v==='next'){const i=OBJ.indexOf(S.obj||'desk');set({obj:OBJ[(i+1)%OBJ.length]});}
+  if(n===4&&a.v==='rv'){if(S.reveal)set({reveal:false});else set({reveal:true,mystery:pick(OBJ_ALL)});}
   if(t==='o'){if(n===5&&S.target&&k!==S.target&&!S.mag){set({hl:k});fire({t:'shake',sel:'#o_'+k});return;}set({hl:S.hl===k?null:k,mag:false});}
 }
 function onDone(m){}
@@ -178,3 +180,4 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Do you remember this? What is it?'],2:['listen',"Is this a pen? Yes or no?"],3:['listen',"What is it? It's a… It isn't a…"],4:['talk','Ask "What is it?" Then you answer!'],5:['play','Find it! Then say what it is.'],6:['talk',"You're the teacher! Tell me what to find."],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={7:c=>({last:{[c[0]]:'whatthis'}})};

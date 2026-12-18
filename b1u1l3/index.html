@@ -665,6 +665,7 @@ function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,560));
   add(litC(c,40,160,{fs:36}));
+  add(bbSent(`It's a ${GAP}.`));
   OBJ.forEach((k,i)=>add(bbCard(k,560+i*250,240,230,300,{t:W(k),on:S.hl===k,act:'o:'+k})));
 }
 function renderSlide(n,add,makeFig,cast,nm){
@@ -772,7 +773,7 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Look at the classroom! What can you see?'],2:['listen','Listen, point and say.'],3:['listen',"What is it? Say \"It's a…\""],4:['talk','Ask "What is it?" Then answer!'],5:['play',"What's in the bag? Listen and guess!"],6:['talk','Show me your classroom!'],7:['review','What did you find today?']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
-const BB_INIT={7:c=>({last:{[c[0]]:'whatfind'}})};
+const BB_INIT={5:c=>({last:{[c[0]]:'bag'}}),7:c=>({last:{[c[0]]:'whatfind'}})};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
