@@ -843,6 +843,28 @@ function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=
 // Play a narrator question and show it in the top bar.
 function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
+/* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
+   BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
+   lit when the teacher plays it), plus anything else that should be visible from the start. */
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
+  if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
+  Object.assign(S,o);}
+
+/* Teacher notes = plain suggestions (Marc 2026-12-18: "The notes are suggestions on how the teacher can do the lessons").
+   Every slide that is not a game: everything is already on the screen, so the panel only says what the teacher can do.
+   Games keep their buttons (autoToolbox). */
+function bbNotes(n){const sl=SLIDES[S.slide],g=[];
+  const L=t=>({t});
+  const ideas=[sl.say].concat(sl.tips||[]).filter(Boolean).filter(t=>!/Character voices are off|carries over/i.test(t));
+  if(ideas.length)g.push({g:'idea',t:'You can',list:1,items:ideas.map(L)});
+  if(sl.does)g.push({g:'idea',t:'The child',list:1,items:[L(sl.does)]});
+  if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
+  return g;}
+function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: small creatures (turtle, frog, spider, ant), What can you see? How many frogs? I can see three ants., counting with a magnifier, a Nature Spotter game where naming and counting makes the creatures appear, a mini nature report challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b1u5l4',title:"Tiny Creatures, Big Discoveries",num:4};
@@ -880,34 +902,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Look closely!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Leo: "Look closely!" Tiny creatures are hiding in the park. "What can you see?" Accept pointing, names, any language. Tap to light them up.',does:'Spots creatures, points, names.',goal:'Curious about the tiny creatures.',
-  br:[['Says "frog"','"Yes! I can see a frog!"'],['Says "bug"','"Yes! A little bug. It\'s an ant!"'],['Points','Light it up and play the word.'],['No answer','Light up one creature. "Look!"']],
-  tips:['No teaching yet. Be explorers together.','Park words from Lesson 1 are welcome too.']},
+  say:"Look closely together. Ask \"What can you see?\" The child finds the hiding animals. Tap one to light it up.",does:'Spots creatures, points, names.',goal:"What can you see?",
+  br:[["Finds one", "\"Yes! A frog!\""], ["No answer", "Point: \"Look! A turtle!\""]],
+  tips:[]},
  {n:2,title:'Tiny creatures',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play turtle, frog, spider, ant with gestures. Then mix it up: "Find the spider." The words hide. They find it and say it.',does:'Listens, finds and names.',goal:'Recognizes and says the four creatures.',
-  br:[['Finds it and says it','"Yes! Spider!" Next.'],['Scared of spiders','"It\'s a friendly spider!" Skip it if needed.'],['Finds the wrong one','"That\'s the ant. Find the frog."'],['No answer','Do the gesture. Play the word.']],
-  tips:['Gestures: turtle = slow hands, frog = hop, spider = wiggly fingers, ant = tiny pinch.']},
+  say:"Point to each picture and say it. The child says it after you. Then: \"Find the spider.\" The child points and says it.",does:'Listens, finds and names.',goal:"ant, frog, spider, turtle",
+  br:[["Says it", "\"Yes!\""], ["Points, says nothing", "\"What is it?\" Wait."]],
+  tips:[]},
  {n:3,title:'How many?',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Leo: "What can you see?" Isla: "I can see three ants." Leo: "How many frogs?" Isla: "Two frogs!" (short answer). Then the child\'s turn with the frame.',does:'Says "I can see ___ ___."',goal:'Hears and says "I can see three ___."',
-  br:[['Says "Three."','"Three ants! I can see three ants." Recast.'],['Says "Three ant."','"Three ants!" Recast the plural gently.'],['Says the full sentence','Celebrate. New group.'],['No answer','Count together, then model.']],
-  tips:['Count together with a finger first if needed.','Use Max 3 if counting to 5 is hard.']},
+  say:"Read the bubbles: Leo asks \"How many ants?\", Isla answers. Count together. Then you ask, the child answers. Tap the circle for new animals.",does:'Says "I can see ___ ___."',goal:"How many? I can see three ants.",
+  br:[["Says a number", "\"Yes! I can see three ants!\""], ["Full sentence", "Great! Tap for new animals."], ["No answer", "Count together, then read the sentence."]],
+  tips:["One ant, two ants: say the s."]},
  {n:4,title:'Count with me',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Two groups. Zoe: "How many frogs?" The child taps to count, then answers. Then swap: the child asks Zoe "How many…?" and Zoe answers.',does:'Counts, answers, then asks "How many ___?"',goal:'Answers and asks "How many ___?"',
-  br:[['Answers "Three frogs."','"Yes! I can see three frogs!"'],['Miscounts','"Let\'s count together!" Tap each one.'],['Asks "How many?"','Zoe answers at once. Praise the question.'],['No answer','Count together. Give the starter "I can see…"']],
-  tips:['Tapping a creature counts it (1, 2, 3…).','Singular and plural: recast, never correct.']},
+  say:"Ask \"How many frogs?\" The child taps each one to count. Then they say the sentence. Tap the other box for the next animal.",does:'Counts, answers, then asks "How many ___?"',goal:"How many? I can see ___ ___.",
+  br:[["Counts and says it", "Great! Next box."], ["Only counts", "\"I can see three frogs!\" Point to the sentence."]],
+  tips:[]},
  {n:5,title:'Nature Spotter',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'Shadows hide under the leaves. The child names and counts: "I can see two frogs!" Only then the leaves open. Tapping does nothing.',does:'Names and counts the shadows before they appear.',goal:'Names and counts in a full sentence.',
+  say:'Shadows hide under the leaves. The child names and counts: "I can see two frogs!" Only then the leaves open. Tapping does nothing.',does:'Names and counts the shadows before they appear.',goal:"I can see two frogs!",
   rules:'Rule: name and count, then they appear.',
   br:[['Says it right','Leaves open! Star.'],['Right creature, wrong number','"Let\'s count!" Count the shadows together.'],['Says "Two frog."','Open it! "Two frogs!" Recast. Star.'],['No answer','Peek (lighter leaves). Not yet = model and retry.']],
   tips:['Wrong guesses are fine. Count the shadows together.','6 stars finishes the game.']},
  {n:6,title:'Nature Report',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child is a nature reporter. They choose a place and tell you: "I can see a lake. I can see two turtles." Ask "How many?" and "What else?" Add each line to their report.',does:'Gives a short report of places and creatures.',goal:'A connected mini report: place, creature, number.',
-  br:[['Reports one thing','"Wow! What else?"'],['Asks you "What can you see?"','Answer with a place and a creature. Real exchange.'],['Says only "frogs"','"How many frogs?" Wait.'],['Only taps','"What can you see?" Offer a choice.']],
-  tips:['2 or 3 report lines is great.','Any place, any creature, any number they like.']},
+  say:"The child taps a place, then an animal. Ask \"How many?\" The child tells you: \"I can see two frogs.\"",does:'Gives a short report of places and creatures.',goal:"I can see ___ ___.",
+  br:[["Says it", "\"Wow! What else?\""], ["Only taps", "\"How many?\" Count together."]],
+  tips:["Three lines make a full report."]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"How many spiders?" The child answers in a sentence. Then they ask you "How many…?" Praise counting and asking.',does:'Answers once, asks once.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the communication: "You counted and told me!"']},
+  say:"Ask \"How many spiders?\" The child counts and answers. Tap the box for new animals.",does:'Answers once, asks once.',goal:"How many? I can see ___ ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Count together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -931,10 +953,9 @@ const meadow=(x,y,w,h,hl)=>`<div class="box5${hl?' hl':''}" style="left:${x}px;t
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,SKY,GRASS);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-  add(`<div class="box5" style="left:520px;top:160px;width:640px;height:340px"></div>`+bugGroup(S.rk,S.rn,540,175,600,310,{pop:'rg'+S.rk+S.rn}));
-  if(S.rq)add(bbPill(`How many ${S.rk}s?`,530,46,520));
-  if(S.ra)add(bbSent(`I can see ${T(qty(S.rn,S.rk))}.`));
+  add(bbLit('hm_'+S.rk,30,160,{tx:80}));
+  add(`<div class="box5" style="left:520px;top:160px;width:640px;height:340px;cursor:pointer" data-act="rg"></div>`+bugGroup(S.rk,S.rn,540,175,600,310,{pop:'rg'+S.rk+S.rn}));
+  add(bbSent(`I can see ${GAP} ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===1)parkBg(add,{sun:false});else bbRoom(add,SKY,GRASS);
@@ -943,24 +964,22 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div class="pp" style="left:950px;top:150px;width:200px;height:200px;transform:rotate(12deg)">${CSObj.svg('magnifier')}</div>`);
     BUGS.forEach(k=>{const h=HIDE[k];add(pk(k,h.x,h.y,h.w,{hl:S.hl===k,attr:`data-act="p:${k}"`,z:5}));});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
+    add(bbLitR('whatsee',180));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-    BUGS.forEach((k,i)=>add(pcard(k,500+(i%2)*540,150+Math.floor(i/2)*290,500,265,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
+    add(bbLit('look',30,160,{tx:80}));
+    BUGS.forEach((k,i)=>add(pcard(k,500+(i%2)*540,150+Math.floor(i/2)*290,500,265,{on:S.hl===k,id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
     const [a,b]=cast;
-    add(`<div class="box5" style="left:60px;top:150px;width:820px;height:500px;border-radius:50%;border-width:14px;background:rgba(223,240,255,.9)"></div>`);
+    add(`<div class="box5" style="left:60px;top:150px;width:820px;height:500px;border-radius:50%;border-width:14px;background:rgba(223,240,255,.9);cursor:pointer" data-act="mg"></div>`);
     add(bugGroup(S.mk,S.mn,140,200,660,400,{pop:'m'+S.mk+S.mn}));
     add(bbFig(face(a,'happy'),940,860,480)+bbFig(face(b,'happy'),1250,860,520));
-    if(S.last[a])add(bbLit(S.last[a],890,260,{fs:36,tx:90}));
-    if(S.last[b])add(bbLitR(S.last[b],160));
-    if(S.fr===1)add(bbPill(`I can see ${GAP} ${GAP}.`,675,46,60));
-    if(S.fr===2)add(bbPill(`I can see ${T(qty(S.mn,S.mk))}.`,675,46,60));
-    if(S.fr===3)add(bbPill(`How many ${S.mk}s?`,675,46,60));
+    add(bbLit('hm_'+S.mk,890,260,{fs:36,tx:90}));
+    add(bbLitR(`see${S.mn}_${S.mk}`,160));
+    add(bbPill(`I can see ${GAP} ${GAP}.`,675,46,60));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1290,860,480));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],270,{fs:36}));
+    add(bbLitR('hm_'+S.g[S.gi].k,270,{fs:36}));
     S.g.forEach((g,i)=>{const x=50+i*580;add(`<div class="box5${S.gi===i?' hl':''}" style="left:${x}px;top:150px;width:540px;height:410px" data-act="gi:${i}"></div>`);
       const per=Math.min(g.n,3),rows=Math.ceil(g.n/per),s=Math.min(500/per,370/rows)*.9;
       for(let j=0;j<g.n;j++){const r=Math.floor(j/per),cI=j%per,inRow=Math.min(per,g.n-r*per);const ix=x+270-inRow*s/2+cI*s,iy=165+190-rows*s/2+r*s;
@@ -968,9 +987,7 @@ function renderSlide(n,add,makeFig,cast,nm){
         add(`<div class="gi" style="left:${ix}px;top:${iy}px;width:${s}px;height:${s}px;cursor:pointer" data-act="ct:${i}.${j}">${PK(g.k)}</div>`);
         if(ci>=0)add(numTag(ci+1,ix+s/2-45,Math.max(125,iy-70)));}});
     const g=S.g[S.gi];
-    if(S.gfr===1)add(bbSent(`I can see ${GAP} ${GAP}.`));
-    if(S.gfr===2)add(bbSent(`I can see ${T(qty(g.n,g.k))}.`));
-    if(S.gfr===3)add(bbSent(`How many ${GAP}?`));
+    add(bbSent(S.cnt.length>=g.n?`I can see ${T(qty(g.n,g.k))}.`:`I can see ${GAP} ${GAP}.`));
   }else if(n===5){
     add(bbStars(S.stars,6,980,150));
     add(meadow(120,150,820,520));
@@ -989,6 +1006,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     S.rep.forEach((r,i)=>{const y=340+i*130;add(pk(r.p,720,y,100,{pop:'rp'+i}));add(numTag(r.n,835,y+5));add(pk(r.k,950,y,100,{pop:'rk'+i}));
       add(`<div style="position:absolute;left:1065px;top:${y+30}px;z-index:6;font:700 30px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(qty(r.n,r.k))}</div>`);});
     add(bbFig(face(cast[0],'happy'),1330,860,400));
+    add(bbLitR('n_report',330,{fs:30,t:'How many? I can see…'}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
@@ -1003,11 +1021,13 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='p'){set({hl:k});word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
+  if(n===3&&t==='mg'){let k2,n2;do{k2=pick(BUGS);n2=rnd(1,5);}while(k2===S.mk&&n2===S.mn);set({mk:k2,mn:n2});}
+  if(n===7&&t==='rg')set({rk:pick(BUGS),rn:rnd(1,5)});
   if(n===4&&t==='gi')set({gi:+k,cnt:[],gfr:0});
   if(n===4&&t==='ct'){const [i,j]=k.split('.').map(Number);if(i!==S.gi)set({gi:i,cnt:[j],gfr:0});else if(!S.cnt.includes(j)){set({cnt:S.cnt.concat([j])});word('w_'+['','one','two','three','four','five'][S.cnt.length]);}}
   if(n===5&&t==='lv')fire({t:'shake',sel:'#lv'});
   if(n===6&&t==='pl')set({place:k,pk:null,pn:0});
-  if(n===6&&t==='bk'&&S.place)set({pk:k,pn:S.pn||rnd(1,Math.min(3,S.max))});
+  if(n===6&&t==='bk'&&S.place){const pn=rnd(1,Math.min(3,S.max));set({pk:k,pn,rep:S.rep.concat([{p:S.place,k,n:pn}]).slice(-3)});}
 }
 function onDone(m){}
 // Number words for the counting taps (narrator).
@@ -1071,7 +1091,7 @@ async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look closely! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','How many? Say "I can see…"'],4:['talk','Count them! How many?'],5:['play',"Who's hiding? Say it to open!"],6:['talk','Make a nature report! Tell me.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -1148,7 +1168,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -1267,7 +1287,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 5 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1358,6 +1378,7 @@ function set(o){Object.assign(S,o);pushState();}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
 // A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
 function sayLine(c,k,o){
+  try{(window.__said=window.__said||[]).push([S.slide,c,k]);}catch(e){}
   if(c==='narr'){say(c,k,o);return;}
   setExprFor(c,LINES[k].f||'neutral');
   if(LINES[k].f==='excited')fire({t:'hop',c});
@@ -1393,7 +1414,7 @@ function stepsAll(n){
 let TB=null;
 function tbHtml(sl){
   const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
-  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];if(g.list)return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><ul style="margin:0;padding-left:22px;font:600 18px/1.4 Fredoka,system-ui,sans-serif;color:#16223F">${g.items.map(it=>`<li style="margin:0 0 6px">${it.h||T(it.t)}</li>`).join('')}</ul></div>`;return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
   return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
     ${TB.map(grp).join('')}
     ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
@@ -1533,7 +1554,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);if(typeof bbInit==='function')bbInit(SLIDES[i].n);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

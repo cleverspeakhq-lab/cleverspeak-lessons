@@ -659,6 +659,28 @@ function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=
 // Play a narrator question and show it in the top bar.
 function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
+/* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
+   BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
+   lit when the teacher plays it), plus anything else that should be visible from the start. */
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
+  if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
+  Object.assign(S,o);}
+
+/* Teacher notes = plain suggestions (Marc 2026-12-18: "The notes are suggestions on how the teacher can do the lessons").
+   Every slide that is not a game: everything is already on the screen, so the panel only says what the teacher can do.
+   Games keep their buttons (autoToolbox). */
+function bbNotes(n){const sl=SLIDES[S.slide],g=[];
+  const L=t=>({t});
+  const ideas=[sl.say].concat(sl.tips||[]).filter(Boolean).filter(t=>!/Character voices are off|carries over/i.test(t));
+  if(ideas.length)g.push({g:'idea',t:'You can',list:1,items:ideas.map(L)});
+  if(sl.does)g.push({g:'idea',t:'The child',list:1,items:[L(sl.does)]});
+  if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
+  return g;}
+function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: a toy collection (game, marble, puzzle, card), I have one game. I have two cards. How many marbles?, numbers 1 to 12, a toy box reveal, a board game race where a spoken sentence earns the move, a show-me-your-collection challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b1u3l4',title:"My Toy Collection",num:4};
@@ -695,34 +717,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Collection reveal',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Open the toy box. "What can you see?" Accept familiar words (ball, car). Then introduce: game, marble, puzzle, card.',does:'Names what they know or points.',goal:'Curious about the box. Hears the four new words.',
-  br:[['Says "ball" or "car"','"Yes, a ball! And look, marbles!"'],['Points to a new thing','Play the word: "A puzzle!"'],['No answer','Light up one item at a time and play its word.']],
-  tips:['Don\'t drill yet. Just meet the words.']},
+  say:"\"What can you see?\" Tap a thing to say its word: game, marble, puzzle, card.",does:'Names what they know or points.',goal:"game, marble, puzzle, card",
+  br:[["Says \"ball\" or \"car\"", "\"Yes, a ball! And look, marbles!\""], ["Points to a new thing", "\"A puzzle!\""], ["No answer", "Point to one thing and say its word."]],
+  tips:["Don't drill yet. Just meet the words."]},
  {n:2,title:'New words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each word. Then give a spoken clue: "Find the marble." The child finds it and says the word.',does:'Finds the item from a spoken clue and names it.',goal:'Recognizes and names game, marble, puzzle, card.',
-  br:[['Finds it','"Yes! A marble!" Next clue.'],['Finds the wrong one','"That\'s a card. Find the marble." Replay.'],['Says the word first','Great! Let them give you a clue too.'],['No answer','Play the word and point together.']],
+  say:"Say each word. Then: \"Find the marble.\" The child points and says the word.",does:'Finds the item from a spoken clue and names it.',goal:"game, marble, puzzle, card",
+  br:[["Finds it", "\"Yes! A marble!\" Next one."], ["Finds the wrong one", "\"That's a card. Find the marble.\""], ["Says the word first", "Great! Let them give you a clue too."], ["No answer", "Say the word and point together."]],
   tips:['Keep it quick and clear. One clue at a time.']},
  {n:3,title:'I have…',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Alex: "I have one game." "I have two games." Then show the child\'s collection: "What do you have?" Invite "I have ___."',does:'Describes the collection: "I have two cards."',goal:'Says "I have one ___." and "I have two ___s."',
-  br:[['Says "Two cards."','"Yes! I have two cards." Show the frame.'],['Says "I have two card."','"I have two cards! Great!" Move on.'],['Says "I have two cards."','Celebrate. New collection.'],['No answer','Count together, then give the frame.']],
-  tips:['Model one and two naturally. No grammar talk.']},
+  say:"Read Alex's bubble. Ask \"What do you have?\" The child counts their things and says \"I have ___.\" Tap a box to change it.",does:'Describes the collection: "I have two cards."',goal:"I have one game. / I have two games.",
+  br:[["Says \"Two cards.\"", "\"Yes! I have two cards.\""], ["Says \"I have two card.\"", "\"I have two cards! Great!\""], ["Says \"I have two cards.\"", "Celebrate. Tap the box for new things."], ["No answer", "Count together, then point to the sentence."]],
+  tips:["Model one and two naturally. No grammar talk."]},
  {n:4,title:'Ask and answer',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:2,
-  say:'Isla: "How many cards?" Alex: "I have four cards." Then the child asks Alex. Then Alex asks the child.',does:'Asks "How many ___?" and answers by counting.',goal:'Asks and answers "How many ___?"',
-  br:[['Asks "How many cards?"','Alex answers at once. Praise the question.'],['Says "How many?"','"How many cards?" Show the frame.'],['Answers "Four."','"Four cards! Yes!"'],['No answer','Show the question frame, point to the box.']],
-  tips:['The question frame is there if needed. Fade it out.']},
+  say:"Read the bubbles. Then the child asks \"How many ___?\" and you answer. Tap a box to change the question.",does:'Asks "How many ___?" and answers by counting.',goal:"How many cards? / I have four cards.",
+  br:[["Asks \"How many cards?\"", "Answer at once. Praise the question."], ["Says \"How many?\"", "\"How many cards?\""], ["Answers \"Four.\"", "\"Four cards! Yes!\""], ["No answer", "Point to the sentence and a box."]],
+  tips:["Swap roles: you ask, then the child asks."]},
  {n:5,title:'Collection Race',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'Take turns. Roll the dice. Look at the picture where you will land. Say "I have three marbles." The sentence earns the move.',does:'Rolls, counts the picture and says a full sentence to move.',goal:'Says "I have ___." with the right number and plural.',
   rules:'Rule: a spoken sentence earns the move.',
   br:[['Says the full sentence','Move! "Great! It\'s my turn."'],['Says "Three marbles."','"I have three marbles!" Let them try once, then move.'],['Counts wrong','Count together, then move.'],['No answer','Model it once, they repeat, move.']],
   tips:['You play too. Model the sentence on your turns.','The dice only shows 1 to 3 so the game lasts.']},
  {n:6,title:'Show Me Your Collection',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child builds a collection and presents it: "I have…" You ask "How many…?" Then they ask about YOUR hidden collection. Open a box only when they ask.',does:'Presents their collection and asks about yours.',goal:'Describes two groups and asks one "How many ___?" question.',
-  br:[['Presents with "I have…"','"Wow! How many marbles?"'],['Asks "How many cards?"','Open your cards box and answer: "I have five cards."'],['Only taps','"Tell me about your collection."'],['Asks "What do you have?"','Great! Answer it.']],
-  tips:['Your boxes stay closed until the child asks. That is the reason to ask.','Their collection can be any size up to 12 of each.']},
+  say:"The child taps the cards to build a collection and says \"I have…\" You ask \"How many…?\" Then they ask about your boxes. Open a box when they ask.",does:'Presents their collection and asks about yours.',goal:"I have ___. / How many ___?",
+  br:[["Says \"I have…\"", "\"Wow! How many marbles?\""], ["Asks \"How many cards?\"", "Open your cards box: \"I have five cards.\""], ["Only taps", "\"Tell me about your collection.\""], ["Asks \"What do you have?\"", "Great! Answer it."]],
+  tips:["Your boxes stay closed until the child asks. That is the reason to ask."]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Tell me about this collection." Then one last question: "How many ___?" Praise naming, counting, describing and asking.',does:'Describes the collection and answers a final question.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You described it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise something specific: "You asked me how many cards I have!"']},
+  say:"\"Tell me about this collection.\" Then ask \"How many ___?\" Praise them.",does:'Describes the collection and answers a final question.',goal:"I have three marbles.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Say it once, then celebrate."]],
+  tips:["Praise something specific: \"You asked me how many cards I have!\""]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -749,18 +771,17 @@ function pawn(who,p,ghost){const s=SQ[p],off=who==='s'?0:70;
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),20,860,500));
-  if(S.lit)add(bbLit(S.lit,20,160,{tx:80,fs:34}));
+  add(bbLit('n_tell',20,160,{tx:80,fs:34}));
   add(`<div class="tray" style="left:420px;top:250px;width:900px;height:420px"></div>`);
   add(itemGroup(S.rc.a,S.rc.an,440,265,860,190,{pop:'ra'+S.rc.a+S.rc.an}));add(itemGroup(S.rc.b,S.rc.bn,440,465,860,190,{pop:'rb'+S.rc.b+S.rc.bn}));
-  if(S.rfr===1)add(bbSent(`I have ${GAP}.`));
-  if(S.rfr===2&&S.rq)add(bbSent(`I have ${GAP} ${S.rq}s.`));
+  add(bbSent(`I have ${GAP}.`));
 }
 const SPILL=[['game',560,470,190],['marble',820,190,90],['marble',900,240,80],['marble',780,260,80],['puzzle',1040,420,150],['puzzle',1180,500,120],['card',1180,200,130],['card',1290,250,130],['ball',480,240,120],['car',1300,470,170]];
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL);
   if(n===1){
     add(bbFig(face(cast[0],S.open?'excited':'happy'),30,860,540));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:80}));
+    add(bbLit('n_see',30,160,{tx:80}));
     add(objHtml('toybox',S.open?760:620,S.open?400:230,S.open?260:400,{attr:'id="tbox" data-act="box"',z:2}));
     if(S.open)SPILL.forEach(([k,x,y,w],i)=>add(`<div class="gi${fresh('sp'+i)?' pop':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;cursor:pointer;animation-delay:${i*.08}s${S.hl===k?';filter:drop-shadow(0 0 10px #EF8A68) drop-shadow(0 0 4px #EF8A68)':''}" data-act="i:${k}">${CSObj.svg(k,'',ic(k,i))}</div>`));
   }else if(n===2){
@@ -768,20 +789,21 @@ function renderSlide(n,add,makeFig,cast,nm){
     ITEMS.forEach((k,i)=>add(iCard(k,330+i*300,230,270,340,{id:'c_'+k,hl:S.hl===k,ok:S.res===k,act:'c:'+k})));
   }else if(n===3){
     add(bbFig(face(cast[0],'happy'),20,860,500));
-    if(S.lit)add(bbLit(S.lit,20,160,{tx:80,fs:34}));
-    add(`<div class="tray" style="left:420px;top:230px;width:520px;height:400px"><div class="tl">${CH[cast[0]].name}</div></div>`);
-    add(itemGroup(S.item,S.n,440,250,480,360,{pop:'a'+S.item+S.n}));
-    add(`<div class="tray hl" style="left:990px;top:230px;width:560px;height:400px"><div class="tl">${T(nm||'You')}</div></div>`);
-    add(itemGroup(S.mine.k,S.mine.n,1010,250,520,360,{pop:'m'+S.mine.k+S.mine.n}));
-    if(S.fr)add(bbSent(S.fr===1?`I have ${GAP}.`:`I have ${qty(S.mine.n,S.mine.k)}.`));
+    add(bbLit('x',20,150,{tx:80,fs:30,t:`I have ${qty(S.n,S.item)}. What do you have?`}));
+    add(`<div class="tray" style="left:420px;top:230px;width:520px;height:400px;cursor:pointer" data-act="a"><div class="tl">${CH[cast[0]].name}</div></div>`);
+    add(itemGroup(S.item,S.n,440,250,480,360,{pop:'a'+S.item+S.n,attr:'data-act="a"'}));
+    add(`<div class="tray hl" style="left:990px;top:230px;width:560px;height:400px;cursor:pointer" data-act="m"><div class="tl">${T(nm||'You')}</div></div>`);
+    add(itemGroup(S.mine.k,S.mine.n,1010,250,520,360,{pop:'m'+S.mine.k+S.mine.n,attr:'data-act="m"'}));
+    add(bbSent(`I have ${GAP}.`));
   }else if(n===4){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),20,860,460)+bbFig(face(b,'happy'),1330,860,460));
-    if(S.lit&&/^hm_/.test(S.lit))add(bbLit(S.lit,20,160,{tx:80,fs:32}));
-    if(S.lit&&/^ih_/.test(S.lit))add(bbLitR(S.lit,160,{fs:32}));
+    const ak=S.ask||'card';
+    add(bbLit('hm_'+ak,20,150,{tx:80,fs:32}));
+    add(bbLitR('x',150,{fs:32,t:`I have ${qty(S.coll[ak],ak)}.`}));
     ITEMS.forEach((k,i)=>{const x=410+(i%2)*395,y=180+Math.floor(i/2)*270;
-      add(`<div class="tray${S.ask===k?' hl':''}" style="left:${x}px;top:${y}px;width:370px;height:240px"></div>`+itemGroup(k,S.coll[k],x+10,y+10,350,220));});
-    if(S.fr)add(bbSent(S.fr===1?`How many ${GAP}?`:`How many ${S.ask||'card'}s?`));
+      add(`<div class="tray${(S.ask||'card')===k?' hl':''}" style="left:${x}px;top:${y}px;width:370px;height:240px;cursor:pointer" data-act="ask:${k}"></div>`+itemGroup(k,S.coll[k],x+10,y+10,350,220,{attr:`data-act="ask:${k}"`}));});
+    add(bbSent(`How many ${GAP}?`));
   }else if(n===5){
     add(bbTurn(60,640));
     SQ.forEach((s,i)=>{const hl=S.ghost===i;
@@ -802,9 +824,9 @@ function renderSlide(n,add,makeFig,cast,nm){
       add(iCard(k,60+i*180,655,160,95,{lab:false,act:'add:'+k}));});
     add(`<div class="tray" style="left:820px;top:180px;width:740px;height:540px"><div class="tl">Teacher's collection</div></div>`);
     ITEMS.forEach((k,i)=>{const x=845+(i%2)*350,y=205+Math.floor(i/2)*255,op=!!S.lids[k];
-      add(`<div class="comp" style="left:${x}px;top:${y}px;width:330px;height:240px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
+      add(`<div class="comp" style="left:${x}px;top:${y}px;width:330px;height:240px;cursor:pointer" data-act="lid:${k}"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
       if(op){add(itemGroup(k,S.tcoll[k],x+12,y+12,306,216,{per:k==='marble'?4:3,pop:'t'+k}));add(`<div class="cnt" style="left:${x+250}px;top:${y+170}px">${S.tcoll[k]}</div>`);}
-      else add(`<div style="position:absolute;left:${x+110}px;top:${y+150}px;width:110px;height:80px;z-index:5;opacity:.9">${CSObj.svg(k,'',ic(k))}</div>`);});
+      else add(`<div data-act="lid:${k}" style="position:absolute;cursor:pointer;left:${x+110}px;top:${y+150}px;width:110px;height:80px;z-index:5;opacity:.9">${CSObj.svg(k,'',ic(k))}</div>`);});
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;return n===2&&S.clue?{t:`Find the ${S.clue}.`,k:'ask'}:null;}
@@ -821,7 +843,10 @@ function onAct(a){
   if(n===1&&t==='i'){set({hl:k});word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
   if(n===5&&t==='roll'&&S.turn==='you')rollDie();
-  if(n===6){if(t==='add')addMy(k,1);if(t==='rm')addMy(k,-1);}
+  if(n===6){if(t==='add')addMy(k,1);if(t==='rm')addMy(k,-1);if(t==='lid'){const l=Object.assign({},S.lids);l[k]=!l[k];set({lids:l});}}
+  if(n===3&&t==='a'){const i=ITEMS.indexOf(S.item);set(S.n===1?{n:2}:{n:1,item:ITEMS[(i+1)%ITEMS.length]});}
+  if(n===3&&t==='m'){const i=ITEMS.indexOf(S.mine.k);set({mine:S.mine.n<4?{k:S.mine.k,n:S.mine.n+1}:{k:ITEMS[(i+1)%ITEMS.length],n:1}});}
+  if(n===4&&t==='ask')set({ask:k});
 }
 function onDone(m){}
 function stepsFor0(n,c,N){
@@ -873,7 +898,8 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look',"What's in the toy box?"],2:['listen','Listen and find it!'],3:['talk','What do you have? Say "I have…"'],4:['talk','Ask "How many…?" Then count!'],5:['play','Say "I have…" to move!'],6:['talk','Show me your collection!'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:{open:true}};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -950,7 +976,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -1069,7 +1095,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 3 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1160,6 +1186,7 @@ function set(o){Object.assign(S,o);pushState();}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
 // A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
 function sayLine(c,k,o){
+  try{(window.__said=window.__said||[]).push([S.slide,c,k]);}catch(e){}
   if(c==='narr'){say(c,k,o);return;}
   setExprFor(c,LINES[k].f||'neutral');
   if(LINES[k].f==='excited')fire({t:'hop',c});
@@ -1195,7 +1222,7 @@ function stepsAll(n){
 let TB=null;
 function tbHtml(sl){
   const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
-  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];if(g.list)return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><ul style="margin:0;padding-left:22px;font:600 18px/1.4 Fredoka,system-ui,sans-serif;color:#16223F">${g.items.map(it=>`<li style="margin:0 0 6px">${it.h||T(it.t)}</li>`).join('')}</ul></div>`;return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
   return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
     ${TB.map(grp).join('')}
     ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
@@ -1335,7 +1362,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);if(typeof bbInit==='function')bbInit(SLIDES[i].n);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

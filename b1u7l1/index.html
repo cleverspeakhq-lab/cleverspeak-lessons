@@ -897,6 +897,28 @@ function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=
 // Play a narrator question and show it in the top bar.
 function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
+/* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
+   BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
+   lit when the teacher plays it), plus anything else that should be visible from the start. */
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
+  if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
+  Object.assign(S,o);}
+
+/* Teacher notes = plain suggestions (Marc 2026-12-18: "The notes are suggestions on how the teacher can do the lessons").
+   Every slide that is not a game: everything is already on the screen, so the panel only says what the teacher can do.
+   Games keep their buttons (autoToolbox). */
+function bbNotes(n){const sl=SLIDES[S.slide],g=[];
+  const L=t=>({t});
+  const ideas=[sl.say].concat(sl.tips||[]).filter(Boolean).filter(t=>!/Character voices are off|carries over/i.test(t));
+  if(ideas.length)g.push({g:'idea',t:'You can',list:1,items:ideas.map(L)});
+  if(sl.does)g.push({g:'idea',t:'The child',list:1,items:[L(sl.does)]});
+  if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
+  return g;}
+function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: body parts (arm, hand, finger, leg, foot, toe), What's this? This is my arm. What are these? These are my hands., a Science Day body poster, a Body Part Simon Says game where the child names the part before it moves, a challenge where the child gives three movement instructions, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b1u7l1',title:"My Body Can Move",num:1};
@@ -934,34 +956,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Science Day!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"It\'s Science Day! What can you see?" A body poster has notes on it. The child guesses what is under a note, then taps it to see.',does:'Guesses, points to their own body, names a part.',goal:'Curious about the body poster.',
-  br:[['Names a part','"Yes! A hand!" Open that note.'],['Points to their own arm','"Yes! Arm!" Open it.'],['Says it in their language','"Yes! In English: leg!"'],['No answer','"Look! What is it?" Open one together.']],
-  tips:['Don\'t teach yet. Just guess and look.']},
+  say:"It's Science Day! Point to the poster and ask \"What can you see?\" The child taps a body part and it moves.",does:'Guesses, points to their own body, names a part.',goal:"arm, hand, leg, foot",
+  br:[["Names one", "\"Yes! My arm!\" Move it."], ["No answer", "Wave your hand: \"Hand!\""]],
+  tips:[]},
  {n:2,title:'Body words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each word and move that part (wave your arm, wiggle a finger, tap your foot). Then mix it up: "Find the toe." The words hide, so the child must listen. They find it and say the word.',does:'Listens, moves the part, finds and names it.',goal:'Recognizes and says the six body words.',
-  br:[['Finds it and says it','"Yes! Toe!" Next clue.'],['Finds it, says nothing','"What\'s this?" Wait for the word.'],['Finds the wrong one','"That\'s a foot. Find the toe."'],['Moves only','Great! "And the word?" Wait.']],
-  tips:['Moving helps the word stick. Seated is fine.']},
+  say:"Point to each card and say it, moving that body part. The child says it and moves too. Then: \"Find the foot.\" The child points and says it.",does:'Listens, moves the part, finds and names it.',goal:"arm, hand, leg, foot, finger, toe",
+  br:[["Says it", "\"Yes!\""], ["Points, says nothing", "\"What's this?\" Wait."]],
+  tips:["One hand, two hands: say the s."]},
  {n:3,title:"What's this?",stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Alex and Isla look at the poster: "What\'s this?" "This is my arm." Then two of something: "What are these?" "These are my hands." Another answer: "My fingers! Look!"',does:'Listens, then answers "This is my ___."',goal:'Hears "What\'s this?" / "What are these?" and the answers.',
-  br:[['Says "Arm."','"This is my arm!" Point to your arm.'],['Says the full sentence','Celebrate. Next part.'],['Says "This is my hands."','"These are my hands." Recast once.'],['No answer','Play the model again, then the frame.']],
-  tips:['One = "This is my…". Two or more = "These are my…".','Point to your own body as you say it.']},
+  say:"Read the bubbles: Alex asks, Isla answers. Then point to your own body: \"What's this?\" The child answers. Tap the poster for the next one.",does:'Listens, then answers "This is my ___."',goal:"What's this? This is my ___.",
+  br:[["Says \"Arm.\"", "\"This is my arm!\" Point to the sentence."], ["Full sentence", "Great! Next one."], ["No answer", "Read Isla's bubble together."]],
+  tips:["One: This is my arm. Two: These are my arms."]},
  {n:4,title:'Your turn',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'A part lights up. Leo asks "What\'s this?" or "What are these?" The child points to their own body and answers. Then the child picks a part and says it. Then swap: the child asks you.',does:'Answers, then chooses a part, then asks.',goal:'Says "This is my ___." / "These are my ___." by choice.',
-  br:[['Says "Foot!"','"Yes! This is my foot!" Expand it.'],['Points only','"What\'s this?" Give the first sound: "f…"'],['Asks "What\'s this?"','Answer at once. Praise the question.'],['No answer','Give two choices: "A hand or a foot?"']],
-  tips:['Accept a word. Model the sentence, then move on.']},
+  say:"Read Leo's question. The child taps a picture and answers: \"This is my hand.\" Then the child asks you.",does:'Answers, then chooses a part, then asks.',goal:"This is my ___. These are my ___.",
+  br:[["Answers", "Great! Next one."], ["Asks you", "Answer and move it."]],
+  tips:[]},
  {n:5,title:'Simon Says',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'A part lights up with a "?". The child must name it first: "These are my hands!" Then Simon (Zoe) says "Simon says: shake your hands!" and everyone moves. Trick round: no "Simon says" = freeze!',does:'Names the part, then moves it.',goal:'Names the part before the action.',
   rules:'Rule: name the part first. Tapping does nothing.',
   br:[['Names it','Star! Then Simon says the move.'],['Says the wrong part','"Hmm, look again!" Point to yours.'],['Taps, says nothing','The poster shakes. "What are these?" Wait.'],['Moves on a trick','Laugh together. "Simon didn\'t say!"']],
   tips:['Keep moves seated and safe.','6 stars finishes the game.']},
  {n:6,title:'You are Simon!',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'"Tell me how to move!" The child gives you three instructions: "Wave your arms!" You do each one on camera. Ask about one: "What are these?"',does:'Gives three movement instructions.',goal:'Uses body words to tell someone what to do.',
-  br:[['Says "Wiggle your toes!"','Do it! "Like this?"'],['Says "Toes!"','"Toes! Wiggle your toes?" Do it.'],['Says "Simon says…"','Great! Play along.'],['Silence','Show the frame "Move your ___!" and two cards.']],
-  tips:['Any verb is fine. React to the meaning, do the move.']},
+  say:"The child is Simon! They tap three cards, then tell you how to move: \"Shake your hands!\" You do it.",does:'Gives three movement instructions.',goal:"Move your ___!",
+  br:[["Gives a command", "Do it! Big and funny."], ["Only taps", "Read the card together."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'Point to a part: "What are these?" The child answers on their own. Then they ask you. Praise naming and asking.',does:'Names a part, then asks a question.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the talking. A wrong part is still English.']},
+  say:"Read the question. The child answers. Tap the poster for the next one.",does:'Names a part, then asks a question.',goal:"What's this? This is my ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -983,41 +1005,36 @@ const wC=(svg,label,x,y,w,h,o)=>{o=o||{};return bbCard('',x,y,w,h,{html:svg,t:o.
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-  add(poster(520,160,330,560,Object.assign({hl:[S.rw]},mvOn())));
-  if(S.rfr===1)add(bbPill(whatQ(S.rw),300,46,900));
-  if(S.rfr===2)add(bbPill(thisIs(S.rw),420,46,900));
+  add(bbLit('x',30,160,{tx:80,t:whatQ(S.rw)}));
+  add(poster(520,160,330,560,Object.assign({hl:[S.rw],attr:'data-act="nr"'},mvOn())));
+  add(bbPill(isPl(S.rw)?`These are my ${GAP}.`:`This is my ${GAP}.`,420,46,900));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL);
   if(n===1){
     const X=560,Y=140,PW=400,PH=700;
     add(poster(X,Y,PW,PH,Object.assign({hl:S.hl?[S.hl]:[]},mvOn())));
-    NOTES.forEach(w=>{const [px,py]=ppt(X,Y,PW,PH,...PPOS[w]);add(`<div class="note7${S.notes[w]?' open':''}" style="left:${px-60}px;top:${py-55}px;width:120px;height:110px" data-act="note:${w}">?</div>`);});
+    NOTES.forEach(w=>{const [px,py]=ppt(X,Y,PW,PH,...PPOS[w]);add(`<div class="note7${S.notes[w]?' open':''}" style="left:${px-60}px;top:${py-55}px;width:120px;height:110px" data-act="note:${w}">?</div>`);if(S.notes[w])add(`<div class="chip" style="left:${px+(px<X+PW/2?-210:70)}px;top:${py-30}px;font-size:40px;padding:2px 20px;opacity:1;z-index:6">${T(w)}</div>`);});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
+    add(bbLitR('sciday',180));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{hl:S.hl===w,ok:S.res===w,id:'c_'+w,act:'c:'+w,nolab:S.quiz&&!(S.res===w&&S.rv)})));
+    add(bbLit('whatsthis',30,160,{tx:80}));
+    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{hl:S.hl===w,id:'c_'+w,act:'c:'+w})));
   }else if(n===3){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
-    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80}));
-    if(S.last[b])add(bbLitR(S.last[b],160));
-    add(poster(600,150,400,520,Object.assign({hl:[S.mw]},mvOn())));
-    if(S.mfr===1)add(bbSent(whatQ(S.mw)));
-    if(S.mfr===2)add(bbSent(thisIs(S.mw)));
-    if(S.mfr===3)add(bbSent(isPl(S.mw)?`These are my ${GAP}.`:`This is my ${GAP}.`));
+    add(bbLit('x',40,160,{tx:80,t:whatQ(S.mw)}));
+    add(bbLitR('is_'+S.mw,160));
+    add(poster(600,150,400,520,Object.assign({hl:[S.mw],attr:'data-act="nw"'},mvOn())));
+    add(bbSent(isPl(S.mw)?`These are my ${GAP}.`:`This is my ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1290,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:36}));
+    add(bbLitR('x',160,{fs:36,t:whatQ(S.pickw||S.gw)}));
     add(poster(380,150,340,560,Object.assign({hl:[S.pickw||S.gw]},mvOn())));
-    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,770+(i%2)*200,150+Math.floor(i/2)*190,175,175,{hl:S.pickw===w,act:'p:'+w,nol:1})));
+    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,770+(i%2)*200,150+Math.floor(i/2)*190,175,175,{hl:S.pickw===w,act:'p:'+w,fs:26})));
     const w=S.pickw||S.gw;
-    if(S.gfr===1)add(bbSent(whatQ(w)));
-    if(S.gfr===2)add(bbSent(thisIs(w)));
-    if(S.gfr===3)add(bbSent(isPl(w)?`These are my ${GAP}.`:`This is my ${GAP}.`));
+    add(bbSent(isPl(w)?`These are my ${GAP}.`:`This is my ${GAP}.`));
   }else if(n===5){
     const X=560,Y=150,PW=400,PH=600;
     add(poster(X,Y,PW,PH,Object.assign({hl:[S.sw],id:'sposter',attr:'data-act="poster"'},mvOn())));
@@ -1030,9 +1047,8 @@ function renderSlide(n,add,makeFig,cast,nm){
       if(w)add(wC(partSvg(w,{nohl:1}),`${CAPW(VERB[w])} your ${w}!`,65+i*320,155,280,290,{fs:26,ok:1,act:'rm:'+i}));});
     add(poster(1030,150,230,440,Object.assign({hl:S.mvw?[S.mvw]:[]},mvOn())));
     WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,60+i*160,500,145,145,{nol:1,act:'add:'+w})));
-    if(S.chfr)add(bbSent(`Move your ${GAP}!`));
+    add(bbSent(`Move your ${GAP}!`));
     add(bbFig(face(cast[0],'happy'),1320,860,400));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],360,{fs:36,right:1570}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
@@ -1047,6 +1063,8 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='note'){const b=Object.assign({},S.notes);b[k]=true;set({notes:b,hl:k});word('w_'+k);moveIt(k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else if(!S.quiz){set({hl:k});word('w_'+k);}}
+  if(n===3&&t==='nw')set({mw:GAMEW[(GAMEW.indexOf(S.mw)+1)%GAMEW.length]});
+  if(n===7&&t==='nr')set({rw:GAMEW[(GAMEW.indexOf(S.rw)+1)%GAMEW.length]});
   if(n===4&&t==='p')set({pickw:k,gfr:3});
   if(n===5&&t==='poster'&&S.sst===0)fire({t:'shake',sel:'#sposter'}); // tapping alone never moves it
   if(n===6&&t==='rm')set({ch:S.ch.filter((x,i)=>i!==+k)});
@@ -1111,7 +1129,8 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look',"It's Science Day! What can you see?"],2:['listen','Listen, find and say!'],3:['listen','What\'s this? Say "This is my…"'],4:['talk',"What's this? What are these?"],5:['play','Say it first! Then Simon says.'],6:['talk','You are Simon! Tell me how to move.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:c=>({notes:{arm:true,hand:true,leg:true,foot:true}})};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -1188,7 +1207,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -1307,7 +1326,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 7 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1398,6 +1417,7 @@ function set(o){Object.assign(S,o);pushState();}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
 // A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
 function sayLine(c,k,o){
+  try{(window.__said=window.__said||[]).push([S.slide,c,k]);}catch(e){}
   if(c==='narr'){say(c,k,o);return;}
   setExprFor(c,LINES[k].f||'neutral');
   if(LINES[k].f==='excited')fire({t:'hop',c});
@@ -1433,7 +1453,7 @@ function stepsAll(n){
 let TB=null;
 function tbHtml(sl){
   const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
-  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];if(g.list)return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><ul style="margin:0;padding-left:22px;font:600 18px/1.4 Fredoka,system-ui,sans-serif;color:#16223F">${g.items.map(it=>`<li style="margin:0 0 6px">${it.h||T(it.t)}</li>`).join('')}</ul></div>`;return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
   return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
     ${TB.map(grp).join('')}
     ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
@@ -1573,7 +1593,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);if(typeof bbInit==='function')bbInit(SLIDES[i].n);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

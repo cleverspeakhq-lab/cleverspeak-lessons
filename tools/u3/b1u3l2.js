@@ -27,31 +27,31 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Toy bag',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"What do you think is in the bag?" Accept any guess. Reveal the toy and model "It\'s a ball."',does:'Guesses (any word, any language, or pointing).',goal:'Curious about the toys. Hears "It\'s a ___."',
-  br:[['Guesses right','"Yes! It\'s a ball!" Reveal it.'],['Guesses something else','"Maybe! Let\'s look." Reveal: "It\'s a ball."'],['Uses their own language','Fine. Reveal and say it in English.'],['No answer','Shake the bag, show the shadow, then reveal.']],
+  say:"Ask \"What's in the bag?\" The child guesses. Tap the bag to show the toy. Tap again for the next toy.",does:'Guesses (any word, any language, or pointing).',goal:"What is it? It's a ball.",
+  br:[['Guesses right','"Yes! It\'s a ball!"'],['Guesses something else','"Maybe! Let\'s look." Reveal: "It\'s a ball."'],['Uses their own language','Fine. Reveal and say it in English.'],['No answer','Shake the bag, show the shadow, then reveal.']],
   tips:['Play two or three toys if there is time. Don\'t teach yet.']},
  {n:2,title:'Toy words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play doll, ball, car, kite. Ask "Do you like balls?" and "Which toy do you like?" Model a fuller phrase: "I like kites!"',does:'Taps and names toys. Says which toy they like.',goal:'Recognizes and names the four toys.',
-  br:[['Names a toy','"Yes, a car! Do you like cars?"'],['Says "Yes" / "No"','Accept it: "Me too!" or "No? OK!"'],['Points to a toy','"The kite! I like kites!"'],['No answer','Play the word and point together.']],
+  say:"Point to each toy and say it: doll, ball, car, kite. The child says it after you. Ask \"Which toy do you like?\"",does:'Taps and names toys. Says which toy they like.',goal:"ball, car, doll, kite",
+  br:[['Names a toy','"Yes, a car! Do you like cars?"'],['Says "Yes" / "No"','Accept it: "Me too!" or "No? OK!"'],['Points to a toy','"The kite! I like kites!"'],['No answer','Say the word and point together.']],
   tips:['Model "I like ___s" but don\'t make them repeat it.','No grammar talk about the "s". Just use it.']},
  {n:3,title:'What is it?',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Leo: "What is it?" Peek a little more each time. The child guesses. If they say "car": "Yes, it\'s a car." Then invite "It\'s a car."',does:'Guesses the toy, then says "It\'s a ___."',goal:'Answers "What is it?" with "It\'s a ___."',
-  br:[['Says "Car."','"Yes, it\'s a car!" Show the frame and invite the full phrase.'],['Says "It\'s a car."','Celebrate. New toy.'],['Wrong guess','"Hmm, let\'s look more." Peek.'],['No answer','Peek more, then give two choices: "Car or kite?"']],
+  say:"Read Leo's question. Tap the picture to show a bit more. The child guesses: \"It's a car!\"",does:'Guesses the toy, then says "It\'s a ___."',goal:"What is it? It's a ___.",
+  br:[['Says "Car."','"Yes, it\'s a car!" Point to the sentence.'],['Says "It\'s a car."','Celebrate. New toy.'],['Wrong guess','"Hmm, let\'s look more." Peek.'],['No answer','Peek more, then give two choices: "Car or kite?"']],
   tips:['The child can tap the picture to see more.','Each new toy is a fresh chance to say the full phrase.']},
  {n:4,title:'How many?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Isla: "How many balls?" The child counts and chooses: "Two balls." For one: "One ball."',does:'Counts, taps the answer and says it.',goal:'Answers "How many ___?" with "One ___." / "Two ___s."',
+  say:"Read Isla's question. The child counts and taps the answer. Tap the toys for a new picture.",does:'Counts, taps the answer and says it.',goal:"One ball. Two balls.",
   br:[['Says "Two ball."','"Two balls! Great." Then the next group.'],['Says "Two."','"Two balls! Yes!" Point to the answer.'],['Taps the wrong one','Count together: "One, two. Two balls."'],['Asks "How many?"','Great! Answer it and swap roles.']],
   tips:['Model the plural gently. Never explain the grammar.','Let the child ask "How many?" once too.']},
  {n:5,title:'Toy Shop Count',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'You: "I want two kites." The child finds them, puts them in the basket and says "Two kites." Then swap: the child asks you.',does:'Listens, counts toys into the basket, says how many.',goal:'Understands a number + toy and says "Two kites."',
+  say:'You: "I want two kites." The child finds them, puts them in the basket and says "Two kites." Then swap: the child asks you.',does:'Listens, counts toys into the basket, says how many.',goal:"I want two cars.",
   br:[['Counts right and says it','Star! "Thank you!" New order.'],['Counts right, says nothing','"How many kites?" Wait for the words.'],['Wrong toy or number','"Hmm, I want two kites." Say it again.'],['Wants to be the shopper','Swap! They say "I want…". You count.']],
   tips:['The shelves change every round, so they must listen and count.','Accept "Two kite." Model "Two kites!" and move on.']},
  {n:6,title:'Choose My Toys',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child chooses toys for their box. Ask "What toys do you have?" and "How many cars?" React to what they choose.',does:'Builds a toy box and tells you about it.',goal:'Names toys and says how many, by their own choice.',
+  say:'The child chooses toys for their box. Ask "What toys do you have?" and "How many cars?" React to what they choose.',does:'Builds a toy box and tells you about it.',goal:"Two cars. One ball.",
   br:[['Says "Cars."','"Cars! How many cars?"'],['Says "Three cars."','"Wow, three cars! Do you like cars?"'],['Only taps','"Tell me! What toys do you have?"'],['Asks you','Great! Tell them about your toys.']],
   tips:['Follow the child. There is no right box.','Let them add and take away. Ask about what changes.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"What\'s your favorite toy?" Show some of that toy: "How many ___?" Praise them for telling you what they like and how many.',does:'Names a favorite toy and answers how many.',goal:'Celebrate. Record the assessment below.',
+  say:'"What\'s your favorite toy?" Show some of that toy: "How many ___?" Praise them for telling you what they like and how many.',does:'Names a favorite toy and answers how many.',goal:"Two cars. I like kites!",
   br:[['Does it alone','"You told me all by yourself!"'],['Needs help','One model, then celebrate.']],
   tips:['Praise something specific: "You told me you like kites, and how many!"']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -77,33 +77,34 @@ function basketHtml(x,y,w,h,b,lab){let o=`<div class="tray" style="left:${x}px;t
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),20,860,500));
-  if(S.lit)add(bbLit(S.lit,20,160,{tx:80,fs:36}));
+  add(bbLit('n_favtoy',20,160,{tx:80,fs:26,t:'Your favorite toy?'}));
   TOYS.forEach((k,i)=>add(bbCard(k,400+i*240,190,210,220,{fs:36,on:S.fav===k,act:'fav:'+k})));
   if(S.fav)add(`<div class="tray" style="left:400px;top:450px;width:930px;height:200px"></div>`+toyGroup(S.fav,S.rn,410,460,910,180,{pop:'r'+S.fav+S.rn}));
-  if(S.rq&&S.fav)add(bbSent(`${GAP} ${S.fav}s.`));
+  add(bbSent(S.fav?`I like ${S.fav}s! ${capQ(S.rn,S.fav)}.`:`I like ${GAP}s!`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL);
   if(n===1){
     add(bbFig(face(cast[0],S.rev?'excited':'happy'),30,860,540));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
+    add(bbLit('n_inbag',30,160,{tx:90,t:"What's in the bag?"}));
     if(S.sil&&!S.rev)add(`<div class="obj sil" style="left:560px;top:170px;width:200px;height:200px;z-index:2;transform:rotate(-12deg)">${CSObj.svg(S.toy)}</div>`);
     add(objHtml('bag',450,280,400,{col:'#EF8A68',attr:'id="bag" data-act="bag"',z:3}));
     if(S.rev)add(bbCard(S.toy,980,190,360,420,{fs:50}));
+    add(bbSent(S.rev?`It's a ${S.toy}.`:`It's a ${GAP}.`));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),20,860,500));
-    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    add(bbLit('n_which',20,160,{tx:80,fs:34}));
     TOYS.forEach((k,i)=>add(bbCard(k,330+i*300,260,270,340,{fs:48,on:S.hl===k,ok:S.liked===k,act:'w:'+k})));
   }else if(n===3){
     add(bbFig(face(cast[0],S.peek>=3?'excited':'happy'),1300,860,520));
-    if(S.lit)add(bbLitR(S.lit,160));
+    add(bbLitR('whatis',160));
     const cov=[74,52,30,0][S.peek];
     add(`<div class="pcard" style="left:330px;top:165px;width:540px;height:540px;padding:40px" data-act="peek">${CSObj.svg(S.toy)}<div class="peek"><div class="pcov" style="height:${cov}%"></div></div></div>`);
-    if(S.fr)add(bbSent(S.peek>=3?`It's a ${S.toy}.`:`It's a ${GAP}.`));
+    add(bbSent(S.peek>=3?`It's a ${S.toy}.`:`It's a ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),20,860,500));
-    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
-    add(`<div class="tray" style="left:430px;top:200px;width:560px;height:420px"></div>`+toyGroup(S.toy,S.n,450,220,520,380,{pop:'g'+S.toy+S.n}));
+    add(bbLit('hm_'+S.toy,20,160,{tx:80}));
+    add(`<div class="tray" style="left:430px;top:200px;width:560px;height:420px;cursor:pointer" data-act="ng"></div>`+toyGroup(S.toy,S.n,450,220,520,380,{pop:'g'+S.toy+S.n}));
     const opts=S.flip?[2,1]:[1,2];
     opts.forEach((k,i)=>add(`<div class="pcard${S.ans===k?(k===S.n?' ok':' hl'):''}" id="opt${k}" style="left:1040px;top:${220+i*220}px;width:400px;height:180px;font-size:56px;grid-template-rows:1fr;padding:10px" data-act="a:${k}">${T(capQ(k,S.toy))}.</div>`));
   }else if(n===5){
@@ -118,7 +119,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     TOYS.forEach((k,i)=>{const c=S.box[k]||0;for(let j=0;j<c;j++)add(`<div class="gi pop" style="left:${270+j*112}px;top:${285+i*108}px;width:100px;height:100px" data-act="rm:${k}">${CSObj.svg(k)}</div>`);
       if(c)add(`<div class="cnt" style="left:1160px;top:${300+i*108}px">${c}</div>`);});
     add(bbFig(face(cast[0],'happy'),1290,740,440));
-    if(S.lit)add(bbLitR(S.lit,160,{fs:36}));
+    add(bbLitR('whattoys',160,{fs:30}));
     add(bbSayStrip(['Two cars.','One ball.','I like kites!']));
   }
 }
@@ -131,7 +132,8 @@ function back(k){if(!(S.basket[k]>0))return;const st=Object.assign({},S.stock),b
 function addBox(k,d){const b=Object.assign({},S.box);b[k]=Math.max(0,Math.min(6,(b[k]||0)+d));set({box:b});}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
-  if(n===1&&t==='bag')fire({t:'shake',sel:'#bag'});
+  if(n===1&&t==='bag'){if(!S.rev)set({rev:true});else set({rev:false,toy:TOYS[(TOYS.indexOf(S.toy)+1)%TOYS.length]});}
+  if(n===4&&t==='ng')set({toy:pick(TOYS),n:Math.random()<.5?1:2,flip:Math.random()<.5,ans:null});
   if(n===2&&t==='w'){set({hl:k});word('w_'+k);}
   if(n===3&&t==='peek'&&S.peek<3)set({peek:S.peek+1});
   if(n===4&&t==='a'){const v=+k;set({ans:v});if(v===S.n){fire({t:'celebrate'});}else fire({t:'shake',sel:'#opt'+v});}
@@ -189,4 +191,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look',"What's in the bag?"],2:['listen','Which toy do you like?'],3:['listen','What is it? Say "It\'s a…"'],4:['talk','How many? Count and say!'],5:['play','Listen, count, say it!'],6:['talk','Make your toy box! Tell me.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

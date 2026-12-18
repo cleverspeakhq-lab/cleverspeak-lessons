@@ -30,32 +30,32 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:"What's for dinner?",stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Four covered plates. "What do you think is here?" Accept guesses, then lift a lid (or the child taps one).',does:'Guesses, any word or language.',goal:'Curious about the food. Meets the topic.',
+  say:"Look at the plates. Ask \"What's this?\" The child names the foods. Tap a plate to put the lid on or off.",does:'Guesses, any word or language.',goal:"What's this?",
   br:[['Guesses "pizza"','"Maybe! Let\'s look!" Lift a lid.'],['Says a Lesson 2 food','"Fish? Let\'s see!" Great memory.'],['No answer','Lift one lid. "Look! Yum!"']],
   tips:['No teaching yet. Keep the surprise.']},
  {n:2,title:'New food words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'The child taps and says pizza, rice, cake, bread. Then the mixed set: "Find the bread." (old foods are in there too)',does:'Taps, says the words, finds a named food.',goal:'Recognizes and says pizza, rice, cake, bread.',
-  br:[['Says the word','"Yes! Bread!"'],['Finds an old food','"That\'s juice! Find the bread."'],['Says "cookie" for cake','"It\'s cake!" Accept, model.'],['No answer','Play the word and point together.']],
+  say:"Point to each card and say it: pizza, rice, cake, bread. The child says it after you. Then: \"Find the bread.\"",does:'Taps, says the words, finds a named food.',goal:"pizza, rice, cake, bread",
+  br:[['Says the word','"Yes! Bread!"'],['Finds an old food','"That\'s juice! Find the bread."'],['Says "cookie" for cake','"It\'s cake!" Accept, model.'],['No answer','Say the word and point together.']],
   tips:['Mixed set = the four new foods + juice, chicken, fish, ice cream.']},
  {n:3,title:"What's this?",stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Alex: "What\'s this?" Lift the lid a little at a time. The child guesses. If they say "rice": "This is rice." Then invite the full answer.',does:'Guesses, then says "This is ___."',goal:'Answers "What\'s this?" with "This is ___."',
-  br:[['Says "Rice."','"This is rice!" Show the frame. Invite it.'],['Says "This is rice."','Celebrate. Next plate.'],['Wrong guess','"Hmm! Let\'s look more." Lift a bit more.'],['Asks "What\'s this?"','Great! Answer it. Swap roles.']],
+  say:'Alex: "What\'s this?" Lift the lid a little at a time. The child guesses. If they say "rice": "This is rice." Then invite the full answer.',does:'Guesses, then says "This is ___."',goal:"What's this? This is pizza.",
+  br:[['Says "Rice."','"This is rice!" Point to the sentence.'],['Says "This is rice."','Celebrate. Next plate.'],['Wrong guess','"Hmm! Let\'s look more." Lift a bit more.'],['Asks "What\'s this?"','Great! Answer it. Swap roles.']],
   tips:['Take both roles. Then let the child ask.']},
  {n:4,title:'I like…',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Zoe names a food and says if she likes it ("This is cake. I don\'t like cake."). Then: "What about you?" The child chooses and says.',does:'Chooses a thumb and says "I like ___." or "I don\'t like ___."',goal:'Names the food and shares a preference.',
+  say:'Zoe names a food and says if she likes it ("This is cake. I don\'t like cake."). Then: "What about you?" The child chooses and says.',does:'Chooses a thumb and says "I like ___." or "I don\'t like ___."',goal:"This is cake. I like cake.",
   br:[['Says "I like pizza."','"You like pizza! Me too!"'],['Says "No."','"You don\'t like cake. OK!" Model it.'],['Says "Yummy!"','"You like it! I like cake." Model.'],['No answer','Thumbs choice, then model once.']],
   tips:['Not everyone likes cake or pizza. Zoe doesn\'t like cake. That\'s fine.']},
  {n:5,title:'Mystery Plate',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'A covered plate. The lid lifts only after the child guesses ("Pizza?") or asks "What\'s this?" Then they say "This is ___." for the star.',does:'Guesses or asks, then names the food.',goal:'Asks or answers "What\'s this?" to reveal and name food.',
+  say:'A covered plate. The lid lifts only after the child guesses ("Pizza?") or asks "What\'s this?" Then they say "This is ___." for the star.',does:'Guesses or asks, then names the food.',goal:"This is pizza!",
   rules:'Rule: a guess or a question lifts the lid.',
   br:[['Guesses','Lift! "Let\'s see!"'],['Asks "What\'s this?"','Lift and praise the question.'],['Names it after','"This is pizza!" Star.'],['No answer','Shake the plate, peek a bit, wait. Not yet = model and retry.']],
   tips:['Guess first, then reveal. Wrong guesses are fine.','6 stars finishes the game.']},
  {n:6,title:'My Food Talk',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child puts two foods on their plate and tells you: "This is pizza. I like pizza." Your plate is covered: they ask "What\'s this?" to see your food.',does:'Names two foods, shares preferences, asks about yours.',goal:'A connected talk: name, prefer, ask back.',
+  say:'The child puts two foods on their plate and tells you: "This is pizza. I like pizza." Your plate is covered: they ask "What\'s this?" to see your food.',does:'Names two foods, shares preferences, asks about yours.',goal:"This is ___. I like ___.",
   br:[['Names and prefers','"Wow! Do you like rice too?"'],['Only names','"Do you like it?" Wait.'],['Asks "What\'s this?"','Lift one lid: "This is bread. I like bread."'],['Pretend food','Great! Any food talk counts.']],
   tips:['All eight foods are on the menu.','Your plate stays covered so they have a reason to ask.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'The child names one food, asks you "What\'s this?" once, and shares one preference. Praise naming and giving an opinion.',does:'Names a food, asks a question, shares a preference.',goal:'Celebrate. Record the assessment below.',
+  say:'The child names one food, asks you "What\'s this?" once, and shares one preference. Praise naming and giving an opinion.',does:'Names a food, asks a question, shares a preference.',goal:"What's this? This is ___.",
   br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
   tips:['Praise the opinion, never the choice of food.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -83,10 +83,9 @@ function recapStage(add,makeFig,cast,nm){
   room(add);
   add(bbFig(face(cast[0],'excited'),40,860,540));
   FOODS.forEach((k,i)=>add(dish(k,420+i*285,230,250,{hl:S.rf===k,attr:`data-act="rf:${k}"`})));
-  if(S.lit)add(bub(S.lit,40,160,{tx:80}));
-  if(S.rf){add(pillAt(`This is ${FW(S.rf)}.`,470,44));
-    if(S.rq)add(pillAt("What's this?",580,44));
-    if(S.rpref)add(pillAt(likeS(S.rpref,S.rf),690,44));}
+  add(bbBub('x',40,160,{fs:40,tx:80,t:"What's this?"}));
+  add(pillAt(S.rf?`This is ${FW(S.rf)}.`:`This is ${GAP}.`,530,44));
+  add(pillAt(`I like ${GAP}. / I don't like ${GAP}.`,640,44));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   room(add);
@@ -94,7 +93,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div class="cloth" style="left:120px;top:500px;width:1000px;height:70px"></div>`+table(100,550,1040));
     FOODS.forEach((k,i)=>add(dish(k,140+i*240,360,220,{lid:!S.lids[k],hl:S.hl===k,lab:S.lids[k],attr:`data-act="lid:${k}"`,id:'d_'+k})));
     add(bbFig(face(cast[0],'excited'),1240,860,600));
-    if(S.lit)add(bub(S.lit,1280,170,{tx:70}));
+    add(bbBub('x',1180,170,{fs:40,r:1,tx:70,t:"What's this?"}));
   }else if(n===2){
     if(!S.mix)FOODS.forEach((k,i)=>add(fcard(k,40+i*300,200,270,380,{num:i+1,on:S.hl===k,act:'c:'+k})));
     else S.mixset.forEach((k,i)=>add(fcard(k,40+(i%4)*295,160+Math.floor(i/4)*290,265,265,{fs:36,on:S.hl===k,ok:S.res===k,id:'m_'+k,act:'mx:'+k,hid:S.clue||S.res&&S.res!==k})));
@@ -103,15 +102,15 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbFig(face(cast[0],'happy'),30,860,560));
     const lift=[0,22,48,100][S.peek];
     add(`<div class="dish" style="left:560px;top:230px;width:520px;height:416px">${CSObj.svg('plate')}<div class="food">${CSObj.svg(S.one)}</div><div class="lidc" style="transform:translateY(-${lift}%)${S.peek===3?';opacity:0':''}" data-act="peek">${CSObj.svg('cover')}</div></div>`);
-    if(S.lit)add(bub(S.lit,40,160,{tx:80}));
-    if(S.fr===1&&S.lit!=='whatsthis')add(bbSent("What's this?"));
-    if(S.fr===2)add(bbSent(S.peek===3?`This is ${FW(S.one)}.`:`This is ${GAP}.`));
+    add(bbBub('x',40,160,{fs:40,tx:80,t:"What's this?"}));
+    add(bbSent(S.peek===3?`This is ${FW(S.one)}.`:`This is ${GAP}.`));
   }else if(n===4){
     FOODS.forEach((k,i)=>{add(dish(k,60+i*300,280,260,{hl:S.zk===k,attr:`data-act="z:${k}"`}));add(prefMark(S.cp[k],60+i*300+180,240,90));});
     add(bbFig(face(cast[0],S.zk&&ZPREF[S.zk]==='n'?'ok':'happy'),1290,860,600));
-    if(S.lit)add(bub(S.lit,1010,160,{r:1,tx:110}));
+    {const z=S.zk||FOODS[0];add(bbBub('x',900,160,{fs:36,r:1,tx:110,t:`This is ${FW(z)}. ${likeS(ZPREF[z],z)}`}));}
     if(S.zk){['y','n'].forEach((v,i)=>add(`<div class="pp${S.cp[S.zk]===v?' hl':''}" style="left:${430+i*220}px;top:520px;width:160px;height:160px" data-act="cp:${v}">${CSObj.svg(v==='y'?'like':'nolike')}</div>`));
-      if(S.cp[S.zk])add(bbSent(likeS(S.cp[S.zk],S.zk)));}
+    }
+    add(bbSent(S.zk&&S.cp[S.zk]?likeS(S.cp[S.zk],S.zk):`I like ${GAP}. / I don't like ${GAP}.`));
   }else if(n===5){
     add(`<div class="cloth" style="left:240px;top:620px;width:900px;height:60px"></div>`+table(220,660,940));
     add(dish(S.mk,420,220,520,{lid:S.mlid,id:'mplate',attr:'data-act="mp"'}));
@@ -126,7 +125,6 @@ function renderSlide(n,add,makeFig,cast,nm){
     S.tfood.forEach((k,i)=>{add(dish(k,680+i*270,330,250,{lid:!S.topen[i],lab:S.topen[i],attr:`data-act="tl:${i}"`}));if(S.topen[i])add(prefMark(S.tpref[i],680+i*270+170,300,80));});
     ALL.forEach((k,i)=>add(pp(k,40+i*125,630,105,{dim:S.plate.includes(k),attr:`data-act="add:${k}"`})));
     add(bbFig(face(cast[0],'happy'),1300,740,520));
-    if(S.lit)add(bub(S.lit,1000,140,{r:1,tx:110,fs:36}));
     add(`<div class="bbsay">You can say:${['This is pizza.','I like rice.',"What's this?"].map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
@@ -148,6 +146,7 @@ function onAct(a){
   if(n===4&&t==='cp'&&S.zk){const cp=Object.assign({},S.cp);cp[S.zk]=k;set({cp});}
   if(n===5&&t==='mp'&&S.mlid)fire({t:'shake',sel:'#mplate'}); // tapping alone never opens it
   if(n===6){if(t==='add'&&!S.plate.includes(k)&&S.plate.length<2)set({plate:S.plate.concat([k])});if(t==='rm')set({plate:S.plate.filter(x=>x!==k)});}
+  if(n===6&&t==='tl'){const o=S.topen.slice();o[+k]=!o[+k];set({topen:o});}
   if(n===7&&t==='rf')set({rf:k,rq:false,rpref:null});
 }
 function onDone(m){}
@@ -194,6 +193,7 @@ function stepsFor0(n,c,N){
 }
 
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
-const BB_TYPE={1:['look','What do you think is under the lids?'],2:['listen','Listen and say. Find the food!'],3:['listen',"What's this? Say \"This is…\""],4:['talk','Do you like it? Say "I like…" or "I don\'t like…"'],5:['play',"Guess the food! Or ask \"What's this?\""],6:['talk','Make your plate! Tell me about your food.'],7:['review','Look what you can do! Say it.']};
+const BB_TYPE={1:['look','Look! What food can you see?'],2:['listen','Listen and say. Find the food!'],3:['listen',"What's this? Say \"This is…\""],4:['talk','Do you like it? Say "I like…" or "I don\'t like…"'],5:['play',"Guess the food! Or ask \"What's this?\""],6:['talk','Make your plate! Tell me about your food.'],7:['review','Look what you can do! Say it.']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,stepsAll(n));}
+function toolbox(n){return bbToolbox(n,stepsAll(n));}
+const BB_INIT={1:c=>({lids:{pizza:true,rice:true,cake:true,bread:true}})};

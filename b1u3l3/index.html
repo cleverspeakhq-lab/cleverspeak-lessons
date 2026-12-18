@@ -659,6 +659,28 @@ function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=
 // Play a narrator question and show it in the top bar.
 function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
+/* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
+   BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
+   lit when the teacher plays it), plus anything else that should be visible from the start. */
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
+  if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
+  Object.assign(S,o);}
+
+/* Teacher notes = plain suggestions (Marc 2026-12-18: "The notes are suggestions on how the teacher can do the lessons").
+   Every slide that is not a game: everything is already on the screen, so the panel only says what the teacher can do.
+   Games keep their buttons (autoToolbox). */
+function bbNotes(n){const sl=SLIDES[S.slide],g=[];
+  const L=t=>({t});
+  const ideas=[sl.say].concat(sl.tips||[]).filter(Boolean).filter(t=>!/Character voices are off|carries over/i.test(t));
+  if(ideas.length)g.push({g:'idea',t:'You can',list:1,items:ideas.map(L)});
+  if(sl.does)g.push({g:'idea',t:'The child',list:1,items:[L(sl.does)]});
+  if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
+  return g;}
+function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: taking turns, It's your turn. It's my turn. Thank you. Good job! Let's play together., an original animated story about two friends sharing a ball game, a pass-the-turn token game, a build-a-tower-together challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b1u3l3',title:"Let's Play Together",num:3};
@@ -696,32 +718,32 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Game time',stage:'Stage 1 · Introduction · 2 min',min:2,slots:2,
-  say:'"What are they going to play?" Invite a guess. Leo reaches for the ball first. Zoe: "Let\'s play together."',does:'Guesses ("ball", "game") or points.',goal:'Understands that two friends want to play the same game.',
+  say:'"What are they going to play?" Invite a guess. Leo reaches for the ball first. Zoe: "Let\'s play together."',does:'Guesses ("ball", "game") or points.',goal:"Let's take turns!",
   br:[['Says "ball"','"Yes! A ball game!"'],['Guesses something else','"Maybe! Look, a ball and a basket."'],['No answer','Point to the ball and the basket. Model "A ball game!"']],
   tips:['Keep it short. The story comes soon.']},
  {n:2,title:'Phrase discovery',stage:'Stage 2 · Discover words · 4 min',min:4,slots:2,
-  say:'Play each phrase with a gesture: your turn (open hand out), my turn (hand on chest), thank you (smile), good job (thumbs up). Ask "Who says it?"',does:'Copies the gesture, chooses who speaks, tries a phrase.',goal:'Understands the four phrases and links each to a gesture.',
-  br:[['Does the gesture','"Yes!" Do it together and say the phrase.'],['Chooses a friend','That friend says it. Next phrase.'],['Says a phrase','React for real: "Thank you!"'],['No answer','Do the gesture, play the phrase once, move on.']],
+  say:"Say each phrase with a gesture: your turn (open hand out), my turn (hand on chest), thank you (smile), good job (thumbs up). The child copies. Ask \"Who says it?\"",does:'Copies the gesture, chooses who speaks, tries a phrase.',goal:"It's your turn. My turn. Thank you. Good job!",
+  br:[['Does the gesture','"Yes!" Do it together and say the phrase.'],['Chooses a friend','That friend says it. Next phrase.'],['Says a phrase','React for real: "Thank you!"'],['No answer','Do the gesture, say the phrase once, move on.']],
   tips:['The child taps Leo or Zoe to choose who speaks, then taps a phrase.','No long drill. One or two rounds of each.']},
  {n:3,title:'Story: My Turn!',stage:'Stage 3 · Language model · 4 min',min:4,slots:0,
-  say:'Play each picture. Pause before picture 3: "What can they say?" Guide toward "It\'s your turn." or "It\'s my turn."',does:'Listens and suggests a phrase at the pause.',goal:'Understands how the friends solve it by taking turns.',
-  br:[['Says "Your turn"','"Yes! It\'s your turn!" Play picture 3.'],['Says "Share"','"Yes! They can take turns. It\'s your turn!"'],['Says "No!"','"Hmm, both want it. What can Zoe say?"'],['No answer','Model it with the gesture, then play.']],
-  tips:['Nobody is bad here. Both friends just want to play.','Narration plays only when you press it. The words light up.']},
+  say:"Read each picture, then tap › for the next one. Pause before picture 3: \"What can they say?\"",does:'Listens and suggests a phrase at the pause.',goal:"It's your turn.",
+  br:[['Says "Your turn"','"Yes! It\'s your turn!" Next picture.'],['Says "Share"','"Yes! They can take turns. It\'s your turn!"'],['Says "No!"','"Hmm, both want it. What can Zoe say?"'],['No answer','Model it with the gesture, then play.']],
+  tips:['Nobody is bad here. Both friends just want to play.','Read with feeling. Act the voices.']},
  {n:4,title:'What should they say?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:2,
-  say:'Show each moment: "What should they say?" The child says or taps a phrase. Accept sensible answers and model the target.',does:'Says or chooses a phrase for each moment.',goal:'Chooses a fitting phrase for waiting, getting a turn and finishing.',
-  br:[['Says "You play."','"Yes, it\'s your turn!" Accept it.'],['Taps a phrase that fits','"Yes!" Accept, the friend says it.'],['Taps one that doesn\'t fit','"Hmm. Leo gives the ball. What can Zoe say?"'],['No answer','Light up two phrases to choose from.']],
+  say:'Show each moment: "What should they say?" The child says or taps a phrase. Accept sensible answers and model the target.',does:'Says or chooses a phrase for each moment.',goal:"It's your turn. / Thank you. / Good job!",
+  br:[['Says "You play."','"Yes, it\'s your turn!" Accept it.'],['Taps a phrase that fits','"Yes!" Accept, the friend says it.'],['Taps one that doesn\'t fit','"Hmm. Leo gives the ball. What can Zoe say?"'],['No answer','Point to two phrases to choose from.']],
   tips:['Accept any phrase that makes sense, then model the target.']},
  {n:5,title:'Pass the Turn',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'The star token moves only with words: "It\'s your turn." passes it, "It\'s my turn." takes it. The one with the token throws the ball. Use "Thank you" and "Good job" naturally.',does:'Says a turn phrase to move the token, then throws.',goal:'Uses turn phrases to move the game forward.',
+  say:'The star token moves only with words: "It\'s your turn." passes it, "It\'s my turn." takes it. The one with the token throws the ball. Use "Thank you" and "Good job" naturally.',does:'Says a turn phrase to move the token, then throws.',goal:"It's my turn!",
   rules:'Rule: no words, no token.',
   br:[['Says "My turn!"','"Yes, it\'s your turn. Go ahead!" Move the token.'],['Just taps the token','"What can you say?" Wait.'],['Says "Thank you" or "Good job"','Add a heart. React for real.'],['Forgets to pass it back','"Can I have a turn?" Wait for "It\'s your turn."']],
   tips:['10 balls in the basket together wins. Nobody loses.','The child taps the token when they want it. It pulses until they say the words.']},
  {n:6,title:"Let's Play Together",stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'Build a tower together. Take turns. On each turn the child chooses: "Red or blue?" You take turns too. Let the child start, wait and respond.',does:'Takes turns, chooses a block, uses the phrases with you.',goal:'A real shared game with turn-taking and kind words.',
+  say:'Build a tower together. Take turns. On each turn the child chooses: "Red or blue?" You take turns too. Let the child start, wait and respond.',does:'Takes turns, chooses a block, uses the phrases with you.',goal:"It's your turn. My turn.",
   br:[['Says a phrase','React for real and take your turn.'],['Chooses but says nothing','"Red! Good job! Whose turn is it?"'],['Takes two turns','"Hmm, it\'s my turn!" Smile.'],['Says "Let\'s play together"','Yes! New tower.']],
   tips:['No score. Follow the child and enjoy it.','The phrase cards at the bottom are reminders. Light one up only if needed.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Which phrase do you like?" Then use it once for real: pass the token, say thank you or good job. Praise waiting, inviting and taking turns.',does:'Chooses a phrase and uses it once.',goal:'Celebrate the social language. Record the assessment below.',
+  say:'"Which phrase do you like?" Then use it once for real: pass the token, say thank you or good job. Praise waiting, inviting and taking turns.',does:'Chooses a phrase and uses it once.',goal:"It's your turn. Thank you.",
   br:[['Uses it alone','"You said it by yourself!"'],['Needs help','One model, then celebrate.']],
   tips:['Praise the behavior: "You waited! You said thank you!"']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -767,7 +789,7 @@ const sayL=(c,k)=>bbSay(c,k);
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.lit&&LINES[S.lit]&&!LINES[S.lit].who)add(bbLit(S.lit,30,160,{tx:80,fs:36}));
+  add(bbLit('x',30,160,{tx:80,fs:26,t:'Which one do you like?'}));
   PH.forEach(([k],i)=>add(phCard(k,400+(i%3)*300,160+Math.floor(i/3)*250,270,225,{fs:28,hl:S.ph===k,act:'ph:'+k})));
   if(S.rtok)add(`<div class="token" style="left:${S.rtok==='t'?1020:720}px;top:430px;width:150px;height:150px">${CSObj.svg('token')}</div>`);
 }
@@ -778,13 +800,13 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbFig(face(a,S.reach?'excited':'happy'),120,860,540)+bbFig(face(b,'happy'),1230,860,540));
     add(basketWithBalls(0));
     add(objHtml('ball',S.reach?520:760,S.reach?560:600,110,{hl:S.hl==='ball',attr:'data-act="ball"'}));
-    if(S.lit&&!LINES[S.lit].who)add(bbLitR(S.lit,160));
+    add(bbLitR('x',160,{t:"Let's take turns!"}));
   }else if(n===2){
     const [a,b]=cast,sp=S.active;
     add(bbFig(face(a,'happy'),30,860,500)+bbFig(face(b,'happy'),1320,860,500));
     PH.slice(0,4).forEach(([k],i)=>add(phCard(k,320+i*245,160,230,270,{fs:28,hl:S.hl===k,act:'ph:'+k})));
     cast.forEach((c,i)=>add(`<div style="position:absolute;left:${[30,1320][i]}px;top:360px;width:260px;height:500px;z-index:6;cursor:pointer" data-act="who:${c}"></div>`));
-    if(S.lit&&PHT[S.lit])add(sp===b?bbLitR(S.lit,500,{right:1300,fs:44}):bbLit(S.lit,300,500,{fs:44,tx:60}));
+    {const k=S.hl&&PHT[S.hl]?S.hl:PH[0][0];add(sp===b?bbLitR(k,500,{right:1300,fs:44,t:PHT[k]}):bbLit(k,300,500,{fs:44,tx:60,t:PHT[k]}));}
   }else if(n===3){
     const P=S.panel,p=PANELS[P],nl=p.n;
     add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;background:#FFF8EE;z-index:1"></div>`);
@@ -795,10 +817,11 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(P>=3)add(tossHtml(520,520));
     const slot={leo:[[100,0],[450,0]],zoe:[[1080,1],[720,1]]},used={leo:0,zoe:0};
     p.lines.forEach(([c,k])=>{const [x,r]=slot[c][used[c]++];add(bbLit(k,x,225,{fs:38,r,tx:r?90:70}));});
+    add(bbPager(P,PANELS.length,440));
     add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),20,880,360));
-    if(S.lit&&!LINES[S.lit].who)add(bbLit(S.lit,20,430,{fs:34,tx:70}));
+    add(bbLit('x',20,430,{fs:30,tx:70,t:'What can they say?'}));
     MOM.forEach((m,i)=>{add(mom(m.k,330+i*410,150,380,240,{hl:S.mom===i,attr:`data-act="m:${i}"`}));
       const a=S.ans[i];add(`<div class="frame${S.okm[i]?' a':a?'':' dim'}" style="left:${330+i*410}px;top:410px;width:380px;font-size:36px;padding:8px 10px;text-align:center;white-space:normal">${a?T(PHT[a]||'Yay!'):'…'}</div>`);});
     PH.slice(0,4).forEach(([k],i)=>add(phCard(k,350+i*300,520,270,250,{fs:28,act:'p:'+k})));
@@ -819,7 +842,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     ['red','blue'].forEach((c,i)=>add(`<div class="bbc" style="left:80px;top:${220+i*240}px;width:230px;height:210px" data-act="b:${c}"><div class="pic"><div class="blk" style="position:relative;background:${BCOL[c]};width:130px;height:80px"></div></div><div class="lab">${c}</div></div>`));
     if(S.tower.length>=6)add(`<div class="idea" style="left:900px;top:560px;font-size:44px">We did it together!</div>`);
     add(bbFig(face(cast[0],'happy'),1330,740,560));
-    if(S.lit&&!LINES[S.lit].who)add(bbLitR(S.lit,160,{fs:36}));
+    add(bbLitR('x',160,{fs:36,t:S.turn==='you'?"It's your turn!":'My turn!'}));
     add(chipStrip());
   }
 }
@@ -843,6 +866,7 @@ function onAct(a){
   if(n===1&&t==='ball')set({hl:S.hl==='ball'?null:'ball'});
   if(n===2&&t==='who'){S.active=k;pushState();}
   if(n===2&&t==='ph'){set({hl:k});sayL(S.active,k);}
+  if(n===3&&t==='pg'){const P=Math.max(0,Math.min(PANELS.length-1,S.panel+(+k)));if(P!==S.panel){if(typeof storyTok!=='undefined')storyTok++;stopSpeechAll();set({panel:P,lit:null});}}
   if(n===4&&t==='m')set({mom:+k});
   if(n===4&&t==='p'){const ans=Object.assign({},S.ans);ans[S.mom]=k;const okm=Object.assign({},S.okm);delete okm[S.mom];set({ans,okm});}
   if(n===5&&t==='token'&&S.tok==='t')set({want:true});
@@ -901,7 +925,7 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','What are they going to play?'],2:['listen','Who says it? Tap a friend.'],3:['story','Story: My Turn!'],4:['talk','What should they say?'],5:['play','Say it to pass the turn!'],6:['talk',"Let's build a tower together!"],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -978,7 +1002,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -1097,7 +1121,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 3 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1188,6 +1212,7 @@ function set(o){Object.assign(S,o);pushState();}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
 // A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
 function sayLine(c,k,o){
+  try{(window.__said=window.__said||[]).push([S.slide,c,k]);}catch(e){}
   if(c==='narr'){say(c,k,o);return;}
   setExprFor(c,LINES[k].f||'neutral');
   if(LINES[k].f==='excited')fire({t:'hop',c});
@@ -1223,7 +1248,7 @@ function stepsAll(n){
 let TB=null;
 function tbHtml(sl){
   const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
-  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];if(g.list)return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><ul style="margin:0;padding-left:22px;font:600 18px/1.4 Fredoka,system-ui,sans-serif;color:#16223F">${g.items.map(it=>`<li style="margin:0 0 6px">${it.h||T(it.t)}</li>`).join('')}</ul></div>`;return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
   return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
     ${TB.map(grp).join('')}
     ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
@@ -1363,7 +1388,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);if(typeof bbInit==='function')bbInit(SLIDES[i].n);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

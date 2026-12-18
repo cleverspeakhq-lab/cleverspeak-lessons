@@ -568,6 +568,28 @@ function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=
 // Play a narrator question and show it in the top bar.
 function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
+/* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
+   BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
+   lit when the teacher plays it), plus anything else that should be visible from the start. */
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
+  if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
+  Object.assign(S,o);}
+
+/* Teacher notes = plain suggestions (Marc 2026-12-18: "The notes are suggestions on how the teacher can do the lessons").
+   Every slide that is not a game: everything is already on the screen, so the panel only says what the teacher can do.
+   Games keep their buttons (autoToolbox). */
+function bbNotes(n){const sl=SLIDES[S.slide],g=[];
+  const L=t=>({t});
+  const ideas=[sl.say].concat(sl.tips||[]).filter(Boolean).filter(t=>!/Character voices are off|carries over/i.test(t));
+  if(ideas.length)g.push({g:'idea',t:'You can',list:1,items:ideas.map(L)});
+  if(sl.does)g.push({g:'idea',t:'The child',list:1,items:[L(sl.does)]});
+  if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
+  return g;}
+function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children with a student screen and a teacher control panel that opens in its own window. Four cartoon children greet, ask names and ask how you are. A cover, meet the friends, Hi and Hello, What's your name?, How are you?, a conversation, a Greeting Switch game, a meet-someone-new challenge and a goodbye slide.
 const LESSON={id:'b1u1l1',title:"Let's Meet!",num:1};
@@ -592,27 +614,27 @@ const HOWS=['fine','ok','good','great'];
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Today we meet new friends!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','Type the student\'s name at the top if you want it to show on screen.']},
- {n:1,title:'Meet the friends',stage:'Stage 1 · Introduction · 2 min',min:2,slots:4,say:'"Look! These are our friends." A friend says "Hello!" The child greets back.',does:'Says "Hi!" or "Hello!"',goal:'A comfortable first exchange.',
-  br:[['Says "Hi!" or "Hello!"','The friend hops: "Hi!" Greet another one.'],['Says the name','"Yes! Isla!" Then "Hello, Isla!"'],['No answer','Wave and say "Hello!" yourself. Then wait.']],
+ {n:1,title:'Meet the friends',stage:'Stage 1 · Introduction · 2 min',min:2,slots:4,say:"Read the bubbles. The child says \"Hi!\" or \"Hello!\" to each friend.",does:'Says "Hi!" or "Hello!"',goal:"Hi! / Hello!",
+  br:[["Says \"Hi!\" or \"Hello!\"", "\"Hi!\" Greet another one."], ["Says the name", "\"Yes! Isla!\" Then \"Hello, Isla!\""], ["No answer", "Wave and say \"Hello!\" yourself. Then wait."]],
   tips:['Greet one or two friends. No need to name all four.']},
- {n:2,title:'Hi! Hello!',stage:'Stage 2 · Discover words · 3 min',min:3,slots:2,say:'"Listen!" Isla: "Hi!" Alex: "Hello!" Then: "Now you!"',does:'Repeats once, then answers the friend.',goal:'Says "Hi!" and "Hello!" and answers a greeting.',
-  br:[['Says it','"Great!" The friend greets the child next.'],['No answer','Point to the card and say it together.']],
+ {n:2,title:'Hi! Hello!',stage:'Stage 2 · Discover words · 3 min',min:3,slots:2,say:"Read the bubbles: \"Hi!\" \"Hello!\" The child says them after you. Then you greet the child.",does:'Repeats once, then answers the friend.',goal:"Hi! / Hello!",
+  br:[["Says it", "\"Great!\" Greet them again."], ["No answer", "Point to the card and say it together."]],
   tips:['Do not say the answer before the student tries.','Confidence first, not perfect pronunciation.']},
- {n:3,title:"What's your name?",stage:'Stage 3 · Language model · 4 min',min:4,slots:2,say:'Alex and Isla model: "Hi! What\'s your name?" "I\'m Isla." Then Alex asks the child.',does:'"I\'m ____." Then asks the friend.',goal:'Says "I\'m ___." and asks "What\'s your name?"',
-  br:[['Says the name only','"I\'m Marc!" Model the full answer. Show it on screen.'],['Says "I\'m ___."','Show the name on screen. Celebrate.'],['No answer','Show the "I\'m ___." frame and point to the child.']],
-  tips:['Show the name on screen only after the student says it.']},
- {n:4,title:'How are you?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,say:'"How are you, Zoe?" Zoe: "I\'m great!" Point to each card and say it. Then Zoe asks the child.',does:'"I\'m fine / OK / good / great."',goal:'Answers "How are you?"',
-  br:[['Says an answer','Light up that card. Zoe: "Thank you."'],['Says "Good."','"I\'m good!" Accept it and model.'],['No answer','Point to two cards: "Fine? Great?"']],
-  tips:['Model each answer with your face and voice.','Any one answer said confidently is a success.']},
- {n:5,title:'Talk with Isla',stage:'Stage 5 · Conversation · 4 min',min:4,slots:1,say:'Let Isla ask. You stay quiet. Name first, then feeling.',does:'Answers Isla: name, then feeling.',goal:'Answers two questions with less help.',
-  br:[['Answers','Isla says "Thank you." Next question.'],['No answer','Show "I\'m ___." under the child.']],
-  tips:['Pause after each question.','Prompt less each time.']},
+ {n:3,title:"What's your name?",stage:'Stage 3 · Language model · 4 min',min:4,slots:2,say:"Read the bubbles. Then ask the child: \"What's your name?\" The child says \"I'm ___.\" Then the child asks you.",does:'"I\'m ____." Then asks the friend.',goal:"What's your name? / I'm Marc.",
+  br:[["Says the name only", "\"I'm Marc!\" Point to the sentence."], ["Says \"I'm ___.\"", "Celebrate."], ["No answer", "Point to the sentence and to the child."]],
+  tips:['Type the child\'s name at the top to show it on screen.']},
+ {n:4,title:'How are you?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,say:"Read the bubble: \"How are you?\" Point to each card and say it. The child answers. Tap their card.",does:'"I\'m fine / OK / good / great."',goal:"How are you? / I'm fine.",
+  br:[["Says an answer", "Tap that card. \"Thank you.\""], ["Says \"Good.\"", "\"I'm good!\" Accept it."], ["No answer", "Point to two cards: \"Fine? Great?\""]],
+  tips:["Show each answer with your face and voice."]},
+ {n:5,title:'Talk with Isla',stage:'Stage 5 · Conversation · 4 min',min:4,slots:1,say:"Ask the bubble questions one at a time. The child answers: \"I'm Marc.\" \"I'm fine.\"",does:'Answers Isla: name, then feeling.',goal:"I'm Marc. / I'm fine.",
+  br:[["Answers", "\"Thank you.\" Next question."], ["No answer", "Point to the sentence."]],
+  tips:["Pause after each question."]},
  {n:6,title:'Game: Greeting Switch',stage:'Stage 6 · Game · 5 min',min:5,slots:1,say:'"I say Hi! You say Hello!" Alex greets. The child says the OTHER greeting. A star for each.',does:'Says the opposite greeting.',goal:'Listens and answers with the other greeting.',
   rules:'Rule: say the other greeting to get a star.',
   br:[['Says the other one','Star! Next round.'],['Says the same one','"Listen! Hi! … Hello!" Play the round again.'],['No answer','Point to the "You" card and say it together.']],
   tips:['Stars are for speaking, never for clicking.']},
- {n:7,title:'Meet someone new',stage:'Stage 7 · Challenge and recap · 3 min',min:3,slots:1,say:'"Look! Leo is new. Talk to Leo!" Then stay quiet. Light up each thing the child does.',does:'Greets, asks the name, says own name, asks "How are you?"',goal:'Starts the conversation alone. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Show one card, then celebrate.']],
+ {n:7,title:'Meet someone new',stage:'Stage 7 · Challenge and recap · 3 min',min:3,slots:1,say:"\"Leo is new. Talk to Leo!\" Then stay quiet. You answer as Leo.",does:'Greets, asks the name, says own name, asks "How are you?"',goal:"Hi! / What's your name? / How are you?",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Point to one card, then celebrate."]],
   tips:['Assess communication, not a memorised order.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
@@ -634,8 +656,7 @@ function recapStage(add,makeFig,cast,nm){
   const c=cast[0];
   add(bbFig(face(c,fx(c)),120,860,600));
   add(litC(c,60,160));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,700,160+i*130,620,110,{fs:40,on,ok:on}));});
-  if(S.hint)add(bbSent(LINES[S.hint].t));
+  ['Hi!',"What's your name?","I'm ___.",'How are you?'].forEach((t,i)=>{const on=S.badges.includes(i);add(tcard(t,700,160+i*130,620,110,{fs:48,on,ok:on}));});
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL1);
@@ -660,9 +681,9 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===5){
     const c=cast[0];
     add(bbFig(face(c,fx(c)),60,860,600));
-    add(litC(c,40,160));
-    add(youBox(880,170,500,470,nm||'You',{on:!!S.youFr}));
-    if(S.youFr)add(bbSent(`I'm ${GAP}.`));
+    add(bbLit('x',40,160,{tx:80,fs:34,t:"What's your name? How are you?"}));
+    add(youBox(880,170,500,470,nm||'You',{on:true}));
+    add(bbSent(`I'm ${GAP}.`));
   }else if(n===6){
     const c=cast[0],r=S.round;
     add(bbFig(face(c,fx(c)),60,860,600));
@@ -732,7 +753,8 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! Say hello to our friends.'],2:['listen','Listen. Say "Hi!" and "Hello!"'],3:['listen',"What's your name? Say \"I'm…\""],4:['listen','How are you? Choose and say.'],5:['talk','Talk with Isla!'],6:['play','I say Hi! You say Hello!'],7:['review','Talk to Leo! Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:c=>({last:{[c[0]]:'hello',[c[1]]:'hi',[c[2]]:'hello',[c[3]]:'hi'}}),2:c=>({last:{[c[0]]:'hi',[c[1]]:'hello'}}),3:c=>({last:{[c[0]]:'hiname',[c[1]]:'iam'}}),4:c=>({last:{[c[0]]:'how'}}),7:c=>({last:{[c[0]]:'hi'}})};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -809,7 +831,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -928,7 +950,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 1 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1019,6 +1041,7 @@ function set(o){Object.assign(S,o);pushState();}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
 // A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
 function sayLine(c,k,o){
+  try{(window.__said=window.__said||[]).push([S.slide,c,k]);}catch(e){}
   if(c==='narr'){say(c,k,o);return;}
   setExprFor(c,LINES[k].f||'neutral');
   if(LINES[k].f==='excited')fire({t:'hop',c});
@@ -1054,7 +1077,7 @@ function stepsAll(n){
 let TB=null;
 function tbHtml(sl){
   const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
-  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];if(g.list)return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><ul style="margin:0;padding-left:22px;font:600 18px/1.4 Fredoka,system-ui,sans-serif;color:#16223F">${g.items.map(it=>`<li style="margin:0 0 6px">${it.h||T(it.t)}</li>`).join('')}</ul></div>`;return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
   return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
     ${TB.map(grp).join('')}
     ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
@@ -1194,7 +1217,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);if(typeof bbInit==='function')bbInit(SLIDES[i].n);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

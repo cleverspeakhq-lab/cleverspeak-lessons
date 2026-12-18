@@ -25,32 +25,32 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Birthday scene',stage:'Stage 1 · Introduction · 2 min',min:2,slots:4,
-  say:'"What can you see?" Accept pointing or a word. Then: "I see balloons."',does:'Points, or says a word ("balloons", a number).',goal:'Notices the balloons and numbers. Feels invited in.',
-  br:[['Points','"Yes! Balloons! I see balloons." Say the number they point to.'],['Says a number','"Yes, seven! I see seven!"'],['Says "balloon"','"Yes! I see balloons." Move on.'],['No answer','Light up the balloons and model "I see balloons."']],
+  say:'"What can you see?" Accept pointing or a word. Then: "I see balloons."',does:'Points, or says a word ("balloons", a number).',goal:"one to twelve",
+  br:[['Points','"Yes! Balloons! I see balloons." Say the number they point to.'],['Says a number','"Yes, seven! I see seven!"'],['Says "balloon"','"Yes! I see balloons." Move on.'],['No answer','Point to the balloons and say "I see balloons."']],
   tips:['Don\'t teach birthday words. The balloons are just the way in.']},
  {n:2,title:'Number discovery',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play the numbers, then mix the order. "Tap a number and say it." End with "What\'s your favorite number?"',does:'Taps a number and says it. Chooses a favorite number.',goal:'Recognizes and says several numbers from 1 to 12.',
-  br:[['Says the number','"Yes, nine!" Let them choose the next one.'],['Taps but says nothing','Play it, then point: "What number?"'],['Says the wrong number','"That\'s eight." Play it once. No "wrong".'],['Chooses a favorite','Star it: "Seven! Cool! I like seven too."']],
-  tips:['Vary the order early so it isn\'t just counting.','Hide the words to make it harder for a strong student.']},
+  say:"Point to each number and say it. The child says it after you and taps it. Ask \"What's your favorite number?\"",does:'Taps a number and says it. Chooses a favorite number.',goal:"one to twelve",
+  br:[['Says the number','"Yes, nine!" Let them choose the next one.'],['Taps but says nothing','Say it, then point: "What number?"'],['Says the wrong number','"That\'s eight." Play it once. No "wrong".'],['Chooses a favorite','Star it: "Seven! Cool! I like seven too."']],
+  tips:['Vary the order early so it isn\'t just counting.']},
  {n:3,title:'How old are you?',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Play both roles: "How old are you?" "I\'m seven." Then ask the child: "How old are you?" Offer numbers first if needed.',does:'Says a number, then "I\'m ___."',goal:'Answers "How old are you?" with "I\'m ___."',
-  br:[['Says "Six."','"You\'re six! I\'m six." Then show the frame for "I\'m six."'],['Says "I\'m six."','Celebrate: "Me too!" or "Cool!"'],['Doesn\'t want to say','Fine. "Pretend! How old is Isla?" Never push for real details.'],['No answer','Show the number choices, then the frame.']],
+  say:"Read the bubbles: Alex asks, Isla answers. Then you ask \"How old are you?\" The child taps their age and says it.",does:'Says a number, then "I\'m ___."',goal:"How old are you? I'm six.",
+  br:[['Says "Six."','"You\'re six! I\'m six." Then say "I\'m six."'],['Says "I\'m six."','Celebrate: "Me too!" or "Cool!"'],['Doesn\'t want to say','Fine. "Pretend! How old is Isla?" Never push for real details.'],['No answer','Point to two numbers: "Five or six?".']],
   tips:['A pretend age is fine.','Numbers first, then the full sentence. Don\'t drill.']},
  {n:4,title:'Ask me',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:2,
-  say:'"Ask Alex." When the child asks, Alex answers (only by voice). The child listens and taps the matching number. Then: "Now ask me!"',does:'Asks "How old are you?" and taps the number they hear.',goal:'Asks the age question with support and understands the answer.',
-  br:[['Says "How old?"','"How old are you?" Show the question, then let Alex answer.'],['Asks the full question','Play the answer straight away. Praise the question.'],['Taps the wrong number','Replay the answer: "Listen!"'],['Asks you','Answer with your age (or a fun pretend one).']],
+  say:"The child asks Alex \"How old are you?\" You read Alex's answer. The child taps the number. Then: \"Now ask me!\"",does:'Asks "How old are you?" and taps the number they hear.',goal:"How old are you? I'm ___.",
+  br:[['Says "How old?"','"How old are you?" Point to the question, then answer as Alex.'],['Asks the full question','Answer straight away. Praise the question.'],['Taps the wrong number','Replay the answer: "Listen!"'],['Asks you','Answer with your age (or a fun pretend one).']],
   tips:['The answer has no bubble here, so the child must listen.','Swap the characters with the menus to ask Leo or Zoe too.']},
  {n:5,title:'Balloon Number Pop',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'Give a clue: "Find seven." The child finds it and SAYS the number. "What number?" Pop it only after they say it.',does:'Listens, finds the balloon, says the number, then pops it.',goal:'Recognizes numbers by ear and says them.',
+  say:'Give a clue: "Find seven." The child finds it and SAYS the number. "What number?" Pop it only after they say it.',does:'Listens, finds the balloon, says the number, then pops it.',goal:"eight!",
   rules:'Rule: find it, say it, pop it.',
   br:[['Finds it and says it','Pop! A star. Next clue.'],['Finds it, no word','"What number?" Wait. Pop when they say it.'],['Wrong balloon','"Listen again." Replay the clue.'],['Wants to give clues','Swap! They say "Find …", you find it.']],
   tips:['Reward listening and saying, not speed.','The stars count balloons popped together. There is no losing.']},
  {n:6,title:'Birthday Interview',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:2,
-  say:'Let the child lead: they ask Leo and Zoe "How old are you?" Then the friends ask the child. Show the question starter only if needed.',does:'Asks two friends their age, then answers for themselves.',goal:'Leads a short exchange: asks twice and answers "I\'m ___."',
+  say:"The child asks Leo and Zoe \"How old are you?\" You read their answers. Then the child taps their own age and says it.",does:'Asks two friends their age, then answers for themselves.',goal:"How old are you? I'm ___.",
   br:[['Asks the question','The friend answers at once. Fill the board.'],['Just points at a friend','Show "How old…?" and wait.'],['Says "I\'m six" or "I\'m seven"','"Me too!" or "Cool!" Fill in their card.'],['Asks you too','Great initiative! Answer for real.']],
   tips:['The child decides who to ask first.','This is about asking, not counting.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Choose three numbers. Say them!" Then one last exchange: "How old are you?" "I\'m ___." Let the child ask back.',does:'Says three numbers and completes one age exchange.',goal:'Celebrate one real success, like asking the age question. Record the assessment below.',
+  say:"Ask \"How old are you?\" The child taps their age and answers.",does:'Says three numbers and completes one age exchange.',goal:"How old are you? I'm ___.",
   br:[['Does it alone','"You asked by yourself!" Name it.'],['Needs help','One model, then celebrate.']],
   tips:['Praise something specific: "You asked Leo how old he is!"']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -73,34 +73,34 @@ const WALL='#FFF1F6';
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-  N12.forEach((n,i)=>add(nTile(n,400+(i%6)*170,180+Math.floor(i/6)*165,150,145,{hl:S.picks.includes(n),star:S.picks.includes(n),word:false,attr:`data-act="pk:${n}"`})));
-  if(S.ex>=1)add(bbPill('How old are you?',530,48,400));
-  if(S.ex>=2)add(bbSent(`I'm ${S.age?NUMW[S.age]:GAP}.`));
+  add(bbLit('howold',30,160,{tx:80}));
+  N12.forEach((n,i)=>add(nTile(n,400+(i%6)*170,180+Math.floor(i/6)*165,150,145,{hl:S.picks.includes(n),star:S.picks.includes(n),word:true,attr:`data-act="pk:${n}"`})));
+  add(bbSent(`I'm ${S.age?NUMW[S.age]:GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL);
   if(n===1){
     N12.forEach((k,i)=>add(nBalloon(k,40+i*128,160+(i%2)*60,118,{float:1,hl:S.hl==='all'||S.hl===k,attr:`data-act="b:${k}"`})));
-    cast.forEach((c,i)=>{add(bbFig(face(c,'happy'),110+i*380,860,360));if(S.last[c])add(bbLit(S.last[c],80+i*380,410,{fs:34,tx:70}));});
+    cast.forEach((c,i)=>{add(bbFig(face(c,'happy'),110+i*380,860,360));if(i===0)add(bbLit('comelook',80,410,{fs:34,tx:70}));});
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    add(bbLit('n_tap',30,160,{tx:80,fs:34}));
     S.order.forEach((k,i)=>add(nTile(k,390+(i%4)*290,170+Math.floor(i/4)*185,260,165,{hl:S.hl===k,done:S.done.includes(k),star:S.fav===k,word:!S.nowords,attr:`data-act="n:${k}"`})));
   }else if(n===3){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),60,860,540)+bbFig(face(b,'happy'),1250,860,540));
-    if(S.last[a])add(bbLit(S.last[a],60,160,{tx:90}));
-    if(S.last[b])add(bbLitR(S.last[b],160));
-    if(S.showCh)[5,6,7,8].forEach((k,i)=>add(`<div class="nchip${S.pick===k?' on':''}" style="left:${660+(i%2)*160}px;top:${270+Math.floor(i/2)*160}px" data-act="c:${k}">${k}</div>`));
-    if(S.showFr||S.pick)add(bbSent(`I'm ${S.pick?NUMW[S.pick]:GAP}.`));
+    add(bbLit('howold',60,160,{tx:90}));
+    add(bbLitR('im'+AGE[b],160));
+    [5,6,7,8].forEach((k,i)=>add(`<div class="nchip${S.pick===k?' on':''}" style="left:${660+(i%2)*160}px;top:${270+Math.floor(i/2)*160}px" data-act="c:${k}">${k}</div>`));
+    add(bbSent(`I'm ${S.pick?NUMW[S.pick]:GAP}.`));
   }else if(n===4){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),60,860,520)+bbFig(face(b,'happy'),1260,860,520));
     [[a,400],[b,1050]].forEach(([c,x])=>{const g=S.ages[c];add(`<div class="agec${g?(g===AGE[c]?' ok':''):' q'}${S.asking===c&&!g?' on':''}" id="age_${c}" style="left:${x}px;top:200px">${g||'?'}</div>`);});
-    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:90,fs:36}));
+    add(bbLit('howold',40,160,{tx:90,fs:36}));
+    add(bbLitR('im'+AGE[b],160,{fs:36}));
     [5,6,7,8].forEach((k,i)=>add(`<div class="nchip" style="left:${650+(i%2)*170}px;top:${280+Math.floor(i/2)*170}px" data-act="c:${k}">${k}</div>`));
-    if(S.fr)add(bbSent(S.fr===1?'How old…?':'How old are you?'));
+    add(bbSent(`How old are you? I'm ${GAP}.`));
   }else if(n===5){
     N12.forEach((k,i)=>{const p=BPOS[i];add(nBalloon(k,p.x,p.y+10,150,{float:1,hl:S.picked===k,out:S.popped.includes(k),round:S.round,attr:`id="bal${k}" data-act="b:${k}"`}));});
     add(bbStars(S.stars,12,60,650));
@@ -109,13 +109,13 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===6){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),40,860,400)+bbFig(face(b,'happy'),360,860,400));
-    if(S.last[a])add(bbLit(S.last[a],20,370,{fs:30,tx:70}));
-    if(S.last[b])add(bbLit(S.last[b],360,280,{fs:30,tx:70}));
+    add(bbLit('howold',20,370,{fs:30,tx:70}));
+    add(bbLit('im'+AGE[b],360,280,{fs:30,tx:70}));
     const rows=[a,b,'me'];
     add(`<div class="board2" style="left:720px;top:160px;width:560px;height:480px">${rows.map((c,i)=>{const me=c==='me';const g=me?S.me:S.ages[c];
       return `<div class="brow" style="top:${12+i*152}px">${me?`<div class="ph" style="display:grid;place-items:center">${STAR}</div>`:`<div class="ph"><img src="${faceImg(c)}" alt=""></div>`}<div class="nmx">${me?T(nm||'Me'):CH[c].name}</div><div class="agec${g?' ok':' q'}">${g||'?'}</div></div>`;}).join('')}</div>`);
-    if(S.fr)add(bbPill(S.fr===1?'How old…?':'How old are you?',670,46,720));
-    if(S.showCh)N12.forEach((k,i)=>add(`<div class="nchip${S.me===k?' on':''}" style="left:${1310+(i%2)*100}px;top:${160+Math.floor(i/2)*96}px;width:84px;height:84px;font-size:46px;border-radius:20px" data-act="me:${k}">${k}</div>`));
+    add(bbPill(`How old are you? I'm ${GAP}.`,680,36,690));
+    N12.forEach((k,i)=>add(`<div class="nchip${S.me===k?' on':''}" style="left:${1310+(i%2)*100}px;top:${160+Math.floor(i/2)*96}px;width:84px;height:84px;font-size:46px;border-radius:20px" data-act="me:${k}">${k}</div>`));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;return n===5&&S.target&&!S.swap?{t:`Find ${NUMW[S.target]}.`,k:'ask'}:null;}
@@ -127,11 +127,11 @@ function onAct(a){
   if(n===1&&t==='b'){set({hl:k});}
   if(n===2&&t==='n'){set({hl:k,done:S.done.includes(k)?S.done:S.done.concat([k])});word('num_'+k);}
   if(n===3&&t==='c')set({pick:k,showFr:true});
-  if(n===4&&t==='c'){const c=S.asking;if(!c)return;const ages=Object.assign({},S.ages);
+  if(n===4&&t==='c'){const c=S.asking||S.cast[4][1];if(!c)return;const ages=Object.assign({},S.ages);
     if(k===AGE[c]){ages[c]=k;set({ages});fire({t:'celebrate'});}else fire({t:'shake',sel:'#age_'+c});}
   if(n===5&&t==='b'&&!S.popped.includes(k))set({picked:k});
   if(n===6&&t==='me')set({me:k});
-  if(n===7&&t==='pk')pickRecap(k);
+  if(n===7&&t==='pk')set({age:k,picks:[k]});
 }
 function onDone(m){}
 function popIt(){if(!S.picked)return;set({popped:S.popped.concat([S.picked]),stars:S.stars+1,picked:null,target:null});}
@@ -190,4 +190,5 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Tap a number and say it.'],3:['listen','How old are you? Say "I\'m…"'],4:['talk','Ask "How old are you?" Listen!'],5:['play','Find it, say it, pop it!'],6:['talk','Ask your friends: "How old are you?"'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={6:c=>{const a={};c.forEach(x=>a[x]=AGE[x]);return {ages:a};}};

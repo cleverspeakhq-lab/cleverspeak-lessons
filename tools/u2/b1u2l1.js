@@ -36,37 +36,37 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Welcome to the art table',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:1,
-  say:'"Look! We\'re making art today." Pause. "What can you see?" Then model: "I can see paint."',does:'Points at something and names or describes it. One word is fine.',goal:'Names or tries to name at least one thing on the table.',
-  br:[['Names one thing','React to it: "Yes, paint! I like paint." Light it up.'],['One word or a gesture','Accept it. "Yes! I can see paint." Point together.'],['No answer','Light up one object and model: "I can see paint." Then let them choose one.'],['Says another word','"Yes, I can see that too!" Don\'t add it to the list.']],
-  tips:['No labels on this slide. Words come next.','You or the child can click an object to light it up.']},
+  say:"Read the bubble. The child points and says \"I can see paint.\" Tap a thing to light it up.",does:'Points at something and names or describes it. One word is fine.',goal:"I can see paint.",
+  br:[["Names one thing", "\"Yes, paint! I like paint.\""], ["One word or a gesture", "\"Yes! I can see paint.\" Point together."], ["No answer", "Point to one thing: \"I can see paint.\" Then let them choose one."], ["Says another word", "\"Yes, I can see that too!\""]],
+  tips:["Any thing they name is fine."]},
  {n:2,title:'Meet the six art supplies',stage:'Stage 2 · Vocabulary · 3 min',min:3,slots:1,
-  say:'For each card: play the word, point, say it. "Can you say it?" Then: "Say it again." Between cards: "Which one is paint?"',does:'Listens, points and says each word.',goal:'Names or finds all six, with support where needed.',
-  br:[['Says it','"Yes! Paint." Next card, keep it brisk.'],['One sound or part of it','Say it once more slowly, then invite again. No drilling.'],['No answer','Play it again and point. Say it together.'],['Says another word','"That\'s a good word too. This one is glue."']],
-  tips:['The word appears after the first listen, or when you show it.','No spelling. Listening and saying only.','"Which one is…?" shows all six without words.']},
+  say:"Point and say each word. The child says it after you. Then: \"Which one is paint?\" The child points.",does:'Listens, points and says each word.',goal:"paint, paper, chalk, yarn, glue, tape",
+  br:[["Says it", "\"Yes! Paint.\" Next one, keep it brisk."], ["Part of the word", "Say it once more slowly, then invite again."], ["No answer", "Point and say it together."], ["Says another word", "\"That's a good word too. This one is glue.\""]],
+  tips:["No spelling. Listening and saying only."]},
  {n:3,title:"What's this?",stage:'Stage 3 · Language modeling · 4 min',min:4,slots:1,
-  say:'Model with paint: "What\'s this? This is paint." Then a new one: "What\'s this?" Wait. Then swap: "Your turn. Ask me."',does:'Answers "This is ___." Then asks "What\'s this?"',goal:'Answers at least three: "This is ___." (aim for the full frame).',
-  br:[['Says "This is paint."','"Yes, this is paint!" Show the words. Next object.'],['Says only "paint"','"Yes, this is paint." Invite the full phrase once, no pressure.'],['No answer','First sound ("p…") or two choices. Don\'t show the word yet.'],['Says another word','"Hmm, this is chalk. Look, it\'s white." Try the next one.']],
-  tips:['The answer stays hidden until you show it. The picture stays visible while they speak.','Three or four objects is enough.']},
+  say:"Ask \"What's this?\" The child says \"This is paint.\" Tap the picture for the next one. Then swap: the child asks you.",does:'Answers "This is ___." Then asks "What\'s this?"',goal:"What's this? / This is paint.",
+  br:[["Says \"This is paint.\"", "\"Yes, this is paint!\" Tap for the next one."], ["Says only \"paint\"", "\"Yes, this is paint.\" Point to the sentence."], ["No answer", "Say the first sound: \"p…\""], ["Says another word", "\"Hmm, this is chalk. Look, it's white.\""]],
+  tips:["Three or four things is enough."]},
  {n:4,title:'I need it / I want it',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
-  say:'"I need paper to draw." "I want blue paint." Then: "What do you need?" "What do you want?"',does:'Chooses an item and says "I need ___" or "I want ___."',goal:'Makes at least one spoken request.',
-  br:[['Makes a request','Respond as a partner: "Here you are!" or "Good choice!"'],['Says only the item','"Paint? Yes, I need paint." Hand it over anyway.'],['No answer','Offer two pictures: "Paper or paint?"'],['Wants something else','Accept it: "Here you are!" Then come back to the art things.']],
-  tips:['No grammar talk. Both frames stay visible.','Hide one frame to reduce support.','One frame said well is enough.']},
+  say:"Ask \"What do you need?\" \"What do you want?\" The child taps a thing and says \"I need paper.\" or \"I want paint.\"",does:'Chooses an item and says "I need ___" or "I want ___."',goal:"I need paper. / I want paint.",
+  br:[["Makes a request", "\"Here you are!\" or \"Good choice!\""], ["Says only the thing", "\"Paint? Yes, I need paint.\""], ["No answer", "\"Paper or paint?\""], ["Wants something else", "\"Here you are!\" Then back to the art things."]],
+  tips:["No grammar talk. One sentence said well is enough."]},
  {n:5,title:'Guided art supply practice',stage:'Stage 4 · Guided practice · 3 min',min:3,slots:1,
-  say:'Your turn first: "What\'s this?" (three objects). Then: "Your turn. Ask me." Answer "This is ___." End: "What do you want?"',does:'Answers, asks "What\'s this?" once, makes one choice.',goal:'A short exchange: asks or answers "What\'s this?" and names an item. A request if ready.',
-  br:[['Asks you','Answer clearly: "This is tape." Let them pick the next one.'],['Doesn\'t ask','Point and whisper "What\'s…?" Then wait.'],['One word answer','Recast: "This is glue." Move on.'],['No answer','Two choices, then light up the right one.']],
-  tips:['You control whose turn it is. Nothing moves on by itself.','"Mix up the tray" changes the places.']},
+  say:"You ask \"What's this?\" about three things. Then the child asks you. End: \"What do you want?\"",does:'Answers, asks "What\'s this?" once, makes one choice.',goal:"What's this? / This is tape.",
+  br:[["Asks you", "Answer: \"This is tape.\" Let them pick the next one."], ["Doesn't ask", "Point and whisper \"What's…?\" Then wait."], ["One word answer", "\"This is glue.\" Move on."], ["No answer", "\"Glue or tape?\""]],
+  tips:["Tap a picture to light it up."]},
  {n:6,title:'Game: Art Supply Match',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'A picture lights up (or the child taps one). "What\'s this?" The child says "This is paint." Only then the word appears on the picture and they get a star.',does:'Says "This is ___." to match the word to the picture.',goal:'Says at least four items aloud. Tapping alone does nothing.',
+  say:'A picture lights up (or the child taps one). "What\'s this?" The child says "This is paint." Only then the word appears on the picture and they get a star.',does:'Says "This is ___." to match the word to the picture.',goal:"This is paint.",
   rules:'Rule: say it to match it.',
   br:[['Says "This is paint."','Tap Independent or Prompted. The word appears + star.'],['Says only "Paint."','Match it, then "This is paint." Invite them to say it too.'],['Says the wrong word','"Hmm! Look again." Not yet: model, they try again.'],['No answer','Not yet: model once, they try again.']],
   tips:['No reading needed: the word only shows after they say it.','The child can tap a picture to choose it. Tapping alone never matches.','Four pictures is fine if time is short.']},
  {n:7,title:"Challenge: Let's get the art table ready",stage:'Stage 6 · Communication challenge · 3 min',min:3,slots:1,
-  say:'"Let\'s get ready to make a picture. What do you need?" Follow their choice: "Why do you want paint?" or "Paint or glue?"',does:'Chooses three things and makes at least two requests: "I need ___." "I want ___."',goal:'At least two meaningful requests, and names what they chose.',
-  br:[['Makes a request','Put it on the table: "Here you are!" Ask one follow-up.'],['Says only the item','"Yes, I need paint." Put it on the table.'],['Gives a reason','React to the meaning: "Paper to draw a cat? Cool idea!"'],['No answer','"Paint or glue?" Then a choice is fine.']],
-  tips:['Not a game: no score, no speed, any three things.','Click an item on the table to take it off.']},
+  say:"Ask \"What do you need?\" The child taps three things for the table and says \"I need ___.\" Ask \"Why?\" or \"Paint or glue?\"",does:'Chooses three things and makes at least two requests: "I need ___." "I want ___."',goal:"I need paper. / I want paint.",
+  br:[["Makes a request", "\"Here you are!\" Ask one more question."], ["Says only the thing", "\"Yes, I need paint.\""], ["Gives a reason", "\"Paper to draw a cat? Cool idea!\""], ["No answer", "\"Paint or glue?\""]],
+  tips:["No score, no speed, any three things.", "Tap a thing on the table to take it off."]},
  {n:8,title:'Look what you can do!',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"You named the art supplies. You asked \'What\'s this?\' You asked for what you need!" Then one last object.',does:'Names one more thing and hears what they did well.',goal:'Celebrate what they said. Record the assessment below.',
-  br:[['Names it alone','"You said that by yourself!"'],['Needs help','One short model, then celebrate the try.'],['Wants to show a real art thing','Let them show it and name it.']],
+  say:"\"You named the art things. You asked 'What's this?'\" Point to one more thing: \"What's this?\"",does:'Names one more thing and hears what they did well.',goal:"This is paint.",
+  br:[["Names it alone", "\"You said that by yourself!\""], ["Needs help", "Say it once, then celebrate."], ["Wants to show a real art thing", "Let them show it and name it."]],
   tips:['Record independent, prompted or modeled below.']},
  {n:9,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.']},
@@ -88,10 +88,9 @@ const sayL=bbSay,seqL=bbSeq;
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add);
   add(bbFig(face(cast[0],'excited'),60,860,560));
-  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
-  if(S.obj)add(bbCard(S.obj,560,170,460,470,{t:S.reveal?CSObj.word(S.obj):'',fs:54}));
-  else SUP.forEach((k,i)=>add(bbCard(k,470+(i%3)*330,180+Math.floor(i/3)*290,290,260,{fs:40})));
-  if(S.obj)add(bbSent(S.reveal?`This is ${S.obj}.`:`This is ${GAP}.`));
+  add(bbLit('whatsthis',60,160,{tx:80}));
+  SUP.forEach((k,i)=>add(bbCard(k,470+(i%3)*330,180+Math.floor(i/3)*250,290,225,{fs:40,on:S.obj===k,act:'obj:'+k})));
+  add(bbSent(`This is ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   const act=k=>`data-act="obj:${k}"`;
@@ -100,39 +99,31 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(tableHtml(60,560,1120));
     SUP.forEach((k,i)=>add(objHtml(k,90+i*182,390,170,{hl:S.hl===k,attr:act(k)})));
     add(bbFig(face(cast[0],'excited'),1240,860,600));
-    if(S.lit)add(bbLit(S.lit,S.lit==='lookart'?760:1000,160,{r:1,tx:120}));
+    add(bbLit('x',760,160,{r:1,tx:120,t:"Look! We're making art today. What can you see?",fs:30}));
+    add(bbSent(`I can see ${GAP}.`));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),60,860,560));
-    if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
-    if(S.mode==='all'){
-      SUP.forEach((k,i)=>add(bbCard(k,470+(i%3)*360,170+Math.floor(i/3)*290,320,260,{t:'',on:S.hl===k,act:'card:'+k})));
-    }else{
-      const k=SUP[S.card],shown=S.heard.includes(k)||S.lab.includes(k);
-      add(bbCard(k,560,170,520,520,{hid:!shown,fs:64}));
-      add(spk(1030,140,'play'));
-      add(`<div class="dots5" style="left:1180px;top:300px;flex-direction:column">${SUP.map((x,i)=>`<i class="${i===S.card?'on':(S.heard.includes(x)?'done':'')}"></i>`).join('')}</div>`);
-    }
+    SUP.forEach((k,i)=>add(bbCard(k,470+(i%3)*360,170+Math.floor(i/3)*290,320,260,{fs:44,on:S.hl===k,act:'card:'+k})));
   }else if(n===3){
     add(bbFig(face(cast[0],'happy'),40,860,520));
-    if(S.lit)add(bbLit(S.lit,40,160,{tx:90}));
-    if(S.obj){
-      add(bbCard(S.obj,600,170,440,470,{t:S.reveal?S.obj:'',fs:54}));
-      if(S.choice&&!S.reveal)S.choice.forEach((k,i)=>add(bbCard(k,1150,170+i*250,230,220,{t:''})));
-      add(bbSent(S.reveal?`This is ${S.obj}.`:S.hint==='sound'?`This is <span>${T(S.obj.charAt(0))}…</span>`:(S.ask&&S.lit!=='yourturn'?"What's this?":`This is ${GAP}.`)));
-    }else if(S.ask)add(bbSent("What's this?"));
+    const o=S.obj||'paint';
+    add(bbLit('whatsthis',40,160,{tx:90}));
+    add(bbCard(o,600,170,440,470,{fs:54,act:'next'}));
+    add(`<div class="dots5" style="left:1080px;top:300px;flex-direction:column">${SUP.map(x=>`<i class="${x===o?'on':''}"></i>`).join('')}</div>`);
+    add(bbSent(`This is ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:80,fs:36}));
+    add(bbLit('x',30,150,{tx:80,fs:30,t:'What do you need? What do you want?'}));
     const last=S.picked[S.picked.length-1];
     add(easelHtml(600,170,330));
     S.picked.forEach((k,i)=>add(objHtml(k,630+i*70,250+(i%2)*50,120,{z:4,pop:1,hl:k===last})));
-    ['need','want'].forEach((f,i)=>{if(S.hide.includes(f))return;const filled=S.frameOn===f&&last;add(bbPill(filled?`I ${f} ${last}.`:`I ${f} ${GAP}.`,250+i*140,52,990));});
-    SUP.forEach((k,i)=>add(bbCard(k,400+i*190,560,165,165,{t:'',dim:S.picked.includes(k),act:'obj:'+k})));
+    ['need','want'].forEach((f,i)=>{const filled=last;add(bbPill(filled?`I ${f} ${last}.`:`I ${f} ${GAP}.`,250+i*140,52,990));});
+    SUP.forEach((k,i)=>add(bbCard(k,400+i*190,560,165,165,{fs:28,dim:S.picked.includes(k),act:'obj:'+k})));
   }else if(n===5){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.lit)add(bbLit(S.lit,30,160,{tx:80}));
+    add(bbLit('whatsthis',30,160,{tx:80}));
     add(bbTurn(1150,150));
-    S.tray.forEach((k,i)=>add(bbCard(k,490+(i%3)*360,230+Math.floor(i/3)*250,320,225,{t:S.lab.includes(k)?k:'',on:S.hl===k,act:'obj:'+k,fs:40})));
+    S.tray.forEach((k,i)=>add(bbCard(k,490+(i%3)*360,230+Math.floor(i/3)*250,320,225,{on:S.hl===k,act:'obj:'+k,fs:40})));
   }else if(n===6){
     const h=S.hl;
     SUP.forEach((k,i)=>{const m=S.matched.includes(k);add(bbCard(k,50+i*250,190,220,250,{t:m?k:'',fs:38,on:h===k,ok:m,id:'pt_'+k,act:'pic:'+k}));});
@@ -143,9 +134,9 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===7){
     add(tableHtml(60,520,1000));
     [0,1,2].forEach(i=>{const k=S.table[i];add(`<div class="slot" style="left:${110+i*320}px;top:260px;width:260px;height:250px" data-drop="table">${k?'':'?'}</div>`);if(k)add(objHtml(k,130+i*320,270,220,{z:4,pop:1,attr:`data-act="off:${k}"`}));});
-    SUP.forEach((k,i)=>add(bbCard(k,60+i*165,590,130,130,{t:'',dim:S.table.includes(k),act:'obj:'+k})));
+    SUP.forEach((k,i)=>add(bbCard(k,60+i*165,590,130,130,{fs:22,dim:S.table.includes(k),act:'obj:'+k})));
     add(bbFig(face(cast[0],'happy'),1300,740,560));
-    if(S.lit)add(bbLit(S.lit,S.lit==='readypic'?560:1010,145,{r:1,tx:110,fs:32}));
+    add(bbLit('x',780,145,{r:1,tx:110,fs:30,t:'What do you need?'}));
     add(bbSayStrip(['I need paper.','I want paint.']));
   }
 }
@@ -159,6 +150,8 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='obj')set({hl:S.hl===k?null:k});
   if(n===2){if(a.v==='play')word('w_'+SUP[S.card]);if(t==='card')set({hl:S.hl===k?null:k});}
+  if(n===3&&a.v==='next'){const i=SUP.indexOf(S.obj||'paint');set({obj:SUP[(i+1)%SUP.length]});}
+  if(SLIDES[S.slide].type==='review'&&t==='obj')set({obj:k});
   if(n===4&&t==='obj'&&!S.picked.includes(k))set({picked:S.picked.concat([k]),frameOn:null});
   if(n===5&&t==='obj')set({hl:S.hl===k?null:k});
   if(n===6){
@@ -234,4 +227,4 @@ function bump(k){const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[k]++;t
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Listen and say the word.'],3:['talk',"What's this? Say \"This is…\""],4:['choose','Choose! Say "I need…" or "I want…"'],5:['talk',"Ask \"What's this?\" Then answer!"],6:['play','Say it to match it!'],7:['talk',"Let's get ready! What do you need?"],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

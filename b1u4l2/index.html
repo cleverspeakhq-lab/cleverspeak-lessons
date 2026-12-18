@@ -707,6 +707,28 @@ function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=
 // Play a narrator question and show it in the top bar.
 function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 
+/* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
+   BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
+   lit when the teacher plays it), plus anything else that should be visible from the start. */
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
+  if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
+  Object.assign(S,o);}
+
+/* Teacher notes = plain suggestions (Marc 2026-12-18: "The notes are suggestions on how the teacher can do the lessons").
+   Every slide that is not a game: everything is already on the screen, so the panel only says what the teacher can do.
+   Games keep their buttons (autoToolbox). */
+function bbNotes(n){const sl=SLIDES[S.slide],g=[];
+  const L=t=>({t});
+  const ideas=[sl.say].concat(sl.tips||[]).filter(Boolean).filter(t=>!/Character voices are off|carries over/i.test(t));
+  if(ideas.length)g.push({g:'idea',t:'You can',list:1,items:ideas.map(L)});
+  if(sl.does)g.push({g:'idea',t:'The child',list:1,items:[L(sl.does)]});
+  if(sl.br&&sl.br.length)g.push({g:'idea',t:'If the child…',list:1,items:sl.br.map(b=>({h:`<b>${T(b[0])}</b> → ${T(b[1])}`}))});
+  return g;}
+function bbToolbox(n,steps){const sl=SLIDES[S.slide];return sl.type==='play'?autoToolbox(n,steps):bbNotes(n);}
+// Page arrows on the student screen (stories with several pictures). Tap = data-act "pg:-1" / "pg:1".
+function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:96px;height:96px;border-radius:50%;background:${on?'#EF8A68':'#E3E8F2'};border:5px solid #1A1A1A;color:#fff;font:700 60px/80px Fredoka,system-ui,sans-serif;text-align:center;z-index:12;cursor:pointer;opacity:${on?1:.35}" data-act="pg:${d}">${d<0?'‹':'›'}</div>`;
+  return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: food words (juice, chicken, fish, ice cream), I like chicken. I don't like fish. What about you?, a build-a-lunch-tray game where a spoken preference moves each food, a food preferences chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b1u4l2',title:"Food I Like",num:2};
@@ -739,32 +761,32 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'At the table',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"What can you see?" Invite pointing or naming. Say: "People like different foods."',does:'Points or names a food.',goal:'Curious about the foods. Knows people like different things.',
-  br:[['Names a food','"Yes! Fish!" Light it up.'],['Names another food','"Yum! Today: juice, chicken, fish, ice cream."'],['Points','Light it up and play the word.'],['No answer','Light up one food at a time.']],
+  say:'"What can you see?" Invite pointing or naming. Say: "People like different foods."',does:'Points or names a food.',goal:"What can you see?",
+  br:[['Names a food','"Yes! Fish!"'],['Names another food','"Yum! Today: juice, chicken, fish, ice cream."'],['Points','Light it up and play the word.'],['No answer','Light up one food at a time.']],
   tips:['No teaching yet. Keep it short.']},
  {n:2,title:'Food words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'The child taps, listens and says each word. Ask "Which one do you know?" Then a quick "Find the fish."',does:'Taps, listens and says the words.',goal:'Recognizes and says juice, chicken, fish, ice cream.',
-  br:[['Says a word','"Yes! Chicken!"'],['Says "ice cream" in their language','Fine! "Ice cream!" Play it.'],['Taps the wrong one','"That\'s juice. Find the fish."'],['No answer','Play the word and point together.']],
+  say:'The child taps, listens and says each word. Ask "Which one do you know?" Then a quick "Find the fish."',does:'Taps, listens and says the words.',goal:"juice, chicken, fish, ice cream",
+  br:[['Says a word','"Yes! Chicken!"'],['Says "ice cream" in their language','Fine! "Ice cream!" Say it.'],['Taps the wrong one','"That\'s juice. Find the fish."'],['No answer','Say the word and point together.']],
   tips:['"Ice cream" is two words. Say it as one chunk.']},
  {n:3,title:'I like / I don\'t like',stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Leo: "I like chicken." "I don\'t like fish." Use clear thumbs up and down. Don\'t judge the foods.',does:'Listens, copies the thumbs.',goal:'Understands "I like ___." and "I don\'t like ___."',
+  say:'Leo: "I like chicken." "I don\'t like fish." Use clear thumbs up and down. Don\'t judge the foods.',does:'Listens, copies the thumbs.',goal:"I like ___. / I don't like ___.",
   br:[['Does the thumb','"Yes! Leo likes chicken."'],['Says "Me too!"','"Me too!" Great, real talk.'],['Says "Yuck!"','"You don\'t like fish. OK!"'],['No answer','Model again with the thumbs.']],
   tips:['"I don\'t like" is a fine answer. Never correct a preference.']},
  {n:4,title:'What about you?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'One food at a time: "Do you like fish?" Accept yes/no, then model "I like fish." or "I don\'t like fish." Zoe can share hers and ask "What about you?"',does:'Answers yes/no, then says the sentence.',goal:'Says "I like ___." / "I don\'t like ___."',
-  br:[['Says "Yes."','"You like fish! Say: I like fish."'],['Says "No."','"You don\'t like fish. OK!" Show the frame.'],['Says "Fish no."','"You don\'t like fish. What about chicken?"'],['No answer','Give the thumbs choice. Model once.']],
+  say:"Read Zoe's question. The child taps 👍 or 👎 and says the sentence. Tap the food for the next one. Then ask \"What about you?\" back.",does:'Answers yes/no, then says the sentence.',goal:"Do you like fish? I like fish. / I don't like fish.",
+  br:[['Says "Yes."','"You like fish! Say: I like fish."'],['Says "No."','"You don\'t like fish. OK!" Point to the sentence.'],['Says "Fish no."','"You don\'t like fish. What about chicken?"'],['No answer','Give the thumbs choice. Model once.']],
   tips:['Accept yes/no first. Then invite the full sentence once.']},
  {n:5,title:'Build a Lunch Tray',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'The child taps a food. It waits until they say "I like ___." (onto the tray) or "I don\'t like ___." (no, thanks). Then make Isla\'s tray: the child asks "Do you like…?"',does:'Picks foods and says a preference for each.',goal:'Says likes and dislikes to build a tray.',
+  say:'The child taps a food. It waits until they say "I like ___." (onto the tray) or "I don\'t like ___." (no, thanks). Then make Isla\'s tray: the child asks "Do you like…?"',does:'Picks foods and says a preference for each.',goal:"I like ___. / I don't like ___.",
   rules:'Rule: the food moves only when they say it.',
   br:[['Says "I like juice."','Onto the tray! Star.'],['Says "No fish."','"You don\'t like fish." Model, then move it.'],['Taps, says nothing','"Do you like juice?" Wait.'],['Asks "What about you?"','Great! Answer it.']],
   tips:['There is no right tray.','Round 2: Isla\'s tray. The child asks, Isla answers.']},
  {n:6,title:'Food Preferences Chat',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child chooses one food they like and one they don\'t. Your two cards stay hidden until they ask "What about you?"',does:'Shares two preferences and asks you.',goal:'Shares preferences and asks "What about you?"',
+  say:'The child chooses one food they like and one they don\'t. Your two cards stay hidden until they ask "What about you?"',does:'Shares two preferences and asks you.',goal:"I like ___. I don't like ___. What about you?",
   br:[['Shares one','"Oh, you like ice cream! Me too!"'],['Asks "What about you?"','Open a card and answer.'],['Asks "You?"','Accept it! Model "What about you?" and answer.'],['Only taps','"Tell me! Do you like juice?"']],
   tips:['Your cards are closed so the child has a reason to ask.','A pretend preference is fine.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'The child chooses one food they like and one they don\'t, and says both. Praise sharing preferences and asking about someone else.',does:'Says one like and one dislike.',goal:'Celebrate. Record the assessment below.',
+  say:'The child chooses one food they like and one they don\'t, and says both. Praise sharing preferences and asking about someone else.',does:'Says one like and one dislike.',goal:"I like ___. I don't like ___.",
   br:[['Does it alone','"You told me by yourself!"'],['Needs help','One model, then celebrate.']],
   tips:['Praise the talking, never the choice of food.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -794,33 +816,32 @@ function recapStage(add,makeFig,cast,nm){
   room(add);
   add(bbFig(face(cast[0],'excited'),40,860,540));
   FOODS.forEach((k,i)=>{add(fcard(k,420+i*285,280,250,290,{fs:38,act:'rc:'+k,on:!!S.rmine[k]}));add(prefMark(S.rmine[k],420+i*285+180,255,84));});
-  if(S.lit)add(bub(S.lit,40,160,{tx:80}));
+  add(bbBub('whatabout',40,160,{fs:40,tx:80,t:'What do you like?'}));
   const y=FOODS.find(k=>S.rmine[k]==='y'),n=FOODS.find(k=>S.rmine[k]==='n');
-  if(y)add(pillAt(likeS('y',y),600,44));
-  if(n)add(pillAt(likeS('n',n),710,44));
+  add(pillAt(y?likeS('y',y):`I like ${GAP}.`,600,44));
+  add(pillAt(n?likeS('n',n):`I don't like ${GAP}.`,710,44));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   room(add);
   if(n===1){
     add(`<div class="cloth" style="left:120px;top:500px;width:1000px;height:70px"></div>`+table(100,550,1040));
-    FOODS.forEach((k,i)=>add(dish(k,140+i*240,360,220,{hl:S.hl===k,lab:S.hl===k,attr:`data-act="f:${k}"`})));
+    FOODS.forEach((k,i)=>add(dish(k,140+i*240,360,220,{hl:S.hl===k,lab:1,attr:`data-act="f:${k}"`})));
     add(bbFig(face(cast[0],'excited'),1240,860,600));
-    if(S.lit)add(bub(S.lit,1280,170,{tx:70}));
+    add(bbBub('n_see',1180,170,{fs:40,r:1,tx:70}));
   }else if(n===2){
     FOODS.forEach((k,i)=>add(fcard(k,40+i*300,200,270,380,{num:i+1,on:S.hl===k,ok:S.res===k,id:'c_'+k,act:'c:'+k})));
     add(bbFig(face(cast[0],'happy'),1250,860,500));
   }else if(n===3){
     add(bbFig(face(cast[0],'happy'),30,860,560));
     FOODS.forEach((k,i)=>{add(fcard(k,420+i*290,300,260,320,{fs:38,on:S.hl===k}));add(prefMark(S.lp[k],420+i*290+180,270,96));});
-    if(S.lit)add(bub(S.lit,40,160,{tx:80}));
-    if(S.lfr)add(bbSent(likeS(S.lfr.v,S.lfr.k)));
+    {const y=FOODS.find(k=>S.lp[k]==='y'),no=FOODS.find(k=>S.lp[k]==='n');add(bbBub('x',40,160,{fs:34,tx:80,t:`${y?likeS('y',y):''} ${no?likeS('n',no):''}`.trim()}));}
+    add(bbSent(`I like ${GAP}. / I don't like ${GAP}.`));
   }else if(n===4){
-    add(fcard(S.one,300,170,420,470,{fs:54}));
+    add(fcard(S.one,300,170,420,470,{fs:54,act:'nx'}));
     ['y','n'].forEach((v,i)=>add(`<div class="pp${S.ans===v?' hl':''}${S.ans&&S.ans!==v?' dim':''}" style="left:770px;top:${190+i*230}px;width:190px;height:190px" data-act="a:${v}">${CSObj.svg(v==='y'?'like':'nolike')}</div>`));
     add(bbFig(face(cast[0],S.zs?'excited':'happy'),1260,860,600));
-    if(S.lit)add(bub(S.lit,1010,160,{r:1,tx:110}));
-    if(S.zs)add(bbSent('What about you?'));
-    else if(S.ofr===2&&S.ans)add(bbSent(likeS(S.ans,S.one)));
+    add(bbBub('x',1010,160,{fs:40,r:1,tx:110,t:`Do you like ${FW(S.one)}?`}));
+    add(bbSent(S.ans?likeS(S.ans,S.one):`I like ${GAP}. / I don't like ${GAP}.`));
   }else if(n===5){
     const own=S.mode==='you'?(nm?nm+"'s tray":'My tray'):CH[cast[0]].name+"'s tray";
     add(`<div class="tray" style="left:40px;top:150px;width:190px;height:590px"></div>`);
@@ -845,10 +866,9 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(y)row('y',y,380);
     if(no)row('n',no,520);
     ['y','n'].forEach((v,i)=>{const k=S.tpick[v],op=S.topen[v];const x=830+i*255;
-      add(`<div class="comp" style="left:${x}px;top:230px;width:225px;height:290px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
+      add(`<div class="comp" style="left:${x}px;top:230px;width:225px;height:290px;cursor:pointer" data-act="lid:${v}"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
       if(op){add(pp(k,x+25,260,175,{pop:'tp'+v+k}));add(prefMark(v,x+140,450,80));}});
     add(bbFig(face(cast[0],'happy'),1370,740,330));
-    if(S.lit)add(bub(S.lit,1000,560,{r:1,tx:110,fs:36}));
     add(`<div class="bbsay">You can say:${['I like juice.',"I don't like fish.",'What about you?'].map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
@@ -866,6 +886,8 @@ function onAct(a){
   if(n===1&&t==='f'){set({hl:k});word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
   if(n===4&&t==='a')set({ans:k});
+  if(n===4&&t==='nx')set({one:FOODS[(FOODS.indexOf(S.one)+1)%FOODS.length],ans:null});
+  if(n===6&&t==='lid'){const o=Object.assign({},S.topen);o[k]=!o[k];set({topen:o});}
   if(n===5&&t==='pick'&&!S.pend)set({pend:k});
   if(n===6&&t==='m'){const m=Object.assign({},S.mine);const v=nextPref(m[k]);FOODS.forEach(x=>{if(v&&m[x]===v&&x!==k)delete m[x];});if(v)m[k]=v;else delete m[k];set({mine:m});}
   if(n===7&&t==='rc'){const m=Object.assign({},S.rmine);const v=nextPref(m[k]);FOODS.forEach(x=>{if(v&&m[x]===v&&x!==k)delete m[x];});if(v)m[k]=v;else delete m[k];set({rmine:m});}
@@ -918,7 +940,8 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What food can you see?'],2:['listen','Listen and say. Find the food!'],3:['listen','Listen. Thumbs up or thumbs down?'],4:['talk','Do you like it? Say "I like…" or "I don\'t like…"'],5:['play','Pick a food. Say "I like…" or "I don\'t like…"'],6:['talk','Tell me two foods. Then ask "What about you?"'],7:['review','Look what you can do! Say it.']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,stepsAll(n));}
+function toolbox(n){return bbToolbox(n,stepsAll(n));}
+const BB_INIT={3:c=>{const lp={};lp[FOODS[0]]='y';lp[FOODS[1]]='n';lp[FOODS[2]]='y';return {lp};}};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -995,7 +1018,7 @@ function speakLine(c,k,muted,hooks){
         setTimeout(()=>{if(tok===speakToken)end();},words*900+2500);
       }catch(e){setTimeout(end,400+words*est);}
     };
-    const files=(RECORDED[c+'_'+k]||[]).slice();
+    const files=S.sound==='off'?[]:(RECORDED[c+'_'+k]||[]).slice(); // sound off = no voices at all, recorded or not
     const tryFile=()=>{
       if(tok!==speakToken)return end();
       const file=files.shift();if(!file)return tts();
@@ -1114,7 +1137,7 @@ function renderStage(){
     {const cr=stage.querySelector('.crumb');if(cr){if(sl.line){cr.className='crumb inst';cr.innerHTML=`${sl.lineTag?`<i>${T(sl.lineTag)}</i>`:''}<span>${T(sl.line).replace(/&quot;([^&]+?)&quot;|"([^"]+?)"/g,(m,a,b)=>`<b>"${a||b}"</b>`)}</span>`;}else{cr.className='crumb';cr.textContent=`Book 1 · Unit 4 · ${LESSON.title}`;}}}
     if(S.how&&sl.how)add(howHtml(sl.how));
     if(S.yt&&window.CSSteps)add(CSSteps.turnHtml());
-    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small>This switches the sound on.</small><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
+    if(!activated&&role==='student')add(`<div class="gate" id="gate"><div><span class="go">▶ Click to start</span><small id="gateConn">${teacherSeen||localLoop?'Teacher panel connected':'Waiting for the teacher panel…'}</small></div></div>`);
     if(typeof afterRender==='function')afterRender(n);
   }
   for(const c in figs){figs[c].el.classList.toggle('sel',sl.slots>1&&S.active===c);const e=S.expr[c]||'neutral';if(figs[c].expr!==e)figs[c].setExpr(e);}
@@ -1205,6 +1228,7 @@ function set(o){Object.assign(S,o);pushState();}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):a.concat([k]);
 // A character says a line. The face follows the line (LINES[k].f), so it always matches the feeling.
 function sayLine(c,k,o){
+  try{(window.__said=window.__said||[]).push([S.slide,c,k]);}catch(e){}
   if(c==='narr'){say(c,k,o);return;}
   setExprFor(c,LINES[k].f||'neutral');
   if(LINES[k].f==='excited')fire({t:'hop',c});
@@ -1240,7 +1264,7 @@ function stepsAll(n){
 let TB=null;
 function tbHtml(sl){
   const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
-  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];if(g.list)return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><ul style="margin:0;padding-left:22px;font:600 18px/1.4 Fredoka,system-ui,sans-serif;color:#16223F">${g.items.map(it=>`<li style="margin:0 0 6px">${it.h||T(it.t)}</li>`).join('')}</ul></div>`;return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
   return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
     ${TB.map(grp).join('')}
     ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
@@ -1380,7 +1404,7 @@ function gotDone(m){for(let i=doneWaiters.length-1;i>=0;i--){const w=doneWaiters
   if(typeof onDone==='function')onDone(m);}
 function goSlide(i){
   if(i<0||i>LAST)return;stopSpeechAll();seqTok++;S.slide=i;visited.add(i);slideStart=Date.now();
-  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
+  const cast=stageCast();S.active=cast[0];const keep={slide:S.slide,name:S.name,cast:S.cast,sound:S.sound,active:S.active};Object.assign(S,defaultState(),keep);if(typeof bbInit==='function')bbInit(SLIDES[i].n);S.how=!!SLIDES[i].how;lastLine=null;waitStart=null;
   pushState();drawTeacher();TW.scrollTo(0,0);
 }
 function stopSpeechAll(){const e={t:'stop'};fire(e);teacherLocal(e);}

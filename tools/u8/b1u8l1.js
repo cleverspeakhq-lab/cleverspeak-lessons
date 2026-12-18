@@ -64,34 +64,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'The toy store',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"Welcome to the toy store! What\'s in the box?" The boxes are big, small, long and short. The child guesses, then taps a box to open it.',does:'Guesses, points, names a toy.',goal:'Notices that the toys are different sizes.',
-  br:[['Names a toy','"Yes! A teddy bear!" Open the box.'],['Says it in their language','"Yes! In English: teddy bear!"'],['Says "Big!"','Great! "Yes, it\'s big!"'],['No answer','"Look! A big box! What\'s in it?" Open it together.']],
-  tips:['Don\'t teach yet. Just guess and notice big and small.']},
+  say:"Welcome to the toy store! The child taps a box to open it. Ask \"What's in the box? Is it big or small?\"",does:'Guesses, points, names a toy.',goal:"big, small",
+  br:[["Names the toy", "\"Yes! A big teddy bear!\""], ["No answer", "Show with your arms: \"Big!\""]],
+  tips:[]},
  {n:2,title:'Describing words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each word in pairs with a gesture (big: arms wide, small: fingers close, long: hands apart, short: hands close, old: slow and bent, new: jazz hands). Then mix it up: "Find the small one." The words hide, so the child must listen.',does:'Copies the gesture, finds and says the word.',goal:'Recognizes and says big, small, old, new, long, short.',
-  br:[['Finds it and says it','"Yes! Small!" Next clue.'],['Finds it, says nothing','"Is it big or small?" Wait.'],['Finds the opposite','"That\'s big. Find the small one."'],['Does the gesture only','Great! "And the word?" Wait.']],
-  tips:['Teach the words in pairs: big and small together, then old and new, then long and short.']},
+  say:"Point to each card and say the word with a gesture: big = arms wide, small = fingers close, long = hands apart, short = hands close, old = slow and bent, new = jazz hands. The child copies. Then: \"Show me small!\"",does:'Copies the gesture, finds and says the word.',goal:"big, small, old, new, long, short",
+  br:[["Says it", "\"Yes!\""], ["Only does the gesture", "\"Great! Say it with me.\""]],
+  tips:[]},
  {n:3,title:"It's a big teddy bear!",stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Isla and Zoe look at two toys: "Look! It\'s a big teddy bear!" "And this one? It\'s small!" Then old and new cars: "That\'s an old car." "Those are new cars!" Play the other answer too.',does:'Listens, then describes a toy.',goal:'Hears "It\'s a big ___." "It\'s small." "That\'s an old ___." "Those are new ___."',
-  br:[['Says "Big."','"Yes! It\'s a big teddy bear!" Show the frame.'],['Says the full sentence','Celebrate. Next pair.'],['Says "Old car."','"That\'s an old car!" Recast.'],['No answer','Play the talk again, then the frame.']],
-  tips:['Point at one toy for "It\'s" and "That\'s", sweep your hand over the group for "Those are".']},
+  say:"Read the two bubbles with the child. Then point to a toy: \"Tell me about it.\" The child says the sentence.",does:'Listens, then describes a toy.',goal:"It's a big teddy bear.",
+  br:[["Says \"Big.\"", "\"It's a big teddy bear!\" Point to the sentence."], ["Full sentence", "Great!"]],
+  tips:[]},
  {n:4,title:'Your turn',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'A toy pops up. Leo asks a choice: "Is it big or small?" The child answers "It\'s big." Then Leo asks "Tell me about it." and the child chooses the words: "It\'s a big ball."',does:'Answers the choice, then describes on their own.',goal:'Says "It\'s ___." then "It\'s a ___ ___." by choice.',
-  br:[['Says "Big."','"Yes! It\'s big!" Then: "Tell me about it."'],['Says "It\'s a big ball."','Celebrate. Next toy.'],['Says "Ball big."','"It\'s a big ball!" Recast, they try again.'],['No answer','Do the gesture, offer the choice again.']],
-  tips:['Accept one correct word first, then invite the full sentence.']},
+  say:"Read Leo's question. The child answers with the sentence. Tap the toy for the next one.",does:'Answers the choice, then describes on their own.',goal:"It's ___. / They're ___.",
+  br:[["Says one word", "Say the full sentence, they try again."], ["Full sentence", "Great! Next toy."]],
+  tips:["The lit card on the left shows the word."]},
  {n:5,title:'Toy Shop Sort',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'Toys come down the belt. The child describes each toy ("It\'s a big teddy bear.", "Those are new balls."). Only then it goes into its basket. Three rounds: big / small, old / new, long / short.',does:'Describes the toy before it is sorted.',goal:'Describes toys with size, age and length words.',
   rules:'Rule: describe the toy to sort it. Tapping does nothing.',
   br:[['Describes it','It goes into the basket. Star!'],['Says one word ("Big!")','Star for the word, then model the sentence.'],['Taps, says nothing','The toy shakes. "Tell me about it." Wait.'],['Says the wrong word','"Hmm, look! Is it big or small?"']],
   tips:['The basket words appear only after the child says them.','Use "Not yet" to model, then let them say it again.']},
  {n:6,title:'Presents for friends',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'"Choose a present for Zoe and a present for Alex." The child picks toys and tells you about each one: "It\'s a big teddy bear." "For Zoe!" React to the choice, ask "Why?" if they are ready, and let the friends say thank you.',does:'Chooses two presents and describes them.',goal:'Describes and explains choices in a real exchange.',
-  br:[['Says "A big teddy."','"A big teddy bear! For Zoe? Cool!"'],['Says only "Zoe."','"For Zoe! Tell me about it."'],['Explains ("Zoe likes…")','Great! React to the reason.'],['Asks you','Choose one too and describe it.']],
-  tips:['Any choice is right. React to the reason, don\'t correct it.','"Because" is a bonus, never required.']},
+  say:"The child taps a toy, then taps Zoe or Alex to give it. They tell you about it: \"It's a big teddy bear. For Zoe!\"",does:'Chooses two presents and describes them.',goal:"It's a ___ ___. For Zoe!",
+  br:[["Describes it", "\"Wow! Thank you!\""], ["Only taps", "\"Tell me about it.\" Wait."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'Point to a toy: "Tell me about it." The child describes it on their own. Praise describing and choosing.',does:'Describes one toy on their own.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Give the choice "big or small?", then celebrate.']],
-  tips:['Praise the talking, not just the right word.']},
+  say:"Point to a toy: \"Tell me about it.\" The child describes it.",does:'Describes one toy on their own.',goal:"It's a big teddy bear.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -115,8 +115,7 @@ function recapStage(add,makeFig,cast,nm){
   add(bbBg(STORE));
   add(bbFig(face(cast[0],'excited'),40,800,560));
   RTOYS.forEach((id,i)=>add(icd(id,null,480+(i%3)*360,150+Math.floor(i/3)*300,330,270,{on:S.rk===id,act:'rk:'+id})));
-  if(S.rfr===1)add(bbSent(sentGap(IT[S.rk])));
-  if(S.rfr===2)add(bbSent(sent(IT[S.rk])));
+  add(bbSent(sentGap(IT[S.rk])));
 }
 function giftBox(x,y,w,h,act){return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:4;cursor:pointer" data-act="${act}" id="${act.replace(':','_')}"><svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%;overflow:visible" preserveAspectRatio="none"><rect x="3" y="3" width="${w-6}" height="${h-6}" rx="12" fill="#5FA8E6" stroke="#1A1A1A" stroke-width="6"/><rect x="${w/2-14}" y="3" width="28" height="${h-6}" fill="#EF8A68" stroke="#1A1A1A" stroke-width="4"/><rect x="3" y="${h/2-12}" width="${w-6}" height="24" fill="#EF8A68" stroke="#1A1A1A" stroke-width="4"/><path d="M${w/2} 6q-34-34-40-6t40 6q34-34 40-6t-40 6z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="4"/><text x="${w/2}" y="${h/2+(h>140?60:44)}" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="${Math.min(70,h*.4)}" fill="#fff" stroke="#1A1A1A" stroke-width="3">?</text></svg></div>`;}
 function renderSlide(n,add,makeFig,cast,nm){
@@ -131,7 +130,7 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===2){
     add(bbBg(STORE));
     [0,1,2].forEach(p=>add(`<div style="position:absolute;left:${40+p*410}px;top:150px;width:390px;height:720px;border-radius:40px;background:rgba(255,255,255,.55);border:4px dashed #C98B4E;z-index:1"></div>`));
-    CARDS.forEach((id,i)=>{const adj=IT[id].adj;add(icd(id,adj,55+Math.floor(i/2)*410,i%2?520:170,360,330,{num:i+1,on:S.hl===id,ok:S.res===id,id:'c_'+id,act:'c:'+id,hid:S.quiz&&!(S.res===id&&S.rv)}));});
+    CARDS.forEach((id,i)=>{const adj=IT[id].adj;add(icd(id,adj,55+Math.floor(i/2)*410,i%2?520:170,360,330,{num:i+1,on:S.hl===id,id:'c_'+id,act:'c:'+id}));});
     add(bbFig(face(cast[0],'happy'),1265,880,560));
   }else if(n===3){
     const m=MODEL[S.md],[a,b]=cast,alt=S.hl===m.alt;
@@ -146,15 +145,13 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===4){
     const it=IT[S.gi],d=DIM_OF[it.adj],qk='q_'+d+(it.n>1&&d==='age'?'p':''),tk=it.n>1?'tellp':'tell';
     add(bbBg(STORE));
-    add(`<div class="bbspot" style="left:330px;top:160px;width:680px;height:470px"></div>`);
+    add(`<div class="bbspot" style="left:330px;top:160px;width:680px;height:470px" data-act="ng"></div>`);
     add(itemAt(S.gi,380,190,580,410,{pop:'g'+S.gi}));
-    DIMS[d].forEach((adj,i)=>{const ex=CARDS.find(id=>IT[id].adj===adj);add(icd(ex,adj,40,180+i*330,250,300,{fs:44,on:S.gfr>=2&&it.adj===adj}));});
+    DIMS[d].forEach((adj,i)=>{const ex=CARDS.find(id=>IT[id].adj===adj);add(icd(ex,adj,40,180+i*330,250,300,{fs:44,on:it.adj===adj}));});
     add(bbFig(face(cast[0],'happy'),1180,800,560));
     const fr=S.gfr;
-    add(bbBub(fr>=3?tk:qk,1040,170,{fs:40,r:1,tx:150}));
-    if(fr===2)add(bbSent(it.n>1?`They're ${it.adj}.`:`It's ${it.adj}.`));
-    if(fr===3)add(bbSent(sentGap(it)));
-    if(fr===4)add(bbSent(sent(it)));
+    add(bbBub(qk,1040,170,{fs:40,r:1,tx:150}));
+    add(bbSent(sentGap(it)));
   }else if(n===5){
     add(bbBg(STORE));
     const q=ROUND[S.sr],[a,b]=DIMS[S.sr],cur=q[S.si];
@@ -191,6 +188,7 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='bx'){const b=Object.assign({},S.bx);b[k]=true;set({bx:b,hl:k});word('n_'+IT[k].k);}
   if(n===2&&t==='c'){if(S.clue){if(IT[k].adj===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else if(!S.quiz){set({hl:k});word('w_'+IT[k].adj);}}
+  if(n===4&&t==='ng')set({gi:CARDS[(CARDS.indexOf(S.gi)+1)%CARDS.length]});
   if(n===5&&t==='gt')fire({t:'shake',sel:'#gt'}); // tapping alone never sorts it
   if(n===6&&t==='pk')set({cur:k,dfr:1});
   if(n===6&&t==='to'&&S.cur){if(k==='zoe')set({gz:[S.cur],said:S.said.filter(x=>x!=='zoe')});else set({ga:[S.cur],said:S.said.filter(x=>x!=='alex')});}
@@ -251,4 +249,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={"1": ["look", "Look! What's in the box?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you say it."], "4": ["choose", "Look at the toy. Answer Leo."], "5": ["play", "Tell me about it! Then it goes in the basket."], "6": ["talk", "Choose a present for Zoe and Alex."], "7": ["review", "Look what you can do! Point and tell me about it."]};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,stepsAll(n));}
+function toolbox(n){return bbToolbox(n,stepsAll(n));}
