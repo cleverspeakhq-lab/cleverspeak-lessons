@@ -88,71 +88,83 @@ const RECAP=[{k:'bus',t:'Named transportation'},{k:'hand',t:'This and these'},{k
 const RECAP_STEPS=(c,N)=>{const m=MODEL[S.rk];return[
   {l:'Near / far, one / many (or the child taps)',btns:Object.keys(MODEL).map(k=>({t:k,on:S.rk===k,f:()=>set({rk:k,rfr:0})}))},
   {l:'Child asks: show the question frame',f:()=>set({rfr:1})},
-  {l:`They asked ✓ ${N} answers "${ansOf(m.v,m.many)}"`,f:()=>{set({rfr:2});sayLine(c,(m.many?'ap_':'a_')+m.v);}},
-  {l:`${N} asks, the child answers`,q:1,f:()=>{set({rfr:3});sayLine(c,'q_'+S.rk);}},
+  {l:`They asked ✓ ${N} answers "${ansOf(m.v,m.many)}"`,f:()=>{set({rfr:2});sayL(c,(m.many?'ap_':'a_')+m.v);}},
+  {l:`${N} asks, the child answers`,q:1,f:()=>{set({rfr:3});sayL(c,'q_'+S.rk);}},
   {l:'They answered ✓',f:()=>{set({rfr:2});fire({t:'celebrate'});}}];};
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const isA=k=>/^(a|ap)_|^(myride|again|alt_)/.test(k||'');
+const topSent=t=>bbSent(t).replace('class="bbs"','class="bbs" style="top:140px;bottom:auto"');
+function vcard(v,x,y,w,h,o){o=o||{};const ph=h-120,tw0=v==='train'?w-80:w-160,tw=Math.min(tw0,tw0*ph/toyH(vkey(v),tw0));return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic"><div style="position:relative;width:${tw}px;height:${ph}px">${toy(vkey(v),0,ph-Math.min(ph,toyH(vkey(v),tw)),tw)}</div></div><div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(v)}</div></div>`;}
 function recapStage(add,makeFig,cast,nm){
   windowBg(add);
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px;top:100px;text-shadow:0 0 12px #fff">Look what you can do!</div>`);
-  makeFig(cast[0],150,150,430);
+  add(bbFig(face(cast[0],'excited'),20,840,480));
   const m=MODEL[S.rk];zones(add,!m.far,m.far);
-  Object.keys(MODEL).forEach(k=>{const x=MODEL[k];if(k!==S.rk)return;add(vehHtml(x.v,x.far,x.many,x.far?900:320,{hl:1,pop:'r'+k}));});
-  add(`<div class="cf" style="top:740px;left:380px;right:auto;width:1000px;display:flex;gap:16px;justify-content:flex-start">${Object.keys(MODEL).map(k=>`<div class="frame${S.rk===k?' q':''}" style="position:relative;font-size:34px;cursor:pointer" data-act="rk:${k}">${k}</div>`).join('')}</div>`);
-  if(S.rfr===1||S.rfr===3)add(cFrame(S.rfr===1?`What ${GAP}?`:T(QW[S.rk]),640,{q:1,left:380,w:1000,fs:46}));
-  if(S.rfr===2)add(cFrame(T(QW[S.rk]+' '+ansOf(m.v,m.many)),640,{a:1,left:380,w:1000,fs:46}));
-  recapBadges(add);
+  add(vehHtml(m.v,m.far,m.many,m.far?900:320,{hl:1,pop:'r'+S.rk}));
+  if(S.rfr===1)add(topSent(`What ${GAP}?`));
+  if(S.rfr===3)add(topSent(QW[S.rk]));
+  if(S.rfr===2)add(topSent(QW[S.rk]+' '+ansOf(m.v,m.many)));
+  if(isA(S.hl))add(bbBub(S.hl,60,250,{fs:40,tx:80}));
+  add(`<div class="bbsay">Point:${Object.keys(MODEL).map(k=>`<span data-act="rk:${k}" style="cursor:pointer${S.rk===k?';background:#FFE9DF;border-color:#EF8A68':''}">${MODEL[k].far?'👉':'✋'} ${k}</span>`).join('')}</div>`);
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===6){mapBg(add);}else windowBg(add);
   if(n===1){
-    makeFig(cast[0],180,150,420);
+    add(bbFig(face(cast[0],'excited'),40,840,520));
     VEH.forEach(v=>{const g=S.go[v]?(fresh(v+S.go[v])?' go':' at'):'';const x=v==='bus'?860:v==='truck'?1120:v==='boat'?900:840;
       add(`<div class="cwrap${g}" style="left:0;top:0;width:0;height:0;--dx:${v==='bus'||v==='truck'?-700:-640}px;--dur:3.2s;--ease:ease-in-out">${vehHtml(v,1,0,x,{hl:S.hl===v,attr:`data-act="v:${v}"`,cls:v==='boat'?'bob':''})}</div>`);});
+    add(bbBub(S.hl&&LINES['w_'+S.hl]?'w_'+S.hl:'n_see',200,180,{fs:44,tx:60,t:S.hl&&VEH.includes(S.hl)?`A ${S.hl}!`:'What can you see?'}));
   }else if(n===2){
-    makeFig(cast[0],1460,150,420);
-    VEH.forEach((v,i)=>add(icard(null,60+(i%2)*640,130+Math.floor(i/2)*330,600,300,{html:`<div style="position:relative;width:440px;height:190px">${toy(vkey(v),(440-(v==='train'?400:300))/2,190-toyH(vkey(v),v==='train'?400:300),v==='train'?400:300)}</div>`,t:v,hl:S.hl===v,ok:S.res===v,id:'c_'+v,attr:`data-act="c:${v}"`,nolab:S.quiz&&!(S.res===v&&S.rv)})));
-    add(icard(null,1300,110,220,200,{html:`<div style="position:relative;width:170px;height:110px">${toy('car',0,110-toyH('car',170),170)}</div>`,t:'car',fs:32,hl:S.hl==='car',ok:S.res==='car',id:'c_car',attr:'data-act="c:car"',nolab:S.quiz&&!(S.res==='car'&&S.rv)}));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+    add(`<div style="position:absolute;inset:0;background:#FFF1E0"></div>`);
+    VEH.forEach((v,i)=>add(vcard(v,50+(i%2)*560,150+Math.floor(i/2)*350,520,320,{num:i+1,on:S.hl===v,ok:S.res===v,id:'c_'+v,act:'c:'+v,hid:S.quiz&&!(S.res===v&&S.rv)})));
+    add(vcard('car',1150,150,240,230,{num:5,fs:36,on:S.hl==='car',ok:S.res==='car',id:'c_car',act:'c:car',hid:S.quiz&&!(S.res==='car'&&S.rv)}));
+    add(bbFig(face(cast[0],'happy'),1220,880,470));
+    if(S.clue)add(bbBub('find_'+S.clue,1080,400,{r:1,tx:120,fs:40}));
   }else if(n===3){
-    makeFig(cast[0],150,150,430);makeFig(cast[1],1470,150,400);
-    const m=MODEL[S.mk];zones(add,!m.far,m.far);
+    const [a,b]=cast,m=MODEL[S.mk],ak=(m.many?'ap_':'a_')+m.v,alt=S.hl==='alt_'+S.mk;
+    zones(add,!m.far,m.far);
     add(vehHtml(m.v,m.far,m.many,m.far?(m.many?880:1000):(m.many?300:400),{pop:'m'+S.mk,cls:m.v==='boat'&&m.far?'bob':''}));
-    if(S.mfr===1)add(cFrame(T(QW[S.mk]),760,{left:330,w:1100}));
-    if(S.mfr===2)add(cFrame(T(ansOf(m.v,m.many)),760,{a:1,left:330,w:1100}));
-    if(S.mfr===3)add(cFrame(m.many?`They're ${GAP}.`:`It's a ${GAP}.`,760,{q:1,left:330,w:1100}));
+    add(bbFig(face(a,'surprised'),20,840,440)+bbFig(face(b,'happy'),1340,840,400));
+    add(bbBub('q_'+S.mk,60,150,{fs:42,tx:80}));
+    if(S.mfr!==3)add(bbBub(alt?'alt_'+S.mk:ak,1080,150,{fs:42,r:1,tx:120}));
+    add(S.mfr===3?bbSent(m.many?`They're ${GAP}.`:`It's a ${GAP}.`):S.mfr===2?bbSent(alt?LINES['alt_'+S.mk].t:ansOf(m.v,m.many)):bbSent(QW[S.mk]));
   }else if(n===4){
-    makeFig(cast[0],150,150,430);
+    const q=qOf(S.gfar,S.gmany);
     zones(add,!S.gfar,S.gfar);
     add(vehHtml(S.gv,S.gfar,S.gmany,S.gfar?(S.gmany?880:1000):(S.gmany?300:400),{pop:'g'+S.gv+S.gfar+S.gmany,cls:S.gv==='boat'&&S.gfar?'bob':''}));
-    const q=qOf(S.gfar,S.gmany);
-    if(S.gfr===1)add(cFrame(T(QW[q]),760,{q:1,left:330,w:1100}));
-    if(S.gfr===2)add(cFrame(T(ansOf(S.gv,S.gmany)),760,{a:1,left:330,w:1100}));
-    if(S.gfr===3)add(cFrame(`What ${GAP}?`,760,{q:1,left:330,w:1100}));
+    add(bbFig(face(cast[0],isA(S.hl)?'happy':'surprised'),20,840,440));
+    if(isA(S.hl))add(bbBub(S.hl,60,150,{fs:42,tx:80}));
+    else if(S.gfr===1)add(bbBub('q_'+q,60,150,{fs:42,tx:80}));
+    if(S.gfr===1)add(bbSent(S.gmany?`They're ${GAP}.`:`It's a ${GAP}.`));
+    if(S.gfr===2)add(bbSent(ansOf(S.gv,S.gmany)));
+    if(S.gfr===3)add(bbSent(`What ${GAP}?`));
   }else if(n===5){
-    makeFig(cast[0],150,150,400,{tag:false});
     zones(add,0,0);
-    add(`<div class="ride" style="left:60px;top:110px">${S.rfound?'★':'?'} <div class="ic">${U8.svg(vkey(S.ride))}</div></div>`);
-    add(starsRow(S.stars,1080,110,{of:8}));
+    add(bbFig(face(cast[0],S.rfound?'excited':'happy'),20,840,400));
+    add(`<div class="ride" style="left:40px;top:140px">${S.rfound?'★':'?'} <div class="ic">${U8.svg(vkey(S.ride))}</div></div>`);
+    add(bbStars(S.stars,8,960,140));
     S.cards.forEach((cd,i)=>{const x=cd.far?(i===2?860:1150):(i===0?300:560),y=cd.far?250:450,w=240,h=cd.far?200:230;
       if(cd.open)add(vehHtml(cd.v,cd.far,cd.many,cd.far?x-10:x-20,{ok:cd.v===S.ride,pop:'o'+i+cd.v,cls:cd.v==='boat'&&cd.far?'bob':''}));
       else add(`<div class="qcard${S.cfr===i?' hl':''}" id="qc${i}" data-act="qc:${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${cd.many?'<small>?</small><small>?</small><small>?</small>':'?'}</div>`);});
-    if(S.cfr!=null&&!S.cards[S.cfr].open)add(cFrame(`What ${GAP}?`,780,{q:1,left:330,w:1000}));
-    if(S.cfr!=null&&S.cards[S.cfr].open){const cd=S.cards[S.cfr];add(cFrame(T(QW[qOf(cd.far,cd.many)]+' '+ansOf(cd.v,cd.many)),780,{a:1,left:330,w:1100,fs:44}));}
+    if(isA(S.hl))add(bbBub(S.hl,330,230,{fs:40,tx:60}));
+    if(S.cfr!=null&&!S.cards[S.cfr].open)add(bbSent(`What ${GAP}?`));
+    if(S.cfr!=null&&S.cards[S.cfr].open){const cd=S.cards[S.cfr];add(bbSent(QW[qOf(cd.far,cd.many)]+' '+ansOf(cd.v,cd.many)));}
   }else if(n===6){
-    makeFig(cast[0],1480,150,340,{tag:false});
+    add(bbFig(face(cast[0],'happy'),1450,840,360));
     const start=[60,420],river=[700,470],dests={zoo:[1180,250],park:[1180,520]};
     add(`<div class="spot" style="left:${start[0]}px;top:${start[1]}px">${U8.svg('store')}</div>`);
     Object.keys(dests).forEach(d=>add(`<div class="spot${S.dest===d?' hl':''}" style="left:${dests[d][0]}px;top:${dests[d][1]}px" data-act="d:${d}">${U8.svg(d)}</div>`));
-    [0,1].forEach(i=>{const v=S.legs[i];add(`<div class="spot" style="left:${i?900:380}px;top:${i?150:230}px;width:150px;height:150px;border-radius:26px;padding:6px;background:${v?'#fff':'rgba(255,255,255,.6)'}"><div style="font:700 40px Fredoka;color:#16223F;position:absolute;left:-14px;top:-22px;background:#FFC83D;border:4px solid #1A1A1A;border-radius:50%;width:54px;height:54px;display:grid;place-items:center">${i+1}</div>${v?U8.svg(vkey(v)):''}</div>`);});
+    [0,1].forEach(i=>{const v=S.legs[i];add(`<div class="spot" style="left:${i?900:380}px;top:${i?160:230}px;width:150px;height:150px;border-radius:26px;padding:6px;background:${v?'#fff':'rgba(255,255,255,.6)'}"><div style="font:700 40px Fredoka;color:#16223F;position:absolute;left:-14px;top:-22px;background:#FFC83D;border:4px solid #1A1A1A;border-radius:50%;width:54px;height:54px;display:grid;place-items:center">${i+1}</div>${v?U8.svg(vkey(v)):''}</div>`);});
     ALLV.forEach((v,i)=>add(`<div class="spot${S.legs.includes(v)?' hl':''}" style="left:${300+i*190}px;top:680px;width:170px;height:120px;border-radius:24px;padding:8px;z-index:4" data-act="lg:${v}">${U8.svg(vkey(v))}</div>`));
     const P=[start,river,S.dest?dests[S.dest]:river][S.tp],F=[start,river,S.dest?dests[S.dest]:river][S.tpf];
     const v=S.legs[Math.max(0,S.tp-1)]||'bus';const mv=S.tp!==S.tpf&&fresh('tp'+S.tp+S.dest+S.legs.join());
     add(`<div class="mk2${mv?' mv':''}" style="left:${P[0]+20}px;top:${P[1]+40}px;--fx:${F[0]-P[0]}px;--fy:${F[1]-P[1]}px">${U8.svg(vkey(v))}</div>`);
-    if(S.said)add(cFrame(T(`A ${S.legs[0]||'___'} and a ${S.legs[1]||'___'}.`),110,{a:1,left:300,w:900,fs:44}));
+    const ps=t=>bbSent(t).replace('class="bbs"','class="bbs" style="top:130px;bottom:auto;left:40px;transform:none;font-size:44px"');
+    if(S.said)add(ps(`A ${S.legs[0]||'___'} and a ${S.legs[1]||'___'}.`));
+    else if(S.dest)add(ps(`How do we get to the ${S.dest}?`));
   }
 }
+function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
 function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
@@ -172,8 +184,8 @@ function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'"What can you see? How do we get there?"',q:1,f:()=>word('n_how'),m:'Accept any word, sound or pointing'},
     {l:'Make one go (or the child taps one)',btns:VEH.map(v=>({t:v,on:S.hl===v,f:()=>goV(v)}))},
-    {l:`${N}: "Look!"`,f:()=>sayLine(c,'look')},
-    {l:`${N}: "Wow!"`,f:()=>sayLine(c,'wow')},
+    {l:`${N}: "Look!"`,f:()=>sayL(c,'look')},
+    {l:`${N}: "Wow!"`,f:()=>sayL(c,'wow')},
     {l:'All back',f:()=>set({go:{},hl:null})}];
   if(n===2)return[
     {l:'Play a word (and its sound)',btns:ALLV.map(v=>({t:'▶ '+v,on:S.hl===v,f:()=>{set({hl:v,clue:null,quiz:0});word('w_'+v);setTimeout(()=>fx(VSND[v]),600);}}))},
@@ -184,27 +196,27 @@ function stepsFor0(n,c,N){
     {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
   if(n===3){const [a,b]=cast,m=MODEL[S.mk],ak=(m.many?'ap_':'a_')+m.v;return[
     {l:'Example',btns:Object.keys(MODEL).map(k=>({t:`${k} (${MODEL[k].far?'far':'near'})`,on:S.mk===k,f:()=>set({mk:k,mfr:0})}))},
-    {l:`▶ Play the talk: ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{(async()=>{const t=++seqTok;set({mfr:1});const pt=m.far&&CH[a].poses.point;if(pt)fire({t:'pose',c:a,pose:'point'});sayLine(a,'q_'+S.mk);await waitDone(a,'q_'+S.mk);if(t!==seqTok)return;if(pt)fire({t:'pose',c:a,pose:'point'});await wait(300);set({mfr:2});sayLine(b,ak);})();}},
-    {l:`Another answer: ${nm(b)} "${LINES['alt_'+S.mk].t}"`,f:()=>{set({mfr:0});sayLine(b,'alt_'+S.mk);}},
-    {l:'One line at a time',btns:[{t:`${nm(a)}: ${QW[S.mk]}`,f:()=>{set({mfr:1});sayLine(a,'q_'+S.mk);}},{t:`${nm(b)}: ${LINES[ak].t}`,f:()=>{set({mfr:2});sayLine(b,ak);}}]},
-    {l:`Child's turn: ${nm(a)} asks, frame for the answer`,q:1,f:()=>{set({mfr:3});sayLine(a,'q_'+S.mk);}},
+    {l:`▶ Play the talk: ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{(async()=>{const t=++seqTok;set({mfr:1});const pt=m.far&&CH[a].poses.point;if(pt)fire({t:'pose',c:a,pose:'point'});sayL(a,'q_'+S.mk);await waitDone(a,'q_'+S.mk);if(t!==seqTok)return;if(pt)fire({t:'pose',c:a,pose:'point'});await wait(300);set({mfr:2});sayL(b,ak);})();}},
+    {l:`Another answer: ${nm(b)} "${LINES['alt_'+S.mk].t}"`,f:()=>{set({mfr:0});sayL(b,'alt_'+S.mk);}},
+    {l:'One line at a time',btns:[{t:`${nm(a)}: ${QW[S.mk]}`,f:()=>{set({mfr:1});sayL(a,'q_'+S.mk);}},{t:`${nm(b)}: ${LINES[ak].t}`,f:()=>{set({mfr:2});sayL(b,ak);}}]},
+    {l:`Child's turn: ${nm(a)} asks, frame for the answer`,q:1,f:()=>{set({mfr:3});sayL(a,'q_'+S.mk);}},
     {l:'They said it ✓ show the answer',f:()=>{set({mfr:2});fire({t:'celebrate'});}},
     {l:'Not yet: model once, they try again',f:()=>{set({mfr:3});word('m_'+ak);}}];}
   if(n===4){const q=qOf(S.gfar,S.gmany),ak=(S.gmany?'ap_':'a_')+S.gv;return[
     {l:'Vehicle',btns:[{t:'Random',hot:1,f:()=>set({gv:pick(ALLV.filter(v=>v!==S.gv)),gfar:rnd(0,1),gmany:rnd(0,1),gfr:0})}].concat(ALLV.map(v=>({t:v,on:S.gv===v,f:()=>set({gv:v,gfr:0})})))},
     {l:'Where? How many?',btns:[{t:'near',on:!S.gfar,f:()=>set({gfar:0,gfr:0})},{t:'far',on:!!S.gfar,f:()=>set({gfar:1,gfr:0})},{t:'one',on:!S.gmany,f:()=>set({gmany:0,gfr:0})},{t:'many',on:!!S.gmany,f:()=>set({gmany:1,gfr:0})}]},
-    {l:`${N}: "${QW[q]}"`,q:1,f:()=>{set({gfr:1});sayLine(c,'q_'+q);}},
+    {l:`${N}: "${QW[q]}"`,q:1,f:()=>{set({gfr:1});sayL(c,'q_'+q);}},
     {l:`They answered ✓ show "${ansOf(S.gv,S.gmany)}"`,f:()=>{set({gfr:2});fire({t:'celebrate'});}},
     {l:'Not yet: model once, they try again',f:()=>{set({gfr:1});word('m_'+ak);}},
     {l:`Swap: the child asks "${QW[q]}" (frame)`,f:()=>set({gfr:3})},
-    {l:`They asked ✓ ${N} answers`,f:()=>{set({gfr:2});sayLine(c,ak);}}];}
+    {l:`They asked ✓ ${N} answers`,f:()=>{set({gfr:2});sayL(c,ak);}}];}
   if(n===5){const i=S.cfr,cd=i!=null?S.cards[i]:null,done=S.cards.every(x=>x.open);return[
     {l:'Card (or the child taps one)',btns:S.cards.map((x,j)=>({t:`${j+1}: ${x.far?'far':'near'}, ${x.many?'many':'one'}${x.open?' ✓':''}`,on:i===j,f:()=>set({cfr:j})}))},
     {l:cd?(cd.open?`Open: ${ansOf(cd.v,cd.many)}`:`Waiting: "${QW[qOf(cd.far,cd.many)]}" (it's ${cd.many?PLV[cd.v]:AA(cd.v)})`):`Ride to find: ${S.ride}`,note:cd&&!cd.open?'Tapping the card only shakes it.':''},
     {l:'"Ask me!"',q:1,f:()=>word('n_ask')},
     {l:'They asked ✓ turn it + Leo answers + star',hot:1,f:()=>{if(!cd||cd.open)return;const cs=S.cards.map((x,j)=>j===i?Object.assign({},x,{open:1}):x);const hit=cd.v===S.ride;
       set({cards:cs,stars:Math.min(8,S.stars+1),rfound:S.rfound||(hit?1:0)});fx(VSND[cd.v]);
-      (async()=>{const t=++seqTok;const ak=(cd.many?'ap_':'a_')+cd.v;sayLine(c,ak);await waitDone(c,ak);if(t!==seqTok)return;await wait(300);if(hit){sayLine(c,'myride');fire({t:'celebrate'});}else sayLine(c,'again');})();}},
+      (async()=>{const t=++seqTok;const ak=(cd.many?'ap_':'a_')+cd.v;sayL(c,ak);await waitDone(c,ak);if(t!==seqTok)return;await wait(300);if(hit){sayL(c,'myride');fire({t:'celebrate'});}else sayL(c,'again');})();}},
     {l:'Not yet: model the question, they try again',f:()=>{if(cd)word('nq_'+qOf(cd.far,cd.many));}},
     {l:done||S.rfound?'New round (new ride, new cards)':'New round',hot:done||!!S.rfound,f:()=>set({cards:newCards(),ride:pick(VEH),rfound:0,cfr:null})},
     {l:'New game',f:()=>set({cards:newCards(),ride:pick(VEH),rfound:0,cfr:null,stars:0})}];}
@@ -221,6 +233,6 @@ function stepsFor0(n,c,N){
 }
 
 /* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
-const BB_TYPE={"1": ["look", "Look outside! What can you see?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Near or far? Listen, then you say it."], "4": ["talk", "What's this? What's that? Answer, then ask."], "5": ["play", "Find my ride! Ask the right question."], "6": ["talk", "Plan a trip! How do you get there?"], "7": ["review", "Look what you can do! Ask and answer."]};
+const BB_TYPE={"1": ["look", "Look outside! What can you see?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Near or far? Listen, then you say it."], "4": ["talk", "What's this? What's that? Answer, then ask."], "5": ["play", "Find my ride! Ask the right question."], "6": ["talk", "Plan a trip! Choose a place and two rides."], "7": ["review", "Look what you can do! Ask and answer."]};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return autoToolbox(n,stepsAll(n));}
