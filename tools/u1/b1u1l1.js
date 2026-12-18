@@ -161,4 +161,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! Say hello to our friends.'],2:['listen','Listen. Say "Hi!" and "Hello!"'],3:['listen',"What's your name? Say \"I'm…\""],4:['listen','How are you? Choose and say.'],5:['talk','Talk with Isla!'],6:['play','I say Hi! You say Hello!'],7:['review','Talk to Leo! Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

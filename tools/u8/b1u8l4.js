@@ -236,4 +236,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={"1": ["look", "Look outside! What can you see?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Near or far? Listen, then you say it."], "4": ["talk", "What's this? What's that? Answer, then ask."], "5": ["play", "Find my ride! Ask the right question."], "6": ["talk", "Plan a trip! Choose a place and two rides."], "7": ["review", "Look what you can do! Ask and answer."]};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,stepsAll(n));}
+function toolbox(n){return bbToolbox(n,stepsAll(n));}

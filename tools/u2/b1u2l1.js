@@ -234,4 +234,4 @@ function bump(k){const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[k]++;t
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Listen and say the word.'],3:['talk',"What's this? Say \"This is…\""],4:['choose','Choose! Say "I need…" or "I want…"'],5:['talk',"Ask \"What's this?\" Then answer!"],6:['play','Say it to match it!'],7:['talk',"Let's get ready! What do you need?"],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

@@ -846,7 +846,7 @@ function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 /* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
    BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
    lit when the teacher plays it), plus anything else that should be visible from the start. */
-function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=JSON.parse(JSON.stringify(BB_INIT[n]));
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
   if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
   Object.assign(S,o);}
 
@@ -895,34 +895,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:"Let's play outside!",stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Alex: "Let\'s play outside!" "What can they do at the park?" Accept pointing, mime, any words. Tap things to light them up.',does:'Points, mimes, names things.',goal:'Curious about playing outside.',
-  br:[['Says "ball"','"Yes! A ball! Play soccer!" Kick gesture.'],['Mimes','"Yes! Ride a bike!" Copy the mime.'],['Points','Light it up and play the words.'],['No answer','Alex: "Look!" Light one up.']],
-  tips:['No teaching yet. Mimes are great.']},
+  say:"Look at the park. Ask \"What can they do?\" The child points and names an action. Tap it to light it up.",does:'Points, mimes, names things.',goal:"What can they do?",
+  br:[["Names an action", "\"Yes! Ride a bike!\""], ["Points", "Say the words for them and mime it."], ["No answer", "Mime kicking a ball: \"Play soccer!\""]],
+  tips:[]},
  {n:2,title:'Outdoor fun',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each action and do the gesture together. Then mix it up: "Show me: fly a kite!" The words hide. The child finds it, does the gesture and says it.',does:'Listens, finds, mimes and says the action.',goal:'Recognizes and says the four actions.',
-  br:[['Finds it and says it','"Yes! Fly a kite!" Next one.'],['Says only "bike"','"Ride a bike!" Model the whole phrase.'],['Finds the wrong one','"That\'s jump rope. Show me: ride a bike!"'],['No answer','Do the gesture. Wait.']],
-  tips:['Gestures: kick (play soccer), jump (jump rope), hold up a string (fly a kite), hands on handlebars (ride a bike).']},
+  say:"Point to each picture, say it and mime it. The child says it and mimes it too. Then: \"Show me: fly a kite!\"",does:'Listens, finds, mimes and says the action.',goal:"play soccer, jump rope, fly a kite, ride a bike",
+  br:[["Says it", "\"Yes! Jump rope!\""], ["Only mimes", "\"Great! Say it with me.\""], ["No answer", "Mime it together, then say it."]],
+  tips:[]},
  {n:3,title:"I can… I can't…",stage:'Stage 3 · Language model · 4 min',min:4,slots:1,
-  say:'Alex: "I can ride a bike." (tick) "I can\'t jump rope." (cross) "What about you?" Then the child chooses an action and a tick or cross and says it.',does:'Says "I can ___." or "I can\'t ___."',goal:'Hears and says "I can ___." and "I can\'t ___."',
-  br:[['Says "Bike."','"I can ride a bike!" Model the whole phrase.'],['Says "I can bike."','"I can ride a bike!" Recast, celebrate.'],['Says a full sentence','Celebrate. Next action.'],['No answer','Show the frame. Offer tick or cross.']],
-  tips:['"Can\'t" is fine and normal. Alex can\'t do everything either.','Real or pretend answers are both fine.']},
+  say:"Read Alex's ticks and crosses: \"I can play soccer. I can't jump rope.\" Then ask \"What about you?\" The child taps an action, then ✓ or ✗, and says it.",does:'Says "I can ___." or "I can\'t ___."',goal:"I can ___. / I can't ___.",
+  br:[["Says \"Yes\" or \"No\"", "\"I can ride a bike!\" Point to the sentence."], ["Says the full sentence", "Great! Ask about another one."], ["No answer", "Say it about yourself first."]],
+  tips:["✓ = I can. ✗ = I can't."]},
  {n:4,title:'What about you?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Zoe says what she can or can\'t do, then "What about you?" The child answers for each action. Then swap: the child goes first and asks Zoe "What about you?"',does:'Answers, then asks "What about you?"',goal:'Answers and asks "What about you?" with own choices.',
-  br:[['Says "I can too!"','"Me too!" Accept it. Model "I can play soccer."'],['Says "No."','"You can\'t fly a kite. That\'s OK!" Model, no pressure.'],['Asks "What about you?"','Zoe answers at once. Praise the question.'],['No answer','Tick or cross choice. Model once.']],
-  tips:['Never push for the truth. Pretend answers are fine.','The board shows Zoe\'s row and the child\'s row.']},
+  say:"Read Zoe's row. Tap an action: \"I can jump rope. What about you?\" The child taps ✓ or ✗ and says it. Then the child asks you.",does:'Answers, then asks "What about you?"',goal:"What about you? I can ___.",
+  br:[["Says it", "Tick it and ask about the next one."], ["Asks you \"What about you?\"", "Answer truthfully. Praise the question."], ["No answer", "Point to the sentence and read it together."]],
+  tips:[]},
  {n:5,title:'Action Coach',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'The child is the coach. They choose an action and say "I can ride a bike!" (or "I can\'t…"). Only then Leo moves. Tapping a card only picks it.',does:'Says a can/can\'t sentence to make Leo move.',goal:'Says a full can/can\'t sentence.',
+  say:'The child is the coach. They choose an action and say "I can ride a bike!" (or "I can\'t…"). Only then Leo moves. Tapping a card only picks it.',does:'Says a can/can\'t sentence to make Leo move.',goal:"I can play soccer!",
   rules:'Rule: say the sentence, then Leo moves.',
   br:[['Says "I can ride a bike!"','Leo rides! Star.'],['Says "I can\'t fly a kite."','Leo tries. "Oops! That\'s OK!" Star too.'],['Says only "bike"','Not yet: model "I can ride a bike!" Try again.'],['No answer','Point to a card. Offer tick or cross.']],
   tips:['Can and can\'t both earn the star. It\'s about saying it.','6 stars finishes the game.']},
  {n:6,title:'Playtime Plan',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'"Let\'s plan our playtime!" Take turns: the child says what they can do and asks you "What about you?" You answer. Together choose two things for playtime.',does:'Talks about abilities, asks you, chooses a plan.',goal:'A real exchange about what we can do, ending in a plan.',
-  br:[['Says "I can ___. What about you?"','Answer truthfully or pretend. "Me too! Let\'s add it!"'],['Says "I can\'t ___."','"That\'s OK! What can you do?"'],['Asks you first','Great! Answer, then "What about you?"'],['Only taps','"What can you do?" Wait. Offer a choice.']],
-  tips:['Their plan, their choice. Any two activities.','Mark both rows as you talk.']},
+  say:"Ask \"Can you ride a bike?\" The child answers. Tap ✓ or ✗ for each of you. Then choose two things to play together.",does:'Talks about abilities, asks you, chooses a plan.',goal:"I can ___. / I can't ___.",
+  br:[["Answers", "Tick it. \"Me too!\""], ["Asks you", "Answer and tick your row."], ["No answer", "Say yours first."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'The child chooses one action and tells you "I can…" or "I can\'t…", then asks you "What about you?" Praise saying it and asking.',does:'Says one sentence and asks one question.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the communication, never the ability.']},
+  say:"The child taps an action and ✓ or ✗, and says it. Then ask \"What about you?\" back.",does:'Says one sentence and asks one question.',goal:"I can ___. / I can't ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -950,39 +950,35 @@ const ASPOT={soccer:{x:60,y:420,w:330},rope:{x:420,y:440,w:250},kite:{x:520,y:14
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,SKY,GRASS);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  add(bbLit('whatabout',30,160,{tx:80}));
   ACTS.forEach((k,i)=>add(pcard(k,520+i*260,160,235,230,{on:S.rk===k,act:'rk:'+k,fs:30})));
   add(cvBtns(520,420,S.rv2,'rv'));
-  if(S.rq)add(bbPill('What about you?',580,46,520));
-  if(S.rk&&S.rv2)add(bbSent(sent(S.rk,S.rv2)));
+  add(bbSent(S.rk&&S.rv2?sent(S.rk,S.rv2):`I can ${GAP}. / I can't ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===1)parkBg(add,{sun:false});else bbRoom(add,SKY,GRASS);
   if(n===1){
     ACTS.forEach(k=>{const p=ASPOT[k];add(pk(k,p.x,p.y,p.w,{hl:S.hl===k,attr:`data-act="p:${k}"`}));});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
+    add(bbLitR('n_whatdo',180,{fs:34,t:'What can they do?'}));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-    ACTS.forEach((k,i)=>add(pcard(k,500+(i%2)*540,150+Math.floor(i/2)*290,500,265,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
+    add(bbLit('x',30,160,{tx:80,t:'I can ride a bike!'}));
+    ACTS.forEach((k,i)=>add(pcard(k,500+(i%2)*540,150+Math.floor(i/2)*290,500,265,{on:S.hl===k,id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80,fs:36}));
+    add(bbLit('whatabout',30,160,{tx:80,fs:36}));
     ACTS.forEach((k,i)=>{add(pcard(k,540+i*260,170,235,235,{on:S.ak===k||S.ck===k,act:'ck:'+k,fs:30}));add(mark(S.amark[k],540+i*260+165,130,80));});
-    if(S.fr===1)add(cvBtns(540,440,S.cv,'cv'));
-    if(S.fr===1)add(bbSent(S.cv==='n'?`I can't ${GAP}.`:`I can ${GAP}.`));
-    if(S.fr===2&&S.ck&&S.cv)add(bbSent(sent(S.ck,S.cv)));
-    if(S.fr===3)add(bbSent('What about you?'));
+    add(cvBtns(540,440,S.cv,'cv'));
+    add(bbSent(S.ck&&S.cv?sent(S.ck,S.cv):`I can ${GAP}. / I can't ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1280,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:36}));
+    add(bbLitR('whatabout',160,{fs:36}));
     const rows=[[S.zmark,CH[cast[0]].name],[S.kmark,nm||'You']];
     add(`<div class="box5" style="left:40px;top:150px;width:1040px;height:440px"></div>`);
     ACTS.forEach((k,i)=>add(pk(k,290+i*200,165,140,{hl:S.zk===k,attr:`data-act="zk:${k}"`})));
     rows.forEach(([m,lab],r)=>{const y=330+r*120;add(chipL(lab,70,y+18));ACTS.forEach((k,i)=>add(mark(m[k],315+i*200,y,90)));});
-    if(S.zk&&S.zfr===1){add(cvBtns(60,620,S.kmark[S.zk],'kv'));add(bbPill(S.kmark[S.zk]?sent(S.zk,S.kmark[S.zk]):`I can ${GAP}.`,625,46,380));}
-    if(S.zk&&S.zfr===2)add(bbPill('What about you?',625,46,60));
+    add(cvBtns(60,620,S.zk&&S.kmark[S.zk],'kv'));add(bbPill(S.zk&&S.kmark[S.zk]?sent(S.zk,S.kmark[S.zk]):`I can ${GAP}. / I can't ${GAP}.`,625,40,380));
   }else if(n===5){
     add(bbStars(S.stars,6,60,140));
     add(bbFig(face(cast[0],S.gstate===1?(S.gv==='y'?'excited':'surprised'):'happy'),1290,860,480));
@@ -993,10 +989,12 @@ function renderSlide(n,add,makeFig,cast,nm){
     else if(k)add(`<div class="pp${an?(ok?' '+k+'-go':' flop'):''}" style="left:${k==='kite'?560:420}px;top:${k==='kite'?330:240}px;${k==='kite'&&go&&ok?'transform:translate(40px,-180px);':''}width:${k==='bike'?400:320}px;height:${k==='bike'?400:320}px">${PK(k)}</div>`);
   }else if(n===6){
     add(bbFig(face(cast[0],'happy'),1325,860,400));
+    add(bbLitR('n_plan',160,{fs:30,t:'Can you…?'}));
     add(`<div class="box5" style="left:40px;top:150px;width:760px;height:600px"></div>`);
     add(chipL(nm||'Me',320,165)+chipL('Teacher',520,165));
     ACTS.forEach((k,i)=>{const y=230+i*125;add(pk(k,90,y,115,{attr:`data-act="pl:${k}"`,hl:S.plan.includes(k)}));
-      add(mark(S.me[k],360,y+15,90));add(mark(S.you[k],560,y+15,90));});
+      add(mark(S.me[k],360,y+15,90));add(mark(S.you[k],560,y+15,90));
+      add(`<div style="position:absolute;left:340px;top:${y}px;width:130px;height:115px;z-index:7;cursor:pointer;border:3px dashed #C9D3E6;border-radius:16px" data-act="me:${k}"></div><div style="position:absolute;left:540px;top:${y}px;width:130px;height:115px;z-index:7;cursor:pointer;border:3px dashed #C9D3E6;border-radius:16px" data-act="you:${k}"></div>`);});
     add(`<div class="box5 hl" style="left:850px;top:150px;width:450px;height:600px"><div class="tl">Our playtime</div></div>`);
     S.plan.forEach((k,i)=>add(pk(k,950,200+i*270,250,{lab:1,pop:'plan'+k,attr:`data-act="pl:${k}"`})));
   }
@@ -1013,11 +1011,12 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='p'){set({hl:k});word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
-  if(n===3&&t==='ck')set({ck:k,fr:S.fr===2?1:S.fr||1});
+  if(n===3&&t==='ck')set({ck:k});
   if(n===3&&t==='cv')set({cv:k});
-  if(n===4&&t==='zk')set({zk:k,zfr:0});
+  if(n===4&&t==='zk')set({zk:k});
   if(n===4&&t==='kv'&&S.zk){const m=Object.assign({},S.kmark);m[S.zk]=k;set({kmark:m});}
   if(n===5&&t==='gk')set({gk:k,gv:null,gstate:0});
+  if(n===6&&(t==='me'||t==='you')){const m=Object.assign({},S[t]);m[k]=m[k]==='y'?'n':m[k]==='n'?undefined:'y';set({[t]:m});}
   if(n===6&&t==='pl')set({plan:S.plan.includes(k)?S.plan.filter(x=>x!==k):S.plan.length<2?S.plan.concat([k]):S.plan});
   if(n===7&&t==='rk')set({rk:k});
   if(n===7&&t==='rv')set({rv2:k});
@@ -1076,7 +1075,8 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','What can they do at the park?'],2:['listen','Listen, show me and say!'],3:['listen','I can… I can\'t… What about you?'],4:['talk','What about you?'],5:['play','You\'re the coach! Choose and say.'],6:['talk','Plan our playtime! Choose two.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={3:c=>({amark:Object.assign({},CAN[c[0]])}),4:c=>({zmark:Object.assign({},CAN[c[0]]),zk:'soccer'})};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -1311,7 +1311,7 @@ async function stageEvent(e,playSound){
   else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
   else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
-  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage,S.sound==='off');for(const c in figs)hop(figs[c]);}
+  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage);for(const c in figs)hop(figs[c]);}
 }
 
 /* ---- the child (or the teacher) can also click and drag on the student screen ---- */
@@ -1477,7 +1477,7 @@ function drawTeacher(){
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
       <p class="lbl">Character voices</p>
-      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: no sounds, I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: voices and sounds on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
+      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: computer voices on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
     </details>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>

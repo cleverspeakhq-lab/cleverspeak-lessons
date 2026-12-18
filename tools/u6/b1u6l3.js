@@ -231,4 +231,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','What can you see? Where is Leo?'],2:['listen','Listen and say. Do the action!'],3:['story','Listen to the story.'],4:['talk','What do you say?'],5:['play','Find your group! Say it to move.'],6:['talk','Lost and Found! Ask for help.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

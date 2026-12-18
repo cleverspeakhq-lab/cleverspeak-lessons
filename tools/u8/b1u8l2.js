@@ -93,10 +93,10 @@ const SLIDES=[
   br:[['Says "Yes, it is" for the trucks','Point to each truck: "Yes, they are!"'],['Asks you a question','Answer with the full answer.'],['No answer','Point to the answers at the bottom.']],
   tips:['One thing: it is. Many things: they are.']},
  {n:5,title:'Vehicle Sound Check',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'A car hides in the garage. Show the sound clue and make the sound with your voice. Leo asks: "Is that a noisy car?" The child answers out loud. Only then the door opens and the car comes out. Next round the child asks the question first. Answering and asking both open the door.',does:'Listens, then answers or asks before the car comes out.',goal:'Is that a noisy car? Yes, it is.',
+  say:'A car hides in the garage. You hear its sound and see it on the door. Leo asks: "Is that a noisy car?" The child answers out loud. Only then the door opens and the car comes out. Next round the child asks the question first. Answering and asking both open the door.',does:'Listens, then answers or asks before the car comes out.',goal:'Is that a noisy car? Yes, it is.',
   rules:'Rule: speak to open the garage. Tapping the door does nothing.',
   br:[['Answers or asks','Open the door! Star.'],['Says only "Yes!"','Star, then model "Yes, it is!"'],['Taps, says nothing','The door shakes. "Listen! Is it noisy?"'],['Guess is wrong','Open it anyway: "Oh! No, it isn\'t! It\'s quiet!"']],
-  tips:['The sound clue shows on the screen, so you don\'t need audio. It is a clue, not the answer. A wrong guess is still English: praise it.','6 stars finishes the game.']},
+  tips:['The sound is a clue, not the answer. A wrong guess is still English: praise it.','6 stars finishes the game.']},
  {n:6,title:'Which one do you choose?',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
   say:'"The baby is sleeping. Which one do you choose?" The child taps a picture and says it. Then: "It\'s a race!"',does:'Chooses for each picture and says why.',goal:'The quiet boat!',
   br:[['"The quiet boat!"','"Good idea! Shh!"'],['Chooses the noisy fire truck for the baby','Laugh: "Oh no! The baby! Is that a quiet fire truck?"'],['Asks you a question','Answer with the full answer.']],
@@ -169,7 +169,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div class="track" style="left:560px;top:600px;width:1000px;height:110px"><div class="fin"></div></div>`);
     const g=goState(S.kgo?'k'+S.kgo:0);
     garage(add,520,240,460,380,S.kst>0,carHtml(S.ka,S.kcol,S.kn>1?560:600,S.kn>1?380:330,S.kn>1?380:270,{n:S.kn,go:g,dx:S.kn>1?560:680,loud:!!g,z:3,nocue:S.kst===0}));
-    if(S.kclue&&S.kst===0)add(`<div style="position:absolute;left:540px;top:290px;width:420px;z-index:8;text-align:center;font:700 ${S.ka==='quiet'?40:56}px/1.1 Fredoka,system-ui,sans-serif;color:${S.ka==='quiet'?'#5FA8E6':'#EF8A68'};background:#fff;border:6px solid #1A1A1A;border-radius:28px;padding:18px 10px;transform:rotate(-4deg)">🔊 ${SNDT[S.ka]}</div>`);
+    if(S.kst===0)add(`<div style="position:absolute;left:540px;top:290px;width:420px;z-index:8;text-align:center;font:700 ${S.ka==='quiet'?40:56}px/1.1 Fredoka,system-ui,sans-serif;color:${S.ka==='quiet'?'#5FA8E6':'#EF8A68'};background:#fff;border:6px solid #1A1A1A;border-radius:28px;padding:18px 10px;transform:rotate(-4deg)">🔊 ${SNDT[S.ka]}</div>`);
     if(isAns(S.hl))add(bbBub(S.hl,220,170,{fs:40,tx:80,t:LINES[S.hl].t}));
     else if(S.kst===0)add(S.kmode==='ans'?bbBub(`q_${s}_${S.kq}`,220,170,{fs:40,tx:80}):bbBub('n_ask',220,170,{fs:40,tx:80}));
     if(S.kst===0)add(bbSent(S.kmode==='ans'?ANS_FR(S.kn):ASK_FR(S.kn)));
@@ -201,11 +201,10 @@ function onAct(a){
   if(n===7&&t==='v')set({hl:k});
 }
 function onDone(m){}
-function newGarage(mode){const a=pick(ADJ),q=Math.random()<.5?a:OPP[a];set({ka:a,kq:q,kn:Math.random()<.4?3:1,kcol:pick(COLS),kst:0,kgo:0,kclue:0,kmode:mode||(S.kmode==='ans'?'ask':'ans')});}
+function newGarage(mode){const a=pick(ADJ),q=Math.random()<.5?a:OPP[a];set({ka:a,kq:q,kn:Math.random()<.4?3:1,kcol:pick(COLS),kst:0,kgo:0,kclue:0,kmode:mode||(S.kmode==='ans'?'ask':'ans')});fx(SND[a]);}
 function stepsFor0(n,c,N){
   if(n===5){const s=S.kn>1?'p':'s',yes=S.ka===S.kq;return[
     {l:S.kst?`Out: ${factT(S.ka,S.kn)} ✓`:`Hidden: ${S.kn>1?'many':'one'} ${S.ka} ${S.kn>1?'cars':'car'}. ${S.kmode==='ans'?'The child answers.':'The child asks.'}`,note:S.kst?'Star given. Next car!':'Tapping the door only shakes it.'},
-    {l:`Show the sound clue: "${SNDT[S.ka]}" (make the sound too)`,hot:1,f:()=>{set({kclue:1});fx(SND[S.ka]);}},
     ...(S.kmode==='ans'?[{l:`${N}: "${qT(S.kq,S.kn)}"`,q:1,f:()=>sayL(c,`q_${s}_${S.kq}`),m:`Answer: ${ansT(yes,S.kn)}`}]:[{l:'"Ask me!"',q:1,f:()=>word('n_ask'),m:'Any "Is that…?" / "Are those…?" question counts'}]),
     {l:S.kmode==='ans'?'They answered ✓ open the door + star':'They asked ✓ open the door + star',f:()=>{if(S.kst)return;set({kst:1,kgo:(S.kgo||0)+1,stars:Math.min(6,S.stars+1)});fire({t:'celebrate'});fx(SND[S.ka]);
       if(S.kmode==='ask')setTimeout(()=>seqL(c,['yes_'+s,`f_${s}_${S.ka}`]),900);else setTimeout(()=>word(`m_f_${s}_${S.ka}`),900);}},

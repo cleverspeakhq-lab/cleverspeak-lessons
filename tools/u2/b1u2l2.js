@@ -238,4 +238,4 @@ async function seqLinesThen(c,k,then){sayL(c,k);await waitDone(c,k);await wait(2
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What colors can you see?'],2:['listen','Listen and say the color.'],3:['talk',"What color is it? Say \"It's…\""],4:['talk','Tell me! "My pencil is red."'],5:['talk',"Ask \"What color is it?\" Then answer!"],6:['play','Listen and click! Then say the color.'],7:['choose','Color my picture! What color do you want?'],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

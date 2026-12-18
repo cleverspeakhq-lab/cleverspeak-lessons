@@ -182,4 +182,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look at the pictures. How do they feel?'],2:['listen','Look, listen and say the feeling.'],3:['listen','He feels… She feels…'],4:['talk','Your turn! How does he feel?'],5:['play','Expression Switch! Watch the face and say it.'],6:['talk',"Tell Zoe about the pictures!"],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

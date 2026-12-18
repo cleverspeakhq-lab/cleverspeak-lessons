@@ -662,7 +662,7 @@ function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 /* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
    BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
    lit when the teacher plays it), plus anything else that should be visible from the start. */
-function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=JSON.parse(JSON.stringify(BB_INIT[n]));
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
   if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
   Object.assign(S,o);}
 
@@ -870,7 +870,7 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look',"What's in the bag?"],2:['listen','Which toy do you like?'],3:['listen','What is it? Say "It\'s a…"'],4:['talk','How many? Count and say!'],5:['play','Listen, count, say it!'],6:['talk','Make your toy box! Tell me.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -1105,7 +1105,7 @@ async function stageEvent(e,playSound){
   else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
   else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
-  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage,S.sound==='off');for(const c in figs)hop(figs[c]);}
+  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage);for(const c in figs)hop(figs[c]);}
 }
 
 /* ---- the child (or the teacher) can also click and drag on the student screen ---- */
@@ -1271,7 +1271,7 @@ function drawTeacher(){
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
       <p class="lbl">Character voices</p>
-      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: no sounds, I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: voices and sounds on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
+      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: computer voices on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
     </details>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>

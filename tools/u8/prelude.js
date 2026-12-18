@@ -182,7 +182,7 @@ const SFX={
   ding:()=>{tone('sine',1320,0,0,.5,.14);tone('sine',1760,0,.08,.5,.1);},
 };
 function fx(k){set({fx:{k,id:uid(),t:Date.now()}});}
-function playFx(){const f=S.fx;if(!f||f.id===lastFx)return;lastFx=f.id;if(S.sound!=='off'&&Date.now()-f.t<4000&&SFX[f.k]&&activated)try{SFX[f.k]();}catch(e){}}
+function playFx(){const f=S.fx;if(!f||f.id===lastFx)return;lastFx=f.id;if(Date.now()-f.t<4000&&SFX[f.k]&&activated)try{SFX[f.k]();}catch(e){}}
 // Every activity slide offers the teacher natural reactions (respond to what the child actually says).
 const REACT=['great','cool','wow','metoo'];
 function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}

@@ -227,4 +227,4 @@ function stepsFor(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What are they doing?'],2:['listen','Find the paint and the colors!'],3:['listen','Listen. Who has the paint?'],4:['talk','"Let\'s share." Say "OK."'],5:['story','Story: The Blue Paint'],6:['play','Put the story in order!'],7:['talk',"Let's make a picture together!"],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

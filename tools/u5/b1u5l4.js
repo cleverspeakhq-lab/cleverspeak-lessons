@@ -225,4 +225,4 @@ async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look closely! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','How many? Say "I can see…"'],4:['talk','Count them! How many?'],5:['play',"Who's hiding? Say it to open!"],6:['talk','Make a nature report! Tell me.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

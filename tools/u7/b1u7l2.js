@@ -218,4 +218,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! A face! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','Is this my nose? Yes or no?'],4:['talk','Yes, it is. No, it isn\'t.'],5:['play','Fix the face! Yes or no?'],6:['talk','Tell me about the face!'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

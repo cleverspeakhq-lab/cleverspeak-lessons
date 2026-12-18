@@ -261,4 +261,4 @@ function stepsFor(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','What happens when we mix them?'],2:['listen','Listen and say the color.'],3:['listen','Blue and yellow make green!'],4:['talk',"What color is it? Say \"It's…\""],5:['play','Spin! Guess the color. Then say it.'],6:['choose','Choose two colors. What do they make?'],7:['talk','Tell me your color recipe!'],8:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

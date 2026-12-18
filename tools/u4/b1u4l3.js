@@ -228,4 +228,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! Zoe has cookies. What will she do?'],2:['listen','Listen, do the action, and say it!'],3:['story','Listen to the story. What can they say?'],4:['choose','Look at each picture. What do you say?'],5:['play','Pass the cookie! Say the words to move it.'],6:['talk','Pick something. Give it and say "Here you are."'],7:['review','Give the cookie to Isla. What do you say?']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,stepsAll(n));}
+function toolbox(n){return bbToolbox(n,stepsAll(n));}

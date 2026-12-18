@@ -196,4 +196,4 @@ function stepsFor0(n,c,N){
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','What do you think is under the lids?'],2:['listen','Listen and say. Find the food!'],3:['listen',"What's this? Say \"This is…\""],4:['talk','Do you like it? Say "I like…" or "I don\'t like…"'],5:['play',"Guess the food! Or ask \"What's this?\""],6:['talk','Make your plate! Tell me about your food.'],7:['review','Look what you can do! Say it.']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,stepsAll(n));}
+function toolbox(n){return bbToolbox(n,stepsAll(n));}

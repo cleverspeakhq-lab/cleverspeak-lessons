@@ -234,6 +234,7 @@ function stepsFor0(n,c,N){
 }
 
 function toolbox(n){
+  if(n>0&&n<LAST&&SLIDES[S.slide].type!=='play')return bbNotes(n);
   const setG=(k,v)=>{const g=Object.assign({},S.gs);g[k]=v;return g;};
   if(n===0)return[
     {g:'ask',items:[ask('Hello! How are you?'),ask('Are you ready?')]},

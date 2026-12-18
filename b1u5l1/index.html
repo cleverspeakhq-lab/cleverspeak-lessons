@@ -846,7 +846,7 @@ function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 /* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
    BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
    lit when the teacher plays it), plus anything else that should be visible from the start. */
-function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=JSON.parse(JSON.stringify(BB_INIT[n]));
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
   if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
   Object.assign(S,o);}
 
@@ -895,34 +895,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'At the park',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'Isla is at the park. "What can you see?" Accept pointing, names or any language. Tap things to light them up.',does:'Points, names things, guesses.',goal:'Curious about the park scene.',
-  br:[['Says "tree"','"Yes! I can see a tree!"'],['Names something else (sun, path)','"Yes! The sun!" Accept it. No teaching yet.'],['Points','Light it up and play the word.'],['No answer','Isla: "Look!" Light up one thing.']],
-  tips:['Don\'t teach yet. Just look and wonder together.']},
+  say:"Look at the park together. Ask \"What can you see?\" The child points or names things. Tap a thing to light it up.",does:'Points, names things, guesses.',goal:"What can you see?",
+  br:[["Names a thing", "\"Yes! I can see a tree!\""], ["Points", "Say the word for them."], ["No answer", "Point to one thing: \"Look! A tree!\""]],
+  tips:["Don't teach yet. Just look together."]},
  {n:2,title:'Park words',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each word (words show). Do a gesture for each. Then mix it up: "Find the river." The words hide, so the child must listen. They find it and say it.',does:'Listens, finds the picture and names it.',goal:'Recognizes and says the six park words.',
-  br:[['Finds it and says it','"Yes! River!" Next clue.'],['Finds it, says nothing','"What can you see?" Wait for the word.'],['Finds the wrong one','"That\'s the lake. Find the river."'],['Mixes lake and river','Gesture: lake = round, river = long and wavy.']],
-  tips:['Gestures help: tree = arms up, rock = fist, hill = arm arch, river = wavy hand, lake = big circle, flower = sniff.']},
+  say:"Point to each picture and say the word with a gesture. The child says it after you. Then ask \"Where is the river?\" The child points.",does:'Listens, finds the picture and names it.',goal:"flower, tree, rock, river, hill, lake",
+  br:[["Says the word", "\"Yes! River!\""], ["Points, says nothing", "\"What is it?\" Wait."], ["Mixes lake and river", "Lake = big circle with your hands, river = wavy hand."]],
+  tips:["Gestures: tree = arms up, rock = fist, hill = arm arch, river = wavy hand, lake = big circle, flower = sniff."]},
  {n:3,title:'I can see…',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'The binoculars move. Leo: "What can you see?" Isla: "I can see a tree." Second example turns the question back. Then the child\'s turn with the frame.',does:'Says "I can see a ___."',goal:'Hears and says "I can see a ___."',
-  br:[['Says "Tree."','"I can see a tree!" Show the frame. Invite it.'],['Says the full sentence','Celebrate. Move the binoculars.'],['Says "I see tree."','"Yes! I can see a tree." Recast, move on.'],['No answer','Model once, then move the binoculars and try again.']],
-  tips:['Two models only, then hand it over.','The binoculars make the child the looker.']},
+  say:"Read the two bubbles: Leo asks, Isla answers. Then you ask, the child answers. Tap a picture on the screen to move the binoculars.",does:'Says "I can see a ___."',goal:"I can see a ___.",
+  br:[["Says \"Tree.\"", "\"I can see a tree!\" Point to the sentence."], ["Says the full sentence", "Great! Move the binoculars."], ["No answer", "Read Isla's bubble together."]],
+  tips:["The sentence at the bottom is the answer frame."]},
  {n:4,title:'What else?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'First: light one thing, the child says "I can see a ___." Then Your choice: the child chooses anything and tells you. Keep asking "What else?" Then swap: the child asks Zoe.',does:'Chooses and says "I can see a ___." Asks "What can you see?"',goal:'Moves from repeating to choosing. Asks the question.',
-  br:[['Names a new thing','"I can see a hill too! What else?"'],['Repeats the same thing','"Yes! And what else?" Point around.'],['Asks "What can you see?"','Zoe answers at once. Praise the question.'],['No answer','Offer a choice: "A rock or a lake?"']],
-  tips:['Green ticks show everything they named.','Accept "two trees" or extra words. React to meaning.']},
+  say:"Ask \"What can you see?\" The child chooses anything and tells you. Tap what they named. Keep asking \"What else?\" Then the child asks you.",does:'Chooses and says "I can see a ___." Asks "What can you see?"',goal:"I can see a ___. What else?",
+  br:[["Names a new thing", "\"I can see a hill too! What else?\""], ["Asks you", "Answer: \"I can see a lake!\""], ["No answer", "Offer a choice: \"A rock or a lake?\""]],
+  tips:["Green ticks show everything they named."]},
  {n:5,title:'Park Detective',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'Play a clue ("It\'s gray and hard."). The child says what it is: "I can see a rock!" Only then the bush opens. Tapping does nothing.',does:'Listens to a clue and names the park thing.',goal:'Understands a clue and answers with the target phrase.',
+  say:'Play a clue ("It\'s gray and hard."). The child says what it is: "I can see a rock!" Only then the bush opens. Tapping does nothing.',does:'Listens to a clue and names the park thing.',goal:"I can see a rock!",
   rules:'Rule: say it first, then it opens.',
   br:[['Says "I can see a rock!"','Open it! Star.'],['Says "Rock!"','Open it, then "I can see a rock!" Invite them to say it too.'],['Wrong guess','"Hmm! Listen again." Replay or show the shape.'],['No answer','Show the shape as a hint. Not yet = model and retry.']],
   tips:['Every answer is a speaking chance. Wrong guesses are fine.','6 stars finishes the game.']},
  {n:6,title:'My Park',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'The child builds a park with three things (they tap to add). Then "Tell me about your park." "What can you see?" "What else?" Ask about one thing.',does:'Chooses three things and describes the park.',goal:'Describes their own park: "I can see a ___."',
-  br:[['Describes one thing','"Wow! What else?"'],['Describes all three','"Your park is great! I can see a lake too."'],['Asks you "What can you see?"','Answer about their park. Real exchange.'],['Only taps','"What can you see?" Wait. Offer a choice.']],
-  tips:['Their park, their choice. Any three things.','Tap a thing in the panel when they describe it (green tick).']},
+  say:"The child taps three things to make their park. Ask \"Tell me about your park.\" and \"What can you see?\"",does:'Chooses three things and describes the park.',goal:"I can see a ___.",
+  br:[["Describes one thing", "\"Wow! What else?\""], ["Asks you", "Answer about their park."], ["Only taps", "\"What can you see?\" Offer a choice."]],
+  tips:["Their park, their choice."]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"What can you see?" The child chooses one thing and answers. Then they ask you once. Praise looking and asking.',does:'Answers once, asks once.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the communication: "You told me what you can see!"']},
+  say:"Ask \"What can you see?\" The child taps one and answers. Then the child asks you.",does:'Answers once, asks once.',goal:"What can you see? I can see a ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -944,35 +944,33 @@ function scene(add,o){o=o||{};NATURE.forEach(k=>{const p=SPOT[k];add(pk(k,p.x,p.
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,SKY,GRASS);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  add(bbLit('whatsee',30,160,{tx:80}));
   NATURE.forEach((k,i)=>add(pcard(k,520+(i%3)*300,160+Math.floor(i/3)*235,270,215,{on:S.rk===k,act:'rk:'+k,fs:40})));
-  if(S.rk)add(bbSent(`I can see ${T(anA(S.rk))}.`));
+  add(bbSent(S.rk?`I can see ${T(anA(S.rk))}.`:`I can see ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===1||n===4)parkBg(add,{sun:false});else bbRoom(add,SKY,GRASS);
   if(n===1){
     scene(add,{hl:S.hl});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
+    add(bbLitR('whatsee',180));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-    NATURE.forEach((k,i)=>add(pcard(k,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
+    add(bbLit('whatsee',30,160,{tx:80}));
+    NATURE.forEach((k,i)=>add(pcard(k,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{on:S.hl===k,id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
     const [a,b]=cast;
-    add(`<div style="position:absolute;left:60px;top:150px;width:500px;height:500px;border-radius:50%;border:16px solid #1A1A1A;background:#E3F3FF;overflow:hidden;z-index:3;box-shadow:0 0 0 10px #4A4A4A"><div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:${GRASS}"></div><div style="position:absolute;left:70px;top:60px;width:340px;height:340px">${PK(S.bin)}</div></div>`);
+    add(`<div style="position:absolute;left:60px;top:150px;width:500px;height:500px;border-radius:50%;border:16px solid #1A1A1A;background:#E3F3FF;overflow:hidden;z-index:3;box-shadow:0 0 0 10px #4A4A4A;cursor:pointer" data-act="bn:1"><div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:${GRASS}"></div><div style="position:absolute;left:70px;top:60px;width:340px;height:340px">${PK(S.bin)}</div></div>`);
     add(bbFig(face(a,'happy'),760,860,480)+bbFig(face(b,'happy'),1170,860,520));
-    if(S.last[a])add(bbLit(S.last[a],700,270,{tx:110}));
-    if(S.last[b])add(bbLitR(S.last[b],160,{fs:S.last[b]==='see2'?34:40}));
-    if(S.fr)add(bbPill(S.fr===1?`I can see ${GAP}.`:`I can see ${T(anA(S.bin))}.`,670,46,50));
+    add(bbLit('whatsee',700,270,{tx:110}));
+    add(bbLitR('see_'+S.bin,160,{fs:40}));
+    add(bbPill(`I can see ${GAP}.`,670,46,50));
   }else if(n===4){
     scene(add,{hl:S.hl,ok:S.seen});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
     add(bbStars(S.seen.length,6,700,128));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],215,{fs:36}));
-    if(S.fr===1)add(bbSent(`I can see ${GAP}.`));
-    if(S.fr===2&&S.hl)add(bbSent(`I can see ${T(anA(S.hl))}.`));
-    if(S.fr===3)add(bbSent('What can you see?'));
+    add(bbLitR('whatelse',215,{fs:36}));
+    add(bbSent(S.hl?`I can see ${T(anA(S.hl))}.`:`I can see ${GAP}.`));
   }else if(n===5){
     add(`<div class="box5" style="left:330px;top:150px;width:620px;height:520px"></div>`);
     if(S.dk){const sil=S.dstate===1;add(`<div class="pp${sil?' sil':''}" style="left:390px;top:190px;width:500px;height:440px;z-index:4">${PK(S.dk,'preserveAspectRatio="xMidYMid meet"')}</div>`);}
@@ -986,7 +984,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     S.mine.forEach(k=>{const p=SPOT[k];add(pk(k,70+p.x*.8,160+(p.y-130)*.78,p.w*.8,{h:p.h*.78,hl:S.hl===k,ok:S.said.includes(k),pop:'mine'+k,attr:`data-act="rm:${k}"`,svgx:'preserveAspectRatio="none"'}));});
     NATURE.forEach((k,i)=>add(pk(k,80+i*190,705,150,{dim:S.mine.includes(k),attr:`data-act="add:${k}"`})));
     add(bbFig(face(cast[0],'happy'),1250,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],200,{fs:36}));
+    add(bbLitR('n_tell',200,{fs:36}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
@@ -1001,7 +999,8 @@ function onAct(a){
   if(n===1&&t==='p'){set({hl:k});word('w_'+k);}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else{set({hl:k});word('w_'+k);}}
   if(n===3&&t==='p')set({bin:k,fr:0});
-  if(n===4&&t==='p'){if(S.mode==='you')set({hl:k,fr:1});else set({hl:k});}
+  if(n===3&&t==='bn')set({bin:NATURE[(NATURE.indexOf(S.bin)+1)%NATURE.length]});
+  if(n===4&&t==='p')set({hl:k,seen:S.seen.includes(k)?S.seen:S.seen.concat([k])});
   if(n===5&&t==='fog')fire({t:'shake',sel:'#fog'}); // tapping never opens it: speaking does
   if(n===6){if(t==='add'&&!S.mine.includes(k)&&S.mine.length<3)set({mine:S.mine.concat([k])});if(t==='rm')set({mine:S.mine.filter(x=>x!==k),said:S.said.filter(x=>x!==k)});if(t==='p')set({hl:k});}
   if(n===7&&t==='rk')set({rk:k});
@@ -1062,7 +1061,7 @@ async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t
 /* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
 const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','What can you see? Say "I can see…"'],4:['talk','What else can you see?'],5:['play','Listen to the clue. What is it?'],6:['talk','Make your park! Tell me.'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
-function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -1297,7 +1296,7 @@ async function stageEvent(e,playSound){
   else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
   else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
-  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage,S.sound==='off');for(const c in figs)hop(figs[c]);}
+  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage);for(const c in figs)hop(figs[c]);}
 }
 
 /* ---- the child (or the teacher) can also click and drag on the student screen ---- */
@@ -1463,7 +1462,7 @@ function drawTeacher(){
         <button class="btn hot" data-celebrate>★ Stars</button>
       </div>
       <p class="lbl">Character voices</p>
-      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: no sounds, I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: voices and sounds on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
+      <select id="tSound"><option value="off"${S.sound==='off'?' selected':''}>Off: I read the lines</option><option value="student"${S.sound==='student'?' selected':''}>On: computer voices on the student screen</option><option value="teacher"${S.sound==='teacher'?' selected':''}>On: computer voices on this panel</option></select>
     </details>
     <div class="row"><button class="btn" data-replay${lastLine?'':' disabled'}>↻ Replay${lastLine?' "'+T(lineText(lastLine.c,lastLine.k))+'"':''}</button><button class="btn stop" data-stop>■ Stop sound</button></div>
     <p class="note">Keys: Space = big button, → next slide, ← back, Esc stops sound, P pen. Nothing is locked: skip or go back any time.</p>

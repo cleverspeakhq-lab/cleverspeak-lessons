@@ -139,7 +139,7 @@ function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
 /* ---------- Whole slide at once (2026-12-18, Marc: "basic" = no clicking to reveal lines) ----------
    BB_INIT[n] = state the slide opens with: last = the line each character shows (bubble on screen at once,
    lit when the teacher plays it), plus anything else that should be visible from the start. */
-function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=JSON.parse(JSON.stringify(BB_INIT[n]));
+function bbInit(n){if(typeof BB_INIT==='undefined'||!BB_INIT[n])return;const o=typeof BB_INIT[n]==='function'?BB_INIT[n](S.cast[n]||[]):JSON.parse(JSON.stringify(BB_INIT[n]));if(o.last)o.last=Object.assign({},S.last||{},o.last);
   if(o.last&&S.expr)Object.keys(o.last).forEach(c=>{const f=LINES[o.last[c]]&&LINES[o.last[c]].f;if(f){S.expr=Object.assign({},S.expr);S.expr[c]=f;}});
   Object.assign(S,o);}
 
