@@ -314,6 +314,21 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 .tally button b{margin-left:6px;font:700 17px Fredoka,system-ui,sans-serif}
 .tally button.ti{border-color:#29965C}.tally button.tp{border-color:#2467C9}.tally button.tm{border-color:var(--coral)}
 .stg{font:700 13px Nunito,system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:-8px 0 0}
+/* Toolbox teacher panel (lessons that define toolbox(n)) */
+.tbx{display:grid;gap:12px;margin:6px 0 12px}
+.tbgoal{background:#fff;border-radius:14px;padding:12px 14px;font:700 15px Nunito,system-ui,sans-serif;color:#5b6785}
+.tbgoal b{display:block;color:#16223F;font:700 20px Fredoka,system-ui,sans-serif;margin-top:2px}
+.tbt{margin:0 0 6px;font:800 12px Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a93a8}
+.tbc{display:flex;flex-wrap:wrap;gap:8px}
+.tbb{background:#fff;border:2px solid var(--c,#d8e0ee);border-radius:14px;padding:8px 12px;min-height:44px;font:700 17px Fredoka,system-ui,sans-serif;color:#16223F;cursor:pointer;text-align:left}
+.tbb:hover{background:#f4f7fc}.tbb.on{background:var(--c);color:#fff}
+.tbb.ask:before{content:"? ";color:var(--c);font-weight:800}.tbb.ask.on:before{color:#fff}
+.tbb.play:before{content:"🔊 ";font-size:14px}
+.tbb.praise{background:#F0FAF4}.tbb.stuck{background:#FFF9E8}
+.tbb.tip{cursor:default;font-weight:600;border-style:dashed;background:transparent}
+.tbrw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.tbb.rw{border-color:#FFC83D;background:#FFF6DB;text-align:center;display:flex;flex-direction:column;align-items:center;padding:8px 6px}
+.tbb.rw i{font-style:normal;font-size:30px;line-height:1.1}
 /* ---------- Unit 5: park (shared look copied from Unit 4, plus park things) ---------- */
 .cf{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:5;pointer-events:none}
 .cf .frame{pointer-events:auto}
@@ -510,6 +525,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 <script src="../shared/pen.js"></script>
 <script src="../shared/steps.js"></script>
 <script src="../shared/translate.js"></script>
+<script src="../shared/rewards.js"></script>
 <script>
 {
 /* =================== SHARED DATA (Unit 2) =================== */
@@ -1136,6 +1152,7 @@ async function stageEvent(e,playSound){
   else if(e.t==='shake'){const el=stage.querySelector(e.sel);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
   else if(e.t==='stop'){stopSpeech();for(const c in figs){talkStop(figs[c]);figs[c].el.querySelector('.bubble').classList.remove('on','past');}}
   else if(e.t==='celebrate'){sparks();for(const c in figs)hop(figs[c]);}
+  else if(e.t==='reward'){if(window.CSRewards)CSRewards.play(e.k,stage);for(const c in figs)hop(figs[c]);}
 }
 
 /* ---- the child (or the teacher) can also click and drag on the student screen ---- */
@@ -1217,11 +1234,23 @@ function stepsAll(n){
   if(sl&&sl.how)return [{l:S.how?'You read "How to play" with the child':'Show "How to play" again',f:()=>set({how:!S.how}),m:S.how?'The card is on the student screen. Read it together, then press Space to start.':'',hw:1}].concat(st);
   return st;
 }
+// Toolbox panel (2026-12-18, Marc picked idea 1): a lesson that defines toolbox(n) gets a guide of what the teacher CAN do
+// (ask, play, praise, if stuck) plus rewards, instead of the step-by-step box. Other lessons are unchanged.
+let TB=null;
+function tbHtml(sl){
+  const G={ask:['You can ask','#1E9BA8'],play:['You can play','#EF8A68'],game:['Game','#F39C12'],praise:['You can praise','#29965C'],stuck:["If they're stuck, you can",'#E0A800']};
+  const grp=(g,gi)=>{const [t,col]=G[g.g]||[g.g,'#5b6785'];return `<div class="tbg"><p class="tbt">${T(g.t||t)}</p><div class="tbc">${g.items.map((it,ii)=>it.f?`<button class="tbb ${g.g}${it.on?' on':''}" style="--c:${col}" data-tb="${gi}:${ii}">${T(it.t)}</button>`:`<span class="tbb ${g.g} tip" style="--c:${col}">${T(it.t)}</span>`).join('')}</div></div>`;};
+  return `<div class="tbx">${sl.goal?`<div class="tbgoal"><span>Goal of this slide</span><b>${T(sl.goal)}</b></div>`:''}
+    ${TB.map(grp).join('')}
+    ${window.CSRewards?`<div class="tbg"><p class="tbt">Rewards, when they did well</p><div class="tbc tbrw">${CSRewards.KINDS.map(([k,e,t])=>`<button class="tbb rw" data-rw="${k}"><i>${e}</i>${T(t)}</button>`).join('')}</div></div>`:''}
+  </div>`;
+}
 function drawTeacher(){
   const sl=SLIDES[S.slide],cast=stageCast();
   if(!cast.includes(S.active))S.active=cast[0];
   const C=CH[S.active],n=sl.n;
   STEPS=stepsAll(n);
+  TB=typeof toolbox==='function'?toolbox(n):null;
   const opts=sel=>ORDER.map(c=>`<option value="${c}"${c===sel?' selected':''}>${CH[c].name}</option>`).join('');
   let who='';
   if(sl.slots===2)who=`<div class="row"><span class="lbl" style="margin:0">Characters</span><select data-slot="0" aria-label="First character">${opts(cast[0])}</select><select data-slot="1" aria-label="Second character">${opts(cast[1])}</select></div>`;
@@ -1260,21 +1289,21 @@ function drawTeacher(){
   </div>
   <div class="tmain">
     ${showAssess&&n<RECAP_SLIDE?assessHtml:''}
-    ${CSSteps.render({steps:STEPS,slide:S.slide,stepHtml:i=>stepOne(STEPS[i],i),thumb:c=>A+CH[c].thumb+'.png',
+    ${TB?tbHtml(sl):CSSteps.render({steps:STEPS,slide:S.slide,stepHtml:i=>stepOne(STEPS[i],i),thumb:c=>A+CH[c].thumb+'.png',
       read:S.sound==='off'&&lastLine?{who:CH[lastLine.c]&&lastLine.c!=='narr'?nm(lastLine.c):null,text:lineText(lastLine.c,lastLine.k)}:null,
       expect:sl.does,waitExtra:n>0&&n<LAST?tallyHtml():'',goal:sl.goal||'',isLast:S.slide===LAST,nextTitle:S.slide<LAST?SLIDES[S.slide+1].title:'',
       start:S.slide===0?{title:LESSON.title,meta:`Book 1 · Unit 5 · Lesson ${LESSON.num} · 25 minutes · ${SLIDES.length} slides`,says:WORD_LIST.slice(0,12)}:null})}
     ${n>=RECAP_SLIDE?assessHtml:''}
-    ${sl.br?`<details${openMore.br?' open':''} data-more="br"><summary>If the child…</summary><div class="brs">${sl.br.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1].replace(/\[name\]/g,S.name.trim()||'name'))}</span></div>`).join('')}</div></details>`:''}
-    <details${openMore.all?' open':''} data-more="all"><summary>All steps on this slide, and what to say</summary>
+    ${TB?'':sl.br?`<details${openMore.br?' open':''} data-more="br"><summary>If the child…</summary><div class="brs">${sl.br.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1].replace(/\[name\]/g,S.name.trim()||'name'))}</span></div>`).join('')}</div></details>`:''}
+    ${TB?'':`<details${openMore.all?' open':''} data-more="all"><summary>All steps on this slide, and what to say</summary>
       ${sl.stage?`<p class="stg">${T(sl.stage)}</p>`:''}
       <dl class="cue"><dt>You say</dt><dd>${T(sl.say)}</dd><dt>Student</dt><dd class="st">${T(sl.does)}</dd>${sl.goal?`<dt>Goal</dt><dd style="font-size:18px">${T(sl.goal)}</dd>`:''}</dl>
       ${who}
       <div class="steps">${stepHtml}</div>
       ${n>0&&n<LAST?tallyHtml():''}
       <p class="lbl">Tips${sl.stretch?' and stretch':''}</p><ul>${sl.tips.map(t=>`<li>${T(t)}</li>`).join('')}${sl.stretch?`<li><b>Stretch (never required):</b> ${T(sl.stretch)}</li>`:''}</ul>
-    </details>
-    <details${openMore.guide?' open':''} data-more="guide"><summary>Child says → you respond</summary><div class="brs">${GUIDE.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1])}</span></div>`).join('')}</div><p class="note" style="margin-top:8px">Options, not a script. Listen, react to the meaning, then model, offer a choice or move on.</p></details>
+    </details>`}
+    ${TB?'':`<details${openMore.guide?' open':''} data-more="guide"><summary>Child says → you respond</summary><div class="brs">${GUIDE.map(b=>`<div class="br"><b>${T(b[0])}</b><span>${T(b[1])}</span></div>`).join('')}</div><p class="note" style="margin-top:8px">Options, not a script. Listen, react to the meaning, then model, offer a choice or move on.</p></details>`}
     <details${openMore.ctl?' open':''} data-more="ctl"><summary>More controls: any line, faces, character voices</summary>
       <div class="chars">${ORDER.map(c=>`<button class="${c===S.active?'on':''} ${cast.includes(c)?'onstage':''}" data-char="${c}"><img src="${A}${CH[c].thumb}.png" alt="">${CH[c].name}</button>`).join('')}</div>
       <p class="lbl">${C.name} says</p>
@@ -1315,6 +1344,8 @@ const SXAPI={steps:()=>STEPS,runStep:i=>{const s=STEPS[i];if(s&&s.f){doneStep[S.
   btnQ:b=>{const [i,j]=b.dataset.bt.split(':').map(Number);const s=STEPS[i];return !!(s&&s.btns&&s.btns[j]&&s.btns[j].q);}};
 function teacherClick(ev){
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tb&&TB){const [gi,ii]=d.tb.split(':').map(Number);const it=TB[gi]&&TB[gi].items[ii];if(it&&it.f){it.f();drawTeacher();}return;}
+  if(d.rw){fire({t:'reward',k:d.rw});return;}
   if(window.CSSteps&&CSSteps.click(b,SXAPI))return;
   if(d.step!==undefined){const s=STEPS[+d.step];if(s&&s.f){doneStep[S.slide+':'+d.step]=1;s.f();drawTeacher();}return;}
   if(d.slide!==undefined){goSlide(+d.slide);return;}
@@ -1383,6 +1414,7 @@ function bindTeacher(host){
     if(t.id==='tSound'){S.sound=t.value;stopSpeech();pushState();drawTeacher();}
   });
   TW.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
+    if((e.key===' '||e.code==='Space')&&TB){e.preventDefault();return;}
     if((e.key===' '||e.code==='Space')&&window.CSSteps){e.preventDefault();CSSteps.primary(SXAPI);return;}
     if(e.key==='ArrowRight'||e.key==='PageDown')goSlide(S.slide+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp')goSlide(S.slide-1);

@@ -21,7 +21,7 @@ for book,unit,d in UNITS:
     extra_css=rd(P,'extra.css')+(opt(U,'extra.css') if (book,unit)!=(1,2) else '')
     extra_js=opt(U,'prelude.js') if (book,unit)!=(1,2) else ''
     html=(rep(rd(P,'head.html'))+extra_css+'</style>'+rep(rd(P,'body.html'))+
-      '<script src="../shared/objects.js"></script>\n<script src="../shared/pen.js"></script>\n<script src="../shared/steps.js"></script>\n<script src="../shared/translate.js"></script>\n<script>\n{\n'+
+      '<script src="../shared/objects.js"></script>\n<script src="../shared/pen.js"></script>\n<script src="../shared/steps.js"></script>\n<script src="../shared/translate.js"></script>\n<script src="../shared/rewards.js"></script>\n<script>\n{\n'+
       rd(P,'prelude.js')+'\n'+extra_js+'\n/* =================== THIS LESSON =================== */\n'+src+'\n'+rep(rd(P,'engine.js'))+'}\n</script>\n</body>\n</html>\n')
     os.makedirs(os.path.join(R,lid,'audio'),exist_ok=True)
     open(os.path.join(R,lid,'index.html'),'w',encoding='utf-8').write(html)
