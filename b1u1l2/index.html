@@ -580,6 +580,7 @@ const LINES={
   bedtime:{t:"It's bedtime. I'm tired.",r:1,f:'tired'},birthday:{t:"It's my birthday. I'm excited!",r:1,f:'excited'},
   thatsgreat:{t:"That's great!",f:'happy'},ohtired:{t:"Oh, you're tired.",f:'ok'},
   ohsad:{t:"Oh, you're sad.",f:'sad'},sorry:{t:"I'm sorry.",f:'sad'},areyouok:{t:'Are you OK?',say:'Are you okay?',q:1,f:'ok'},tellme:{t:'Do you want to tell me?',q:1,f:'ok'},thanks:{t:'Thank you.',f:'happy'},
+  lookwhat:{t:'Look what you can do!',f:'excited'},cool:{t:'Cool!',f:'excited'},wow:{t:'Wow!',f:'surprised'},
   bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},
   // narrator (American English)
   n_canyou:{t:'Can you say it?',q:1,who:'narr'},n_how:{t:'How are you today?',q:1,who:'narr'},n_askme:{t:'Ask me: How are you?',q:1,who:'narr'},
@@ -649,7 +650,7 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===2){
     add(bbFig(face(c,S.feel||fx(c)),40,860,600));
     add(litC(c,40,160,{fs:36}));
-    FEEL.forEach((k,i)=>add(fcard(k,c,520+(i%2)*440,160+Math.floor(i/2)*275,400,255,{on:S.feel===k,act:'f:'+k})));
+    FEEL.forEach((k,i)=>add(fcard(k,c,520+(i%2)*440,255+Math.floor(i/2)*230,400,215,{on:S.feel===k,act:'f:'+k})));
   }else if(n===3){
     add(bbFig(face(c,S.pick&&FEEL_ART.includes(S.pick)?S.pick:fx(c)),40,860,600));
     add(litC(c,40,160,{fs:34}));

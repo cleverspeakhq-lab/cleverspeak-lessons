@@ -29,7 +29,7 @@ const FACE0={5:{isla:'calm',leo:'tired'}};
 const DISC=[{p:'girl',k:'calm',a:'n_calm',b:'n_saycalm'},{p:'boy',k:'tired',a:'n_tired',b:'n_saytired'},{p:'review',k:'worried',b:'n_review'}];
 const GP=[{p:'boy',q:'n_he',starter:1},{p:'girl',q:'n_she'},{p:'worried',q:'n_him'}];
 const SW=[{c:'isla',faces:['calm','tired','excited']},{c:'leo',faces:['tired','worried']}];
-const STATE0=()=>({expr:startFaces(),pg:null,
+const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},pg:null,
   dk:-1,dlab:[],                 // slide 2
   ln:-1,fr:0,                    // slide 3
   gi:0,gfr:0,starter:1,          // slide 4
@@ -82,54 +82,55 @@ const RECAP_STEPS=(c,N)=>[
   {l:'They said it ✓ show "She feels calm."',f:()=>{set({rk:'girl',rfr:1});fire({t:'celebrate'});}},
   {l:'Not yet: model once, they try again',f:()=>word('m_she_calm')}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
 // A picture from the book. The girl is Isla's approved reading sprite (sitting, reading quietly).
-function bpic(p,W,H){const P=PICS[p];if(P.read)return `<div class="scn" style="width:${W}px;height:${H}px"><img src="${POSE_DIR}isla_read.png" alt="" style="position:absolute;left:50%;bottom:0;height:${H}px;transform:translateX(-50%)"></div>`;
+function bpic(p,W,H){const P=PICS[p];if(P.read)return `<div class="scn" style="width:${W}px;height:${H}px"><img src="${POSE_DIR}isla_read.png" alt="" style="position:absolute;left:50%;bottom:0;height:${H}px;max-width:none;max-height:none;transform:translateX(-50%)"></div>`;
   return scene([[P.c,P.k]],null,W,H);}
-function bigBook(add,x,y,w,h,o){o=o||{};add(`<div class="bookbig" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pg${S.pg==='boy'?' hl':''}" style="left:18px;width:${w/2-36}px">${bpic('boy',w/2-60,h-60)}</div><div class="pg${S.pg==='girl'?' hl':''}" style="left:${w/2+18}px;width:${w/2-36}px">${bpic('girl',w/2-60,h-60)}</div></div>`);}
+function bigBook(add,x,y,w,h){add(`<div class="bookbig" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pg${S.pg==='boy'?' hl':''}" style="left:18px;width:${w/2-36}px">${bpic('boy',w/2-60,h-60)}</div><div class="pg${S.pg==='girl'?' hl':''}" style="left:${w/2+18}px;width:${w/2-36}px">${bpic('girl',w/2-60,h-60)}</div></div>`);}
 function recapStage(add,makeFig,cast,nm){
-  artRoom(add);
-  add(`<div class="title" style="left:60px;right:auto;text-align:left;font-size:56px;top:100px">Look what you can do!</div>`);
-  add(icard(80,190,420,430,{html:bpic('boy',340,320),t:'tired',hl:S.rk==='boy'}));
-  add(icard(540,190,420,430,{html:bpic('girl',340,320),t:'calm',hl:S.rk==='girl'}));
-  [['isla','worried'],['zoe','excited'],['alex','cold']].forEach(([c,e],i)=>add(fp(c,e,110,{x:1010+i*125,y:200})));
-  add(cFrame(S.rk==='boy'&&S.rfr?'He feels tired.':'He feels '+GAP+'.',660,{left:80,w:640,fs:44,a:S.rk==='boy'&&S.rfr}));
-  add(cFrame(S.rk==='girl'&&S.rfr?'She feels calm.':'She feels '+GAP+'.',660,{left:720,w:640,fs:44,a:S.rk==='girl'&&S.rfr,q:S.rk==='girl'&&!S.rfr}));
-  recapBadges(add);
+  bbRoom(add,WALL2);
+  add(pcardB(80,160,420,400,bpic('boy',340,300),{t:'tired',on:S.rk==='boy'}));
+  add(pcardB(540,160,420,400,bpic('girl',340,300),{t:'calm',on:S.rk==='girl'}));
+  add(bbPill(S.rk==='boy'&&S.rfr?'He feels tired.':'He feels '+GAP+'.',590,40,80));
+  add(bbPill(S.rk==='girl'&&S.rfr?'She feels calm.':'She feels '+GAP+'.',590,40,540));
+  recapBadgesB(add,1060,160,500);
+  [['isla','worried'],['zoe','excited'],['alex','cold']].forEach(([c,e],i)=>add(fp(c,e,120,{x:1080+i*150,y:530})));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  artRoom(add);
-  if(n===1){bigBook(add,450,170,700,420);makeFig('zoe',290,150,450,{pose:null});makeFig('alex',1330,150,450);}
-  else if(n===2){
-    makeFig('zoe',1440,150,420);
+  bbRoom(add,WALL2);
+  if(n===1||n===3){
+    bigBook(add,420,250,760,400);
+    const [l,r]=n===1?['zoe','alex']:['alex','zoe'];
+    add(figB(l,40,450)+figB(r,1260,450));
+    add(litC(l,30,150,{fs:34,tx:150})+litCR(r,150,{fs:34}));
+    if(n===3){if(S.fr===1)add(bbSent('He feels '+GAP+'.'));if(S.fr===2)add(bbSent('He feels tired.'));
+      if(S.fr===3)add(bbSent('She feels '+GAP+'.'));if(S.fr===4)add(bbSent('She feels calm.'));}
+  }else if(n===2){
+    add(figB('zoe',1290,420));
     const d=DISC[S.dk];
     if(d){const html=d.p==='review'?scene([['zoe','excited'],['isla','worried']],null,640,320):bpic(d.p,420,380);
-      add(icard(d.p==='review'?300:420,150,d.p==='review'?760:560,560,{html,t:d.p==='review'?'worried / excited':d.k,nolab:!S.dlab.includes(S.dk),pop:'d'+S.dk,fs:52}));}
-    else add(`<div class="idea" style="left:520px;top:380px">Look and listen!</div>`);
-  }else if(n===3){
-    bigBook(add,450,170,700,420);makeFig('alex',290,150,450);makeFig('zoe',1330,150,450);
-    if(S.fr===1)add(cFrame('He feels '+GAP+'.',620,{q:1}));if(S.fr===2)add(cFrame('He feels tired.',620,{a:1}));
-    if(S.fr===3)add(cFrame('She feels '+GAP+'.',620,{q:1}));if(S.fr===4)add(cFrame('She feels calm.',620,{a:1}));
+      add(pcardB(d.p==='review'?240:360,160,d.p==='review'?820:600,560,html,{t:S.dlab.includes(S.dk)?(d.p==='review'?'worried / excited':d.k):'',fs:52}));}
   }else if(n===4){
     const g=GP[S.gi],P=PICS[g.p];
-    add(icard(450,130,700,560,{html:bpic(g.p,560,460),nolab:1,pop:'g'+S.gi}));
-    add(`<div class="stars" style="left:1240px;top:110px">${GP.map((x,i)=>`<i class="${i<S.gi||(i===S.gi&&S.gfr===2)?'on':''}">${STAR}</i>`).join('')}</div>`);
-    if(S.gfr===2)add(cFrame(`${P.he} feels ${P.k}.`,720,{a:1}));
-    else if(S.starter||S.gfr===1)add(cFrame(`${P.he} feels…`,720,{q:1}));
+    add(pcardB(450,150,700,560,bpic(g.p,560,440),{t:''}));
+    add(bbStars(GP.filter((x,i)=>i<S.gi||(i===S.gi&&S.gfr===2)).length,3,1220,170));
+    if(S.gfr===2)add(bbSent(`${P.he} feels ${P.k}.`));
+    else if(S.starter||S.gfr===1)add(bbSent(`${P.he} feels…`));
   }else if(n===5){
     const r=SW[S.sr];
-    add(`<div class="title" style="top:96px;font-size:54px">Expression Switch</div>`);
-    add(starsRow(S.stars,1240,104,{of:5}));
-    add(`<div class="mom on" style="left:470px;top:190px;width:660px;height:560px;background:#FFF8F1">${fp(r.c,r.faces[S.sf],520,{x:64,y:16})}</div>`);
-    add(`<div class="who" style="left:500px;top:210px">${CH[r.c].name}</div>`);
-    if(S.said)add(cFrame(`${HEC(r.c)} feels ${r.faces[S.sf]}.`,780,{a:1}));
+    add(bbStars(S.stars,5,1200,170));
+    add(pcardB(500,150,600,580,fp(r.c,r.faces[S.sf],480),{t:CH[r.c].name,fs:40}));
+    if(S.said)add(bbSent(`${HEC(r.c)} feels ${r.faces[S.sf]}.`));
   }else if(n===6){
-    makeFig('zoe',1420,150,460);
-    add(icard(60,170,400,440,{html:bpic('boy',330,340),nolab:1,ok:S.six>=1,hl:S.sfr===1}));
-    add(icard(500,170,400,440,{html:bpic('girl',330,340),nolab:1,ok:S.six>=2,hl:S.sfr===2}));
-    if(S.third)add(icard(940,170,320,440,{html:bpic('worried',260,300),nolab:1,hl:S.sfr===3,ok:S.six>=3,pop:'third'}));
+    add(figB('zoe',1300,440));
+    add(litCR('zoe',150,{fs:30}));
+    add(pcardB(60,260,400,420,bpic('boy',330,320),{t:'',ok:S.six>=1,on:S.sfr===1}));
+    add(pcardB(500,260,400,420,bpic('girl',330,320),{t:'',ok:S.six>=2,on:S.sfr===2}));
+    if(S.third)add(pcardB(940,260,320,420,bpic('worried',260,300),{t:'',on:S.sfr===3,ok:S.six>=3}));
   }
 }
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){}
@@ -147,7 +148,7 @@ function stepsFor0(n,c,N){
       {l:'They said it ✓ show the word',f:()=>{set({dlab:S.dlab.concat([S.dk])});fire({t:'celebrate'});}},
       {l:'Not yet: play the word, they try again',f:()=>word('w_'+d.k)}]:[])];}
   if(n===3)return[
-    {l:'One line at a time (only the current bubble shows)',btns:DIA.map(([cc,k,p],i)=>({t:`${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,f:()=>{set({ln:i,pg:p,fr:0});sayLine(cc,k);}}))},
+    {l:'One line at a time (only the current bubble shows)',btns:DIA.map(([cc,k,p],i)=>({t:`${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,f:()=>{set({ln:i,pg:p,fr:0});sayL(cc,k);}}))},
     {l:'Point to the boy: "How does he feel?" (frame)',q:1,f:()=>{set({pg:'boy',fr:1});word('n_he');}},
     {l:'They said it ✓ "He feels tired."',f:()=>{set({fr:2});fire({t:'celebrate'});}},
     {l:'Point to the girl: "How does she feel?" (frame)',q:1,f:()=>{set({pg:'girl',fr:3});word('n_she');}},
@@ -168,12 +169,17 @@ function stepsFor0(n,c,N){
     {l:'Not yet: two choices, then wait',btns:r.faces.filter(x=>x!==f).slice(0,1).concat([f]).map(x=>({t:'▶ '+x,f:()=>word('w_'+x)}))},
     {l:last?(S.sr===0?'Next: Leo ("Good! Now look at him.")':'All faces done! ★'):`Change the face → ${r.faces[S.sf+1]}`,f:()=>{if(!last)set({sf:S.sf+1,said:0});else if(S.sr===0){set({sr:1,sf:0,said:0});word('n_nowhim');}}}];}
   if(n===6)return[
-    {l:'Zoe: "I can\'t see the pictures very well. Can you tell me about them?"',q:1,f:()=>sayLine('zoe','cantsee')},
+    {l:'Zoe: "I can\'t see the pictures very well. Can you tell me about them?"',q:1,f:()=>sayL('zoe','cantsee')},
     {l:'"Tell Zoe about this boy."',q:1,f:()=>{set({sfr:1});word('n_tellboy');},m:'He feels tired.'},
-    {l:'They told her ✓ Zoe: "Oh! He feels tired!"',f:()=>{set({six:Math.max(S.six,1)});sayLine('zoe','oh_tired');}},
+    {l:'They told her ✓ Zoe: "Oh! He feels tired!"',f:()=>{set({six:Math.max(S.six,1)});sayL('zoe','oh_tired');}},
     {l:'"And what about this girl?"',q:1,f:()=>{set({sfr:2});word('n_tellgirl');},m:'She feels calm.'},
-    {l:'They told her ✓ Zoe: "That\'s right!"',f:()=>{set({six:Math.max(S.six,2)});fire({t:'celebrate'});sayLine('zoe','right');}},
+    {l:'They told her ✓ Zoe: "That\'s right!"',f:()=>{set({six:Math.max(S.six,2)});fire({t:'celebrate'});sayL('zoe','right');}},
     {l:'Stretch: a third picture (worried boy)',on:!!S.third,f:()=>{set({third:1,sfr:3});word('n_tellthird');}},
-    {l:'They told her ✓ Zoe: "Oh! He feels worried!"',f:()=>{set({six:3});sayLine('zoe','oh_worried');}}];
+    {l:'They told her ✓ Zoe: "Oh! He feels worried!"',f:()=>{set({six:3});sayL('zoe','oh_worried');}}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look at the pictures. How do they feel?'],2:['listen','Look, listen and say the feeling.'],3:['listen','He feels… She feels…'],4:['talk','Your turn! How does he feel?'],5:['play','Expression Switch! Watch the face and say it.'],6:['talk',"Tell Zoe about the pictures!"],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

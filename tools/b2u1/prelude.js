@@ -89,5 +89,19 @@ function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x
 // Faces each slide starts with (S.slide is already the new slide when goSlide rebuilds the state).
 function startFaces(){let sl=0;try{sl=S.slide;}catch(e){}const f=Object.assign({isla:'neutral',alex:'neutral',leo:'neutral',zoe:'neutral'},(typeof FACE0!=='undefined'&&FACE0[sl])||{});return f;}
 // Teacher helpers: play lines one after another; show a frame; mark "said it".
-function talk(seq,after){(async()=>{const t=++seqTok;for(const [c,k] of seq){if(t!==seqTok)return;sayLine(c,k);await waitDone(c,k);await wait(250);}if(after&&t===seqTok)after();})();}
+function talk(seq,after){(async()=>{const t=++seqTok;for(const [c,k] of seq){if(t!==seqTok)return;if(c==='narr')sayLine(c,k);else sayL(c,k);await waitDone(c,k);await wait(250);}if(after&&t===seqTok)after();})();}
 const GAPS=s=>T(s).replace(/___/g,GAP);
+
+/* ---------- Basic style helpers (2026-12-18, Marc: Book 2 Unit 1 in the basic style + Toolbox) ---------- */
+// A character line: light its bubble on the student screen and show the face that fits the line.
+const sayL=(c,k,o)=>{const L=Object.assign({},S.last);L[c]=k;const E=Object.assign({},S.expr);if(LINES[k]&&LINES[k].f)E[c]=LINES[k].f;set({last:L,expr:E});bbSay(c,k);};
+const exB=c=>{const e=S.expr&&S.expr[c];return !e||e==='neutral'?'happy':e;};
+const figB=(c,x,h,o)=>bbFig(face(c,exB(c)),x,(o&&o.bot)||860,h);
+function litC(c,x,y,o){const k=S.last&&S.last[c];if(!k)return '';return bbLit(k,x,y,Object.assign({t:lineText(c,k),tx:80},o||{}));}
+function litCR(c,y,o){const k=S.last&&S.last[c];if(!k)return '';return bbLitR(k,y,Object.assign({t:lineText(c,k)},o||{}));}
+const WALL2='#F4F0FF';
+const tcard=(t,x,y,w,h,o)=>{o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center"${o.act?` data-act="${o.act}"`:''}>${o.ok?'<div class="tick">✓</div>':''}<div style="font:700 ${o.fs||44}px Fredoka,system-ui,sans-serif;color:#16223F;text-align:center;line-height:1.1;padding:0 ${o.ok?48:16}px 0 16px">${o.html||T(t)}</div></div>`;};
+// "What you did" badges on the recap slide (lit by the teacher).
+function recapBadgesB(add,x,y,w){RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,x,y+i*120,w,100,{fs:34,on,ok:on}));});}
+// A picture card (face scene or prop) with an optional word under it.
+const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));

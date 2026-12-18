@@ -13,6 +13,7 @@ const LINES={
   nowask:{t:'Now choose something and ask me: What is it?',q:1},
   whatfind:{t:'What did you find today?',q:1},
   great:{t:'Great!',f:'happy'},cool:{t:'Cool!',f:'excited'},wow:{t:'Wow!',f:'surprised'},
+  lookwhat:{t:'Look what you can do!',f:'excited'},cool:{t:'Cool!',f:'excited'},wow:{t:'Wow!',f:'surprised'},
   bye:{t:'Goodbye!'},seeyou:{t:'See you next time!'},
 };
 OBJ_ALL.forEach(k=>{LINES['its_'+k]={t:`It's ${AN(k)}.`,r:1,f:'happy'};LINES['w_'+k]={t:W(k),who:'narr'};});
@@ -71,8 +72,8 @@ function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,560));
   add(litC(c,40,160,{fs:36}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,500+i*360,160,340,100,{fs:32,on,ok:on}));});
-  OBJ.forEach((k,i)=>add(bbCard(k,500+i*265,300,245,300,{t:S.label.includes(k)?W(k):'',on:S.hl===k,act:'o:'+k})));
+  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,620+i*320,160,300,100,{fs:30,on,ok:on}));});
+  OBJ.forEach((k,i)=>add(bbCard(k,560+i*250,300,230,300,{t:S.label.includes(k)?W(k):'',on:S.hl===k,act:'o:'+k})));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
@@ -110,10 +111,10 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbStars(S.stars,6,1110,640));
     if(m&&S.reveal)big(`It's ${AN(m)}.`);
   }else if(n===6){
-    add(litC(c,40,160,{fs:34}));
-    if(S.found)add(bbCard(S.found,560,190,380,400,{t:S.reveal?W(S.found):''}));
-    if(S.boxOn){if(S.mysteryOpen&&S.mystery)add(bbCard(S.mystery,1060,190,380,400,{t:W(S.mystery),ok:true}));else add(qbox(1060,190,380,400));}
-    if(S.onscreen&&!S.found&&!S.boxOn)OBJ.forEach((k,i)=>add(bbCard(k,520+i*265,220,245,300,{t:'',on:S.hl===k,act:'o:'+k})));
+    add(litC(c,40,160,{fs:30}));
+    if(S.found)add(bbCard(S.found,560,260,380,380,{t:S.reveal?W(S.found):''}));
+    if(S.boxOn){if(S.mysteryOpen&&S.mystery)add(bbCard(S.mystery,1060,260,380,380,{t:W(S.mystery),ok:true}));else add(qbox(1060,260,380,380));}
+    if(S.onscreen&&!S.found&&!S.boxOn)OBJ.forEach((k,i)=>add(bbCard(k,520+i*265,280,245,300,{t:'',on:S.hl===k,act:'o:'+k})));
     if(S.found&&S.reveal)big(`It's ${AN(S.found)}.`);
   }
 }
