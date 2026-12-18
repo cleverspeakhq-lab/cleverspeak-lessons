@@ -27,26 +27,26 @@ const STATE0=()=>({cap:null,lit:null,last:{},hl:null,shown:[],label:[],pair:null
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
- {n:1,title:'Hello again',min:2,slots:1,say:'"Hi, [name]! How are you today?" After Alex: "What can you see?"',does:'Greets Alex, answers, names or points to something.',
-  br:[['Names an object','"You can see a pencil! Let\'s look at some classroom things." Light it up below.'],['Says only hello','"Hello! It\'s good to see you. Come and look."'],['Unsure','Light up one object and name it naturally.']],
-  tips:['A quick bridge from Lessons 1 and 2. No drilling.','Light up only what the student named or pointed to.']},
- {n:2,title:'Classroom things',min:4,slots:1,say:'"Look! A pen. Can you find the pencil?" "Here is an eraser. And this is a ruler." Then: "Which one do you use to write?"',does:'Points or picks, then says the word.',
-  br:[['Correct','"Yes, a pencil. What do you use it for?"'],['Confused','Show two: "Is this a pen or a ruler?" Then model the word.'],['Says a related word','Acknowledge it ("Yes, we draw with it!") and connect it to the object.']],
+ {n:1,title:'Hello again',goal:"pen, pencil, eraser, ruler",min:2,slots:1,say:"Read the bubble. The child names what they see.",does:'Greets Alex, answers, names or points to something.',
+  br:[["Names one thing", "\"Yes, a pen!\" Tap it."], ["Points only", "Say the word. Invite them to say it."], ["No answer", "Point to the pen: \"Pen!\""]],
+  tips:["Tap a picture to light it up."]},
+ {n:2,title:'Classroom things',goal:"pen, pencil, eraser, ruler",min:4,slots:1,say:"Point and say each word. The child says it after you. Ask \"Which one do you use to write?\"",does:'Points or picks, then says the word.',
+  br:[["Says it", "\"Yes, pencil!\" Next one."], ["Points to the pencil", "\"Yes! A pencil.\""], ["No answer", "Say it together."]],
   tips:['Show one object at a time, or a small group.','Show the word only after the student says it (or after you model it).','A real pen or pencil from your desk works even better than the picture.']},
- {n:3,title:'What is it?',min:4,slots:1,say:'Zoe asks. You answer: "It\'s a pen." Repeat with pencil, eraser, ruler. Then to the student: "What is it?"',does:'Names the object. Word first, then "It\'s a…" if ready.',
-  br:[['Says "pencil"','"Yes, it\'s a pencil!" Invite the full phrase once, don\'t insist.'],['Says "It\'s pen"','Respond naturally: "It\'s a pen. Good!"'],['Unsure','A clue or two choices, then let them try.']],
-  tips:['The object stays on screen. The words appear only when you press "Show the words".','"a" is part of the phrase, not a grammar point.']},
- {n:4,title:'Ask me!',min:4,slots:1,say:'"I have something. Ask me!" They ask, you reveal: "It\'s an eraser." Then switch: Leo holds something.',does:'Asks "What is it?" at least once, then answers Leo.',
-  br:[['Asks by themselves','Answer clearly. "What color is it?" only if it fits.'],['Needs help','Say "What…" and let them finish.'],['Only names the object','"Yes, that\'s a ruler. You can ask me, \'What is it?\'"']],
-  tips:['Pick your hidden object first. Only you can see it.','Wait for the question before you reveal.']},
+ {n:3,title:'What is it?',goal:"What is it? / It's a pen.",min:4,slots:1,say:"Ask \"What is it?\" The child says \"It's a pen.\" Tap the picture for the next one.",does:'Names the object. Word first, then "It\'s a…" if ready.',
+  br:[["Says \"pencil\"", "\"Yes, it's a pencil!\""], ["Says \"It's pen\"", "\"It's a pen. Good!\""], ["Unsure", "\"Pen or pencil?\""]],
+  tips:["\"a\" is part of the phrase, not a grammar point."]},
+ {n:4,title:'Ask me!',goal:"What is it?",min:4,slots:1,say:"\"I have something. Ask me!\" The child asks \"What is it?\" Tap the ? to show it: \"It's an eraser.\"",does:'Asks "What is it?" at least once, then answers Leo.',
+  br:[["Asks by themselves", "Tap the ? and answer."], ["Needs help", "Say \"What…\" and let them finish."], ["Only names an object", "\"You can ask me: What is it?\""]],
+  tips:["Wait for the question before you tap."]},
  {n:5,title:"Game: What's in the bag?",min:4,slots:1,say:'"There\'s something in my bag. You can write with it. What is it?"',does:'Listens, guesses, can ask for a clue.',
   br:[['Correct','"You got it! How did you know?"'],['A fair other guess','"You could write with a pen too. Let\'s look."'],['No answer','Show two choices, then reveal after they try.'],['Asks for a clue','Give one useful clue, not the answer.']],
   tips:['You choose the hidden object. You decide when to reveal.','Reward asking, guessing and explaining. No tapping or picking.']},
- {n:6,title:'Challenge: Show me your classroom',min:4,slots:1,say:'"Can you find a pencil near you?" "What is it?" Then: "Now choose something and ask me: What is it?"',does:'Finds a real object, names it, asks about another.',
-  br:[['Finds a pencil','"You found a pencil! What can you do with it?"'],['Finds something else','Accept it and name it if useful, then back to "What is it?"'],['Nothing nearby','Turn on the on-screen objects.'],['Doesn\'t ask','Gesture towards your mystery box.']],
-  tips:['Real objects beyond the four words are welcome. Don\'t add new target words.','Use the pen\'s text tool to write a word they found, if it helps.']},
- {n:7,title:'What did you find?',min:3,slots:1,say:'"What did you find today?" "What is it?" Then Alex: "It\'s a ruler. Goodbye!"',does:'Names one object, tries one full question or answer.',
-  br:[['Does it alone','"You asked and answered in English. Great work!"'],['Needs help','Model once, invite one last try.'],['Remembers one word','Celebrate it. Note what to recycle next time.']],
+ {n:6,title:'Challenge: Show me your classroom',goal:"What is it? / It's a pencil.",min:4,slots:1,say:"\"Can you find a pencil near you?\" The child shows a real thing. Ask \"What is it?\" Then the child asks you.",does:'Finds a real object, names it, asks about another.',
+  br:[["Finds a pencil", "\"You found a pencil! What can you do with it?\""], ["Finds something else", "Accept it and name it."], ["Nothing nearby", "Use the pictures on screen."], ["Doesn't ask", "Point to \"What is it?\""]],
+  tips:["Real objects beyond the four words are welcome."]},
+ {n:7,title:'What did you find?',goal:"It's a ruler.",min:3,slots:1,say:"\"What did you find today?\" Point to a picture: \"What is it?\"",does:'Names one object, tries one full question or answer.',
+  br:[["Does it alone", "\"Great work!\""], ["Needs help", "Say it once, then celebrate."]],
   tips:['Record words and question use separately below.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment below if you didn\'t on the last slide.','Record what the student said without you saying it first.']},
@@ -72,35 +72,29 @@ function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,560));
   add(litC(c,40,160,{fs:36}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(tcard(b.t,620+i*320,160,300,100,{fs:30,on,ok:on}));});
-  OBJ.forEach((k,i)=>add(bbCard(k,560+i*250,300,230,300,{t:S.label.includes(k)?W(k):'',on:S.hl===k,act:'o:'+k})));
+  add(bbSent(`It's a ${GAP}.`));
+  OBJ.forEach((k,i)=>add(bbCard(k,560+i*250,240,230,300,{t:W(k),on:S.hl===k,act:'o:'+k})));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,580));
   const big=t=>add(bbSent(t));
   if(n===1){
-    add(litC(c,40,160,{fs:34}));
-    OBJ_ALL.forEach((k,i)=>add(bbCard(k,520+(i%4)*265,280+Math.floor(i/4)*230,240,215,{t:S.hl===k?W(k):'',on:S.hl===k,act:'o:'+k})));
+    add(bbLit('x',40,160,{tx:80,fs:32,t:'Look at my classroom! What can you see?'}));
+    OBJ_ALL.forEach((k,i)=>add(bbCard(k,520+(i%4)*265,280+Math.floor(i/4)*230,240,215,{t:W(k),on:S.hl===k,act:'o:'+k})));
   }else if(n===2){
-    add(litC(c,40,160,{fs:34}));
-    const list=S.pair||S.shown;
-    list.forEach((k,i)=>{const N2=list.length,w=N2>2?250:360;add(bbCard(k,560+i*(w+30)+(N2>2?0:120),220,w,N2>2?300:360,{t:S.label.includes(k)?W(k):'',on:S.hl===k,act:'o:'+k}));});
-    if(!list.length)add(qbox(760,220,320,320));
+    add(bbLit('whichwrite',40,160,{fs:32,tx:80}));
+    OBJ.forEach((k,i)=>add(bbCard(k,520+i*265,250,245,320,{t:W(k),on:S.hl===k,act:'o:'+k})));
   }else if(n===3){
-    add(litC(c,40,160,{fs:40}));
-    if(S.obj&&!S.choice)add(bbCard(S.obj,620,170,440,440,{t:''}));
-    if(S.choice)S.choice.forEach((k,i)=>add(bbCard(k,560+i*400,190,360,380,{t:W(k),act:'ch:'+k,on:S.hl===k})));
-    if(S.reveal&&S.obj)big(`It's ${AN(S.obj)}.`);
+    const o=S.obj||'pen';
+    add(bbLit('what',40,160,{fs:40,tx:80}));
+    add(bbCard(o,620,170,440,440,{t:W(o),act:'next'}));
+    add(`<div class="dots5" style="left:1100px;top:300px;flex-direction:column">${OBJ.map(x=>`<i class="${x===o?'on':''}"></i>`).join('')}</div>`);
+    big(`It's a ${GAP}.`);
   }else if(n===4){
-    add(litC(c,40,160,{fs:40}));
-    if(S.mode==='me'){
-      if(S.reveal&&S.mystery)add(bbCard(S.mystery,640,170,420,420,{t:'',ok:true}));else add(qbox(640,170,420,420));
-      if(S.reveal&&S.mystery)big(`It's ${AN(S.mystery)}.`);else if(S.hint)big('What…?');
-    }else if(S.obj){
-      add(bbCard(S.obj,640,170,420,420,{t:''}));
-      if(S.reveal)big(`It's ${AN(S.obj)}.`);
-    }
+    add(bbLit('askme',40,160,{fs:34,tx:80}));
+    if(S.reveal&&S.mystery)add(bbCard(S.mystery,640,170,420,420,{t:W(S.mystery),ok:true,act:'rv'}));else add(qbox(640,170,420,420,{act:'rv'}));
+    big(S.reveal&&S.mystery?`It's ${AN(S.mystery)}.`:'What is it?');
   }else if(n===5){
     add(litC(c,40,160,{fs:36}));
     const m=S.mystery;
@@ -111,11 +105,13 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbStars(S.stars,6,1110,640));
     if(m&&S.reveal)big(`It's ${AN(m)}.`);
   }else if(n===6){
-    add(litC(c,40,160,{fs:30}));
-    if(S.found)add(bbCard(S.found,560,260,380,380,{t:S.reveal?W(S.found):''}));
+    add(bbLit('findnear',40,160,{fs:30,tx:80}));
+    OBJ.forEach((k,i)=>add(bbCard(k,520+i*265,250,245,300,{t:W(k),on:S.hl===k,act:'o:'+k})));
+    big(`What is it? It's a ${GAP}.`);
+    if(0&&S.found)add(bbCard(S.found,560,260,380,380,{t:S.reveal?W(S.found):''}));
     if(S.boxOn){if(S.mysteryOpen&&S.mystery)add(bbCard(S.mystery,1060,260,380,380,{t:W(S.mystery),ok:true}));else add(qbox(1060,260,380,380));}
-    if(S.onscreen&&!S.found&&!S.boxOn)OBJ.forEach((k,i)=>add(bbCard(k,520+i*265,280,245,300,{t:'',on:S.hl===k,act:'o:'+k})));
-    if(S.found&&S.reveal)big(`It's ${AN(S.found)}.`);
+    if(0)OBJ.forEach((k,i)=>add(bbCard(k,520+i*265,280,245,300,{t:'',on:S.hl===k,act:'o:'+k})));
+
   }
 }
 function bbQ(){return null;}
@@ -125,7 +121,8 @@ function afterRender(n){bbAfter(n);}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(t==='o')set({hl:S.hl===k?null:k});
-  if(n===3&&t==='ch')set({hl:k});
+  if(n===3&&a.v==='next'){const i=OBJ.indexOf(S.obj||'pen');set({obj:OBJ[(i+1)%OBJ.length]});}
+  if(n===4&&a.v==='rv'){if(S.reveal)set({reveal:false});else set({reveal:true,mystery:S.mystery||pick(OBJ)});}
 }
 function onDone(m){}
 function stepsFor0(n,c,N){
@@ -183,3 +180,4 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Look at the classroom! What can you see?'],2:['listen','Listen, point and say.'],3:['listen',"What is it? Say \"It's a…\""],4:['talk','Ask "What is it?" Then answer!'],5:['play',"What's in the bag? Listen and guess!"],6:['talk','Show me your classroom!'],7:['review','What did you find today?']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={5:c=>({last:{[c[0]]:'bag'}}),7:c=>({last:{[c[0]]:'whatfind'}})};

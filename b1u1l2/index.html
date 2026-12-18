@@ -690,6 +690,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(`<div style="position:absolute;left:640px;top:170px;z-index:4;padding:8px 28px;border-radius:99px;background:#FF8C1A;color:#fff;font:700 40px Fredoka,system-ui,sans-serif">${S.round>3?'Bonus round':'Round '+S.round}</div>`);
     add(tcard(S.round===3?'Listen and answer!':'Listen! Then say something kind.',640,260,820,130,{fs:48}));
     S.reacts.slice(0,3).forEach((r,i)=>add(tcard(r,640+i*280,420,260,120,{fs:34,on:true})));
+    add(bbSayStrip(["That's great!","Oh, you're sad.","I'm sorry."]));
     add(bbStars(S.stars,6,700,600));
   }else if(n===6){
     add(bbFig(face(c,fx(c)),80,860,600));
