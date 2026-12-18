@@ -992,20 +992,20 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Set the scene',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:0,
-  say:'Let the child look first. "Look at Isla. What can you see?" "What is Isla looking for?" "How do you think she feels?" If needed: "Isla feels worried or excited?"',does:'Looks, names what they see, guesses the feeling.',goal:'Notices Isla\'s feeling from her face.',
-  br:[['Says "Isla." / "Picture."','"Yes! Isla can\'t find her picture."'],['Says "Worried."','"Yes! She is worried."'],['Says "Sad."','"Hmm, sad? She\'s looking for her picture. She\'s worried!"'],['No answer','Play Isla\'s line again, then offer "Worried or excited?"']],
-  tips:['Accept any relevant attempt. Don\'t ask for the full sentence yet.','No feeling word is shown on screen.']},
+  say:"\"Look at Isla. What can you see?\" \"How do you think she feels?\" If needed: \"Worried or excited?\"",does:'Looks, names what they see, guesses the feeling.',goal:"worried",
+  br:[["Says \"Isla.\" / \"Picture.\"", "\"Yes! Isla can't find her picture.\""], ["Says \"Worried.\"", "\"Yes! She is worried.\""], ["Says \"Sad.\"", "\"Hmm, she's looking for her picture. She's worried!\""], ["No answer", "\"Worried or excited?\""]],
+  tips:["Accept any try. No full sentence yet."]},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'Show the cards one at a time (three at most on screen). Say the prompt, the child says the word, then show it. Words: worried, scared, angry, excited, cold, hot.',does:'Says or repeats each feeling. One word is enough.',goal:'Recognizes and says six new feelings.',
-  br:[['Says the word','"Yes! Worried!" Show the word. Next card.'],['Points, no word','"Can you say worried?" Wait.'],['Says the wrong word','Show the picture again, say it naturally, offer two choices.'],['Copies the face','Great! "And the word?"']],
-  tips:['If they struggle: show, say it naturally, ask to repeat, two choices, move on. No drilling.','The word appears only after the child has tried.']},
+  say:"Point to each picture and say the word. The child says it after you. Then: \"Where is cold?\" The child points.",does:'Says or repeats each feeling. One word is enough.',goal:"worried, scared, angry, excited, cold, hot",
+  br:[["Says the word", "\"Yes! Worried!\" Next one."], ["Points, no word", "\"Can you say worried?\""], ["Says the wrong word", "Say it naturally, give two choices."], ["Copies the face", "Great! \"And the word?\""]],
+  tips:["Make the faces yourself. No drilling."]},
  {n:3,title:'Are you OK?',stage:'Stage 3 · Language in context · 4 min',min:4,slots:0,
-  say:'Play one line at a time. Pause after Alex asks "Are you OK, Isla?" and let the child answer as Isla. Then swap: "Now, ask me. Are you OK?" and answer "I feel excited!"',does:'Answers as Isla, then asks "Are you OK?"',goal:'Hears and uses "I feel ___." and "Are you OK?"',
-  br:[['Says "Worried."','"Yes! I feel worried." Go on with the talk.'],['Says "I feel worried."','Celebrate. Next line.'],['Asks "Are you OK?"','Answer: "I feel excited!" with a big smile.'],['No answer','Play Isla\'s line, then show the frame.']],
-  tips:['The child\'s answer is never shown before they try.','Encourage the full sentence, don\'t require it.']},
+  say:"Read the bubbles. The child answers as Isla: \"I feel worried.\" Then swap: the child asks you \"Are you OK?\" You: \"I feel excited!\"",does:'Answers as Isla, then asks "Are you OK?"',goal:"Are you OK? / I feel worried.",
+  br:[["Says \"Worried.\"", "\"Yes! I feel worried.\""], ["Says \"I feel worried.\"", "Celebrate."], ["Asks \"Are you OK?\"", "\"I feel excited!\" with a big smile."], ["No answer", "Point to the sentence."]],
+  tips:["Encourage the full sentence, don't require it."]},
  {n:4,title:'How do they feel?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Three scenes: Leo, Zoe, Alex. Ask how each one feels, expand the answer ("Yes! He feels scared."). Last turn: "Are you OK, Alex?" The child answers as Alex: "I feel cold."',does:'Names the feeling, then answers as Alex.',goal:'Says the feeling, then "I feel cold." with less support.',
-  br:[['One word','Expand: "Yes! He feels scared."'],['Full sentence','Celebrate. Next scene.'],['No answer','Play the two spoken choices.'],['Mixes he and she','Point and model once, then go on.']],
+  say:"Read the bubble. The child says \"He feels scared.\" Tap the picture for the next friend.",does:'Names the feeling, then answers as Alex.',goal:"He feels scared. / She feels excited.",
+  br:[["One word", "\"Yes! He feels scared.\""], ["Full sentence", "Celebrate. Next one."], ["No answer", "\"Scared or excited?\""], ["Mixes he and she", "Point and say it once, then go on."]],
   tips:['No word labels on the pictures.','The last turn has no frame unless you show it.']},
  {n:5,title:'Feeling Detective',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
   say:'"Welcome to Feeling Detective! Listen to my clue. What feeling is it?" Read the clue. The child says the feeling, then taps the card with the matching picture. Only then the face shows.',does:'Says the feeling, then chooses the card.',goal:'Understands a spoken clue and names the feeling.',
@@ -1013,12 +1013,12 @@ const SLIDES=[
   br:[['Says the feeling','Press "They said it", the child taps the card. Star!'],['Taps first','The card shakes. "What feeling is it?"'],['Says the wrong feeling','"Listen again." Read the clue again.'],['Stuck','Offer two spoken choices.']],
   tips:['Don\'t reward speed. Wait for the word.','You control every reveal. Nothing moves on by itself.']},
  {n:6,title:'Help Isla',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:0,
-  say:'"Let\'s help Isla. You start!" The child asks "Are you OK?" and you answer as Isla. Then ask how Alex feels (cold) and how Zoe feels (excited). Answer naturally.',does:'Asks "Are you OK?" and describes how friends feel.',goal:'Uses at least one target phrase in a real exchange.',
-  br:[['Asks "Are you OK?"','Answer as Isla: "I feel worried."'],['Says "Cold."','"Yes! He feels cold. Brrr!"'],['Says something new','React to the idea first, then go on.'],['No answer','Show the feeling pictures as help.']],
-  tips:['No multiple choice. React to what the child says.','Stretch: the child asks you "Are you OK?" You: "I feel excited!"']},
+  say:"\"Let's help Isla. You start!\" The child asks \"Are you OK?\" You answer as Isla. Then ask how Alex and Zoe feel.",does:'Asks "Are you OK?" and describes how friends feel.',goal:"Are you OK? / He feels cold.",
+  br:[["Asks \"Are you OK?\"", "Answer as Isla: \"I feel worried.\""], ["Says \"Cold.\"", "\"Yes! He feels cold. Brrr!\""], ["Says something new", "React to the idea first."], ["No answer", "Point to the sentences at the bottom."]],
+  tips:["React to what the child says."]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"Today we learned different feelings! You used the word worried. Excellent! Can you tell me one more feeling?" Finish with "Are you OK?"',does:'Names one more feeling and answers "Are you OK?"',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Point to a picture and give a choice, then celebrate.']],
+  say:"\"Today we learned feelings! Can you tell me one more feeling?\" Finish with \"Are you OK?\"",does:'Names one more feeling and answers "Are you OK?"',goal:"I feel excited.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Point to a picture: \"Hot or cold?\""]],
   tips:['Praise the talking, not just the right word.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
@@ -1038,10 +1038,10 @@ const RECAP_STEPS=(c,N)=>[
 function feelPic(f,W,H,face){return scene([[f.c,face||f.k]],f.p,W,H);}
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL2);
-  FEEL.forEach((f,i)=>add(pcardB(60+(i%3)*330,160+Math.floor(i/3)*290,300,270,feelPic(f,250,170),{t:S.rk===f.k&&S.rfr?f.k:'',on:S.rk===f.k,act:'rk:'+f.k})));
+  FEEL.forEach((f,i)=>add(pcardB(60+(i%3)*330,160+Math.floor(i/3)*290,300,270,feelPic(f,250,170),{t:f.k,on:S.rk===f.k,act:'rk:'+f.k})));
   recapBadgesB(add,1080,170,480);
   add(figB(cast[0],1290,300));
-  if(S.rk&&S.rfr)add(bbSent(`I feel ${S.rk}.`));
+  add(bbSent(`I feel ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALL2);
@@ -1052,27 +1052,24 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===2){
     add(figB('isla',1280,460));
     add(litCR('isla',160,{fs:34}));
-    const page=S.cur!=null&&FEEL.findIndex(f=>f.k===S.cur)>=3?1:0;
-    FEEL.slice(page*3,page*3+3).forEach((f,i)=>{if(!S.shown.includes(f.k))return;
-      add(pcardB(50+i*400,170,370,500,feelPic(f,320,330),{t:S.lab.includes(f.k)?f.k:'',on:S.cur===f.k,act:'c:'+f.k}));});
+    FEEL.forEach((f,i)=>add(pcardB(60+(i%3)*380,160+Math.floor(i/3)*300,350,280,feelPic(f,290,180),{t:f.k,on:S.cur===f.k,act:'c:'+f.k})));
   }else if(n===3||n===6){
     add(prop('folder',1000,560,140));
     add(figB('alex',80,460)+figB('isla',620,480)+figB('zoe',1220,460));
     add(litC('alex',40,160,{fs:34,tx:190})+litC('isla',560,160,{fs:34,tx:230})+litCR('zoe',290,{fs:34}));
-    if(n===3){if(S.fr===1)add(bbSent('I feel '+GAP+'.'));if(S.fr===2)add(bbSent('I feel worried.'));if(S.fr===3)add(bbSent('Are you OK?'));}
+    if(n===3)add(bbSent(`Are you OK? / I feel ${GAP}.`));
     if(n===6){
       if(S.part===2)add(prop('snow',60,250,200,{cls:'shiver',z:6}));
       if(S.part===3)add(prop('artset',1380,620,170,{pop:'art'}));
-      if(S.sup)FEEL.forEach((f,i)=>add(fp(f.c,f.k,110,{x:420+i*130,y:740,cls:'z6'})));
+      add(bbSayStrip(['Are you OK?','I feel worried.','He feels cold.']));
     }
   }else if(n===4){
     const g=GSC[S.gi];
     add(figB(g.c,120,600));
-    add(litC(g.c,60,160,{fs:36}));
-    add(prop(g.p,800,250,320,{pop:'g'+S.gi,cls:g.k==='cold'?'shiver':''}));
-    if(S.fin){if(S.gfr===1)add(bbSent('I feel '+GAP+'.'));if(S.gfr===2)add(bbSent('I feel cold.'));}
-    else{if(S.gfr===1)add(bbSent(`${HEC(g.c)} feels ${GAP}.`));if(S.gfr===2)add(bbSent(`Yes! ${HEC(g.c)} feels ${g.k}.`));}
-    add(bbStars(GSC.filter((x,i)=>i<S.gi||(i===S.gi&&S.gfr===2)).length,3,1220,170));
+    add(bbLit('x',60,160,{fs:34,tx:80,t:g.q}));
+    add(prop(g.p,800,250,320,{pop:'g'+S.gi,cls:g.k==='cold'?'shiver':'',attr:'data-act="gn"'}));
+    add(`<div class="dots5" style="left:1250px;top:300px;flex-direction:column">${GSC.map((x,i)=>`<i class="${i===S.gi?'on':''}"></i>`).join('')}</div>`);
+    add(bbSent(`${HEC(g.c)} feels ${GAP}.`));
   }else if(n===5){
     add(bbStars(S.stars,4,620,700));
     DET.forEach((d,r)=>{const x=50+DET_POS[r]*385,open=S.dopen.includes(r);
@@ -1086,6 +1083,7 @@ function afterRender(n){bbAfter(n);}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===2&&t==='c')set({cur:k});
+  if(n===4&&a.v==='gn'){const gi=(S.gi+1)%GSC.length,g=GSC[gi];const E=Object.assign({},S.expr);E[g.c]=g.k;set({gi,expr:E});}
   if(n===5&&t==='d'){const r=+k;if(r!==S.dr||!S.dsaid||S.dopen.includes(r)){fire({t:'shake',sel:'#d'+r});return;}openCard(r);}
   if(n===7&&t==='rk')set({rk:k,rfr:0});
 }
@@ -1149,6 +1147,7 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Look at Isla. How does she feel?'],2:['listen','Look, listen and say the feeling.'],3:['listen','Are you OK? Say "I feel…"'],4:['talk','How do they feel? Tell me!'],5:['play','Feeling Detective! Listen, say, then tap.'],6:['talk',"Let's help Isla! You start."],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:{last:{alex:'everything',isla:'cantfind'}},3:{last:{alex:'ok_isla',isla:'feel_worried',zoe:'dontworry'}},4:()=>({gi:0,expr:Object.assign({},S.expr,{leo:'scared'})}),6:{last:{isla:'where'}}};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye

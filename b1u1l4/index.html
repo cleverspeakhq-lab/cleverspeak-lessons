@@ -671,7 +671,7 @@ const GPOS=OBJ_ALL.map((k,i)=>[520+(i%4)*265,250+Math.floor(i/4)*235]);
 // The 7 objects on a board (game slides). Lit = the one being pointed at; spot = a yellow ring as a hint.
 function board(add,o){OBJ_ALL.forEach((k,i)=>{const [x,y]=GPOS[i];
   if(o.spot===k)add(`<div class="bbspot" style="position:absolute;left:${x-18}px;top:${y-18}px;width:276px;height:251px;border:8px dashed #FFC83D;border-radius:44px;z-index:4"></div>`);
-  add(bbCard(k,x,y,240,215,{t:S.label.includes(k)&&o.hl===k?W(k):'',on:o.hl===k,ok:o.ok===k,act:'o:'+k,id:'o_'+k}));});}
+  add(bbCard(k,x,y,240,215,{t:o.lab||(S.label.includes(k)&&o.hl===k)?W(k):'',on:o.hl===k,ok:o.ok===k,act:'o:'+k,id:'o_'+k}));});}
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];
   add(bbFig(face(c,fx(c)),40,860,560));
@@ -705,7 +705,7 @@ function renderSlide(n,add,makeFig,cast,nm){
   }else if(n===5||n===6){
     if(n===6)add(bbLit('youteacher',40,140,{fs:30,tx:80}));else add(litC(c,40,140,{fs:34}));
     if(n===6)big(`Find the ${GAP}.`);
-    board(add,{hl:S.hl,spot:S.spot?S.target:null,ok:n===5&&S.hl&&S.hl===S.target&&!S.mag?S.hl:null});
+    board(add,{lab:n===6,hl:S.hl,spot:S.spot?S.target:null,ok:n===5&&S.hl&&S.hl===S.target&&!S.mag?S.hl:null});
     if(n===5)add(bbStars(S.stars,6,1010,730));
   }
 }
