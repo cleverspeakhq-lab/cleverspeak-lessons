@@ -44,7 +44,7 @@ const ROUND={size:['big_teddy','small_ball','big_robot','small_doll','small_tedd
 const SHOP=['big_teddy','small_teddy','old_kite','new_kite','long_train','short_train','new_ball_p','old_doll'];
 const RTOYS=['big_robot','small_ball','old_car','new_kite_p','long_pencil','short_train'];
 ['new_kite_p'].forEach(id=>{const [adj,k]=id.split('_');const it={k,adj,n:3};IT[id]=it;LINES['m_'+id]={t:sent(it),who:'narr'};});
-const STATE0=()=>({hl:null,bx:{},quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,hl:null,bx:{},quiz:0,clue:null,res:null,rv:0,
   md:'size',mfr:0,
   gi:'big_ball',gfr:0,
   sr:'size',si:0,sst:0,bins:{},stars:0,
@@ -169,7 +169,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     if(S.dfr)add(cFrame(S.cur?sentGap(IT[S.cur]):`It's a ${GAP} ${GAP}.`,790,{q:1,left:60,w:1300,fs:40}));
   }
 }
-function afterRender(n){playFx();}
+function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -232,3 +232,8 @@ function stepsFor0(n,c,N){
     {l:'Empty the presents',f:()=>set({gz:[],ga:[],said:[],cur:null})}];}
   return[];
 }
+
+/* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={"1": ["look", "Look! What's in the box?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you say it."], "4": ["talk", "Is it big or small? Tell me about it."], "5": ["play", "Tell me about it! Then it goes in the basket."], "6": ["talk", "Choose a present for Zoe and Alex."], "7": ["review", "Look what you can do! Tell me about it."]};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,stepsAll(n));}

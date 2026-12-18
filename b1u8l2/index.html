@@ -825,6 +825,111 @@ function playFx(){const f=S.fx;if(!f||f.id===lastFx)return;lastFx=f.id;if(Date.n
 const REACT=['great','cool','wow','metoo'];
 function stepsFor(n,c,N){const s=stepsFor0(n,c,N);if(n>0&&s.length&&!s.some(x=>x.row&&x.row.some(k=>REACT.includes(k))))s.push({l:`${N} reacts to what the child said`,row:REACT.filter(k=>LINES[k])});return s;}
 
+/* =================== BASIC BOOK-PAGE STYLE + TOOLBOX (Unit 8, 2026-12-18) =================== */
+/* ---------- basic book-page look (student screen only) ---------- */
+(function(){const css=`
+.stage.bb .top,.stage.bb .title{display:none!important}
+.stage.bb .turnb{left:auto;right:30px;bottom:auto;top:128px;transform:none}
+.bbh{position:absolute;left:0;right:0;top:0;height:118px;background:#fff;border-bottom:6px solid #FF8C1A;display:flex;align-items:center;gap:28px;padding:0 44px;z-index:8;box-sizing:border-box}
+.bbt{display:flex;align-items:center;gap:12px;color:#fff;font:700 30px Fredoka,system-ui,sans-serif;letter-spacing:1px;padding:12px 26px 12px 18px;border-radius:99px;white-space:nowrap}
+.bbt svg{width:44px;height:44px}
+.bbi{font:700 52px/1.05 Fredoka,system-ui,sans-serif;color:#16223F;flex:1}
+.bbp{font:600 22px Nunito,system-ui,sans-serif;color:#8a93a8;text-align:right;white-space:nowrap}.bbp b{display:block;font:700 40px Fredoka,system-ui,sans-serif;color:#16223F}
+.bbt.look{background:#2E86DE}.bbt.listen{background:#8E44AD}.bbt.story{background:#E0559A}.bbt.choose{background:#1FA67A}.bbt.play{background:#F39C12}.bbt.talk{background:#EF6A4C}.bbt.review{background:#2C4A85}
+.bbf{position:absolute;z-index:3;pointer-events:none}.bbf img{height:100%;display:block}
+.bbo{position:absolute;z-index:3}.bbo svg{width:100%;height:100%;display:block}
+.bbb{position:absolute;z-index:6;background:#fff;border:5px solid #1A1A1A;border-radius:36px;padding:14px 30px;font:700 44px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}
+.bbb:after{content:"";position:absolute;width:34px;height:34px;background:#fff;border:5px solid #1A1A1A;border-top:0;border-left:0;bottom:-21px;left:var(--tx,50px);transform:rotate(45deg)}
+.bbb.r:after{left:auto;right:var(--tx,50px)}
+.bbb.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.06)}.bbb.on:after{border-color:#EF8A68}
+.bbb.new{animation:bbpop .3s ease-out}@keyframes bbpop{from{transform:scale(.6);opacity:0}}
+.bbs{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#fff;border:6px solid #16223F;border-radius:40px;padding:14px 50px;font:700 64px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 10px 0 rgba(22,34,63,.15)}
+.bbc{position:absolute;z-index:5;background:#fff;border:6px solid #1A1A1A;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;box-sizing:border-box;box-shadow:0 10px 0 rgba(0,0,0,.12);cursor:pointer;transition:transform .2s}
+.bbc .pic{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}.bbc .pic svg{max-width:100%;max-height:100%;height:100%}
+.bbc .lab{font:700 46px Fredoka,system-ui,sans-serif;color:#16223F;margin-top:10px;white-space:nowrap}.bbc .lab.hid{visibility:hidden}
+.bbc .num{position:absolute;left:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:#FF8C1A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbc.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.04)}
+.bbc.ok{border-color:#29965C;box-shadow:0 0 0 8px #29965C}
+.bbc .tick,.bbk{position:absolute;z-index:7;width:76px;height:76px;border-radius:50%;background:#29965C;color:#fff;font:700 50px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbc .tick{right:-20px;top:-20px}
+.bbn{position:absolute;top:150px;width:740px;height:620px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:#EAF3FB;z-index:2}
+.bbn .room{position:absolute;inset:0}
+.bbn .cap{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:5px solid #1A1A1A;font:700 34px Nunito,system-ui,sans-serif;color:#16223F;padding:14px 22px;z-index:8;text-align:center}
+.bbn .cap.on{background:#FFE9DF}
+.bbn .pn{position:absolute;left:16px;top:16px;z-index:9;width:62px;height:62px;border-radius:50%;background:#E0559A;color:#fff;font:700 38px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbn .bbb{font-size:34px;padding:10px 22px}
+.bbspot{position:absolute;z-index:2;background:rgba(255,255,255,.85);border:5px solid #1A1A1A;border-radius:36px}
+.bbspot.noisy{background:rgba(255,236,224,.95)}.bbspot.sel{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68}
+.bbspot[data-act]{cursor:pointer}
+.bbstars{position:absolute;z-index:7;display:flex;gap:8px}.bbstars i{width:70px;height:70px;display:block;opacity:.25;filter:grayscale(1)}.bbstars i.on{opacity:1;filter:none}.bbstars svg{width:100%;height:100%}
+.bbsay{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:6px solid #FF8C1A;z-index:8;display:flex;align-items:center;gap:22px;padding:0 44px;font:700 34px Nunito,system-ui,sans-serif;color:#8a93a8}
+.bbsay span{border:5px solid #16223F;border-radius:26px;padding:10px 26px;font:700 42px Fredoka,system-ui,sans-serif;color:#16223F}
+.bbz{position:absolute;z-index:4;font:700 70px Fredoka,system-ui,sans-serif;color:#2C4A85;pointer-events:none}
+.bbnote{position:absolute;z-index:4;font:700 90px Fredoka,system-ui,sans-serif;color:#EF8A68;pointer-events:none}
+.shake{animation:shake .5s}
+.bbcap{position:absolute;left:50%;transform:translateX(-50%);top:132px;white-space:nowrap;z-index:20;max-width:760px;display:flex;align-items:center;gap:16px;background:#fff;border:6px solid #1E9BA8;border-radius:34px;padding:12px 30px 12px 12px;font:700 48px/1.15 Fredoka,system-ui,sans-serif;color:#16223F;box-shadow:0 10px 0 rgba(0,0,0,.15);}
+.bbcap i{flex:none;width:70px;height:70px;border-radius:50%;background:#1E9BA8;color:#fff;display:grid;place-items:center;font:800 46px Fredoka,system-ui,sans-serif;font-style:normal}
+.bbcap.praise{border-color:#29965C}.bbcap.praise i{background:#29965C;font-size:40px}
+`;try{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}catch(e){}})();
+const BB_ICON={
+ look:'<svg viewBox="0 0 48 48"><path d="M4 24q20-22 40 0-20 22-40 0z" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="#fff"/></svg>',
+ listen:'<svg viewBox="0 0 48 48"><path d="M14 20a10 10 0 1 1 20 0c0 7-8 9-8 16a6 6 0 0 1-11 2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M20 21a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ story:'<svg viewBox="0 0 48 48"><path d="M24 12q-9-5-19-3v28q10-2 19 3 9-5 19-3V9q-10-2-19 3zM24 12v28" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>',
+ choose:'<svg viewBox="0 0 48 48"><path d="M18 6v22l-5-4q-4-3-6 1l10 14q3 4 8 4h8q7 0 8-7l2-12q0-4-4-4h-12V6q0-4-4-4t-5 4z" fill="#fff"/></svg>',
+ play:'<svg viewBox="0 0 48 48"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="#fff"/></svg>',
+ talk:'<svg viewBox="0 0 48 48"><path d="M4 8h26v16H14l-7 6v-6H4z" fill="#fff"/><path d="M34 18h10v16h-3v6l-7-6H20v-6h14z" fill="#fff" opacity=".8"/></svg>',
+ review:'<svg viewBox="0 0 48 48"><path d="M8 25l10 10L40 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const BB_NAME={look:'LOOK',listen:'LISTEN',story:'STORY',choose:'CHOOSE',play:'GAME',talk:'TALK',review:'REVIEW'};
+const BB_WAVES='<svg viewBox="0 0 110 130"><path d="M20 40q20 25 0 50" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M48 22q34 43 0 86" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M76 6q48 59 0 118" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/></svg>';
+const LEO_BOOK=A+'leo_book.png';
+const face=(c,e)=>EXPR_DIR+c+'_'+e+'.png';
+function bbHead(sl){return `<div class="bbh"><div class="bbt ${sl.type}">${BB_ICON[sl.type]}${BB_NAME[sl.type]}</div><div class="bbi">${T(sl.line)}</div><div class="bbp"><b>${S.slide+1}</b>of ${SLIDES.length}</div></div>`;}
+const bbFig=(src,x,bot,h)=>`<div class="bbf" style="left:${x}px;top:${bot-h}px;height:${h}px"><img src="${src}" alt=""></div>`;
+const bbObj=(k,x,y,w,h,o)=>`<div class="bbo${o&&o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o&&o.act?` data-act="${o.act}"`:''}${o&&o.id?` id="${o.id}"`:''}>${U8.svg(k)}</div>`;
+const bbWaves=(x,y,s)=>`<div class="waves on" style="left:${x}px;top:${y}px;width:${s*.85}px;height:${s}px">${BB_WAVES}</div>`;
+// A speech bubble. key = the line it shows; it lights up while that line plays.
+const bbBub=(k,x,y,o)=>{o=o||{};const t=o.t||LINES[k].t;return `<div class="bbb${o.r?' r':''}${S.hl===k?' on':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px${o.fs?';font-size:'+o.fs+'px':''}${o.tx?';--tx:'+o.tx+'px':''}">${T(t)}</div>`;};
+const bbSent=t=>`<div class="bbs">${T(t)}</div>`;
+const bbBg=f=>{let s='';f(x=>s+=x);return s;};
+const bbStars=(n,of,x,y)=>`<div class="bbstars" style="left:${x}px;top:${y}px">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}">${STAR}</i>`).join('')}</div>`;
+// Header, question / praise caption: every Unit 8 slide 1..last-1 (slides set type + line).
+function bbAfter(n){const st=document.getElementById('stage');if(!st)return;const sl=SLIDES[S.slide];const on=n>0&&n<LAST&&!!sl.type;st.classList.toggle('bb',on);
+  const ov=st.querySelector('#ov');if(!ov)return;
+  if(on&&!ov.querySelector('.bbh'))ov.insertAdjacentHTML('beforeend',bbHead(sl));
+  if(S.cap)ov.insertAdjacentHTML('beforeend',`<div class="bbcap ${S.cap.k}"><i>${S.cap.k==='praise'?'★':'?'}</i><span>${T(S.cap.t)}</span></div>`);}
+/* ---------- Toolbox teacher panel (2026-12-18, Marc: a guide of what you CAN do, not orders) ---------- */
+// ask: shows the question on the student screen (tap again to hide) and plays its recording if there is one.
+// praise: shows the praise with a little sparkle. stuck: ideas only (no button). Rewards are added by the player.
+const ask=(t,k)=>({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});if(k)word(k);}});
+let praiseT=null;
+const praise=(t,extra)=>({t,f:()=>{clearTimeout(praiseT);set({cap:{t,k:'praise'}});fire({t:'celebrate'});if(extra)extra();praiseT=setTimeout(()=>{if(S.cap&&S.cap.k==='praise'){set({cap:null});drawTeacher();}},4000);}});
+const tip=t=>({t});
+const playIt=(t,f,on)=>({t,f,on});
+// Toolbox made from a lesson's step list (lessons built before the Toolbox): questions -> You can ask, buttons and actions -> You can play,
+// "✓" steps -> When they say it, "Not yet" -> If they're stuck. The lesson's "no answer" help and tips are added as ideas.
+const BB_PRAISE=['Great job!','Well done!','Good try!'];
+function autoToolbox(n,steps,o){o=o||{};const sl=SLIDES[S.slide];const g={ask:[],play:[],game:[],praise:[],stuck:[]},extra=[];
+  const clean=l=>String(l).replace(/^▶\s*/,'').replace(/\s*\((?:or|frame)[^)]*\)\s*$/,'').trim();
+  steps.forEach(s=>{const l=s.l||'';
+    if(s.btns){if(!s.btns.length)return;const isQ=s.btns.every(b=>b.q);extra.push({g:isQ?'ask':'play',t:clean(l.replace(/\s*\(.*\)\s*$/,'')),items:s.btns.map(b=>({t:String(b.t).replace(/^▶\s*/,''),on:b.on,f:b.f}))});return;}
+    if(s.row||!s.f)return;
+    if(/✓/.test(l)){g.game.push({t:'✓ '+clean(l.replace(/\s*✓\s*/,': ')).replace(/:\s*$/,''),f:s.f});return;}
+    if(/^Not yet/i.test(l)){g.stuck.push({t:clean(l.replace(/^Not yet:?\s*/i,'')).replace(/^./,c=>c.toUpperCase()),f:s.f});return;}
+    if(s.q&&/^"/.test(l)){const t=l.replace(/^"/,'').replace(/".*$/,'');g.ask.push({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});s.f();}});return;}
+    g.play.push({t:clean(l),on:s.on,f:s.f});});
+  (o.ask||[]).forEach(t=>g.ask.push(ask(t)));
+  (o.praise||BB_PRAISE).forEach(t=>g.praise.push(praise(t)));
+  (sl.br||[]).filter(b=>/no answer|silen/i.test(b[0])).map(b=>b[1]).concat(o.tips||[]).forEach(t=>g.stuck.push(tip(t)));
+  const out=[];
+  if(g.ask.length)out.push({g:'ask',items:g.ask});
+  if(g.play.length)out.push({g:'play',items:g.play});
+  extra.forEach(x=>out.push(x));
+  if(g.game.length)out.push({g:'game',t:'When they say it',items:g.game});
+  out.push({g:'praise',items:g.praise});
+  if(g.stuck.length)out.push({g:'stuck',items:g.stuck});
+  return out;}
+
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: fast, slow, noisy, quiet cars, Is that a fast car? Yes, it is. No, it isn't. Are those noisy cars? Yes, they are. No, they aren't., a toy race track, a Vehicle Sound Check game where the child asks or answers before the car comes out of the garage, a choose-the-right-car challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b1u8l2',title:"Fast, Slow, Noisy, Quiet",num:2};
@@ -857,7 +962,7 @@ const CARD_COL={fast:'car',slow:'car_g',noisy:'car_b',quiet:'car_p'};
 // Model talk: what is on the track, the question and the answer.
 const MODEL=[{a:'fast',n:1,q:'fast'},{a:'slow',n:1,q:'fast'},{a:'noisy',n:3,q:'noisy'},{a:'quiet',n:3,q:'noisy'}];
 const SITS=[{k:'baby',best:['quiet','slow']},{k:'flag',best:['fast']},{k:'books',best:['quiet']},{k:'party',best:['noisy','fast']}];
-const STATE0=()=>({hl:null,go:0,quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,hl:null,go:0,quiz:0,clue:null,res:null,rv:0,
   mi:0,mfr:0,mgo:0,
   ga:'slow',gn:1,gq:'fast',gfr:0,ggo:0,gcol:'car_y',
   ka:'noisy',kn:3,kcol:'car_b',kq:'quiet',kmode:'ans',kst:0,kgo:0,stars:0,
@@ -993,7 +1098,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     ADJ.forEach((a,i)=>add(`<div class="spot" style="left:${60+i*330}px;top:520px;width:300px;height:220px;border-radius:30px" data-act="pk:${a}"></div>`+carHtml(a,CARD_COL[a],120+i*330,520,200,{z:4,attr:`data-act="pk:${a}"`})));
   }
 }
-function afterRender(n){playFx();}
+function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -1061,6 +1166,11 @@ function stepsFor0(n,c,N){
     {l:'Next situation →',f:()=>set({sit:S.sit?0:1})}];}
   return[];
 }
+
+/* ---------- Basic style header + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={"1": ["look", "Look! Which car is fast?"], "2": ["listen", "Listen and say. Do the action."], "3": ["listen", "Listen. Then you answer."], "4": ["talk", "Is that a fast car? Answer, then ask."], "5": ["play", "Listen! Answer to open the garage."], "6": ["choose", "Which car do you choose?"], "7": ["review", "Look what you can do! Ask and answer."]};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,stepsAll(n));}
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
