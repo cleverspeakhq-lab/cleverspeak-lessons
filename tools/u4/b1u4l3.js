@@ -37,19 +37,19 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Cookie time',stage:'Stage 1 · Introduction · 2 min',min:2,slots:2,
-  say:'Zoe has cookies. Alex notices. "What do you think they will do?" Sharing is an invitation, not a must.',does:'Guesses or points.',goal:'Curious about what the friends will do.',
+  say:'Zoe has cookies. Alex notices. "What do you think they will do?" Sharing is an invitation, not a must.',does:'Guesses or points.',goal:"Here you are. Thank you.",
   br:[['Says "eat"','"Maybe! Let\'s see."'],['Says "give" / "share"','"Yes! Maybe Zoe gives Alex a cookie."'],['No answer','Point to the cookies and to Alex.']],
   tips:['Keep it short. The story comes soon.']},
  {n:2,title:'Phrase discovery',stage:'Stage 2 · Discover words · 4 min',min:4,slots:2,
-  say:'Play each phrase with its action: Here you are (hold it out), Thank you (take it, smile), You\'re welcome (nod). Ask "Who says it?"',does:'Copies the action, chooses who speaks.',goal:'Matches each phrase to its moment.',
+  say:'Say each phrase with its action: Here you are (hold it out), Thank you (take it, smile), You\'re welcome (nod). Ask "Who says it?"',does:'Copies the action, chooses who speaks.',goal:"Here you are. Thank you. You're welcome.",
   br:[['Does the action','"Yes!" Do it together and say it.'],['Taps a friend','That friend says it.'],['Says "Thanks"','"Thank you! Yes!" Accept it.'],['No answer','Do the action, play it once, move on.']],
   tips:['The cookie moves when someone says "Here you are."']},
  {n:3,title:'Story: Cookies to Share',stage:'Stage 3 · Language model · 4 min',min:4,slots:0,
-  say:'Play each picture. Pause before picture 4: "What can they say?" Keep it warm. Nobody is in trouble when the cookie falls.',does:'Listens and suggests a phrase at the pause.',goal:'Sees the three phrases used kindly in a story.',
+  say:'Read each picture, then tap › for the next one. Pause before picture 4: "What can they say?" Keep it warm. Nobody is in trouble when the cookie falls.',does:'Listens and suggests a phrase at the pause.',goal:"Here you are. Thank you.",
   br:[['Says "Here you are"','"Yes!" Play picture 4.'],['Says "Thank you"','"Yes! Alex can say thank you."'],['Laughs at the fall','"Oops! It\'s OK." Keep it kind.'],['No answer','Model it, then play.']],
   tips:['Narration plays only when you press it. The words light up.']},
  {n:4,title:'What would you say?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Three moments with the child in them: getting something, giving something, hearing "Thank you." "What can you say?" Accept "Thanks", model "Thank you."',does:'Says the phrase for each moment.',goal:'Chooses the right phrase for each moment.',
+  say:'Three moments with the child in them: getting something, giving something, hearing "Thank you." "What can you say?" Accept "Thanks", model "Thank you."',does:'Says the phrase for each moment.',goal:"Here you are. / Thank you. / You're welcome.",
   br:[['Says "Thanks"','"Thanks! Yes. Thank you." Accept it.'],['Says the right phrase','"Yes!" Isla answers naturally.'],['Mixes them up','"Hmm. You give it. What can you say?"'],['No answer','Show two phrase cards to choose from.']],
   tips:['The child can tap a moment and a phrase card.']},
  {n:5,title:'Pass the Cookie',stage:'Stage 5 · Game · 5 min',min:5,slots:2,
@@ -58,11 +58,11 @@ const SLIDES=[
   br:[['Says the right phrase','Next step! Star after each full pass.'],['Says "Thanks"','Accept it, model "Thank you."'],['Says the wrong one','"Hmm, you have the cookie. What can you say?"'],['No answer','Not yet: model it once, they try again.']],
   tips:['You and the friends model your parts.','8 passes is a great game. Nobody loses.']},
  {n:6,title:'Share Together',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'Pretend snack or toy. The child chooses what, and who offers first. Pass it back and forth naturally. Never real food, never pressure.',does:'Chooses, offers and receives with the phrases.',goal:'A natural offer and response exchange.',
+  say:'Pretend snack or toy. The child chooses what, and who offers first. Pass it back and forth naturally. Never real food, never pressure.',does:'Chooses, offers and receives with the phrases.',goal:"Here you are. Thank you. You're welcome.",
   br:[['Offers with "Here you are."','"Thank you!" Take it, then offer something back.'],['Takes it, says nothing','Wait a moment. Smile. "Thank you…?"'],['Keeps it','That\'s fine! "Can I have the ball?" is not needed. Just offer something else.'],['Says "You\'re welcome" first','Laugh with them and swap.']],
   tips:['Follow the child. Not a recital.','The phrase reminders light up only if you press them.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'One last exchange with Isla: the child gives or gets the cookie and uses the phrases. Praise kind and polite talk.',does:'Completes one offer and response.',goal:'Celebrate. Record the assessment below.',
+  say:'One last exchange with Isla: the child gives or gets the cookie and uses the phrases. Praise kind and polite talk.',does:'Completes one offer and response.',goal:"Here you are. Thank you. You're welcome.",
   br:[['Does it alone','"You were so kind and polite!"'],['Needs help','One model, then celebrate.']],
   tips:['Praise the kindness, not just the words.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -114,8 +114,8 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(table(560,600,480));add(dish(null,640,510,300));
     add(`<div style="position:absolute;left:${S.cgive?1010:700}px;top:${S.cgive?400:510}px;width:180px;height:140px;z-index:4;transition:left .9s,top .9s">${CSObj.svg('cookie').replace('<svg','<svg style="position:absolute;left:0;top:20px;width:110px;height:110px"')}${S.cgive?'':CSObj.svg('cookie').replace('<svg','<svg style="position:absolute;left:60px;top:0;width:110px;height:110px"')}</div>`);
     if(S.cgive)add(ck(760,500,110));
-    if(S.lit==='hereyou'||S.cgive)add(litB('hereyou',100,170,{fs:44,tx:120}));
-    if(S.lit==='thanks')add(litB('thanks',1100,170,{fs:44,r:1,tx:120}));
+    add(litB('hereyou',100,170,{fs:44,tx:120}));
+    add(litB('thanks',1100,170,{fs:44,r:1,tx:120}));
   }else if(n===2){
     const [z,a]=cast,sp=S.active;
     add(bbFig(face(z,'happy'),40,860,520)+bbFig(face(a,'happy'),1300,860,520));
@@ -137,6 +137,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     // Bubbles sit in a row above the heads: Zoe's from the left, Alex's from the right.
     const slot={zoe:[[100,0],[450,0]],alex:[[1080,1],[720,1]]},used={zoe:0,alex:0};
     p.lines.forEach(([c,k])=>{const [x,r]=slot[c][used[c]++];add(litB(k,x,225,{fs:40,r,tx:r?90:70}));});
+    add(bbPager(P,PANELS.length,440));
     add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),20,880,360));
@@ -179,6 +180,8 @@ function onAct(a){
   if(n===4&&t==='m')set({mom:+k});
   if(n===4&&t==='p'){const ans=Object.assign({},S.ans);ans[S.mom]=k;const okm=Object.assign({},S.okm);delete okm[S.mom];set({ans,okm});}
   if(n===6&&t==='it')set({item:k});
+  if(n===6&&t==='give')set({holder:S.holder==='me'?'you':'me'});
+  if(n===3&&t==='pg'){const P=Math.max(0,Math.min(PANELS.length-1,S.panel+(+k)));if(P!==S.panel){if(typeof storyTok!=='undefined')storyTok++;stopSpeechAll();set({panel:P,lit:null});}}
 }
 function onDone(m){}
 function stepsFor0(n,c,N){
