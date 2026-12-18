@@ -1006,8 +1006,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     S.rep.forEach((r,i)=>{const y=340+i*130;add(pk(r.p,720,y,100,{pop:'rp'+i}));add(numTag(r.n,835,y+5));add(pk(r.k,950,y,100,{pop:'rk'+i}));
       add(`<div style="position:absolute;left:1065px;top:${y+30}px;z-index:6;font:700 30px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(qty(r.n,r.k))}</div>`);});
     add(bbFig(face(cast[0],'happy'),1330,860,400));
-    add(bbLitR('n_report',150,{fs:28,t:'How many? Tell me!'}));
-    add(bbSent(`I can see ${GAP} ${GAP}.`));
+    add(bbLitR('n_report',330,{fs:30,t:'How many? I can see…'}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
