@@ -31,34 +31,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Good morning!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'"Good morning!" Isla is in the bathroom. "What can you see? What does Isla do?" Tap a thing (soap, towel, toothbrush, hairbrush): a picture shows what Isla does. The child guesses.',does:'Names things, guesses or mimes the action.',goal:'Curious about morning habits.',
-  br:[['Mimes brushing teeth','"Yes! Brush my teeth!" Do it together.'],['Names a thing','"Yes! Soap! What does Isla do?"'],['Says it in their language','"Yes! In English: wash my hands."'],['No answer','Tap the toothbrush. Mime it together.']],
-  tips:['Don\'t teach yet. Just look, guess and mime.']},
+  say:"Good morning! The child taps a thing to see what Isla does with it. Ask \"What does Isla do?\"",does:'Names things, guesses or mimes the action.',goal:"Good morning!",
+  br:[["Names it", "\"Yes! She brushes her teeth!\""], ["No answer", "Mime it: \"Brush my teeth!\""]],
+  tips:[]},
  {n:2,title:'Healthy habits',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Play each card and mime it (wash your face, wash your hands, brush your hair, brush your teeth). Then mix it up: "Find: brush my teeth." The words hide. The child finds it and says it.',does:'Listens, mimes, finds and says the action.',goal:'Recognizes and says the four actions.',
-  br:[['Finds it and says it','"Yes! Brush my teeth!" Mime it.'],['Says "Teeth!"','"Brush my teeth!" Model, they repeat.'],['Finds the wrong one','"That\'s wash my face. Find brush my hair."'],['Mimes only','Great! "And the words?" Wait.']],
-  tips:['Miming helps the words stick.']},
+  say:"Point to each card and say it with an action. The child says it and does it. Then: \"Find: wash my face.\"",does:'Listens, mimes, finds and says the action.',goal:"wash my face, brush my teeth, brush my hair, wash my hands",
+  br:[["Says and does it", "\"Yes!\""], ["Only does it", "\"Great! Say it with me.\""]],
+  tips:[]},
  {n:3,title:'I brush my teeth',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Leo asks Zoe: "What do you do in the morning?" Zoe: "I wash my face. I brush my teeth." Leo: "Me too!" Then another answer: "I can brush my hair! All by myself!"',does:'Listens, then says "I ___."',goal:'Hears "I wash my ___." / "I brush my ___." / "I can ___."',
-  br:[['Says "Brush teeth."','"I brush my teeth!" Show the frame.'],['Says the full sentence','Celebrate. Next card.'],['Says "Me too!"','Real talk! Smile and go on.'],['No answer','Play the model again, then the frame.']],
-  tips:['Two examples, then hand it over.','Wash = water and soap. Brush = a brush.']},
+  say:"Read the bubbles: Leo asks, Zoe answers. Then you ask, the child answers. Tap the card for the next one.",does:'Listens, then says "I ___."',goal:"What do you do in the morning? I ___ my ___.",
+  br:[["Says \"Teeth.\"", "\"I brush my teeth!\" Point to the sentence."], ["Full sentence", "Great! Next card."], ["No answer", "Read Zoe's bubble together."]],
+  tips:[]},
  {n:4,title:'Your turn',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'A card pops up. Alex: "What do you do in the morning?" The child answers with the card. Then two cards: "What can you do?" The child chooses: "I can ___." Then swap: the child asks Alex.',does:'Says "I ___.", chooses "I can ___.", then asks.',goal:'Says the actions by choice.',
-  br:[['Says "I wash my hands."','"Me too!" Next card.'],['Says "Wash hands."','"I wash my hands!" Model, they repeat.'],['Asks Alex','Alex answers at once. Praise the question.'],['No answer','Mime it. Give the first word: "I w…"']],
-  tips:['Any choice is right. No judging routines.']},
+  say:"Read Alex's question. The child taps a card and answers: \"I brush my hair. I can brush my hair!\"",does:'Says "I ___.", chooses "I can ___.", then asks.',goal:"I ___. I can ___!",
+  br:[["Answers", "\"All by yourself? Wow!\""], ["Asks you", "Answer and mime it."]],
+  tips:[]},
  {n:5,title:'Routine Builder',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
   say:'Build Leo\'s morning (or bedtime). The child says an action out loud: "I brush my teeth." Then that card jumps into the next box. Four cards fill the routine and earn stars. Any order is fine.',does:'Says each action before the card moves.',goal:'Says the action before placing each card.',
   rules:'Rule: say it to place it. Tapping a card only shakes it.',
   br:[['Says the action','The card jumps in! Star.'],['Says only "teeth"','"I brush my teeth!" Model, they try again.'],['Taps, says nothing','The card shakes. "What do you do?" Wait.'],['Says "I can…"','Great! Accept it. The card jumps in.']],
   tips:['There is no right order. The child decides.','Play once for the morning, once for bedtime.']},
  {n:6,title:'My routine',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'"Tell me about your morning." (or bedtime) The child tells their own short routine. Tap each card they say, in their order. Zoe reacts: "Me too!" Ask "What can you do all by yourself?"',does:'Tells a short morning or bedtime routine.',goal:'Describes their own routine and what they can do.',
-  br:[['Says "I wash my face."','"Me too!" Tap the card.'],['Says something else','Great! Accept it (the "?" card). Recast simply.'],['Says "I can brush my hair."','"All by yourself? Wow!"'],['Unsure','Offer two cards: "Wash your face? Brush your teeth?"']],
-  tips:['Routines differ. Never judge. Pretend is fine.','Accept other actions ("I eat breakfast"). Only the four are assessed.']},
+  say:"The child taps four cards in order to make their morning. Then they tell you: \"I wash my face. I brush my teeth…\"",does:'Tells a short morning or bedtime routine.',goal:"I ___ my ___.",
+  br:[["Tells you", "\"Wow! What next?\""], ["Only taps", "\"What do you do?\" Wait."]],
+  tips:["\"something else\" is fine: let them say it any way."]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'"What do you do in the morning?" The child answers on their own with one or two actions. Then "What can you do?" Praise telling and choosing.',does:'Says one or two actions on their own.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','One model, then celebrate.']],
-  tips:['Praise the talking, not the routine.']},
+  say:"Ask \"What do you do in the morning?\" The child taps a card and answers.",does:'Says one or two actions on their own.',goal:"I ___ my ___.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -81,11 +81,9 @@ const acardB=(k,x,y,w,h,o)=>{o=o||{};const h2=wC(SCI.svg(k),APH[k],x,y,w,h,Objec
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80,fs:34}));
+  add(bbLit('whatmorning',30,160,{tx:80,fs:26}));
   AK.forEach((k,i)=>add(acardB(k,520+(i%2)*400,160+Math.floor(i/2)*280,360,250,{hl:S.rw===k,act:'rk:'+k})));
-  if(S.rfr===1)add(bbSentS('What do you do in the morning?'));
-  if(S.rfr===2)add(bbSent(`I ${APH[S.rw]}.`));
-  if(S.rfr===3)add(bbSent(`I can ${GAP}.`));
+  add(bbSent(S.rw?`I ${APH[S.rw]}.`:`I ${GAP} my ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===1)bathBg(add,0);else bbRoom(add,WALL);
@@ -93,31 +91,25 @@ function renderSlide(n,add,makeFig,cast,nm){
     ITEMS.forEach(([it,ac],i)=>add(`<div class="sciobj${S.item===it?' pop':''}" style="left:${120+i*190}px;top:540px;width:170px;height:170px;cursor:pointer;z-index:5${S.item===it?';filter:drop-shadow(0 0 12px #EF8A68)':''}" data-act="it:${it}">${SCI.svg(it)}</div>`));
     add(`<div class="stable" style="left:90px;top:700px;width:800px"></div>`);
     if(S.item){const ac=ITEMS.find(x=>x[0]===S.item)[1];add(`<div class="frame7" style="left:900px;top:180px;width:300px;height:300px;border-radius:50%;border-color:#2C4A85">${SCI.svg(ac)}</div>`);
-      if(S.hl===ac)add(`<div style="position:absolute;left:870px;top:500px;width:360px;text-align:center;z-index:6"><span style="background:#fff;border:4px solid #16223F;border-radius:99px;padding:4px 22px;font:700 36px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(APH[ac])}</span></div>`);}
+      add(`<div style="position:absolute;left:870px;top:500px;width:360px;text-align:center;z-index:6"><span style="background:#fff;border:4px solid #16223F;border-radius:99px;padding:4px 22px;font:700 36px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(APH[ac])}</span></div>`);}
     add(bbFig(face(cast[0],'happy'),1250,860,540));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],170,{fs:38}));
+    add(bbLitR('goodmorning',170,{fs:38}));
   }else if(n===2){
     add(bbFig(face(cast[0],'happy'),30,860,520));
-    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
-    AK.forEach((k,i)=>add(acardB(k,440+(i%2)*560,150+Math.floor(i/2)*300,520,280,{fs:40,hl:S.hl===k,ok:S.res===k,id:'c_'+k,act:'c:'+k,nolab:S.quiz&&!(S.res===k&&S.rv)})));
+    add(bbLit('n_whatdo',30,160,{tx:80}));
+    AK.forEach((k,i)=>add(acardB(k,440+(i%2)*560,150+Math.floor(i/2)*300,520,280,{fs:40,hl:S.hl===k,id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
     const [a,b]=cast;
     add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
-    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80,fs:32}));
-    if(S.last[b])add(bbLitR(S.last[b],160,{fs:38}));
-    add(acardB(S.m,640,250,420,400,{fs:40}));
-    if(S.mfr===1)add(bbSentS('What do you do in the morning?'));
-    if(S.mfr===2)add(bbSent(`I ${APH[S.m]}.`));
-    if(S.mfr===3)add(bbSent(`I can ${APH[S.m]}!`));
-    if(S.mfr===4)add(bbSent(`I ${GAP} my ${GAP}.`));
+    add(bbLit('whatmorning',40,160,{tx:80,fs:32}));
+    add(bbLitR('i_'+S.m,160,{fs:38}));
+    add(acardB(S.m,640,250,420,400,{fs:40,act:'nm'}));
+    add(bbSent(`I ${GAP} my ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1290,860,520));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:34}));
-    if(S.gfr<3)add(acardB(S.g,300,170,520,440,{fs:40}));
-    else S.pair.forEach((k,i)=>add(acardB(k,60+i*460,170,420,420,{fs:36,hl:S.gpick===k,act:'p:'+k})));
-    if(S.gfr===1)add(bbSentS('What do you do in the morning?'));
-    if(S.gfr===2)add(bbSent(`I ${APH[S.g]}.`));
-    if(S.gfr===3)add(bbSent(S.gpick?`I can ${APH[S.gpick]}!`:`I can ${GAP}.`));
+    add(bbLitR('whatmorning',160,{fs:30}));
+    S.pair.forEach((k,i)=>add(acardB(k,60+i*460,170,420,420,{fs:36,hl:S.gpick===k,act:'p:'+k})));
+    add(bbSent(S.gpick?`I ${APH[S.gpick]}. I can ${APH[S.gpick]}!`:`I ${GAP}. I can ${GAP}!`));
   }else if(n===5){
     add(`<div class="sciobj" style="left:40px;top:180px;width:130px;height:130px">${SCI.svg(S.night?'moon':'sun')}</div>`);
     [0,1,2,3].forEach(i=>{add(`<div class="slot7${i===S.placed.length?' on':''}" style="left:${200+i*290}px;top:150px;width:260px;height:250px">${i+1}</div>`);
@@ -130,9 +122,9 @@ function renderSlide(n,add,makeFig,cast,nm){
     [0,1,2,3].forEach(i=>{const k=S.mine[i];add(`<div class="slot7${k?' on':''}" style="left:${60+i*290}px;top:150px;width:270px;height:270px">${k?'':i+1}</div>`);
       if(k)add(k==='other'?`<div class="rcard ok" style="left:${60+i*290}px;top:150px;width:270px;height:270px"><div style="font:700 140px/1 Fredoka">?</div><span>something else</span></div>`:acardB(k,60+i*290,150,270,270,{ok:1,act:'rm:'+i,fs:26}));});
     AK.forEach((k,i)=>add(acardB(k,60+i*250,470,230,190,{fs:22,dim:S.mine.includes(k),act:'add:'+k})));
-    if(S.cfr)add(bbSent(`I ${GAP} my ${GAP}.`));
+    add(bbSent(`I ${GAP} my ${GAP}.`));
     add(bbFig(face(cast[0],'happy'),1310,860,420));
-    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],330,{fs:36}));
+    add(bbLitR('n_tell',330,{fs:24,t:'Your morning? Tell me!'}));
   }
 }
 function bbQ(){const n=SLIDES[S.slide].n;
@@ -147,6 +139,7 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='it'){const ac=ITEMS.find(x=>x[0]===k)[1];set({item:k,hl:null});}
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else if(!S.quiz){set({hl:k});word('w_'+k);}}
+  if(n===3&&t==='nm')set({m:AK[(AK.indexOf(S.m)+1)%AK.length]});
   if(n===4&&t==='p')set({gpick:k});
   if(n===5&&t==='t')fire({t:'shake',sel:'#t_'+k}); // tapping alone never places a card
   if(n===6){if(t==='add'&&S.mine.length<4)set({mine:S.mine.concat([k])});if(t==='rm')set({mine:S.mine.filter((x,i)=>i!==+k)});}
@@ -207,3 +200,4 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look','Good morning! What does Isla do?'],2:['listen','Listen, find and say!'],3:['listen','What do you do in the morning?'],4:['talk','What do you do? What can you do?'],5:['play','Say it and build the routine!'],6:['talk','Tell me about your morning!'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:c=>({item:ITEMS[0][0]})};
