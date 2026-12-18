@@ -39,7 +39,7 @@ const BLOCK=[{k:'leo',t:'Leo is in front of you.'},{k:'plant',t:'A big plant is 
 // Role play scenes.
 const SCENES=[{k:'flask',t:'The science show'},{k:'easel',t:'The board'},{k:'magnifier',t:'The magnifier'}];
 const FRIENDS=['leo','isla','alex','zoe'];
-const STATE0=()=>({hl:null,hide:0,said:[],panel:0,bi:0,bst:0,brole:'child',
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,hide:0,said:[],panel:0,bi:0,bst:0,brole:'child',
   hs:shuffle(REVIEW).slice(0,4),at:0,hst:0,stars:0,
   sc:0,rst:0,rrole:'child',rph:'excuse',rfr:0});
 
@@ -86,78 +86,94 @@ const RECAP_STEPS=(c,N)=>[
   {l:'Phrase',btns:PH.map(([k,t])=>({t,on:S.rph===k,f:()=>set({rph:k,rfr:0})}))},
   {l:'"What can you say?"',q:1,f:()=>{set({rfr:0});word('n_whatsay');}},
   {l:'They said it ✓ show the words',f:()=>set({rfr:1})},
-  {l:`${N} answers back`,f:()=>{const k=S.rph;sayLine(c,k==='excuse'?'yes':k==='cantsee'?'sure':k==='sure'?'thanks':'great');}}];
+  {l:`${N} answers back`,f:()=>{const k=S.rph;sayL(c,k==='excuse'?'yes':k==='cantsee'?'sure':k==='sure'?'thanks':'great');}}];
 
-/* ---------- student screen ---------- */
-function phCard(k,x,y,w,h,o){o=o||{};return wCard(SCI.svg(PHI[k]),PHT[k],x,y,w,h,Object.assign({fs:o.fs||36},o));}
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const WALL='#EEF4FF';
+const wC=(svg,label,x,y,w,h,o)=>{o=o||{};return bbCard('',x,y,w,h,{html:svg,t:o.nol?'':label,on:o.hl,ok:o.ok,hid:o.nolab,act:o.act,id:o.id,fs:o.fs});};
+const chipL=(t,x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;z-index:6;background:#fff;border:4px solid #16223F;border-radius:99px;padding:2px 22px;font:700 32px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(t)}</div>`;
+const tBox=(t,x,y,w,fs)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:5;background:#fff;border:5px solid #16223F;border-radius:30px;padding:14px 24px;box-sizing:border-box;font:700 ${fs||38}px/1.2 Fredoka,system-ui,sans-serif;color:#16223F">${T(t)}</div>`;
+function phCard(k,x,y,w,h,o){o=o||{};return wC(SCI.svg(PHI[k]),PHT[k],x,y,w,h,{fs:o.fs||36,hl:o.hl,ok:o.ok,nolab:o.nolab,act:o.act});}
 function foam(x,y){let s='';const cols=['#FF8FB8','#FFC83D','#8EC5F0','#9ED36A','#fff'];for(let i=0;i<9;i++){const r=14+(i%3)*8;s+=`<i style="left:${(i*23)%90}px;top:${40+(i%4)*6}px;width:${r}px;height:${r}px;background:${cols[i%5]};animation-delay:${(i*.17).toFixed(2)}s"></i>`;}return `<div class="foam" style="left:${x}px;top:${y}px;width:110px;height:60px">${s}</div>`;}
 function sciShow(add,x,y){add(`<div class="stable" style="left:${x}px;top:${y}px;width:340px"></div><div class="sciobj" style="left:${x+105}px;top:${y-160}px;width:160px;height:160px">${SCI.svg('flask')}</div>`+foam(x+130,y-190));}
 function blocker(k,x,y,h,o){o=o||{};if(FRIENDS.includes(k))return chImg(k,o.e||'ok',x,y,h,o);return `<div class="blk7${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''} style="left:${x}px;top:${y}px;width:${h}px;height:${h}px">${SCI.svg(k)}</div>`;}
 function recapStage(add,makeFig,cast,nm){
-  sciBg(add,{table:false});
-  add(`<div class="title" style="left:400px;right:auto;top:100px;text-align:left;font-size:52px;background:#fff;border:5px solid var(--navy);border-radius:999px;padding:10px 34px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  PH.forEach(([k],i)=>add(phCard(k,450+(i%2)*400,220+Math.floor(i/2)*290,360,260,{hl:S.rph===k,fs:34,nolab:S.rph===k&&!S.rfr,attr:`data-act="rp:${k}"`})));
-  recapBadges(add);
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  PH.forEach(([k],i)=>add(phCard(k,520+(i%2)*400,160+Math.floor(i/2)*290,360,260,{hl:S.rph===k,fs:34,nolab:S.rph===k&&!S.rfr,act:'rp:'+k})));
 }
+// Story bubbles per picture: [x,y] = left-anchored, {r,y} = right-anchored.
+const SBUB=[{bubbles:[150,250]},{ohno:[880,300]},{excuse:[800,230],cantsee:[1110,230],yes:{r:700,y:250}},{sure:[250,230],thanks:[760,250]},{both:[880,220],sorrysure:[150,250],thanks:[1180,300]}];
 function renderSlide(n,add,makeFig,cast,nm){
-  sciBg(add,{table:false});
+  bbRoom(add,WALL);
   if(n===1){
     sciShow(add,980,600);
-    makeFig('isla',300,170,380);makeFig('leo',560,170,400);
-    makeFig('alex',900,150,470,{z:5});makeFig('zoe',1000,190,380,{z:3});
+    add(bbFig(face('isla','excited'),200,860,420)+bbFig(face('leo','happy'),420,860,440)+bbFig(face('zoe',S.last.zoe?'sad':'ok'),960,860,420)+bbFig(face('alex','happy'),800,860,520));
+    if(S.last.isla)add(bbLit(S.last.isla,120,300,{fs:38}));
+    if(S.last.zoe)add(bbLitR(S.last.zoe,300,{fs:38,right:1560}));
   }else if(n===2){
-    makeFig(cast[0],1440,150,420);
-    PH.forEach(([k],i)=>add(phCard(k,60+(i%2)*420,120+Math.floor(i/2)*330,390,300,{hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),attr:`data-act="ph:${k}"`})));
-    add(`<div class="idea" style="left:920px;top:130px;background:#fff">Point to your…</div>`);
-    ['eyes','ears','nose','hands'].forEach((w,i)=>add(wCard(partSvg(w),w,920+(i%2)*200,200+Math.floor(i/2)*230,180,210,{fs:28,hl:S.hl==='r_'+w,attr:`data-act="rv:${w}"`})));
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    const sp=S.active&&S.last[S.active]?S.active:cast[0];if(S.last[sp])add(bbLit(S.last[sp],30,160,{tx:80}));
+    PH.forEach(([k],i)=>add(phCard(k,420+(i%2)*330,150+Math.floor(i/2)*290,310,260,{hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),act:'ph:'+k,fs:32})));
+    add(chipL('Point to your…',1110,150));
+    ['eyes','ears','nose','hands'].forEach((w,i)=>add(wC(partSvg(w),w,1110+(i%2)*225,215+Math.floor(i/2)*240,205,220,{fs:28,hl:S.hl==='r_'+w,act:'rv:'+w})));
   }else if(n===3){
-    const P=S.panel;add(`<div class="pno">${P+1} / 5</div>`);
-    if(P===0){sciShow(add,630,600);makeFig('isla',350,190,400);makeFig('leo',1250,190,420);}
-    if(P===1||P===2){sciShow(add,1150,600);makeFig('alex',700,170,470,{z:5});makeFig('zoe',790,210,380,{z:3});}
-    if(P===3){sciShow(add,1150,600);makeFig('alex',350,170,470);makeFig('zoe',800,210,380);}
-    if(P===4){sciShow(add,1150,600);makeFig('leo',420,170,440);makeFig('isla',860,210,380,{z:3});add(`<div class="blk7" style="left:680px;top:220px;width:330px;height:330px;z-index:7">${SCI.svg('easel')}</div>`);}
-    const nl=PANELS[P].n;add(`<div class="cap" id="cap">${T(LINES[nl].t)}</div>`);
+    const P=S.panel,p=PANELS[P],nl=p.n;
+    add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:linear-gradient(#EEF4FF 0 72%,#E3B27A 72%);z-index:1"></div>`);
+    add(`<div style="position:absolute;left:50%;transform:translateX(-50%);top:162px;z-index:9;background:#E0559A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;border:5px solid #1A1A1A;border-radius:999px;padding:4px 22px">Picture ${P+1} of 5</div>`);
+    const F=(c,e,x,h)=>add(bbFig(face(c,e),x,775,h));
+    if(P===0){sciShow(add,630,560);F('isla','excited',250,420);F('leo','happy',1150,440);}
+    if(P===1||P===2){sciShow(add,1150,560);F('zoe',P===1?'sad':'ok',790,380);F('alex','happy',680,470);}
+    if(P===3){sciShow(add,1150,560);F('alex','happy',300,470);F('zoe','excited',760,400);}
+    if(P===4){sciShow(add,1150,560);F('leo','surprised',380,440);F('isla','ok',860,400);add(`<div class="blk7" style="left:640px;top:300px;width:300px;height:300px;z-index:7">${SCI.svg('easel')}</div>`);}
+    p.lines.forEach(([c,k])=>{const b=SBUB[P][k];if(!b)return;add(Array.isArray(b)?bbLit(k,b[0],b[1],{fs:38,tx:70}):bbLitR(k,b.y,{fs:38,right:b.r}));});
+    add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===4){
-    makeFig(cast[0],1450,150,400,{tag:false});
     const b=BLOCK[S.bi];
-    BLOCK.forEach((x,i)=>add(`<div class="scard" style="left:${40+i*180}px;top:110px;width:160px;height:120px;cursor:pointer${S.bi===i?';border-color:var(--coral);box-shadow:0 0 0 7px var(--coral)':''}" data-act="b:${i}"><div class="sciobj" style="left:30px;top:6px;width:100px;height:100px">${FRIENDS.includes(x.k)?`<img src="${faceImg(x.k,'ok')}" style="height:100%" alt="">`:SCI.svg(x.k)}</div></div>`));
-    sciShow(add,560,620);
-    add(blocker(b.k,b.k==='leo'?620:560,b.k==='leo'?190:250,b.k==='leo'?460:340,{id:'blk',cls:S.bst?(FRIENDS.includes(b.k)?'aside':'away'):'',z:7}));
-    add(`<div class="idea" style="left:40px;top:270px;white-space:normal;width:480px;font-size:36px">${T(S.brole==='child'?b.t:`${CAPW(cast[0])} can't see!`)}</div>`);
-    if(S.brole==='child'&&!S.bst)add(`<div class="idea" style="left:40px;top:420px;background:#fff">What can you say?</div>`);
-    if(S.bst===1)add(cFrame(S.brole==='child'?"Excuse me. I can't see.":'Sure.',740,{a:1,left:100,w:1250}));
-    if(S.bst===2)add(cFrame('Thank you.',740,{a:1,left:100,w:1250}));
+    BLOCK.forEach((x,i)=>add(`<div class="scard" style="left:${40+i*180}px;top:150px;width:160px;height:120px;cursor:pointer${S.bi===i?';border-color:var(--coral);box-shadow:0 0 0 7px var(--coral)':''}" data-act="b:${i}"><div class="sciobj" style="left:30px;top:6px;width:100px;height:100px">${FRIENDS.includes(x.k)?`<img src="${faceImg(x.k,'ok')}" style="height:100%" alt="">`:SCI.svg(x.k)}</div></div>`));
+    sciShow(add,780,620);
+    add(blocker(b.k,b.k==='leo'?820:780,b.k==='leo'?250:270,b.k==='leo'?440:340,{id:'blk',cls:S.bst?(FRIENDS.includes(b.k)?'aside':'away'):'',z:7}));
+    if(b.k==='leo'&&S.last.leo)add(bbLit(S.last.leo,S.bst?1010:820,S.bst?380:160,{fs:36}));
+    add(tBox(S.brole==='child'?b.t:`${CH[cast[0]].name} can't see!`,40,310,500,38));
+    if(S.bst===1)add(bbSent(S.brole==='child'?"Excuse me. I can't see.":'Sure.'));
+    if(S.bst===2)add(bbSent('Thank you.'));
+    add(bbFig(face(cast[0],S.bst?'happy':'ok'),1300,860,500));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],230,{fs:36}));
   }else if(n===5){
-    S.hs.forEach((w,i)=>{const x=60+i*350,open=i<S.at||(i===S.at&&S.hst>=1);
+    S.hs.forEach((w,i)=>{const x=60+i*350,open=i<S.at||(i===S.at&&S.hst>=1),f=FRIENDS[i];
       add(`<div class="frame7${i<S.at?' ok':''}" style="left:${x}px;top:150px;width:300px;height:300px">${open?partSvg(w):''}</div>`);
-      if(i<S.at||(i===S.at&&S.hst>=2))add(`<div class="idea" style="left:${x+20}px;top:470px;font-size:30px">${T(w)}</div>`);
-      add(chImg(FRIENDS[i],i===S.at&&S.hst===0?'ok':'happy',x+40,200,520,{id:'f'+i,cls:open?'aside':(i===S.at?'hl':''),z:6,attr:'data-act="fr:'+i+'"'}));});
-    add(starsRow(S.stars,1150,790,{of:4}));
-    if(S.at<4&&S.hst===0)add(`<div class="idea" style="left:500px;top:800px;font-size:40px;background:#fff">What can you say?</div>`);
-    if(S.at<4&&S.hst===1)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">${T(whatQ(S.hs[S.at]))}</div>`);
-    if(S.at<4&&S.hst===2)add(`<div class="idea" style="left:500px;top:800px;font-size:40px;background:#fff">Thank you!</div>`);
+      if(i<S.at||(i===S.at&&S.hst>=2))add(chipL(w,x+20,470));
+      add(chImg(f,i===S.at&&S.hst===0?'ok':'happy',x+40,200,520,{id:'f'+i,cls:open?'aside':(i===S.at?'hl':''),z:6,attr:'data-act="fr:'+i+'"'}));
+      if(i===S.at&&S.last[f]&&S.lit===S.last[f])add(bbLit(S.last[f],x+10,520,{fs:34}));});
+    add(bbStars(S.stars,4,1150,790));
   }else if(n===6){
-    makeFig(cast[0],1470,150,330,{tag:false});
     const s=SCENES[S.sc];
-    SCENES.forEach((x,i)=>add(`<div class="scard" style="left:${40+i*200}px;top:110px;width:180px;height:130px;cursor:pointer${S.sc===i?';border-color:var(--coral);box-shadow:0 0 0 7px var(--coral)':''}" data-act="sc:${i}"><div class="sciobj" style="left:40px;top:10px;width:100px;height:100px">${SCI.svg(x.k)}</div></div>`));
-    add(`<div class="frame7" style="left:330px;top:280px;width:560px;height:440px">${SCI.svg(s.k)}</div>`);
-    if(!S.rst)add(`<div style="position:absolute;left:520px;top:300px;width:420px;height:440px;z-index:6;background:#2C4A85;border:6px solid #1A1A1A;border-radius:200px 200px 40px 40px;opacity:.92"></div>`);
-    add(`<div class="idea" style="left:960px;top:300px;white-space:normal;width:440px;font-size:34px">${T(s.t)}</div>`);
-    add(`<div class="idea" style="left:960px;top:420px;background:#fff;white-space:normal;width:440px;font-size:32px">${T(S.rrole==='child'?(nm||'You')+" can't see.":'Teacher can\'t see.')}</div>`);
-    if(S.rst===1)add(cFrame(S.rrole==='child'?'Sure.':'Thank you.',760,{a:1,left:330,w:1000}));
+    SCENES.forEach((x,i)=>add(`<div class="scard" style="left:${40+i*200}px;top:150px;width:180px;height:130px;cursor:pointer${S.sc===i?';border-color:var(--coral);box-shadow:0 0 0 7px var(--coral)':''}" data-act="sc:${i}"><div class="sciobj" style="left:40px;top:10px;width:100px;height:100px">${SCI.svg(x.k)}</div></div>`));
+    add(`<div class="frame7" style="left:330px;top:300px;width:560px;height:420px">${SCI.svg(s.k)}</div>`);
+    if(!S.rst)add(`<div style="position:absolute;left:520px;top:320px;width:420px;height:420px;z-index:6;background:#2C4A85;border:6px solid #1A1A1A;border-radius:200px 200px 40px 40px;opacity:.92"></div>`);
+    add(tBox(s.t,960,300,360,34));
+    add(tBox(S.rrole==='child'?(nm||'You')+" can't see.":"Teacher can't see.",960,440,360,32));
+    if(S.rst===1)add(bbSent(S.rrole==='child'?'Sure.':'Thank you.'));
+    add(bbFig(face(cast[0],'happy'),1335,860,380));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===4&&S.brole==='child'&&!S.bst)return{t:'What can you say?',k:'ask'};
+  if(n===5&&S.at<4){if(S.hst===0)return{t:'What can you say?',k:'ask'};if(S.hst===1)return{t:whatQ(S.hs[S.at]),k:'ask'};return{t:'Thank you!',k:'praise'};}
+  if(n===5&&S.at>=4)return{t:'All four found!',k:'praise'};
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 let storyTok=0;
 async function playPanel(P){const t=++storyTok;const p=PANELS[P];
-  say('narr',p.n,{cap:1,nb:1});await waitDone('narr',p.n);await wait(400);
-  for(const [c,k] of p.lines){if(t!==storyTok)return;if(c==='narr')say('narr',k,{cap:1,nb:1});else sayLine(c,k,{cap:1});await waitDone(c,k);await wait(650);}}
+  set({lit:p.n});say('narr',p.n,{nb:1});await waitDone('narr',p.n);await wait(400);
+  for(const [c,k] of p.lines){if(t!==storyTok)return;if(c==='narr'){set({lit:k});say('narr',k,{nb:1});}else bbSay(c,k);await waitDone(c,k);await wait(650);}}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
-  if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k))sayLine(S.active,k);}
+  if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k))sayL(S.active,k);}
   if(n===2&&t==='rv'){set({hl:'r_'+k});word('pt_'+k);}
   if(n===4&&t==='b')set({bi:+k,bst:0});
   if(n===5&&t==='fr'&&+k===S.at&&S.hst===0)fire({t:'shake',sel:'#f'+k}); // tapping alone never moves the friend
@@ -168,44 +184,44 @@ function onDone(m){}
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
-    {l:'Isla: "Look! Bubbles!"',f:()=>sayLine('isla','bubbles')},
+    {l:'Isla: "Look! Bubbles!"',f:()=>sayL('isla','bubbles')},
     {l:'"What can you see?"',q:1,f:()=>word('n_see')},
     {l:'"Can Zoe see?"',q:1,f:()=>word('n_cansee'),m:'Point to Zoe behind Alex'},
-    {l:'Zoe: "Oh no!"',f:()=>sayLine('zoe','ohno')},
+    {l:'Zoe: "Oh no!"',f:()=>sayL('zoe','ohno')},
     {l:'"What can you say?"',q:1,f:()=>word('n_whatsay'),m:'Any guess is fine. The story shows it next.'}];
   if(n===2)return[
-    {l:`${N} says it (do the gesture too)`,btns:PH.map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayLine(c,k);}}))},
+    {l:`${N} says it (do the gesture too)`,btns:PH.map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayL(c,k);}}))},
     {l:S.hide?'Words are hidden: point, child says it':'Hide the words (say it from the picture)',f:()=>set({hide:S.hide?0:1,said:[]}),on:!!S.hide},
     {l:'They said it ✓ show the words',btns:PH.map(([k,t])=>({t,on:S.said.includes(k),f:()=>{set({said:tog(S.said,k),hl:k});}}))},
     {l:'Not yet: play it, they try again',btns:PH.map(([k,t])=>({t:'▶ '+t,f:()=>{set({hl:k});word('p_'+k);}}))},
     {l:'Review: "Point to your …!"',btns:['eyes','ears','nose','hands'].map(w=>({t:w,on:S.hl==='r_'+w,f:()=>{set({hl:'r_'+w});word('pt_'+w);}}))}];
   if(n===3){const P=S.panel,p=PANELS[P];return[
-    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
+    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i,lit:null});}}))},
     {l:`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
     ...(P===1?[{l:'PAUSE: "What can Zoe say?"',q:1,f:()=>word('n_whatsay')}]:[]),
     ...(P===4?[{l:'"What can Isla say?" (before playing)',q:1,f:()=>word('n_whatsay')}]:[]),
-    {l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))},
-    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
+    {l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>bbSay(cc,k)}))},
+    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1,lit:null});}}}];}
   if(n===4){const b=BLOCK[S.bi];return[
     {l:'What is in the way? (or the child taps one)',btns:BLOCK.map((x,i)=>({t:x.k==='leo'?'Leo':x.k==='bigbox'?'box':x.k==='easel'?'poster':x.k,on:S.bi===i,f:()=>set({bi:i,bst:0})}))},
     {l:'Who can\'t see?',btns:[{t:'The child',on:S.brole==='child',f:()=>set({brole:'child',bst:0})},{t:`Swap: ${N}`,on:S.brole!=='child',f:()=>set({brole:'char',bst:0})}]},
     ...(S.brole==='child'?[
       {l:'"What can you say?"',q:1,f:()=>word('n_whatsay')},
-      {l:`They said both ✓ ${b.k==='leo'?'Leo':N}: "Sure." and it moves`,f:()=>{set({bst:1});sayLine(b.k==='leo'?'leo':c,'sure');fire({t:'celebrate'});}},
-      {l:'They said "Thank you." ✓',f:()=>{set({bst:2});sayLine(c,'great');}},
+      {l:`They said both ✓ ${b.k==='leo'?'Leo':N}: "Sure." and it moves`,f:()=>{set({bst:1});sayL(b.k==='leo'?'leo':c,'sure');fire({t:'celebrate'});}},
+      {l:'They said "Thank you." ✓',f:()=>{set({bst:2});sayL(c,'great');}},
       {l:'Not yet: model "Excuse me. I can\'t see."',f:()=>word('p_both')}]
-    :[{l:`${N}: "Excuse me. I can't see."`,q:1,f:()=>sayLine(c,'both')},
-      {l:`The child said "Sure." ✓ it moves, ${N}: "Thank you."`,f:()=>{set({bst:1});sayLine(c,'thanks');}},
+    :[{l:`${N}: "Excuse me. I can't see."`,q:1,f:()=>sayL(c,'both')},
+      {l:`The child said "Sure." ✓ it moves, ${N}: "Thank you."`,f:()=>{set({bst:1});sayL(c,'thanks');}},
       {l:'Not yet: model "Sure."',f:()=>word('n_sure')}]),
     {l:'Next one →',f:()=>set({bi:(S.bi+1)%BLOCK.length,bst:0})}];}
   if(n===5){const done=S.at>=4,f=FRIENDS[S.at],w=S.hs[S.at];return[
     {l:done?'All four pictures found! ★':S.hst===0?`Picture ${S.at+1}: waiting for "Excuse me. I can't see."`:S.hst===1?`Showing: ${w}. Waiting for the name`:'Named ✓ waiting for "Thank you."',note:done?'':'Tapping a friend only shakes them.'},
     {l:'"What can you say?"',q:1,f:()=>word('n_whatsay')},
     ...(done?[]:[
-      {l:`They said both ✓ ${nm(f)}: "Sure." and moves`,f:()=>{if(S.hst!==0)return;set({hst:1});sayLine(f,'sure');}},
-      {l:`They said "Excuse me." only → ${nm(f)}: "Yes?"`,f:()=>sayLine(f,'yes')},
+      {l:`They said both ✓ ${nm(f)}: "Sure." and moves`,f:()=>{if(S.hst!==0)return;set({hst:1});sayL(f,'sure');}},
+      {l:`They said "Excuse me." only → ${nm(f)}: "Yes?"`,f:()=>sayL(f,'yes')},
       {l:`They named it ✓ star ("${thisIs(w)}")`,f:()=>{if(S.hst!==1)return;set({hst:2,stars:Math.min(4,S.stars+1)});fire({t:'celebrate'});}},
-      {l:'They said "Thank you." ✓ next picture →',hot:1,f:()=>{if(S.hst<1)return;sayLine(f,'great');set({at:S.at+1,hst:0});}},
+      {l:'They said "Thank you." ✓ next picture →',hot:1,f:()=>{if(S.hst<1)return;sayL(f,'great');set({at:S.at+1,hst:0});}},
       {l:'Not yet: "Say it with me!" then model',f:()=>{word('n_say2');setTimeout(()=>word(S.hst===0?'p_both':S.hst===1?'w_'+w:'p_thanks'),1300);}}]),
     {l:'Play again (new pictures)',f:()=>set({hs:shuffle(REVIEW).slice(0,4),at:0,hst:0,stars:0})}];}
   if(n===6)return[
@@ -218,3 +234,8 @@ function stepsFor0(n,c,N){
     {l:'Next scene →',f:()=>set({sc:(S.sc+1)%SCENES.length,rst:0})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What can you see? Can Zoe see?'],2:['listen','Listen and say. Do the action!'],3:['story','Listen to the story.'],4:['talk',"Excuse me. I can't see."],5:['play','Ask nicely. Then say what you see!'],6:['talk',"Act it out! I can't see."],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

@@ -33,8 +33,8 @@ const CAST={0:['isla','alex','leo','zoe'],1:['isla','alex','leo','zoe'],2:['isla
 const FACE0={1:{leo:'tired',zoe:'excited',alex:'calm'},3:{leo:'tired'},4:{leo:'tired'},6:{leo:'tired',zoe:'excited'},7:{leo:'happy'}};
 // Slide 4 scenes, slide 5 rounds (problem picture, then the picture after the child's idea)
 const GS=[{c:'leo',e:'tired',p:'chair',q:'n_howleo',feel:"He's tired.",act:'rest'},{c:'zoe',e:'hot',p:'glassE',q:'n_howzoe',feel:"She's thirsty.",act:'drink'},{c:'alex',e:'sad',p:'ball',q:'n_alone',act:'play',alt:'talk'}];
-const RD=[{c:'leo',e:'tired',p:'chair',q:'n_r1',act:'rest'},{c:'zoe',e:'hot',p:'glassE',q:'n_r2',act:'drink'},{c:'alex',e:'sad',p:'ball',q:'n_r3',act:'play'},{c:'isla',e:'thinking',p:'talk',q:'n_wecan',act:'talk'}];
-const STATE0=()=>({expr:startFaces(),
+const RD=[{c:'leo',e:'tired',p:'chair',q:'n_r1',act:'rest'},{c:'zoe',e:'hot',p:'glassE',q:'n_r2',act:'drink'},{c:'alex',e:'sad',p:'ball',q:'n_r3',act:'play'},{c:'isla',e:'ok',p:'talk',q:'n_wecan',act:'talk'}];
+const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},
   ak:-1,alab:[],rev:0,            // slide 2
   ln:-1,fr:0,thirsty:0,           // slide 3
   gi:0,gfr:0,frame:1,             // slide 4
@@ -87,49 +87,55 @@ const RECAP_STEPS=(c,N)=>[
   {l:'"What can we do?"',q:1,f:()=>word('n_wecan')},
   {l:'Light the action they chose',btns:ACT.map(a=>({t:a.t,on:S.rk===a.k,f:()=>{set({rk:a.k});fire({t:'celebrate'});}}))}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const FX4={alex:60,leo:420,zoe:780,isla:1140};
+function four(add,o){o=o||{};ORDER.forEach(c=>{const x=FX4[c];
+  if(o.sel===c)add(`<div style="position:absolute;left:${x-10}px;top:800px;width:290px;height:70px;border-radius:50%;background:#FFC83D;opacity:.8;z-index:1"></div>`);
+  add(figB(c,x,400));});}
 function recapStage(add,makeFig,cast,nm){
-  artRoom(add);
-  add(`<div class="title" style="left:60px;right:auto;text-align:left;font-size:56px;top:100px">Look what you can do!</div>`);
-  ACT.forEach((a,i)=>add(icard(40+i*258,190,240,300,{html:actPic(a.k,200,200),t:a.t,hl:S.rk===a.k,fs:30})));
-  [['leo','tired'],['zoe','excited'],['zoe','hot'],['alex','sad']].forEach(([c,e],i)=>add(fp(c,e,100,{x:60+i*120,y:530})));
-  add(cFrame("I'm "+GAP+'.',680,{left:80,w:600,fs:44}));add(cFrame("Let's "+GAP+'.',680,{left:700,w:640,fs:44}));
-  recapBadges(add);
+  bbRoom(add,WALL2);
+  ACT.forEach((a,i)=>add(pcardB(40+i*225,160,210,260,actPic(a.k,170,170),{t:a.t,on:S.rk===a.k,fs:28})));
+  [['leo','tired'],['zoe','excited'],['zoe','hot'],['alex','sad']].forEach(([c,e],i)=>add(fp(c,e,100,{x:60+i*120,y:460})));
+  add(bbPill("I'm "+GAP+'.',600,44,80)+bbPill("Let's "+GAP+'.',600,44,560));
+  recapBadgesB(add,1180,160,390);
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  artRoom(add);
-  if(n===1){table(add,1050,600,400);add(prop('artset',1150,470,150));
-    makeFig('alex',380,150,400);makeFig('leo',700,150,440);makeFig('zoe',980,150,440);makeFig('isla',1330,150,430);}
-  else if(n===2){
-    makeFig('isla',1440,150,420);
+  bbRoom(add,WALL2);
+  if(n===1){
+    add(prop('artset',1430,600,140));
+    four(add);
+    add(litC('alex',30,150,{fs:32,tx:120})+litC('leo',400,150,{fs:32,tx:120})+litC('zoe',770,150,{fs:32,tx:120}));
+  }else if(n===2){
+    add(figB('isla',1290,420));
     if(S.rev){const r=S.rev===1?['leo','tired','rest']:['zoe','hot','glassE'];
-      add(icard(380,150,700,560,{html:scene([[r[0],r[1]]],r[2],600,400),nolab:1,pop:'rv'+S.rev}));}
-    else{const a=ACT[S.ak];if(a)add(icard(380,150,700,560,{html:actPic(a.k,600,400),t:a.t,nolab:!S.alab.includes(S.ak),pop:'a'+S.ak,fs:56}));
-      else add(`<div class="idea" style="left:520px;top:380px">Look and listen!</div>`);}
+      add(pcardB(330,150,800,560,scene([[r[0],r[1]]],r[2],680,420),{t:''}));}
+    else{const a=ACT[S.ak];if(a)add(pcardB(330,150,800,560,actPic(a.k,680,420),{t:S.alab.includes(S.ak)?a.t:'',fs:56}));}
   }else if(n===3){
-    makeFig('zoe',330,150,440);makeFig('leo',800,150,460);makeFig('alex',1270,150,440);
-    if(S.thirsty)add(prop('glassE',420,300,130,{pop:'gl'}));
-    if(S.fr===1)add(cFrame("Let's "+GAP+'.',130,{q:1}));if(S.fr===2)add(cFrame(S.thirsty?"Let's drink water.":"Let's rest.",130,{a:1}));
+    add(figB('zoe',60,440)+figB('leo',600,460)+figB('alex',1160,440));
+    if(S.thirsty)add(prop('glassE',380,560,120,{pop:'gl'}));
+    add(litC('zoe',30,150,{fs:34,tx:140})+litC('leo',560,150,{fs:34,tx:150})+litCR('alex',150,{fs:34}));
+    if(S.fr===1)add(bbSent("Let's "+GAP+'.'));if(S.fr===2)add(bbSent(S.thirsty?"Let's drink water.":"Let's rest."));
   }else if(n===4){
     const g=GS[S.gi];
-    makeFig(g.c,560,150,500);add(prop(g.p,860,340,240,{pop:'g'+S.gi}));
-    add(`<div class="stars" style="left:1240px;top:110px">${GS.map((x,i)=>`<i class="${i<S.gi||(i===S.gi&&S.gfr===2)?'on':''}">${STAR}</i>`).join('')}</div>`);
-    if(S.gfr===1&&g.feel)add(cFrame(T(g.feel),130,{a:1}));
-    if(S.gfr===2)add(cFrame(`Let's ${T(AK[S.pick||g.act].t)}.`,130,{a:1}));
-    else if(S.frame&&S.gfr!==1)add(cFrame("Let's "+GAP+'.',130,{q:1}));
+    add(figB(g.c,100,600));
+    add(litC(g.c,60,150,{fs:36}));
+    add(prop(g.p,760,320,280,{pop:'g'+S.gi}));
+    add(bbStars(GS.filter((x,i)=>i<S.gi||(i===S.gi&&S.gfr===2)).length,3,1200,170));
+    if(S.gfr===1&&g.feel)add(bbSent(g.feel));
+    if(S.gfr===2)add(bbSent(`Let's ${AK[S.pick||g.act].t}.`));
+    else if(S.frame&&S.gfr!==1)add(bbSent("Let's "+GAP+'.'));
   }else if(n===5){
-    add(`<div class="title" style="top:96px;font-size:54px">Feel Better Plan</div>`);
-    add(starsRow(S.rdone.length,1280,104,{of:4}));
     const r=RD[S.ri],done=S.rdone.includes(S.ri);
-    add(`<div class="mom on" id="rc" data-act="rc" style="left:330px;top:190px;width:940px;height:520px;cursor:pointer;background:#FFF8F1"><div style="position:absolute;left:70px;top:40px">${done?actPic(r.act,800,440):scene([[r.c,r.e]],r.p,800,440)}</div></div>`);
-    if(done)add(cFrame(`Let's ${T(AK[r.act].t)}!`,740,{a:1}));
+    add(`<div class="mom on" id="rc" data-act="rc" style="left:330px;top:160px;width:940px;height:520px;cursor:pointer;background:#FFF8F1"><div style="position:absolute;left:70px;top:40px">${done?actPic(r.act,800,440):scene([[r.c,r.e]],r.p,800,440)}</div></div>`);
+    add(bbStars(S.rdone.length,4,1300,170));
+    if(done)add(bbSent(`Let's ${AK[r.act].t}!`));
   }else if(n===6){
-    makeFig('isla',230,150,400);makeFig('alex',560,150,400);makeFig('leo',890,150,410);makeFig('zoe',1220,150,410);
-    if(S.who&&figs[S.who])figs[S.who].el.classList.add('sel');
-    if(S.sup)ACT.forEach((a,i)=>add(`<div class="spot${S.pick===a.k?' hl':''}" style="left:${200+i*250}px;top:100px;width:200px;height:190px;border-radius:26px;padding:6px;z-index:6" data-act="pk:${a.k}">${actPic(a.k,180,170)}</div>`));
+    four(add,{sel:S.who});
+    if(S.sup)ACT.forEach((a,i)=>add(`<div class="spot${S.pick===a.k?' hl':''}" style="left:${200+i*250}px;top:160px;width:200px;height:190px;border-radius:26px;padding:6px;z-index:6;background:#fff" data-act="pk:${a.k}">${actPic(a.k,180,170)}</div>`));
   }
 }
-function afterRender(n){if(n===6&&S.who&&figs[S.who])figs[S.who].el.classList.add('sel');}
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
@@ -152,7 +158,7 @@ function stepsFor0(n,c,N){
     {l:'Review: a tired person. "What can this person do?" (Rest.)',q:1,on:S.rev===1,f:()=>{set({rev:1});word('n_cando');}},
     {l:'Review: a thirsty person. "What can this person do?" (Drink water.)',q:1,on:S.rev===2,f:()=>{set({rev:2});word('n_cando');}}];}
   if(n===3)return[
-    {l:'One bubble at a time (⏸ = pause)',btns:DIA.map(([cc,k],i)=>({t:`${i===1?'⏸ ':''}${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,f:()=>{set({ln:i,fr:0});sayLine(cc,k);}}))},
+    {l:'One bubble at a time (⏸ = pause)',btns:DIA.map(([cc,k],i)=>({t:`${i===1?'⏸ ':''}${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,f:()=>{set({ln:i,fr:0});sayL(cc,k);}}))},
     {l:'⏸ "What can we do?" (frame "Let\'s ___.")',q:1,f:()=>{set({fr:1});word('n_wecan');}},
     {l:'They said it ✓ show the sentence',f:()=>{set({fr:2});fire({t:'celebrate'});}},
     {l:'Show Zoe thirsty: "I\'m thirsty." "What can we do?"',q:1,f:()=>{S.expr.zoe='hot';set({thirsty:1,fr:0});talk([['zoe','imthirsty'],['narr','n_wecan']],()=>set({fr:1}));}},
@@ -182,3 +188,8 @@ function stepsFor0(n,c,N){
     {l:S.sup?'Hide the action pictures':'Show the action pictures (optional help)',on:!!S.sup,f:()=>set({sup:S.sup?0:1})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look at the friends. How do they feel?'],2:['listen','What can we do? Look and say.'],3:['listen',"Leo is tired. Let's rest!"],4:['talk','How do they feel? What can we do?'],5:['play','Feel Better Plan! Say what we can do.'],6:['talk',"Let's make a plan together!"],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

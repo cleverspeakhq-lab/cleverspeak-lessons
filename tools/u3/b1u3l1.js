@@ -18,7 +18,7 @@ const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla','alex','leo','zoe'],2:['isla'],3:['alex','isla'],4:['isla','alex'],5:['leo'],6:['leo','zoe'],7:['isla'],8:['isla','alex','leo','zoe']};
 // Balloon positions for the game (slide 5), 12 balloons in 3 rows.
 const BPOS=N12.map((n,i)=>({x:70+(i%6)*215+(Math.floor(i/6)%2)*60,y:150+Math.floor(i/6)*250}));
-const STATE0=()=>({hl:null,order:N12.slice(),done:[],fav:null,nowords:false,pick:null,showCh:false,showFr:false,
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,order:N12.slice(),done:[],fav:null,nowords:false,pick:null,showCh:false,showFr:false,
   asking:null,ages:{},fr:0,target:null,picked:null,popped:[],stars:0,round:0,swap:false,me:null,picks:[],ex:0,age:null});
 
 const SLIDES=[
@@ -62,53 +62,64 @@ const GUIDE=GUIDE_U3;
 const RECAP=[{k:'balloon',col:'#EF8A68',t:'Said numbers'},{k:'ask',t:'Asked "How old are you?"'},{k:'check',t:'Said "I\'m ___."'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Child taps three numbers (or set them)',btns:N12.map(n=>({t:String(n),on:S.picks.includes(n),f:()=>pickRecap(n)}))},
-  {l:`${N}: "How old are you?"`,q:1,f:()=>{set({ex:1});sayLine(c,'howold');}},
+  {l:`${N}: "How old are you?"`,q:1,f:()=>{set({ex:1});sayL(c,'howold');}},
   {l:'Child answers: their number',btns:N12.map(n=>({t:String(n),on:S.age===n,f:()=>set({age:n,ex:2})}))},
-  {l:`Child asks back. ${N}: "I'm ${NUMW[AGE[c]]}."`,f:()=>{set({ex:3});sayLine(c,'im'+AGE[c]);}}];
+  {l:`Child asks back. ${N}: "I'm ${NUMW[AGE[c]]}."`,f:()=>{set({ex:3});sayL(c,'im'+AGE[c]);}}];
 function pickRecap(n){let p=S.picks.includes(n)?S.picks.filter(x=>x!==n):S.picks.concat([n]);if(p.length>3)p=p.slice(-3);set({picks:p});if(p.includes(n))word('num_'+n);}
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);},seqL=bbSeq;
+const WALL='#FFF1F6';
 function recapStage(add,makeFig,cast,nm){
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  N12.forEach((n,i)=>add(nTile(n,440+(i%6)*140,200+Math.floor(i/6)*140,124,124,{hl:S.picks.includes(n),star:S.picks.includes(n),word:false,attr:`data-act="pk:${n}"`})));
-  if(S.ex>=1)add(cFrame('How old are you?',500,{q:1,left:440,w:1300}));
-  if(S.ex>=2)add(cFrame(`I'm ${S.age?NUMW[S.age]:GAP}.`,600,{a:1,left:440,w:1300}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,1380,160+i*200,120,{card:1,h:120,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  N12.forEach((n,i)=>add(nTile(n,400+(i%6)*170,180+Math.floor(i/6)*165,150,145,{hl:S.picks.includes(n),star:S.picks.includes(n),word:false,attr:`data-act="pk:${n}"`})));
+  if(S.ex>=1)add(bbPill('How old are you?',530,48,400));
+  if(S.ex>=2)add(bbSent(`I'm ${S.age?NUMW[S.age]:GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add,WALL);
   if(n===1){
-    add(bunting());
-    N12.forEach((k,i)=>add(nBalloon(k,40+i*128,170+(i%2)*70,118,{float:1,hl:S.hl==='all'||S.hl===k,attr:`data-act="b:${k}"`})));
-    cast.forEach((c,i)=>makeFig(c,260+i*360,150,390));
+    N12.forEach((k,i)=>add(nBalloon(k,40+i*128,160+(i%2)*60,118,{float:1,hl:S.hl==='all'||S.hl===k,attr:`data-act="b:${k}"`})));
+    cast.forEach((c,i)=>{add(bbFig(face(c,'happy'),110+i*380,860,360));if(S.last[c])add(bbLit(S.last[c],80+i*380,410,{fs:34,tx:70}));});
   }else if(n===2){
-    add(bunting());makeFig(cast[0],230,150,480);
-    S.order.forEach((k,i)=>add(nTile(k,470+(i%4)*250,190+Math.floor(i/4)*175,220,158,{hl:S.hl===k,done:S.done.includes(k),star:S.fav===k,word:!S.nowords,attr:`data-act="n:${k}"`})));
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    S.order.forEach((k,i)=>add(nTile(k,390+(i%4)*290,170+Math.floor(i/4)*185,260,165,{hl:S.hl===k,done:S.done.includes(k),star:S.fav===k,word:!S.nowords,attr:`data-act="n:${k}"`})));
   }else if(n===3){
-    makeFig(cast[0],400,150,520);makeFig(cast[1],1200,150,520);
-    if(S.showCh)[5,6,7,8].forEach((k,i)=>add(`<div class="nchip${S.pick===k?' on':''}" style="left:${660+(i%2)*150}px;top:${250+Math.floor(i/2)*150}px" data-act="c:${k}">${k}</div>`));
-    if(S.showFr||S.pick)add(cFrame(`I'm ${S.pick?NUMW[S.pick]:GAP}.`,770,{a:!!S.pick}));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),60,860,540)+bbFig(face(b,'happy'),1250,860,540));
+    if(S.last[a])add(bbLit(S.last[a],60,160,{tx:90}));
+    if(S.last[b])add(bbLitR(S.last[b],160));
+    if(S.showCh)[5,6,7,8].forEach((k,i)=>add(`<div class="nchip${S.pick===k?' on':''}" style="left:${660+(i%2)*160}px;top:${270+Math.floor(i/2)*160}px" data-act="c:${k}">${k}</div>`));
+    if(S.showFr||S.pick)add(bbSent(`I'm ${S.pick?NUMW[S.pick]:GAP}.`));
   }else if(n===4){
-    const pos=[440,1160];
-    cast.forEach((c,i)=>{makeFig(c,pos[i],150,480);const a=S.ages[c];
-      add(`<div class="agec${a?(a===AGE[c]?' ok':''):' q'}${S.asking===c&&!a?' on':''}" id="age_${c}" style="left:${i?pos[i]+140:pos[i]-290}px;top:200px">${a||'?'}</div>`);});
-    [5,6,7,8].forEach((k,i)=>add(`<div class="nchip" style="left:${660+(i%2)*160}px;top:${300+Math.floor(i/2)*160}px" data-act="c:${k}">${k}</div>`));
-    if(S.fr)add(cFrame(S.fr===1?'How old…?':'How old are you?',770,{q:1}));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),60,860,520)+bbFig(face(b,'happy'),1260,860,520));
+    [[a,400],[b,1050]].forEach(([c,x])=>{const g=S.ages[c];add(`<div class="agec${g?(g===AGE[c]?' ok':''):' q'}${S.asking===c&&!g?' on':''}" id="age_${c}" style="left:${x}px;top:200px">${g||'?'}</div>`);});
+    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:90,fs:36}));
+    [5,6,7,8].forEach((k,i)=>add(`<div class="nchip" style="left:${650+(i%2)*170}px;top:${280+Math.floor(i/2)*170}px" data-act="c:${k}">${k}</div>`));
+    if(S.fr)add(bbSent(S.fr===1?'How old…?':'How old are you?'));
   }else if(n===5){
-    add(bunting());makeFig(cast[0],1480,150,330,{tag:false});
-    N12.forEach((k,i)=>{const p=BPOS[i];add(nBalloon(k,p.x,p.y,150,{float:1,hl:S.picked===k,out:S.popped.includes(k),round:S.round,attr:`id="bal${k}" data-act="b:${k}"`}));});
-    add(starsRow(S.stars,40,800,{of:12}));
-    add(`<div class="idea" style="left:1150px;top:812px">${S.swap?'Your clue!':'Find it, say it, pop it!'}</div>`);
+    N12.forEach((k,i)=>{const p=BPOS[i];add(nBalloon(k,p.x,p.y+10,150,{float:1,hl:S.picked===k,out:S.popped.includes(k),round:S.round,attr:`id="bal${k}" data-act="b:${k}"`}));});
+    add(bbStars(S.stars,12,60,650));
+    add(bbFig(face(cast[0],S.picked?'excited':'happy'),1360,860,460));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],1120,330,{r:1,tx:90,fs:34}));
   }else if(n===6){
-    makeFig(cast[0],300,150,460);makeFig(cast[1],760,150,460);
-    const rows=[cast[0],cast[1],'me'];
-    add(`<div class="board2" style="left:1010px;top:110px;width:560px;height:500px">${rows.map((c,i)=>{const me=c==='me';const a=me?S.me:S.ages[c];
-      return `<div class="brow" style="top:${16+i*156}px">${me?`<div class="ph" style="display:grid;place-items:center">${STAR}</div>`:`<div class="ph"><img src="${faceImg(c)}" alt=""></div>`}<div class="nmx">${me?T(nm||'Me'):CH[c].name}</div><div class="agec${a?' ok':' q'}">${a||'?'}</div></div>`;}).join('')}</div>`);
-    if(S.fr)add(cFrame(S.fr===1?'How old…?':'How old are you?',770,{q:1,left:60,w:1000}));
-    if(S.showCh)N12.forEach((k,i)=>add(`<div class="nchip${S.me===k?' on':''}" style="left:${1010+(i%6)*94}px;top:${630+Math.floor(i/6)*96}px;width:84px;height:84px;font-size:46px;border-radius:20px" data-act="me:${k}">${k}</div>`));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),40,860,400)+bbFig(face(b,'happy'),360,860,400));
+    if(S.last[a])add(bbLit(S.last[a],20,370,{fs:30,tx:70}));
+    if(S.last[b])add(bbLit(S.last[b],360,280,{fs:30,tx:70}));
+    const rows=[a,b,'me'];
+    add(`<div class="board2" style="left:720px;top:160px;width:560px;height:480px">${rows.map((c,i)=>{const me=c==='me';const g=me?S.me:S.ages[c];
+      return `<div class="brow" style="top:${12+i*152}px">${me?`<div class="ph" style="display:grid;place-items:center">${STAR}</div>`:`<div class="ph"><img src="${faceImg(c)}" alt=""></div>`}<div class="nmx">${me?T(nm||'Me'):CH[c].name}</div><div class="agec${g?' ok':' q'}">${g||'?'}</div></div>`;}).join('')}</div>`);
+    if(S.fr)add(bbPill(S.fr===1?'How old…?':'How old are you?',670,46,720));
+    if(S.showCh)N12.forEach((k,i)=>add(`<div class="nchip${S.me===k?' on':''}" style="left:${1310+(i%2)*100}px;top:${160+Math.floor(i/2)*96}px;width:84px;height:84px;font-size:46px;border-radius:20px" data-act="me:${k}">${k}</div>`));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;return n===5&&S.target&&!S.swap?{t:`Find ${NUMW[S.target]}.`,k:'ask'}:null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -128,8 +139,8 @@ function clue(k){set({target:k,picked:null});word('find_'+k);}
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
-    {l:'Everyone waves. Isla: "Come and look!"',f:()=>{ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250));setTimeout(()=>sayLine('isla','comelook'),900);}},
-    {l:'You ask "What can you see?"',q:1,f:()=>word('n_see'),m:'Or say it yourself'},
+    {l:'Everyone waves. Isla: "Come and look!"',f:()=>{ORDER.forEach((x,i)=>setTimeout(()=>wave(x),i*250));setTimeout(()=>sayL('isla','comelook'),900);}},
+    {l:'"What can you see?"',q:1,f:()=>word('n_see'),m:'Or say it yourself'},
     {l:'Light up the balloons',f:()=>set({hl:S.hl==='all'?null:'all'}),on:S.hl==='all'},
     {l:'Model: "I see balloons."',f:()=>{set({hl:'all'});word('n_isee');}},
     ...(typeof S.hl==='number'?[{l:`Child points at ${S.hl}. Play "${NUMW[S.hl]}"`,f:()=>word('num_'+S.hl)}]:[])];
@@ -142,16 +153,16 @@ function stepsFor0(n,c,N){
     {l:`${N} reacts`,row:['cool','metoo','great']},
     {l:S.nowords?'Show the words again':'Hide the words (harder)',f:()=>set({nowords:!S.nowords}),on:S.nowords}];
   if(n===3){const [a,b]=cast;return[
-    {l:`${nm(a)} asks ${nm(b)}: "How old are you?"`,q:1,f:()=>sayLine(a,'howold')},
-    {l:`${nm(b)}: "I'm ${NUMW[AGE[b]]}."`,f:()=>sayLine(b,'im'+AGE[b])},
-    {l:`${nm(b)} asks ${nm(a)}: "How old are you?"`,q:1,f:()=>sayLine(b,'howold')},
-    {l:`${nm(a)}: "I'm ${NUMW[AGE[a]]}."`,f:()=>sayLine(a,'im'+AGE[a])},
-    {l:`${nm(a)} asks the child: "How old are you?"`,q:1,f:()=>sayLine(a,'howold')},
+    {l:`${nm(a)} asks ${nm(b)}: "How old are you?"`,q:1,f:()=>sayL(a,'howold')},
+    {l:`${nm(b)}: "I'm ${NUMW[AGE[b]]}."`,f:()=>sayL(b,'im'+AGE[b])},
+    {l:`${nm(b)} asks ${nm(a)}: "How old are you?"`,q:1,f:()=>sayL(b,'howold')},
+    {l:`${nm(a)}: "I'm ${NUMW[AGE[a]]}."`,f:()=>sayL(a,'im'+AGE[a])},
+    {l:`${nm(a)} asks the child: "How old are you?"`,q:1,f:()=>sayL(a,'howold')},
     {l:'Help (only if needed)',btns:[{t:'Number choices',on:S.showCh,f:()=>set({showCh:!S.showCh})},{t:'"I\'m ___." frame',on:S.showFr,f:()=>set({showFr:!S.showFr})}]},
     {l:'Child said a number (fills the frame)',btns:N12.map(k=>({t:String(k),on:S.pick===k,f:()=>set({pick:S.pick===k?null:k,showFr:true})}))},
     {l:`${nm(a)} reacts`,row:['metoo','cool','great'],c:a}];}
   if(n===4){return[
-    {l:'Prompt the child',btns:cast.map(x=>({t:`"Ask ${nm(x)}."`,q:1,f:()=>{set({asking:x});word('n_ask_'+x);}}))},
+    {l:'Prompt the child',btns:cast.map(x=>({t:`"Ask ${nm(x)}."`,q:1,f:()=>{set({asking:x,cap:{t:`Ask ${nm(x)}.`,k:'ask'}});word('n_ask_'+x);}}))},
     {l:'Show the question (if needed)',btns:[{t:'Hide',on:!S.fr,f:()=>set({fr:0})},{t:'"How old…?"',on:S.fr===1,f:()=>set({fr:1})},{t:'"How old are you?"',on:S.fr===2,f:()=>set({fr:2})}]},
     {l:'Child asked. The friend answers by voice only',btns:cast.map(x=>({t:`${nm(x)}: "I'm ${NUMW[AGE[x]]}."`,f:()=>{set({asking:x});sayLine(x,'im'+AGE[x],{nb:1});}}))},
     {l:'Child taps the number. Or place it for them',btns:cast.map(x=>({t:`${nm(x)} is ${AGE[x]}`,on:S.ages[x]===AGE[x],f:()=>{const ages=Object.assign({},S.ages);ages[x]=AGE[x];set({ages});}}))},
@@ -160,7 +171,7 @@ function stepsFor0(n,c,N){
   if(n===5){const left=N12.filter(k=>!S.popped.includes(k));const rnd=()=>{const k=left[Math.floor(Math.random()*left.length)];if(k)clue(k);};return[
     {l:S.swap?'Child gives the clue. You find it':'Give a clue: "Find …"',btns:[{t:'Random clue',hot:1,f:rnd}].concat(left.map(k=>({t:String(k),on:S.target===k,f:()=>S.swap?set({target:k,picked:k}):clue(k)})))},
     {l:S.picked?`Picked: ${S.picked}${S.target?(S.picked===S.target?' ✓ matches the clue':` (clue was ${S.target})`):''}`:'Waiting for the child to tap a balloon',note:S.picked?'Ask "What number?" and wait for the word.':'They tap a balloon on their screen.'},
-    {l:'You ask "What number?"',q:1,f:()=>word('n_whatnum')},
+    {l:'"What number?"',q:1,f:()=>word('n_whatnum')},
     {l:'They said it: Pop! ★',f:popIt},
     {l:'Not yet: play the number, they try again',f:()=>{const k=S.picked||S.target;if(k)word('num_'+k);},m:(S.picked||S.target)?`Plays "${NUMW[S.picked||S.target]}"`:''},
     {l:'Not that one: "Listen again"',f:()=>{if(S.picked)fire({t:'shake',sel:'#bal'+S.picked});set({picked:null});if(S.target)word('find_'+S.target);}},
@@ -168,10 +179,15 @@ function stepsFor0(n,c,N){
     {l:'New round: all balloons back',f:()=>set({popped:[],picked:null,target:null,round:S.round+1})}];}
   if(n===6){const [a,b]=cast;return[
     {l:'Question starter (only if needed)',btns:[{t:'Hide',on:!S.fr,f:()=>set({fr:0})},{t:'"How old…?"',on:S.fr===1,f:()=>set({fr:1})},{t:'"How old are you?"',on:S.fr===2,f:()=>set({fr:2})}]},
-    {l:'Child asked. The friend answers (fills the board)',btns:[a,b].map(x=>({t:`${nm(x)}: "I'm ${NUMW[AGE[x]]}."`,on:S.ages[x]===AGE[x],f:()=>{const ages=Object.assign({},S.ages);ages[x]=AGE[x];set({ages});sayLine(x,'im'+AGE[x]);}}))},
-    {l:'A friend asks the child: "How old are you?"',btns:[a,b].map(x=>({t:nm(x),q:1,f:()=>sayLine(x,'howold')}))},
+    {l:'Child asked. The friend answers (fills the board)',btns:[a,b].map(x=>({t:`${nm(x)}: "I'm ${NUMW[AGE[x]]}."`,on:S.ages[x]===AGE[x],f:()=>{const ages=Object.assign({},S.ages);ages[x]=AGE[x];set({ages});sayL(x,'im'+AGE[x]);}}))},
+    {l:'A friend asks the child: "How old are you?"',btns:[a,b].map(x=>({t:nm(x),q:1,f:()=>sayL(x,'howold')}))},
     {l:'Child\'s answer (pretend is fine)',btns:[{t:S.showCh?'Hide numbers':'Child taps a number',on:S.showCh,f:()=>set({showCh:!S.showCh})}].concat(N12.map(k=>({t:String(k),on:S.me===k,f:()=>set({me:k})})))},
-    {l:'React',btns:[a,b].map(x=>[['metoo','Me too!'],['cool','Cool!']].map(([k,t])=>({t:`${nm(x)}: ${t}`,f:()=>sayLine(x,k)}))).reduce((p,q)=>p.concat(q),[])},
+    {l:'React',btns:[a,b].map(x=>[['metoo','Me too!'],['cool','Cool!']].map(([k,t])=>({t:`${nm(x)}: ${t}`,f:()=>sayL(x,k)}))).reduce((p,q)=>p.concat(q),[])},
     {l:'Clear the board',f:()=>set({ages:{},me:null,fr:0})}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Tap a number and say it.'],3:['listen','How old are you? Say "I\'m…"'],4:['talk','Ask "How old are you?" Listen!'],5:['play','Find it, say it, pop it!'],6:['talk','Ask your friends: "How old are you?"'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

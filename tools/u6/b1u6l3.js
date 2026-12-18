@@ -38,7 +38,7 @@ const MOM=[{k:'bump',t:'You bump into a friend.',ans:'sorry',back:'thatsok'},{k:
 // Find My Group: stops along the path. Each stop needs one phrase.
 const STOPS=[{x:120,y:600,a:'lion',ph:'excuse'},{x:470,y:430,a:'giraffe',ph:'whereyou'},{x:830,y:600,a:'monkey',ph:'excuse'},{x:1080,y:360,a:'elephant',ph:'whereyou'}];
 const ITEMS=['bag','ball','kite','doll'];
-const STATE0=()=>({hl:null,spk:'zoe',hide:0,said:[],panel:0,mom:0,mst:0,at:0,st:0,stars:0,item:'bag',shown:null,lf:0,role:'child',rph:'excuse',rfr:0});
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,spk:'zoe',hide:0,said:[],panel:0,mom:0,mst:0,at:0,st:0,stars:0,item:'bag',shown:null,lf:0,role:'child',rph:'excuse',rfr:0});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
@@ -83,10 +83,14 @@ const RECAP_STEPS=(c,N)=>[
   {l:'Phrase',btns:PH.map(([k,t])=>({t,on:S.rph===k,f:()=>set({rph:k,rfr:0})}))},
   {l:'"What can you say?"',q:1,f:()=>{set({rfr:0});word('n_whatsay');}},
   {l:'They said it ✓ show the words',f:()=>set({rfr:1})},
-  {l:`${N} answers back`,f:()=>{const m=MOM.find(x=>x.ans===S.rph);if(m&&m.back&&LINES[m.back]&&!LINES[m.back].who)sayLine(c,m.back);else if(m&&m.back)word(m.back);else sayLine(c,'great');}}];
+  {l:`${N} answers back`,f:()=>{const m=MOM.find(x=>x.ans===S.rph);if(m&&m.back&&LINES[m.back]&&!LINES[m.back].who)sayL(c,m.back);else if(m&&m.back)kSay(m.back);else sayL(c,'great');}}];
 
-/* ---------- student screen ---------- */
-function phCard(k,x,y,w,h,o){o=o||{};return `<div class="pcard${o.hl?' hl':''}${o.ok?' ok':''}"${o.id?` id="${o.id}"`:''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${o.fs||34}px"${o.attr?' '+o.attr:''}>${ZOO.svg(PHI[k])}${o.nolab?'<span style="visibility:hidden">·</span>':`<span>${T(PHT[k])}</span>`}</div>`;}
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const kSay=k=>{set({lit:k});word(k);};
+const SKY='#E6F4FF',GRASS='#A3D483';
+const chipL=(t,x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;z-index:6;background:#fff;border:4px solid #16223F;border-radius:99px;padding:2px 22px;font:700 32px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(t)}</div>`;
+function phCard(k,x,y,w,h,o){o=o||{};return bbCard(k,x,y,w,h,{html:ZOO.svg(PHI[k]),t:PHT[k],on:o.hl,ok:o.ok,hid:o.nolab,id:o.id,act:o.act,fs:o.fs||34});}
 function keeperHtml(x,y,w){return `<div class="ani" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;z-index:4"><div class="aw">${ZOO.svg('keeper')}</div></div>`;}
 function mini(k){
   if(k==='bump')return faceDot('alex',30,40,120,'surprised')+faceDot('zoe',150,40,120,'surprised')+`<div style="position:absolute;left:125px;top:20px;font:700 50px Fredoka;color:#EF8A68">✶</div>`;
@@ -96,73 +100,85 @@ function mini(k){
   if(k==='sorry')return faceDot('zoe',40,40,120,'sad')+`<div class="ani" style="left:180px;top:40px;width:110px;height:110px"><div class="aw">${ZOO.svg('g_sorry')}</div></div>`;
   return '';}
 function recapStage(add,makeFig,cast,nm){
-  zooBg(add);
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  PH.forEach(([k],i)=>add(phCard(k,450+(i%3)*280,200+Math.floor(i/3)*270,250,240,{hl:S.rph===k,fs:28,nolab:S.rph===k&&!S.rfr,attr:`data-act="rp:${k}"`})));
-  recapBadges(add);
+  bbRoom(add,SKY,GRASS);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  PH.forEach(([k],i)=>add(phCard(k,520+(i%3)*300,160+Math.floor(i/3)*260,275,235,{hl:S.rph===k,fs:28,nolab:S.rph===k&&!S.rfr,act:'rp:'+k})));
 }
+// Story bubbles: where each line sits in each picture ([x,y] left bubble, or {r:right edge,y}).
+const SBUB=[{together:[150,250]},{lookp:[880,240]},{wait:[100,240],whereyou:[290,240],idk:{r:1500,y:240}},{excuse:[420,240],k_help:{r:1440,y:230},k_stay:{r:1520,y:330,fs:32}},{thatsok:[90,240],together:[90,320],sorry:[840,240]}];
 function renderSlide(n,add,makeFig,cast,nm){
-  zooBg(add);
+  bbRoom(add,SKY,GRASS);
   if(n===1){
-    makeFig('isla',300,170,360);makeFig('zoe',470,170,340);makeFig('alex',150,170,350);
-    makeFig('leo',1000,170,380);
-    add(placeScene('water',1150,380,320,['penguin','penguin'],{prep:'in'}));
-    add(`<div style="position:absolute;left:600px;top:700px;font:700 60px Fredoka;color:#8B5A2B;letter-spacing:30px;z-index:2">· · · · ·</div>`);
+    add(bbFig(face('alex','happy'),60,860,440)+bbFig(face('isla',S.last.isla?'surprised':'happy'),240,860,450)+bbFig(face('zoe','happy'),420,860,430));
+    add(bbFig(face('leo','excited'),980,860,460));
+    add(placeScene('water',1200,400,320,['penguin','penguin'],{prep:'in'}));
+    add(`<div style="position:absolute;left:660px;top:760px;font:700 60px Fredoka;color:#8B5A2B;letter-spacing:30px;z-index:2">· · · ·</div>`);
+    if(S.last.leo)add(bbLit(S.last.leo,900,290,{fs:38}));
+    if(S.last.isla)add(bbLit(S.last.isla,200,300,{fs:38}));
   }else if(n===2){
-    makeFig(cast[0],1440,150,400);
-    PH.forEach(([k],i)=>add(phCard(k,40+(i%3)*420,120+Math.floor(i/3)*330,390,300,{hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),attr:`data-act="ph:${k}"`})));
-    EXTRA.forEach(([k],i)=>add(phCard(k,880+i*210,450,190,200,{fs:28,hl:S.hl===k,attr:`data-act="ph:${k}"`})));
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    const sp=S.active&&S.last[S.active]?S.active:cast[0];if(S.last[sp])add(bbLit(S.last[sp],30,160,{tx:80}));
+    PH.forEach(([k],i)=>add(phCard(k,420+(i%3)*390,150+Math.floor(i/3)*290,360,260,{hl:S.hl===k,ok:S.said.includes(k),nolab:S.hide&&!S.said.includes(k),act:'ph:'+k})));
+    EXTRA.forEach(([k],i)=>add(phCard(k,1200+i*185,440,170,260,{fs:30,hl:S.hl===k,act:'ph:'+k})));
   }else if(n===3){
-    const P=S.panel;add(`<div class="pno">${P+1} / 5</div>`);
-    if(P===0){makeFig('isla',420,190,400);makeFig('leo',600,190,400);add(placeScene('water',1000,300,320,['penguin'],{prep:'in'}));}
-    if(P===1){makeFig('isla',260,190,380);makeFig('leo',1100,190,400);add(placeScene('water',1180,300,320,['penguin','penguin'],{prep:'in'}));}
-    if(P===2){makeFig('isla',260,190,400);makeFig('leo',1240,190,400);add(placeScene('water',900,360,260,['penguin'],{prep:'in'}));}
-    if(P===3){makeFig('leo',600,190,420);makeFig('isla',120,190,240,{tag:false});add(keeperHtml(820,250,420));}
-    if(P===4){makeFig('isla',450,190,420);makeFig('leo',780,190,420);add(keeperHtml(1080,250,380));}
-    const nl=PANELS[P].n;add(`<div class="cap" id="cap">${T(LINES[nl].t)}</div>`);
+    const P=S.panel,p=PANELS[P],nl=p.n;
+    add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:linear-gradient(#E6F4FF 0 62%,#A3D483 62%);z-index:1"></div>`);
+    add(`<div style="position:absolute;left:50%;transform:translateX(-50%);top:162px;z-index:9;background:#E0559A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;border:5px solid #1A1A1A;border-radius:999px;padding:4px 22px">Picture ${P+1} of 5</div>`);
+    const F=(c,e,x,h)=>add(bbFig(face(c,e),x,775,h));
+    if(P===0){F('isla','happy',300,420);F('leo','happy',520,420);add(placeScene('water',1000,380,320,['penguin'],{prep:'in'}));}
+    if(P===1){F('isla','happy',200,400);F('leo','excited',1000,420);add(placeScene('water',1180,400,300,['penguin','penguin'],{prep:'in'}));}
+    if(P===2){F('isla','surprised',200,420);F('leo','ok',1180,420);add(placeScene('water',850,420,260,['penguin'],{prep:'in'}));}
+    if(P===3){F('isla','happy',120,240);F('leo','ok',560,440);add(keeperHtml(950,380,340));}
+    if(P===4){F('isla','happy',480,420);F('leo','happy',760,420);add(keeperHtml(1100,380,340));}
+    p.lines.forEach(([c,k])=>{const b=SBUB[P][k];if(!b)return;add(Array.isArray(b)?bbLit(k,b[0],b[1],{fs:38,tx:70}):bbLitR(k,b.y,{fs:b.fs||38,right:b.r}));});
+    add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===4){
-    makeFig(cast[0],1460,150,330,{tag:false});
-    MOM.forEach((m,i)=>add(`<div class="scard" style="left:${40+i*275}px;top:120px;width:255px;height:190px${S.mom===i?';border-color:var(--coral);box-shadow:0 0 0 8px var(--coral)':''};cursor:pointer" data-act="m:${i}"><div class="mini" style="transform:scale(.8);transform-origin:0 0">${mini(m.k)}</div></div>`));
+    MOM.forEach((m,i)=>add(`<div class="scard" style="left:${40+i*275}px;top:150px;width:255px;height:190px${S.mom===i?';border-color:var(--coral);box-shadow:0 0 0 8px var(--coral)':''};cursor:pointer" data-act="m:${i}"><div class="mini" style="transform:scale(.8);transform-origin:0 0">${mini(m.k)}</div></div>`));
     const m=MOM[S.mom];
-    add(`<div class="scard" style="left:260px;top:360px;width:420px;height:300px"><div class="mini" style="transform:scale(1.35);transform-origin:0 0">${mini(m.k)}</div></div>`);
-    add(`<div class="idea" style="left:720px;top:380px;white-space:normal;width:620px;font-size:40px">${T(m.t)}</div>`);
-    add(`<div class="idea" style="left:720px;top:520px;background:#fff">What do you say?</div>`);
-    if(S.mst>=1)add(cFrame(T(PHT[m.ans]),700,{a:1,left:260,w:1200}));
+    add(`<div class="scard" style="left:200px;top:380px;width:420px;height:300px"><div class="mini" style="transform:scale(1.35);transform-origin:0 0">${mini(m.k)}</div></div>`);
+    add(`<div style="position:absolute;left:670px;top:420px;width:580px;z-index:5;background:#fff;border:5px solid #16223F;border-radius:30px;padding:18px 26px;box-sizing:border-box;font:700 42px/1.2 Fredoka,system-ui,sans-serif;color:#16223F">${T(m.t)}</div>`);
+    if(S.mst>=1)add(bbSent(PHT[m.ans]));
+    add(bbFig(face(cast[0],'happy'),1300,860,420));
+    if(S.lit&&S.last[cast[0]]===S.lit)add(bbLitR(S.lit,350,{fs:36,right:1570}));
   }else if(n===5){
-    makeFig(cast[0],1480,150,300,{tag:false});
     add(`<svg class="trail" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900"><path d="${'M'+STOPS.map(s=>(s.x+85)+' '+(s.y+20)).join('L')}L1320 300" fill="none" stroke="#F2D9A6" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
     STOPS.forEach((s,i)=>{
       add(ani(s.a,s.x,s.y-160,170,{dim:i>S.at+(S.st?1:0)}));
-      if(i===S.at&&!S.st)add(s.ph==='excuse'?keeperHtml(s.x+130,s.y-150,140):`<div class="idea" style="left:${s.x+120}px;top:${s.y-120}px">?</div>`);});
+      if(i===S.at&&!S.st)add(s.ph==='excuse'?keeperHtml(s.x+130,s.y-150,140):`<div style="position:absolute;left:${s.x+150}px;top:${s.y-110}px;z-index:5;width:80px;height:80px;border-radius:50%;background:#2C4A85;color:#fff;border:5px solid #1A1A1A;display:grid;place-items:center;font:700 54px Fredoka,system-ui,sans-serif">?</div>`);});
     const end={x:1250,y:170};
     if(S.at>=STOPS.length){['isla','alex','zoe'].forEach((c,i)=>add(faceDot(c,end.x-40+i*90,end.y,110,'happy')));}
-    else add(`<div class="idea" style="left:${end.x}px;top:${end.y+20}px;font-size:60px">?</div>`);
+    else add(`<div style="position:absolute;left:${end.x}px;top:${end.y+10}px;z-index:5;width:110px;height:110px;border-radius:50%;background:#2C4A85;color:#fff;border:5px solid #1A1A1A;display:grid;place-items:center;font:700 70px Fredoka,system-ui,sans-serif">?</div>`);
     const p=S.at>=STOPS.length?{x:end.x-140,y:end.y+120}:{x:STOPS[S.at].x+40,y:STOPS[S.at].y-10};
     add(`<div class="mk" style="left:${p.x}px;top:${p.y}px;width:100px;height:100px">${nm?`<div class="fdot" style="position:absolute;inset:0;background:#FFC83D;display:grid;place-items:center;font:700 38px Fredoka;color:#16223F">${T(nm.slice(0,2))}</div>`:STAR}</div>`);
-    add(starsRow(S.stars,40,110,{of:5}));
-    if(S.at<STOPS.length&&S.st)add(`<div class="idea" style="left:500px;top:780px;font-size:40px">Clue: go to the ${T(STOPS[S.at+1]?PLW(STOPS[S.at+1].a):'big tree')}!</div>`);
-    if(S.at<STOPS.length&&!S.st)add(`<div class="idea" style="left:500px;top:780px;font-size:40px;background:#fff">What can you say?</div>`);
+    add(bbStars(S.stars,5,40,140));
+    add(bbFig(face(cast[0],S.at>=STOPS.length?'excited':'happy'),1340,860,380));
   }else if(n===6){
-    makeFig(cast[0],1470,150,320,{tag:false});
-    add(`<div class="rep" style="left:380px;top:180px;width:820px;height:420px;background:#FFF3D6"></div>`);
-    add(`<div class="idea" style="left:620px;top:150px;background:#fff">Lost and Found</div>`);
-    add(keeperHtml(80,220,360));
-    ITEMS.forEach((k,i)=>add(`<div class="ani${S.shown===k?' hl':''}" style="left:${420+i*190}px;top:${S.shown===k?400:240}px;width:170px;height:170px" data-act="it:${k}">${CSObj.svg(k)}</div>`));
-    add(`<div class="fdot" style="left:1240px;top:640px;width:130px;height:130px"><img src="${faceImg(cast[0],'ok')}" alt=""></div>`);
-    add(`<div class="idea" style="left:400px;top:650px;background:#fff">Lost: ${S.lf?T(CSObj.a(S.item)):'?'}</div>`);
+    add(keeperHtml(60,260,340));
+    if(S.lit&&/^k_/.test(S.lit))add(bbLit(S.lit,40,160,{fs:36,tx:120}));
+    add(`<div class="rep" style="left:420px;top:260px;width:800px;height:380px;background:#FFF3D6"></div>`);
+    add(chipL('Lost and Found',660,232));
+    ITEMS.forEach((k,i)=>add(`<div class="ani${S.shown===k?' hl':''}" style="left:${460+i*190}px;top:${S.shown===k?440:300}px;width:170px;height:170px" data-act="it:${k}">${CSObj.svg(k)}</div>`));
+    add(chipL('Lost: '+(S.lf?CSObj.a(S.item):'?'),440,660));
+    add(bbFig(face(cast[0],S.shown===S.item?'excited':'ok'),1300,860,440));
+    if(S.last[cast[0]]&&S.lit===S.last[cast[0]])add(bbLitR(S.last[cast[0]],330,{fs:36,right:1570}));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===5){if(S.at>=STOPS.length)return{t:'You found your group!',k:'praise'};
+    if(S.st)return{t:`Clue: go to the ${STOPS[S.at+1]?PLW(STOPS[S.at+1].a):'big tree'}!`,k:'ask'};
+    return{t:'What can you say?',k:'ask'};}
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 let storyTok=0;
 async function playPanel(P){const t=++storyTok;const p=PANELS[P];
-  say('narr',p.n,{cap:1,nb:1});await waitDone('narr',p.n);await wait(400);
-  for(const [c,k] of p.lines){if(t!==storyTok)return;if(c==='narr')say('narr',k,{cap:1,nb:1});else sayLine(c,k,{cap:1});await waitDone(c,k);await wait(650);}}
+  set({lit:p.n});say('narr',p.n,{nb:1});await waitDone('narr',p.n);await wait(400);
+  for(const [c,k] of p.lines){if(t!==storyTok)return;if(c==='narr'){set({lit:k});say('narr',k,{nb:1});}else bbSay(c,k);await waitDone(c,k);await wait(650);}}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
-  if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k))sayLine(S.active,k);}
+  if(n===2&&t==='ph'){set({hl:k});if(!S.hide||S.said.includes(k))sayL(S.active,k);}
   if(n===4&&t==='m')set({mom:+k,mst:0});
   if(n===6&&t==='it')set({shown:k});
   if(n===7&&t==='rp')set({rph:k,rfr:0});
@@ -173,41 +189,46 @@ function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
     {l:'"What can you see?"',q:1,f:()=>word('n_see')},
-    {l:'Leo: "Look! Penguins!"',f:()=>sayLine('leo','lookp')},
-    {l:'Isla: "Where is Leo?"',q:1,f:()=>sayLine('isla','whereleo'),m:'Ask the child: "What do you think?"'}];
+    {l:'Leo: "Look! Penguins!"',f:()=>sayL('leo','lookp')},
+    {l:'Isla: "Where is Leo?"',q:1,f:()=>sayL('isla','whereleo'),m:'Ask the child: "What do you think?"'}];
   if(n===2)return[
-    {l:`${N} says it (do the gesture too)`,btns:PH.concat(EXTRA).map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayLine(c,k);}}))},
+    {l:`${N} says it (do the gesture too)`,btns:PH.concat(EXTRA).map(([k,t])=>({t,on:S.hl===k,f:()=>{set({hl:k});sayL(c,k);}}))},
     {l:S.hide?'Words are hidden: point, child says it':'Hide the words (say it from the picture)',f:()=>set({hide:S.hide?0:1,said:[]}),on:!!S.hide},
     {l:'They said it ✓ show the words',btns:PH.map(([k,t])=>({t,on:S.said.includes(k),f:()=>{set({said:tog(S.said,k),hl:k});}}))},
     {l:'Not yet: play it, they try again',btns:PH.map(([k,t])=>({t:'▶ '+t,f:()=>{set({hl:k});word('p_'+k);}}))}];
   if(n===3){const P=S.panel,p=PANELS[P];return[
-    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
+    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i,lit:null});}}))},
     {l:`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
     ...(P===2?[{l:'PAUSE: "What can Leo say?"',q:1,f:()=>word('n_whatsay')}]:[]),
     ...(P===3?[{l:'PAUSE: "Who can help?"',q:1,f:()=>word('n_who')}]:[]),
-    {l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${cc==='narr'?'Zookeeper':nm(cc)}: ${LINES[k].t}`,f:()=>{if(cc==='narr')say('narr',k,{cap:1,nb:1});else sayLine(cc,k,{cap:1});}}))},
-    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
+    {l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${cc==='narr'?'Zookeeper':nm(cc)}: ${LINES[k].t}`,f:()=>{if(cc==='narr'){set({lit:k});say('narr',k,{nb:1});}else bbSay(cc,k);}}))},
+    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1,lit:null});}}}];}
   if(n===4){const m=MOM[S.mom];return[
     {l:'Moment (or the child taps one)',btns:MOM.map((x,i)=>({t:`${i+1}`,on:S.mom===i,f:()=>set({mom:i,mst:0})}))},
     {l:'"What do you say?"',q:1,f:()=>word('n_whatsay'),m:m.t},
     {l:`They said it ✓ show "${PHT[m.ans]}"`,f:()=>set({mst:1})},
-    {l:m.back?`${N} answers: "${LINES[m.back].t}"`:`${N}: "Great!"`,f:()=>{set({mst:1});if(m.back&&LINES[m.back].who)word(m.back);else sayLine(c,m.back||'great');}},
+    {l:m.back?`${N} answers: "${LINES[m.back].t}"`:`${N}: "Great!"`,f:()=>{set({mst:1});if(m.back&&LINES[m.back].who)kSay(m.back);else sayL(c,m.back||'great');}},
     {l:'Not yet: model once, they try again',f:()=>{set({mst:0});word('p_'+m.ans);}},
     {l:'Next moment →',f:()=>set({mom:(S.mom+1)%MOM.length,mst:0})}];}
   if(n===5){const done=S.at>=STOPS.length,ph=stopSay();return[
     {l:done?'Group found! Now: "I\'m sorry." / "That\'s OK."':S.st?'Clue shown. Move on':`Stop ${S.at+1}: waiting for "${PHT[ph]}"`,note:done?'':'Any fitting phrase counts.'},
     {l:'"What can you say?"',q:1,f:()=>word('n_whatsay')},
-    {l:done?'—':S.st?'Go to the next stop →':`They said it ✓ show the clue + star`,f:()=>{if(done)return;if(!S.st){set({st:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});if(ph==='excuse')word('k_help');else sayLine(c,'here');}else set({at:S.at+1,st:0});}},
+    {l:done?'—':S.st?'Go to the next stop →':`They said it ✓ show the clue + star`,f:()=>{if(done)return;if(!S.st){set({st:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});if(ph==='excuse')kSay('k_help');else sayL(c,'here');}else set({at:S.at+1,st:0});}},
     {l:'Not yet: model the phrase, they try again',f:()=>{if(ph)word('p_'+ph);}},
-    ...(done?[{l:'The child: "I\'m sorry." → Isla: "That\'s OK."',f:()=>{sayLine('isla','thatsok');set({stars:5});fire({t:'celebrate'});}},{l:'Isla: "Let\'s stay together!"',f:()=>sayLine('isla','together')}]:[]),
+    ...(done?[{l:'The child: "I\'m sorry." → Isla: "That\'s OK."',f:()=>{sayL('isla','thatsok');set({stars:5});fire({t:'celebrate'});}},{l:'Isla: "Let\'s stay together!"',f:()=>sayL('isla','together')}]:[]),
     {l:'Play again',f:()=>set({at:0,st:0,stars:0})}];}
   if(n===6)return[
     {l:'What did the child lose? (pretend)',btns:ITEMS.map(k=>({t:k,on:S.item===k,f:()=>set({item:k,lf:0,shown:null})}))},
-    {l:'They said "Excuse me." ✓ you answer',f:()=>word('k_help')},
+    {l:'They said "Excuse me." ✓ you answer',f:()=>kSay('k_help')},
     {l:'They said what they lost ✓',f:()=>set({lf:1})},
-    {l:'Show a wrong one: "This one?"',btns:ITEMS.filter(k=>k!==S.item).map(k=>({t:k,on:S.shown===k,f:()=>{set({shown:k});word('k_this');}}))},
-    {l:`Found it: "Here you are!"`,f:()=>{set({shown:S.item});word('k_here');fire({t:'celebrate'});}},
-    {l:`${N}: "Thank you!"`,f:()=>sayLine(c,'thanks')},
+    {l:'Show a wrong one: "This one?"',btns:ITEMS.filter(k=>k!==S.item).map(k=>({t:k,on:S.shown===k,f:()=>{set({shown:k});kSay('k_this');}}))},
+    {l:`Found it: "Here you are!"`,f:()=>{set({shown:S.item});kSay('k_here');fire({t:'celebrate'});}},
+    {l:`${N}: "Thank you!"`,f:()=>sayL(c,'thanks')},
     {l:'Swap: the child is the zookeeper',f:()=>set({lf:0,shown:null,item:pick(ITEMS)}),m:'You say "Excuse me." They answer.'}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What can you see? Where is Leo?'],2:['listen','Listen and say. Do the action!'],3:['story','Listen to the story.'],4:['talk','What do you say?'],5:['play','Find your group! Say it to move.'],6:['talk','Lost and Found! Ask for help.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

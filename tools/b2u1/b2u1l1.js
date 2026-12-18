@@ -44,7 +44,7 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla','alex','zoe'],2:['isla'],3:['isla','alex','zoe'],4:['leo'],5:['zoe'],6:['isla','alex','zoe'],7:['isla'],8:['isla','alex','leo','zoe']};
 const FACE0={1:{isla:'worried'},3:{isla:'worried'},4:{leo:'scared'},6:{isla:'worried'}};
-const STATE0=()=>({expr:startFaces(),
+const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},
   shown:[],cur:null,lab:[],              // slide 2 cards
   ln:-1,fr:0,                            // slide 3 dialogue
   gi:0,gfr:0,fin:0,                      // slide 4
@@ -96,60 +96,55 @@ const RECAP_STEPS=(c,N)=>[
   {l:'Point to a feeling (or the child taps one)',btns:FEEL.map(f=>({t:f.k,on:S.rk===f.k,f:()=>set({rk:f.k,rfr:0})}))},
   {l:'"Can you tell me one more feeling?"',q:1,f:()=>word('n_onemore')},
   {l:'They said it ✓ show the word',f:()=>{if(S.rk){set({rfr:1});fire({t:'celebrate'});}}},
-  {l:'Finish: "Are you OK?"',q:1,f:()=>sayLine(c,'areyouok'),m:'Any short answer is great'}];
+  {l:'Finish: "Are you OK?"',q:1,f:()=>sayL(c,'areyouok'),m:'Any short answer is great'}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
 function feelPic(f,W,H,face){return scene([[f.c,face||f.k]],f.p,W,H);}
 function recapStage(add,makeFig,cast,nm){
-  artRoom(add);
-  add(`<div class="title" style="left:60px;right:auto;text-align:left;font-size:56px;top:100px">Look what you can do!</div>`);
-  FEEL.forEach((f,i)=>{const x=60+(i%3)*400,y=190+Math.floor(i/3)*300;
-    add(icard(x,y,370,270,{html:feelPic(f,320,190),t:f.k,nolab:!(S.rk===f.k&&S.rfr),hl:S.rk===f.k,attr:`data-act="rk:${f.k}"`}));});
-  add(cFrame('I feel '+GAP+'.',800,{left:80,w:600,fs:44}));add(cFrame('Are you OK?',800,{left:720,w:600,fs:44}));
-  recapBadges(add);
+  bbRoom(add,WALL2);
+  FEEL.forEach((f,i)=>add(pcardB(60+(i%3)*330,160+Math.floor(i/3)*290,300,270,feelPic(f,250,170),{t:S.rk===f.k&&S.rfr?f.k:'',on:S.rk===f.k,act:'rk:'+f.k})));
+  recapBadgesB(add,1080,170,480);
+  add(figB(cast[0],1290,300));
+  if(S.rk&&S.rfr)add(bbSent(`I feel ${S.rk}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  artRoom(add);
+  bbRoom(add,WALL2);
   if(n===1){
-    table(add,420,560,760);
-    add(prop('folder',560,420,170));add(prop('pencils',900,440,120));
-    makeFig('isla',760,150,470);makeFig('alex',230,150,450);makeFig('zoe',1360,150,450);
+    add(prop('folder',420,560,150));add(prop('pencils',1000,580,120));
+    add(figB('alex',80,460)+figB('isla',640,480)+figB('zoe',1200,460));
+    add(litC('alex',40,160,{fs:34,tx:190})+litC('isla',600,160,{fs:34,tx:200}));
   }else if(n===2){
-    makeFig('isla',1440,150,420);
+    add(figB('isla',1280,460));
+    add(litCR('isla',160,{fs:34}));
     const page=S.cur!=null&&FEEL.findIndex(f=>f.k===S.cur)>=3?1:0;
     FEEL.slice(page*3,page*3+3).forEach((f,i)=>{if(!S.shown.includes(f.k))return;
-      add(icard(60+i*400,160,370,520,{html:feelPic(f,320,360),t:f.k,nolab:!S.lab.includes(f.k),hl:S.cur===f.k,pop:'c'+f.k,attr:`data-act="c:${f.k}"`,fs:52}));});
-    if(!S.shown.length)add(`<div class="idea" style="left:420px;top:380px">Look and listen!</div>`);
-  }else if(n===3){
-    table(add,560,600,480);add(prop('folder',700,470,150));
-    makeFig('alex',300,150,450);makeFig('isla',800,150,470);makeFig('zoe',1300,150,450);
-    if(S.fr===1)add(cFrame('I feel '+GAP+'.',140,{q:1}));
-    if(S.fr===2)add(cFrame('I feel worried.',140,{a:1}));
-    if(S.fr===3)add(cFrame('Are you OK?',140,{q:1}));
+      add(pcardB(50+i*400,170,370,500,feelPic(f,320,330),{t:S.lab.includes(f.k)?f.k:'',on:S.cur===f.k,act:'c:'+f.k}));});
+  }else if(n===3||n===6){
+    add(prop('folder',1000,560,140));
+    add(figB('alex',80,460)+figB('isla',620,480)+figB('zoe',1220,460));
+    add(litC('alex',40,160,{fs:34,tx:190})+litC('isla',560,160,{fs:34,tx:230})+litCR('zoe',290,{fs:34}));
+    if(n===3){if(S.fr===1)add(bbSent('I feel '+GAP+'.'));if(S.fr===2)add(bbSent('I feel worried.'));if(S.fr===3)add(bbSent('Are you OK?'));}
+    if(n===6){
+      if(S.part===2)add(prop('snow',60,250,200,{cls:'shiver',z:6}));
+      if(S.part===3)add(prop('artset',1380,620,170,{pop:'art'}));
+      if(S.sup)FEEL.forEach((f,i)=>add(fp(f.c,f.k,110,{x:420+i*130,y:740,cls:'z6'})));
+    }
   }else if(n===4){
     const g=GSC[S.gi];
-    makeFig(g.c,560,150,500);
-    add(prop(g.p,880,260,300,{pop:'g'+S.gi,cls:g.k==='cold'?'shiver':''}));
-    if(S.fin){if(S.gfr===1)add(cFrame('I feel '+GAP+'.',130,{q:1}));if(S.gfr===2)add(cFrame('I feel cold.',130,{a:1}));}
-    else{if(S.gfr===1)add(cFrame(`${HEC(g.c)} feels ${GAP}.`,130,{q:1}));if(S.gfr===2)add(cFrame(`Yes! ${HEC(g.c)} feels ${g.k}.`,130,{a:1}));}
-    add(`<div class="stars" style="left:1240px;top:110px">${GSC.map((x,i)=>`<i class="${i<S.gi||(i===S.gi&&S.gfr===2)?'on':''}">${STAR}</i>`).join('')}</div>`);
+    add(figB(g.c,120,600));
+    add(litC(g.c,60,160,{fs:36}));
+    add(prop(g.p,800,250,320,{pop:'g'+S.gi,cls:g.k==='cold'?'shiver':''}));
+    if(S.fin){if(S.gfr===1)add(bbSent('I feel '+GAP+'.'));if(S.gfr===2)add(bbSent('I feel cold.'));}
+    else{if(S.gfr===1)add(bbSent(`${HEC(g.c)} feels ${GAP}.`));if(S.gfr===2)add(bbSent(`Yes! ${HEC(g.c)} feels ${g.k}.`));}
+    add(bbStars(GSC.filter((x,i)=>i<S.gi||(i===S.gi&&S.gfr===2)).length,3,1220,170));
   }else if(n===5){
-    add(`<div class="title" style="top:96px;font-size:54px">Feeling Detective</div>`);
-    add(starsRow(S.stars,1290,104,{of:4}));
+    add(bbStars(S.stars,4,620,700));
     DET.forEach((d,r)=>{const x=50+DET_POS[r]*385,open=S.dopen.includes(r);
-      add(icard(x,190,355,480,{id:'d'+r,html:scene([[d.c,open?d.k:'neutral']],null,300,330),t:CH[d.c].name,nolab:!open,ok:open,hl:!open&&S.dr===r&&S.dsaid,attr:`data-act="d:${r}"`,
-        cover:open?'':`<div class="hint">${B2.svg(d.hint)}</div>`}));
-      if(open)add(`<div class="idea" style="left:${x+60}px;top:690px;font-size:36px">${T(d.k)}</div>`);});
-    if(S.dr<DET.length&&!S.dsaid)add(`<div class="idea" style="left:560px;top:760px;background:#fff">Listen to the clue!</div>`);
-    if(S.dr>=DET.length)add(`<div class="idea" style="left:560px;top:760px">Great detective work! ★</div>`);
-  }else if(n===6){
-    table(add,560,600,480);add(prop('folder',700,470,150));
-    makeFig('alex',300,150,450);makeFig('isla',800,150,470);makeFig('zoe',1300,150,450);
-    if(S.part===2)add(prop('snow',150,150,300,{cls:'shiver',z:6}));
-    if(S.part===3)add(prop('artset',1380,330,190,{pop:'art'}));
-    if(S.sup)FEEL.forEach((f,i)=>add(fp(f.c,f.k,110,{x:420+i*130,y:100,cls:'z6'})));
+      add(pcardB(x,160,355,500,open?scene([[d.c,d.k]],null,300,330):`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#E9E2FF;border-radius:20px">${B2.svg(d.hint,{style:'width:70%;height:70%'})}</div>`,{t:open?d.k:'',ok:open,on:!open&&S.dr===r&&S.dsaid,act:'d:'+r,id:'d'+r}));});
   }
 }
+function bbQ(){const n=SLIDES[S.slide].n;if(n===5){if(S.dr>=DET.length)return{t:'Great detective work!',k:'praise'};if(!S.dsaid)return{t:'Listen to the clue! What feeling is it?',k:'ask'};return{t:'Tap the card!',k:'ask'};}return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -165,7 +160,7 @@ function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'"Look at Isla. What can you see?"',q:1,f:()=>word('n_see'),m:'Give the child time to look and answer'},
     {l:'▶ Play the scene: Isla, Alex, Isla',f:()=>talk([['isla','where'],['alex','everything'],['isla','cantfind']])},
-    {l:'One line',btns:[{t:'Isla: Oh! Where is my picture?',f:()=>sayLine('isla','where')},{t:'Alex: Is everything OK, Isla?',q:1,f:()=>sayLine('alex','everything')},{t:"Isla: I can't find it!",f:()=>sayLine('isla','cantfind')}]},
+    {l:'One line',btns:[{t:'Isla: Oh! Where is my picture?',f:()=>sayL('isla','where')},{t:'Alex: Is everything OK, Isla?',q:1,f:()=>sayL('alex','everything')},{t:"Isla: I can't find it!",f:()=>sayL('isla','cantfind')}]},
     {l:'"What is Isla looking for?"',q:1,f:()=>word('n_lookfor')},
     {l:'"How do you think she feels?"',q:1,f:()=>word('n_how_isla')},
     {l:'If needed, two spoken choices: "Worried or excited?"',q:1,f:()=>word('n_wore')}];
@@ -176,19 +171,19 @@ function stepsFor0(n,c,N){
       {l:`They said it ✓ show "${cur.k}"`,f:()=>{if(!S.lab.includes(cur.k))set({lab:S.lab.concat([cur.k])});fire({t:'celebrate'});}},
       {l:'Not yet: play the word, they try again',f:()=>word('w_'+cur.k)}]:[])];}
   if(n===3)return[
-    {l:'One line at a time (pause where marked ⏸)',btns:DIA.map(([cc,k],i)=>({t:`${i===0?'⏸ ':''}${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,q:!!LINES[k].q,f:()=>{set({ln:i,fr:0});sayLine(cc,k);}}))},
+    {l:'One line at a time (pause where marked ⏸)',btns:DIA.map(([cc,k],i)=>({t:`${i===0?'⏸ ':''}${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,q:!!LINES[k].q,f:()=>{set({ln:i,fr:0});sayL(cc,k);}}))},
     {l:'⏸ Child answers as Isla: frame "I feel ___."',q:1,f:()=>set({fr:1})},
     {l:'They said it ✓ show "I feel worried."',f:()=>{set({fr:2});fire({t:'celebrate'});}},
-    {l:'Not yet: Isla says it, they try again',f:()=>{set({fr:1});sayLine('isla','feel_worried');}},
+    {l:'Not yet: Isla says it, they try again',f:()=>{set({fr:1});sayL('isla','feel_worried');}},
     {l:'Swap roles: "Now, ask me. Are you OK?"',q:1,f:()=>{set({fr:3});word('n_ask');}},
-    {l:'You answer: "I feel excited!" (or press for Zoe)',f:()=>{set({fr:0});sayLine('zoe','feel_excited');}}];
+    {l:'You answer: "I feel excited!" (or press for Zoe)',f:()=>{set({fr:0});sayL('zoe','feel_excited');}}];
   if(n===4){const g=GSC[S.gi];return[
     {l:'Scene',btns:GSC.map((x,i)=>({t:`${'ABC'[i]}: ${CH[x.c].name}`,on:S.gi===i&&!S.fin,f:()=>{S.cast[4]=[x.c];S.expr[x.c]=x.k;set({gi:i,gfr:0,fin:0});}})).concat([{t:'Final turn: Alex',on:S.fin===1,f:()=>{S.cast[4]=['alex'];S.expr.alex='cold';set({gi:2,gfr:0,fin:1});}}])},
     ...(S.fin?[
-      {l:'Isla asks: "Are you OK, Alex?"',q:1,f:()=>sayLine('isla','ok_alex'),m:'The child answers as Alex'},
+      {l:'Isla asks: "Are you OK, Alex?"',q:1,f:()=>sayL('isla','ok_alex'),m:'The child answers as Alex'},
       {l:'Frame "I feel ___." (only if needed)',q:1,f:()=>set({gfr:1})},
       {l:'They said it ✓ show "I feel cold."',f:()=>{set({gfr:2});fire({t:'celebrate'});}},
-      {l:'Not yet: Alex says it, they try again',f:()=>sayLine('alex','feel_cold')}]:[
+      {l:'Not yet: Alex says it, they try again',f:()=>sayL('alex','feel_cold')}]:[
       {l:`"${g.q}"`,q:1,f:()=>word('gq'+S.gi)},
       {l:`Frame "${HEC(g.c)} feels ___." (only if needed)`,q:1,f:()=>set({gfr:1})},
       {l:`They said it ✓ expand: "Yes! ${HEC(g.c)} feels ${g.k}."`,f:()=>{set({gfr:2});fire({t:'celebrate'});word('m_'+HE(g.c)+'_'+g.k);}},
@@ -197,19 +192,24 @@ function stepsFor0(n,c,N){
     {l:'"Welcome to Feeling Detective! Listen to my clue. What feeling is it?"',f:()=>talk([['narr','n_welcome'],['narr','n_listen']])},
     {l:'Round',btns:DET.map((x,i)=>({t:`${i+1}: ${x.k}`,on:S.dr===i,f:()=>set({dr:i,dsaid:0,dopen:S.dopen.filter(r=>r<i),stars:S.dopen.filter(r=>r<i).length})}))},
     ...(d?[
-      {l:`Read the clue: "${LINES[d.clue].t}"`,q:1,f:()=>{set({dsaid:0});sayLine(d.c,d.clue,{nb:1});},m:'Read it yourself, or press to play it'},
+      {l:`Read the clue: "${LINES[d.clue].t}"`,q:1,f:()=>{set({dsaid:0});sayL(d.c,d.clue);},m:'Read it yourself, or press to play it'},
       {l:S.dsaid?`Unlocked: the child taps the card (or you press Open)`:`They said "${d.k}" ✓ unlock the card`,hot:1,f:()=>set({dsaid:1})},
       {l:'Open the card for them',f:()=>{if(!S.dsaid)set({dsaid:1});openCard(S.dr);}},
-      {l:'Not yet: two spoken choices, then wait',btns:[{t:`▶ ${d.k}`,f:()=>word('w_'+d.k)},{t:'Read the clue again',f:()=>sayLine(d.c,d.clue,{nb:1})}]}]:
+      {l:'Not yet: two spoken choices, then wait',btns:[{t:`▶ ${d.k}`,f:()=>word('w_'+d.k)},{t:'Read the clue again',f:()=>sayL(d.c,d.clue)}]}]:
       [{l:'All four found! ★',note:'Play again: choose round 1.'}])];}
   if(n===6)return[
     {l:'Part 1: "Let\'s help Isla. You start!"',q:1,f:()=>{set({part:1});word('n_help');},m:'The child asks "Are you OK?"'},
-    {l:'Isla answers: "I feel worried."',f:()=>sayLine('isla','feel_worried')},
+    {l:'Isla answers: "I feel worried."',f:()=>sayL('isla','feel_worried')},
     {l:'Part 2: Alex looks cold. "How does Alex feel?"',q:1,f:()=>{S.expr.alex='cold';set({part:2});word('n_how_alex');},m:'He feels cold. (Accept "Cold.")'},
-    {l:'Alex: "I feel cold."',f:()=>sayLine('alex','feel_cold')},
+    {l:'Alex: "I feel cold."',f:()=>sayL('alex','feel_cold')},
     {l:'Part 3: Zoe looks excited. "How does Zoe feel?"',q:1,f:()=>{S.expr.zoe='excited';set({part:3});word('n_how_zoe');},m:'She feels excited.'},
-    {l:'Zoe: "I feel excited!"',f:()=>sayLine('zoe','feel_excited')},
+    {l:'Zoe: "I feel excited!"',f:()=>sayL('zoe','feel_excited')},
     {l:S.sup?'Hide the feeling pictures':'Show the six feeling pictures (optional help)',on:!!S.sup,f:()=>set({sup:S.sup?0:1})},
     {l:'Stretch: the child asks you "Are you OK?" You: "I feel excited!"',note:'Answer in your own voice, with a big smile.'}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look at Isla. How does she feel?'],2:['listen','Look, listen and say the feeling.'],3:['listen','Are you OK? Say "I feel…"'],4:['talk','How do they feel? Tell me!'],5:['play','Feeling Detective! Listen, say, then tap.'],6:['talk',"Let's help Isla! You start."],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

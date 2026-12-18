@@ -262,3 +262,4 @@
 .shiver{animation:shiver .25s linear infinite}
 @keyframes shiver{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 .fp.z6{z-index:6}
+.bbc .pic .fp img{max-width:none;max-height:none;object-fit:fill;display:block}.bbc .pic .scn{flex:none}

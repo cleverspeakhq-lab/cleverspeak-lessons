@@ -29,7 +29,7 @@ const LINE_ORDER=['hello','lookart','whatsee','iseepaint','whatsthis',...SUP.map
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['isla'],3:['alex'],4:['zoe'],5:['leo'],6:['isla'],7:['zoe'],8:['isla'],9:['isla','alex','leo','zoe']};
-const STATE0=()=>({hl:null,card:0,heard:[],lab:[],mode:'one',obj:null,reveal:false,hint:null,choice:null,hide:[],picked:[],frameOn:null,turn:'me',
+const STATE0=()=>({cap:null,lit:null,hl:null,card:0,heard:[],lab:[],mode:'one',obj:null,reveal:false,hint:null,choice:null,hide:[],picked:[],frameOn:null,turn:'me',
   tray:SUP.slice(),words:shuffle(SUP),matched:[],lock:null,table:[],ask:false});
 
 const SLIDES=[
@@ -77,74 +77,80 @@ const GUIDE=[['No answer','Give the first sound or two picture choices. Don\'t s
 const RECAP=[{k:'paint',t:'Named art supplies'},{k:'ask',t:'Asked "What\'s this?"'},{k:'paper',t:'Asked for things'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Last object',btns:SUP.map(k=>({t:k,on:S.obj===k,f:()=>set({obj:k,reveal:false})}))},
-  {l:`${N} asks "What's this?"`,q:1,f:()=>{if(!S.obj)set({obj:'yarn'});sayLine(c,'whatsthis');}},
+  {l:`${N} asks "What's this?"`,q:1,f:()=>{if(!S.obj)set({obj:'yarn'});sayL(c,'whatsthis');}},
   {l:'Show the words (after they say it)',f:()=>set({reveal:!S.reveal}),on:S.reveal}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
 function tableHtml(x,y,w){return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:34px;background:#C98B4E;border:5px solid #1A1A1A;border-radius:12px;z-index:2"></div>`+
-  `<div style="position:absolute;left:${x+30}px;top:${y+34}px;width:22px;height:${640-y+100}px;background:#A86B34;border:5px solid #1A1A1A;border-top:0;z-index:1"></div><div style="position:absolute;left:${x+w-52}px;top:${y+34}px;width:22px;height:${640-y+100}px;background:#A86B34;border:5px solid #1A1A1A;border-top:0;z-index:1"></div>`;}
+  `<div style="position:absolute;left:${x+30}px;top:${y+34}px;width:22px;height:${700-y}px;background:#A86B34;border:5px solid #1A1A1A;border-top:0;z-index:1"></div><div style="position:absolute;left:${x+w-52}px;top:${y+34}px;width:22px;height:${700-y}px;background:#A86B34;border:5px solid #1A1A1A;border-top:0;z-index:1"></div>`;}
 function easelHtml(x,y,w,inner){return `<div class="easel" style="left:${x}px;top:${y}px;width:${w}px;height:${w*1.2}px"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M60 230l30-200M140 230l-30-200M100 30v210" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/><path d="M60 230l30-200M140 230l-30-200M100 30v210" stroke="#C98B4E" stroke-width="6" stroke-linecap="round"/><rect x="22" y="22" width="156" height="128" rx="6" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><rect x="14" y="150" width="172" height="12" rx="4" fill="#A86B34" stroke="#1A1A1A" stroke-width="4"/></svg>${inner||''}</div>`;}
+const sayL=bbSay,seqL=bbSeq;
+function recapStage(add,makeFig,cast,nm){
+  bbRoom(add);
+  add(bbFig(face(cast[0],'excited'),60,860,560));
+  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
+  if(S.obj)add(bbCard(S.obj,560,170,460,470,{t:S.reveal?CSObj.word(S.obj):'',fs:54}));
+  else SUP.forEach((k,i)=>add(bbCard(k,470+(i%3)*330,180+Math.floor(i/3)*290,290,260,{fs:40})));
+  if(S.obj)add(bbSent(S.reveal?`This is ${S.obj}.`:`This is ${GAP}.`));
+}
 function renderSlide(n,add,makeFig,cast,nm){
   const act=k=>`data-act="obj:${k}"`;
+  bbRoom(add);
   if(n===1){
-    add(`<div class="room">${CSObj.room()}</div>`);
-    add(`<div class="chalk" style="top:230px">Art time!</div>`);
-    add(tableHtml(470,600,1080));
-    SUP.forEach((k,i)=>add(objHtml(k,490+i*172,430,170,{hl:S.hl===k,attr:act(k)})));
-    makeFig(cast[0],250,110,560,{pose:'art'});
+    add(tableHtml(60,560,1120));
+    SUP.forEach((k,i)=>add(objHtml(k,90+i*182,390,170,{hl:S.hl===k,attr:act(k)})));
+    add(bbFig(face(cast[0],'excited'),1240,860,600));
+    if(S.lit)add(bbLit(S.lit,S.lit==='lookart'?760:1000,160,{r:1,tx:120}));
   }else if(n===2){
-    makeFig(cast[0],260,150,540);
+    add(bbFig(face(cast[0],'happy'),60,860,560));
+    if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
     if(S.mode==='all'){
-      add(`<div class="title" style="left:520px;text-align:left">Which one?</div>`);
-      SUP.forEach((k,i)=>{const r=i<3?0:1,c=i%3;add(`<div class="tile${S.hl===k?' hl':''}" style="left:${560+c*320}px;top:${200+r*330}px;width:280px;height:280px" data-act="card:${k}">${CSObj.svg(k)}</div>`);});
+      SUP.forEach((k,i)=>add(bbCard(k,470+(i%3)*360,170+Math.floor(i/3)*290,320,260,{t:'',on:S.hl===k,act:'card:'+k})));
     }else{
       const k=SUP[S.card],shown=S.heard.includes(k)||S.lab.includes(k);
-      add(`<div class="fcard" style="left:600px;top:120px;width:620px;height:660px">${CSObj.svg(k)}<div class="lab${shown?' flip':' hide'}">${shown?T(k):'&nbsp;'}</div></div>`);
-      add(spk(1170,90,'play'));
-      add(`<div class="dots5" style="left:1280px;top:420px;flex-direction:column">${SUP.map((x,i)=>`<i class="${i===S.card?'on':(S.heard.includes(x)?'done':'')}"></i>`).join('')}</div>`);
+      add(bbCard(k,560,170,520,520,{hid:!shown,fs:64}));
+      add(spk(1030,140,'play'));
+      add(`<div class="dots5" style="left:1180px;top:300px;flex-direction:column">${SUP.map((x,i)=>`<i class="${i===S.card?'on':(S.heard.includes(x)?'done':'')}"></i>`).join('')}</div>`);
     }
   }else if(n===3){
-    makeFig(cast[0],300,150,560);
-    add(frame("What's this?",640,130,{q:1}));
+    add(bbFig(face(cast[0],'happy'),40,860,520));
+    if(S.lit)add(bbLit(S.lit,40,160,{tx:90}));
     if(S.obj){
-      add(objHtml(S.obj,700,250,420,{card:1,h:400,pop:1}));
-      const hintTxt=S.hint==='sound'?`This is <b>${T(S.obj.charAt(0))}…</b>`:`This is ${GAP}.`;
-      add(frame(S.reveal?`This is ${T(S.obj)}.`:hintTxt,700,690,{a:S.reveal}));
-      if(S.choice&&!S.reveal)S.choice.forEach((k,i)=>add(objHtml(k,1200,220+i*250,220,{card:1,h:220})));
-    }
-    if(S.ask)add(frame("What's…?",1170,690,{q:1}));
+      add(bbCard(S.obj,600,170,440,470,{t:S.reveal?S.obj:'',fs:54}));
+      if(S.choice&&!S.reveal)S.choice.forEach((k,i)=>add(bbCard(k,1150,170+i*250,230,220,{t:''})));
+      add(bbSent(S.reveal?`This is ${S.obj}.`:S.hint==='sound'?`This is <span>${T(S.obj.charAt(0))}…</span>`:(S.ask&&S.lit!=='yourturn'?"What's this?":`This is ${GAP}.`)));
+    }else if(S.ask)add(bbSent("What's this?"));
   }else if(n===4){
-    makeFig(cast[0],270,150,540);
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:80,fs:36}));
     const last=S.picked[S.picked.length-1];
-    add(easelHtml(560,130,380));
-    S.picked.forEach((k,i)=>add(objHtml(k,610+i*95,260+(i%2)*60,140,{z:4,pop:1,hl:k===last})));
-    ['need','want'].forEach((f,i)=>{if(S.hide.includes(f))return;const filled=S.frameOn===f&&last;add(frame(filled?`I ${f} ${T(last)}.`:`I ${f} ${GAP}.`,1000,190+i*150,{a:!!filled}));});
-    SUP.forEach((k,i)=>add(objHtml(k,520+i*170,640,150,{card:1,h:150,dim:S.picked.includes(k),attr:act(k)})));
+    add(easelHtml(600,170,330));
+    S.picked.forEach((k,i)=>add(objHtml(k,630+i*70,250+(i%2)*50,120,{z:4,pop:1,hl:k===last})));
+    ['need','want'].forEach((f,i)=>{if(S.hide.includes(f))return;const filled=S.frameOn===f&&last;add(bbPill(filled?`I ${f} ${last}.`:`I ${f} ${GAP}.`,250+i*140,52,990));});
+    SUP.forEach((k,i)=>add(bbCard(k,400+i*190,560,165,165,{t:'',dim:S.picked.includes(k),act:'obj:'+k})));
   }else if(n===5){
-    makeFig(cast[0],270,150,540);
-    add(turnHtml(560,110));
-    add(frame("What's this?",1080,104,{q:1,fs:50}));
-    add(`<div style="position:absolute;left:560px;top:200px;width:960px;height:580px;background:#FFF8F1;border:6px solid #C98B4E;border-radius:40px;z-index:2"></div>`);
-    S.tray.forEach((k,i)=>{const r=i<3?0:1,c=i%3;add(objHtml(k,610+c*310,230+r*270,230,{hl:S.hl===k,lab:S.lab.includes(k)?k:'',attr:act(k)}));});
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:80}));
+    add(bbTurn(1150,150));
+    S.tray.forEach((k,i)=>add(bbCard(k,490+(i%3)*360,230+Math.floor(i/3)*250,320,225,{t:S.lab.includes(k)?k:'',on:S.hl===k,act:'obj:'+k,fs:40})));
   }else if(n===6){
     const h=S.hl;
-    add(`<div class="title" style="font-size:52px;top:100px">${h?"What's this?":'Say it to match it!'}</div>`);
-    SUP.forEach((k,i)=>{const m=S.matched.includes(k);add(`<div class="tile${h===k?' hl':''}${m?' done':''}" id="pt_${k}" style="left:${70+i*250}px;top:180px;width:210px;height:210px" data-act="pic:${k}">${CSObj.svg(k)}${m?`<div class="tw">${T(k)}</div>`:''}</div>`);});
-    if(h)add(frame(`This is ${GAP}.`,620,520,{}));
-    add(`<div class="dots5" style="left:780px;top:800px">${SUP.map(k=>`<i class="${S.matched.includes(k)?'done':''}"></i>`).join('')}</div>`);
-    makeFig(cast[0],140,110,300,{tag:false,z:1});
+    SUP.forEach((k,i)=>{const m=S.matched.includes(k);add(bbCard(k,50+i*250,190,220,250,{t:m?k:'',fs:38,on:h===k,ok:m,id:'pt_'+k,act:'pic:'+k}));});
+    add(bbStars(S.matched.length,6,620,480));
+    add(bbFig(face(cast[0],h?'surprised':'happy'),1350,860,400));
+    if(S.lit)add(bbLit(S.lit,1090,470,{r:1,tx:90}));
+    if(h)add(bbSent(`This is ${GAP}.`));
   }else if(n===7){
-    add(`<div class="title" style="left:80px;text-align:left;font-size:54px">Let's get ready!</div>`);
-    makeFig(cast[0],1370,150,500);
-    add(tableHtml(60,540,950));
-    [0,1,2].forEach(i=>{const k=S.table[i];add(`<div class="slot" style="left:${100+i*300}px;top:290px;width:260px;height:250px" data-drop="table">${k?'':'?'}</div>`);if(k)add(objHtml(k,120+i*300,300,220,{z:4,pop:1,attr:`data-act="off:${k}"`}));});
-    add(`<div style="position:absolute;left:1035px;top:100px;width:150px;height:720px;background:#FFF8F1;border:5px solid #C98B4E;border-radius:30px;z-index:2"></div>`);
-    SUP.forEach((k,i)=>{if(S.table.includes(k))return;add(objHtml(k,1050,112+i*118,120,{z:3,attr:`data-drag="${k}" ${act(k)}`}));});
-  }else if(n===8){/* recap: drawn by the player */}
+    add(tableHtml(60,520,1000));
+    [0,1,2].forEach(i=>{const k=S.table[i];add(`<div class="slot" style="left:${110+i*320}px;top:260px;width:260px;height:250px" data-drop="table">${k?'':'?'}</div>`);if(k)add(objHtml(k,130+i*320,270,220,{z:4,pop:1,attr:`data-act="off:${k}"`}));});
+    SUP.forEach((k,i)=>add(bbCard(k,60+i*165,590,130,130,{t:'',dim:S.table.includes(k),act:'obj:'+k})));
+    add(bbFig(face(cast[0],'happy'),1300,740,560));
+    if(S.lit)add(bbLit(S.lit,S.lit==='readypic'?560:1010,145,{r:1,tx:110,fs:32}));
+    add(bbSayStrip(['I need paper.','I want paint.']));
+  }
 }
-function afterRender(n){
-  if(n===8&&S.obj){const ov=stage.querySelector('#ov');ov.insertAdjacentHTML('beforeend',objHtml(S.obj,640,590,200,{card:1,pop:1})+(S.reveal?frame(`This is ${T(S.obj)}.`,880,640,{a:1}):''));}
-}
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function match(k){if(!k||S.matched.includes(k))return;set({matched:S.matched.concat([k]),hl:null});}
@@ -166,13 +172,13 @@ function onDone(m){
 function stepsFor(n,c,N){
   const ob=(list,isOn,f,o)=>list.map(k=>Object.assign({t:k,on:isOn(k),f:()=>f(k)},o||{}));
   if(n===1)return[
-    {l:`${N}: "Look! We're making art today."`,f:()=>sayLine(c,'lookart')},
-    {l:`${N} asks "What can you see?"`,q:1,f:()=>sayLine(c,'whatsee')},
+    {l:`${N}: "Look! We're making art today."`,f:()=>sayL(c,'lookart')},
+    {l:`${N} asks "What can you see?"`,q:1,f:()=>sayL(c,'whatsee')},
     {l:'Light up what they pointed at (no words shown)',btns:ob(SUP,k=>S.hl===k,k=>set({hl:S.hl===k?null:k}))},
-    {l:`Model one: ${N} "I can see paint."`,f:()=>{set({hl:'paint'});sayLine(c,'iseepaint');},m:'If needed'}];
+    {l:`Model one: ${N} "I can see paint."`,f:()=>{set({hl:'paint'});sayL(c,'iseepaint');},m:'If needed'}];
   if(n===2){const k=SUP[S.card],all=S.mode==='all';return all?[
     {l:'Back to one card at a time',f:()=>set({mode:'one',hl:null})},
-    {l:`${N} asks "Which one is …?"`,btns:SUP.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayLine(c,'which_'+x);}}))},
+    {l:`${N} asks "Which one is …?"`,btns:SUP.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayL(c,'which_'+x);}}))},
     {l:'Light up the one they pointed at',btns:ob(SUP,x=>S.hl===x,x=>set({hl:S.hl===x?null:x}))},
     {l:'★ Stars',f:()=>fire({t:'celebrate'})}]:[
     {l:'Card',btns:SUP.map((x,i)=>({t:x,on:S.card===i,f:()=>set({card:i})}))},
@@ -181,17 +187,17 @@ function stepsFor(n,c,N){
     {l:S.card<5?`Next card: ${SUP[S.card+1]} →`:'Last card done',f:()=>{if(S.card<5)set({card:S.card+1});}},
     {l:'"Which one is …?" (all six, no words)',f:()=>set({mode:'all',hl:null})}];}
   if(n===3){const o=S.obj;return[
-    {l:`Model with paint: ${N} "What's this? This is paint."`,f:()=>{set({obj:'paint',reveal:true,hint:null,choice:null});seqLines(c,['whatsthis','this_paint']);}},
+    {l:`Model with paint: ${N} "What's this? This is paint."`,f:()=>{set({obj:'paint',reveal:true,hint:null,choice:null});seqL(c,['whatsthis','this_paint']);}},
     {l:'Choose the next object (answer stays hidden)',btns:ob(SUP,k=>o===k,k=>set({obj:k,reveal:false,hint:null,choice:null}))},
-    {l:`${N} asks "What's this?"`,q:1,f:()=>{if(!o)set({obj:'paper'});sayLine(c,'whatsthis');}},
+    {l:`${N} asks "What's this?"`,q:1,f:()=>{if(!o)set({obj:'paper'});sayL(c,'whatsthis');}},
     {l:'Support: first sound',f:()=>set({hint:S.hint==='sound'?null:'sound'}),on:S.hint==='sound'},
     {l:'Support: two picture choices',f:()=>set({choice:S.choice?null:shuffle2(o||'paper',OR[o||'paper'])}),on:!!S.choice},
     {l:o?`Show "This is ${o}." (after they try)`:'Show the answer (pick an object first)',f:()=>{if(o)set({reveal:!S.reveal,hint:null,choice:null});},on:S.reveal},
-    o?{l:`${N}: "This is ${o}."`,f:()=>{set({reveal:true,hint:null,choice:null});sayLine(c,'this_'+o);}}:{l:'(model line appears when an object is chosen)',note:''},
-    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayLine(c,'yourturn');},on:!!S.ask}];}
+    o?{l:`${N}: "This is ${o}."`,f:()=>{set({reveal:true,hint:null,choice:null});sayL(c,'this_'+o);}}:{l:'(model line appears when an object is chosen)',note:''},
+    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayL(c,'yourturn');},on:!!S.ask}];}
   if(n===4){const last=S.picked[S.picked.length-1];return[
-    {l:`${N} models: "I need paper to draw."`,f:()=>{set({picked:S.picked.includes('paper')?S.picked:S.picked.concat(['paper']),frameOn:'need'});sayLine(c,'needpaper');}},
-    {l:`${N} models: "I want blue paint."`,f:()=>{set({picked:S.picked.includes('paint')?S.picked:S.picked.concat(['paint']),frameOn:'want'});sayLine(c,'wantblue');}},
+    {l:`${N} models: "I need paper to draw."`,f:()=>{set({picked:S.picked.includes('paper')?S.picked:S.picked.concat(['paper']),frameOn:'need'});sayL(c,'needpaper');}},
+    {l:`${N} models: "I want blue paint."`,f:()=>{set({picked:S.picked.includes('paint')?S.picked:S.picked.concat(['paint']),frameOn:'want'});sayL(c,'wantblue');}},
     {l:'Clear the easel',f:()=>set({picked:[],frameOn:null})},
     {l:`${N} asks`,row:['whatneed','whatwant']},
     {l:'They chose (puts it on the easel)',btns:ob(SUP,k=>S.picked.includes(k),k=>set({picked:S.picked.includes(k)?S.picked.filter(x=>x!==k):S.picked.concat([k]),frameOn:null}))},
@@ -201,21 +207,21 @@ function stepsFor(n,c,N){
   if(n===5){const h=S.hl;return[
     {l:'Whose turn?',btns:[{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me'})},{t:'Your turn',on:S.turn==='you',f:()=>set({turn:'you'})}]},
     {l:'Light up the object you\'re talking about',btns:ob(S.tray,k=>h===k,k=>set({hl:h===k?null:k}))},
-    {l:`${N} asks "What's this?"`,q:1,f:()=>{set({turn:'me'});sayLine(c,'whatsthis');}},
-    {l:`${N}: "Your turn. Ask me."`,q:1,f:()=>{set({turn:'you'});sayLine(c,'yourturn');}},
-    h?{l:`They asked? ${N} answers "This is ${h}."`,f:()=>sayLine(c,'this_'+h)}:{l:'Answer (light up an object first)',note:''},
+    {l:`${N} asks "What's this?"`,q:1,f:()=>{set({turn:'me'});sayL(c,'whatsthis');}},
+    {l:`${N}: "Your turn. Ask me."`,q:1,f:()=>{set({turn:'you'});sayL(c,'yourturn');}},
+    h?{l:`They asked? ${N} answers "This is ${h}."`,f:()=>sayL(c,'this_'+h)}:{l:'Answer (light up an object first)',note:''},
     {l:'Show the word (after they say it)',f:()=>{if(h)set({lab:tog(S.lab,h)});},on:!!h&&S.lab.includes(h)},
-    {l:`End: ${N} "What do you want?"`,q:1,f:()=>sayLine(c,'whatwant')},
+    {l:`End: ${N} "What do you want?"`,q:1,f:()=>sayL(c,'whatwant')},
     {l:'Mix up the tray',f:()=>set({tray:shuffle(SUP),hl:null,lab:[]})}];}
   if(n===6){const h=S.hl,left=SUP.filter(k=>!S.matched.includes(k));const said=k=>{bump(k);match(h);fire({t:'celebrate'});};return[
     {l:'Light up a picture (or the child taps one)',btns:[{t:'Random',hot:1,f:()=>{const o=left.filter(x=>x!==h),L=o.length?o:left;if(L.length)set({hl:L[Math.floor(Math.random()*L.length)]});}}].concat(ob(left,k=>h===k,k=>set({hl:h===k?null:k})))},
-    {l:`${N} asks "What's this?"`,q:1,f:()=>sayLine(c,'whatsthis')},
+    {l:`${N} asks "What's this?"`,q:1,f:()=>sayL(c,'whatsthis')},
     h?{l:`They said "This is ${h}." ✓ match + star`,btns:[{t:'Independent',hot:1,f:()=>said('i')},{t:'Prompted',f:()=>said('p')},{t:'After a model',f:()=>said('m')}]}:{l:'Waiting: light up a picture first',note:'Tapping a picture only lights it up. Saying it matches it.'},
-    {l:'Not yet: model it, they try again',f:()=>{if(h)sayLine(c,'this_'+h);},m:h?`"This is ${h}."`:''},
+    {l:'Not yet: model it, they try again',f:()=>{if(h)sayL(c,'this_'+h);},m:h?`"This is ${h}."`:''},
     {l:'Matched',note:`${S.matched.length} of 6. Four is enough if time is short.`},
     {l:'New game',f:()=>set({matched:[],lock:null,hl:null})}];}
   if(n===7){const last=S.table[S.table.length-1];return[
-    {l:`${N}: "Let's get ready to make a picture. What do you need?"`,q:1,f:()=>sayLine(c,'readypic')},
+    {l:`${N}: "Let's get ready to make a picture. What do you need?"`,q:1,f:()=>sayL(c,'readypic')},
     {l:'They asked for (puts it on the table)',btns:ob(SUP,k=>S.table.includes(k),k=>{if(S.table.includes(k))set({table:S.table.filter(x=>x!==k)});else place(k);})},
     {l:`${N} responds`,row:['hereyou','goodchoice'].concat(last?['need_'+last]:[])},
     last?{l:`Follow their choice (${last})`,row:['why_'+last,'use_'+last,'or_'+last]}:{l:'Follow-up questions appear after the first choice',note:''},
@@ -224,3 +230,8 @@ function stepsFor(n,c,N){
   return[];
 }
 function bump(k){const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[k]++;tallyLog.push({s:S.slide,k});saveT();}
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Listen and say the word.'],3:['talk',"What's this? Say \"This is…\""],4:['choose','Choose! Say "I need…" or "I want…"'],5:['talk',"Ask \"What's this?\" Then answer!"],6:['play','Say it to match it!'],7:['talk',"Let's get ready! What do you need?"],8:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

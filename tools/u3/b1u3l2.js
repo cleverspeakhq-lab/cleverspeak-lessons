@@ -20,7 +20,7 @@ const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['alex'],2:['zoe'],3:['leo'],4:['isla'],5:['zoe'],6:['alex'],7:['leo'],8:['isla','alex','leo','zoe']};
 const rndToy=not=>{const a=TOYS.filter(k=>k!==not);return a[Math.floor(Math.random()*a.length)];};
 const restock=()=>{const s={};TOYS.forEach(k=>s[k]=2+Math.floor(Math.random()*4));return s;};
-const STATE0=()=>({toy:'ball',sil:true,rev:false,hl:null,liked:null,peek:0,fr:false,n:2,flip:Math.random()<.5,ans:null,asked:false,
+const STATE0=()=>({cap:null,lit:null,toy:'ball',sil:true,rev:false,hl:null,liked:null,peek:0,fr:false,n:2,flip:Math.random()<.5,ans:null,asked:false,
   stock:restock(),basket:{},req:null,stars:0,swap:false,box:{},fav:null,rn:2,rq:false});
 
 const SLIDES=[
@@ -65,56 +65,65 @@ const RECAP_STEPS=(c,N)=>[
   {l:'"What\'s your favorite toy?"',q:1,f:()=>word('n_favtoy')},
   {l:'Their favorite (they tap it, or you choose)',btns:TOYS.map(k=>({t:k,on:S.fav===k,f:()=>set({fav:k})}))},
   {l:'Show how many',btns:[1,2,3].map(n=>({t:String(n),on:S.rn===n,f:()=>set({rn:n})}))},
-  {l:`${N}: "How many ${S.fav||'ball'}s?"`,q:1,f:()=>{set({rq:true});sayLine(c,'hm_'+(S.fav||'ball'));}},
+  {l:`${N}: "How many ${S.fav||'ball'}s?"`,q:1,f:()=>{set({rq:true});sayL(c,'hm_'+(S.fav||'ball'));}},
   {l:`${N} reacts`,row:['wow','cool','great']}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=bbSay,seqL=bbSeq;
+const WALL='#FFF1F6';
 function shelfItems(k,x,yb,n){let o='';for(let i=0;i<n;i++)o+=`<div class="gi" style="left:${x+i*100}px;top:${yb-100}px;width:96px;height:96px" data-act="take:${k}">${CSObj.svg(k)}</div>`;return o;}
 function basketHtml(x,y,w,h,b,lab){let o=`<div class="tray" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="tl">${lab}</div></div>`;let r=0;
-  TOYS.forEach(k=>{const n=b[k]||0;if(!n)return;for(let i=0;i<n;i++)o+=`<div class="gi" style="left:${x+14+i*Math.min(64,(w-90)/Math.max(1,n-1))}px;top:${y+24+r*86}px;width:76px;height:76px" data-act="back:${k}">${CSObj.svg(k)}</div>`;r++;});return o;}
+  TOYS.forEach(k=>{const n=b[k]||0;if(!n)return;for(let i=0;i<n;i++)o+=`<div class="gi" style="left:${x+14+i*Math.min(64,(w-90)/Math.max(1,n-1))}px;top:${y+24+r*76}px;width:70px;height:70px" data-act="back:${k}">${CSObj.svg(k)}</div>`;r++;});return o;}
 function recapStage(add,makeFig,cast,nm){
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  TOYS.forEach((k,i)=>add(`<div class="pcard${S.fav===k?' hl':''}" style="left:${440+i*210}px;top:200px;width:180px;height:200px;font-size:32px" data-act="fav:${k}">${CSObj.svg(k)}<span>${k}</span></div>`));
-  if(S.fav){add(`<div class="tray" style="left:440px;top:450px;width:810px;height:190px"></div>`+toyGroup(S.fav,S.rn,450,460,790,170,{pop:'r'+S.fav+S.rn}));}
-  if(S.rq&&S.fav)add(cFrame(`How many ${S.fav}s?`,670,{q:1,left:440,w:1300}));
-  RECAP.forEach((b,i)=>{const on=S.badges.includes(i);add(objHtml(b.k,1380,160+i*200,120,{card:1,h:120,col:b.col,hl:on,dim:!on,pop:on}));if(on)add(`<div class="idea" style="left:1300px;top:${292+i*200}px;font-size:22px;width:280px;text-align:center;white-space:normal;padding:2px 8px">${T(b.t)}</div>`);});
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),20,860,500));
+  if(S.lit)add(bbLit(S.lit,20,160,{tx:80,fs:36}));
+  TOYS.forEach((k,i)=>add(bbCard(k,400+i*240,190,210,220,{fs:36,on:S.fav===k,act:'fav:'+k})));
+  if(S.fav)add(`<div class="tray" style="left:400px;top:450px;width:930px;height:200px"></div>`+toyGroup(S.fav,S.rn,410,460,910,180,{pop:'r'+S.fav+S.rn}));
+  if(S.rq&&S.fav)add(bbSent(`${GAP} ${S.fav}s.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add,WALL);
   if(n===1){
-    makeFig(cast[0],280,150,480);
-    if(S.sil&&!S.rev)add(`<div class="obj sil" style="left:720px;top:190px;width:240px;height:240px;z-index:2;transform:rotate(-12deg)">${CSObj.svg(S.toy)}</div>`);
-    add(objHtml('bag',600,300,420,{col:'#EF8A68',attr:'id="bag" data-act="bag"',z:3}));
-    if(S.rev)add(objHtml(S.toy,1110,250,320,{lab:S.toy,pop:1,card:1,h:340}));
+    add(bbFig(face(cast[0],S.rev?'excited':'happy'),30,860,540));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
+    if(S.sil&&!S.rev)add(`<div class="obj sil" style="left:560px;top:170px;width:200px;height:200px;z-index:2;transform:rotate(-12deg)">${CSObj.svg(S.toy)}</div>`);
+    add(objHtml('bag',450,280,400,{col:'#EF8A68',attr:'id="bag" data-act="bag"',z:3}));
+    if(S.rev)add(bbCard(S.toy,980,190,360,420,{fs:50}));
   }else if(n===2){
-    makeFig(cast[0],210,150,460);
-    TOYS.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.liked===k?' ok':''}" style="left:${420+i*290}px;top:200px;width:260px;height:340px;font-size:52px" data-act="w:${k}">${CSObj.svg(k)}<span>${k}</span></div>`));
+    add(bbFig(face(cast[0],'happy'),20,860,500));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    TOYS.forEach((k,i)=>add(bbCard(k,330+i*300,260,270,340,{fs:48,on:S.hl===k,ok:S.liked===k,act:'w:'+k})));
   }else if(n===3){
-    makeFig(cast[0],1330,150,480);
+    add(bbFig(face(cast[0],S.peek>=3?'excited':'happy'),1300,860,520));
+    if(S.lit)add(bbLitR(S.lit,160));
     const cov=[74,52,30,0][S.peek];
-    add(`<div class="pcard" style="left:400px;top:130px;width:560px;height:560px;padding:40px" data-act="peek">${CSObj.svg(S.toy)}<div class="peek"><div class="pcov" style="height:${cov}%"></div></div></div>`);
-    if(S.fr)add(cFrame(S.peek>=3?`It's a ${S.toy}.`:`It's a ${GAP}.`,740,{a:S.peek>=3,left:400,w:1000}));
+    add(`<div class="pcard" style="left:330px;top:165px;width:540px;height:540px;padding:40px" data-act="peek">${CSObj.svg(S.toy)}<div class="peek"><div class="pcov" style="height:${cov}%"></div></div></div>`);
+    if(S.fr)add(bbSent(S.peek>=3?`It's a ${S.toy}.`:`It's a ${GAP}.`));
   }else if(n===4){
-    makeFig(cast[0],210,150,460);
-    add(`<div class="tray" style="left:440px;top:170px;width:660px;height:440px"></div>`+toyGroup(S.toy,S.n,460,190,620,400,{pop:'g'+S.toy+S.n}));
+    add(bbFig(face(cast[0],'happy'),20,860,500));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    add(`<div class="tray" style="left:430px;top:200px;width:560px;height:420px"></div>`+toyGroup(S.toy,S.n,450,220,520,380,{pop:'g'+S.toy+S.n}));
     const opts=S.flip?[2,1]:[1,2];
-    opts.forEach((k,i)=>add(`<div class="pcard${S.ans===k?(k===S.n?' ok':' hl'):''}" id="opt${k}" style="left:1160px;top:${190+i*220}px;width:400px;height:180px;font-size:56px;grid-template-rows:1fr;padding:10px" data-act="a:${k}">${T(capQ(k,S.toy))}.</div>`));
-    if(S.asked)add(cFrame(`How many ${S.toy}s?`,690,{q:1,left:440,w:1100}));
+    opts.forEach((k,i)=>add(`<div class="pcard${S.ans===k?(k===S.n?' ok':' hl'):''}" id="opt${k}" style="left:1040px;top:${220+i*220}px;width:400px;height:180px;font-size:56px;grid-template-rows:1fr;padding:10px" data-act="a:${k}">${T(capQ(k,S.toy))}.</div>`));
   }else if(n===5){
-    makeFig(cast[0],1500,150,340,{tag:false});
-    TOYS.forEach((k,i)=>{const x=60+(i%2)*540,yb=i<2?380:640;add(shelfItems(k,x,yb,S.stock[k]||0));add(`<div class="shelf" style="left:${x-20}px;top:${yb}px;width:520px"></div>`);});
-    add(basketHtml(1100,410,280,360,S.basket,'Basket'));
-    add(starsRow(S.stars,1120,140,{of:6}));
-    add(`<div class="idea" style="left:1120px;top:230px">${S.swap?'You are the shopper!':'Listen, count, say it!'}</div>`);
+    TOYS.forEach((k,i)=>{const x=60+(i%2)*530,yb=i<2?400:660;add(shelfItems(k,x,yb,S.stock[k]||0));add(`<div class="shelf" style="left:${x-20}px;top:${yb}px;width:510px"></div>`);});
+    add(basketHtml(1110,360,270,320,S.basket,'Basket'));
+    add(bbStars(S.stars,6,1090,160));
+    add(bbFig(face(cast[0],'happy'),1400,860,440));
+    if(S.lit)add(bbLitR(S.lit,245,{fs:32}));
   }else if(n===6){
-    makeFig(cast[0],1440,150,440);
-    TOYS.forEach((k,i)=>add(`<div class="pcard" style="left:50px;top:${120+i*150}px;width:170px;height:136px;padding:10px;grid-template-rows:1fr" data-act="add:${k}">${CSObj.svg(k)}</div>`));
-    add(`<div class="tray" style="left:270px;top:140px;width:960px;height:600px"><div class="tl">${T(nm?nm+'\'s toys':'My toys')}</div></div>`);
-    TOYS.forEach((k,i)=>{const c=S.box[k]||0;for(let j=0;j<c;j++)add(`<div class="gi pop" style="left:${300+j*120}px;top:${160+i*145}px;width:116px;height:116px" data-act="rm:${k}">${CSObj.svg(k)}</div>`);
-      if(c)add(`<div class="cnt" style="left:1140px;top:${185+i*145}px">${c}</div>`);});
+    TOYS.forEach((k,i)=>add(bbCard(k,40,160+i*140,160,125,{t:'',act:'add:'+k})));
+    add(`<div class="tray" style="left:240px;top:270px;width:1000px;height:450px"><div class="tl">${T(nm?nm+'\'s toys':'My toys')}</div></div>`);
+    TOYS.forEach((k,i)=>{const c=S.box[k]||0;for(let j=0;j<c;j++)add(`<div class="gi pop" style="left:${270+j*112}px;top:${285+i*108}px;width:100px;height:100px" data-act="rm:${k}">${CSObj.svg(k)}</div>`);
+      if(c)add(`<div class="cnt" style="left:1160px;top:${300+i*108}px">${c}</div>`);});
+    add(bbFig(face(cast[0],'happy'),1290,740,440));
+    if(S.lit)add(bbLitR(S.lit,160,{fs:36}));
+    add(bbSayStrip(['Two cars.','One ball.','I like kites!']));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;return n===5&&S.req&&!S.swap?{t:`I want ${qty(S.req.n,S.req.k)}.`,k:'ask'}:null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function take(k){if(!(S.stock[k]>0))return;const st=Object.assign({},S.stock),b=Object.assign({},S.basket);st[k]--;b[k]=(b[k]||0)+1;set({stock:st,basket:b});}
@@ -136,26 +145,26 @@ function newOrder(k,n){k=k||TOYS[Math.floor(Math.random()*4)];n=n||1+Math.floor(
 function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'Toy in the bag',btns:TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,rev:false})}))},
-    {l:'You ask "What do you think is in the bag?"',q:1,f:()=>word('n_inbag'),m:'Accept any guess'},
+    {l:'"What do you think is in the bag?"',q:1,f:()=>word('n_inbag'),m:'Accept any guess'},
     {l:S.sil?'Hide the shadow clue':'Show the shadow clue',f:()=>set({sil:!S.sil}),on:S.sil},
     {l:'Shake the bag',f:()=>fire({t:'shake',sel:'#bag'})},
-    {l:`Reveal! ${N}: "It's a ${S.toy}."`,f:()=>{set({rev:true});sayLine(c,'its_'+S.toy);}},
+    {l:`Reveal! ${N}: "It's a ${S.toy}."`,f:()=>{set({rev:true});sayL(c,'its_'+S.toy);}},
     {l:'Next toy',f:()=>set({toy:rndToy(S.toy),rev:false,sil:true})}];
   if(n===2)return[
     {l:'Play a word (lights it up)',btns:TOYS.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
-    {l:'"Do you like …?"',btns:TOYS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({hl:k});word('n_like_'+k);}}))},
+    {l:'"Do you like …?"',btns:TOYS.map(k=>({t:`${k}s?`,q:1,f:()=>{set({hl:k});bbAsk('n_like_'+k);}}))},
     {l:'"Which toy do you like?"',q:1,f:()=>word('n_which')},
-    {l:`Child likes … (${N} models "I like ___s!")`,btns:TOYS.map(k=>({t:k,on:S.liked===k,f:()=>{set({liked:k});sayLine(c,'ilike_'+k);}}))},
+    {l:`Child likes … (${N} models "I like ___s!")`,btns:TOYS.map(k=>({t:k,on:S.liked===k,f:()=>{set({liked:k});sayL(c,'ilike_'+k);}}))},
     {l:`${N} reacts`,row:['metoo','cool','great']}];
   if(n===3)return[
-    {l:`${N}: "What is it?"`,q:1,f:()=>sayLine(c,'whatis')},
+    {l:`${N}: "What is it?"`,q:1,f:()=>sayL(c,'whatis')},
     {l:'Peek a little more',f:()=>set({peek:Math.min(3,S.peek+1)}),m:`Now ${['a tiny bit','half','most'][Math.min(2,S.peek)]} shows`},
-    {l:`Reveal. ${N}: "It's a ${S.toy}."`,f:()=>{set({peek:3,fr:true});sayLine(c,'its_'+S.toy);}},
+    {l:`Reveal. ${N}: "It's a ${S.toy}."`,f:()=>{set({peek:3,fr:true});sayL(c,'its_'+S.toy);}},
     {l:'Frame "It\'s a ___." (invite the full phrase)',f:()=>set({fr:!S.fr}),on:S.fr},
     {l:'New hidden toy',btns:TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,peek:0,fr:false})})).concat([{t:'Random',hot:1,f:()=>set({toy:rndToy(S.toy),peek:0,fr:false})}])}];
   if(n===4)return[
-    {l:`${N}: "How many ${S.toy}s?"`,q:1,f:()=>{set({asked:true});sayLine(c,'hm_'+S.toy);}},
-    {l:'Child taps an answer and says it. Or say it for them',btns:[1,2].map(k=>({t:capQ(k,S.toy)+'.',on:S.ans===k,f:()=>{set({ans:k});sayLine(c,`cnt_${k}_${S.toy}`);}}))},
+    {l:`${N}: "How many ${S.toy}s?"`,q:1,f:()=>{set({asked:true});sayL(c,'hm_'+S.toy);}},
+    {l:'Child taps an answer and says it. Or say it for them',btns:[1,2].map(k=>({t:capQ(k,S.toy)+'.',on:S.ans===k,f:()=>{set({ans:k});sayL(c,`cnt_${k}_${S.toy}`);}}))},
     {l:'"Let\'s count!" (count together)',f:()=>word('n_count')},
     {l:'New group',btns:[{t:'Random',hot:1,f:()=>set({toy:TOYS[Math.floor(Math.random()*4)],n:1+Math.floor(Math.random()*2),flip:Math.random()<.5,ans:null,asked:false})}].concat(TOYS.map(k=>({t:k,on:S.toy===k,f:()=>set({toy:k,ans:null,asked:false})})))},
     {l:'How many',btns:[1,2].map(k=>({t:String(k),on:S.n===k,f:()=>set({n:k,ans:null})}))}];
@@ -164,15 +173,20 @@ function stepsFor0(n,c,N){
     {l:S.req?`Order: ${qty(S.req.n,S.req.k)}. Basket ${m?'matches ✓':'does not match yet'}`:'No order yet',note:S.req?'When it matches, wait for "Two kites." Then give the star.':'Say an order yourself or press one above.'},
     {l:'Repeat the order',f:()=>{if(S.req)word(`want_${S.req.n}_${S.req.k}`);}},
     {l:'They said it: ★ Star! (next round)',f:()=>{fire({t:'celebrate'});set({stars:Math.min(6,S.stars+1),basket:{},req:null,stock:restock()});}},
-    {l:`Not yet: ${N} models it, they try again`,f:()=>{if(S.req)sayLine(c,`cnt_${S.req.n}_${S.req.k}`);},m:S.req?`"${capQ(S.req.n,S.req.k)}."`:''},
+    {l:`Not yet: ${N} models it, they try again`,f:()=>{if(S.req)sayL(c,`cnt_${S.req.n}_${S.req.k}`);},m:S.req?`"${capQ(S.req.n,S.req.k)}."`:''},
     {l:'Put a toy in or back',btns:TOYS.map(k=>({t:`+ ${k}`,f:()=>take(k)})).concat(TOYS.map(k=>({t:`− ${k}`,f:()=>back(k)})))},
     {l:'Swap roles (child is the shopper)',f:()=>set({swap:!S.swap,basket:{},req:null}),on:S.swap},
     {l:'Empty the basket',f:()=>{const st=Object.assign({},S.stock);TOYS.forEach(k=>st[k]+=S.basket[k]||0);set({stock:st,basket:{}});}}];}
   if(n===6)return[
-    {l:`${N}: "What toys do you have?"`,q:1,f:()=>sayLine(c,'whattoys')},
-    {l:`${N}: "How many …?"`,btns:TOYS.map(k=>({t:`${k}s?`,q:1,f:()=>sayLine(c,'hm_'+k)}))},
+    {l:`${N}: "What toys do you have?"`,q:1,f:()=>sayL(c,'whattoys')},
+    {l:`${N}: "How many …?"`,btns:TOYS.map(k=>({t:`${k}s?`,q:1,f:()=>sayL(c,'hm_'+k)}))},
     {l:`${N} reacts`,row:['wow','cool','metoo'].concat(TOYS.map(k=>'ilike_'+k))},
     {l:'Add or take away a toy (if the child asks you)',btns:TOYS.map(k=>({t:`+ ${k}`,f:()=>addBox(k,1)})).concat(TOYS.map(k=>({t:`− ${k}`,f:()=>addBox(k,-1)})))},
     {l:'Empty the box',f:()=>set({box:{}})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look',"What's in the bag?"],2:['listen','Which toy do you like?'],3:['listen','What is it? Say "It\'s a…"'],4:['talk','How many? Count and say!'],5:['play','Listen, count, say it!'],6:['talk','Make your toy box! Tell me.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

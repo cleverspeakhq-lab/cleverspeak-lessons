@@ -38,7 +38,7 @@ const SIT=[{c:'zoe',e:'sad',p:'torn',ask:'whatswrong_zoe',ans:'mypic',full:'My p
   {c:'isla',e:'worried',p:'magnifier',ask:'whatswrong_isla',ans:'cantfindbook',full:"I can't find my book.",m:'m_cantfind',offer:1}];
 const MIS=[{c:'zoe',e:'sad',p:'torn',q:'n_m1',help:[['alex','happy'],['zoe','happy']],hp:'tape'},{c:'leo',e:'worried',p:'pencilsFloor',q:'n_m2',help:[['leo','happy'],['isla','happy']],hp:'pencils'},
   {c:'isla',e:'worried',p:'magnifier',q:'n_m3',help:[['isla','happy'],['zoe','happy']],hp:'book'}];
-const STATE0=()=>({expr:startFaces(),
+const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},
   ck:-1,clab:[],               // slide 2
   mo:0,ln:-1,                  // slide 3
   si:0,sfr:0,                  // slide 4
@@ -90,52 +90,58 @@ const RECAP_STEPS=(c,N)=>[
   {l:'"Today you learned how to help a friend."',f:()=>word('n_today')},
   {l:'"What can you say when someone needs help?"',q:1,f:()=>{set({rp:1});word('n_when');},m:'Can I help?'},
   {l:'Light a phrase as the child says it',btns:PHR.map((t,i)=>({t,on:S.rp===i,f:()=>set({rp:i})}))},
-  {l:'Finish: Zoe "Thank you!"',f:()=>{set({rp:3});sayLine('zoe','thankyou');fire({t:'celebrate'});}}];
+  {l:'Finish: Zoe "Thank you!"',f:()=>{set({rp:3});sayL('zoe','thankyou');fire({t:'celebrate'});}}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
 function recapStage(add,makeFig,cast,nm){
-  artRoom(add);
-  makeFig('alex',230,150,440);makeFig('zoe',650,150,440);
-  add(prop('fixed',360,470,170,{pop:'fx',z:6}));
-  PHR.forEach((t,i)=>add(`<div class="cf" style="top:${150+i*130}px;left:820px;right:auto;justify-content:flex-start"><div class="frame${S.rp===i?' a':''}" style="position:relative;font-size:46px">${T(t)}</div></div>`));
-  recapBadges(add);
+  bbRoom(add,WALL2);
+  add(figB('alex',40,420)+figB('zoe',340,420));
+  add(prop('fixed',230,560,150,{pop:'fx',z:6}));
+  PHR.forEach((t,i)=>add(tcard(t,700,160+i*115,420,95,{fs:40,on:S.rp===i})));
+  recapBadgesB(add,1160,160,400);
 }
 function card(sc,W,H){return scene(sc.faces,sc.p,W,H);}
 function renderSlide(n,add,makeFig,cast,nm){
-  artRoom(add);
-  if(n===1){table(add,520,560,560);add(prop('torn',470,400,240,{rot:-4}));makeFig('zoe',800,150,450);makeFig('alex',1380,150,450);}
-  else if(n===2){
-    makeFig('zoe',1440,150,420);
+  bbRoom(add,WALL2);
+  if(n===1){
+    add(prop('torn',340,420,260,{rot:-4}));
+    add(figB('zoe',650,450)+figB('alex',1250,450));
+    add(litC('zoe',600,150,{fs:36,tx:150})+litCR('alex',150,{fs:36}));
+  }else if(n===2){
+    add(figB('zoe',1290,420));
     const d=CARDS[S.ck];
-    if(d)add(icard(330,150,820,560,{html:card(d,700,400),t:d.t,nolab:!S.clab.includes(S.ck),pop:'c'+S.ck,fs:56}));
-    else add(`<div class="idea" style="left:520px;top:380px">Look and listen!</div>`);
+    if(d)add(pcardB(330,150,820,560,card(d,700,400),{t:S.clab.includes(S.ck)?d.t:'',fs:56}));
   }else if(n===3){
     MOM.forEach((m,i)=>{if(i>S.mo)return;const x=40+i*390;
-      add(`<div class="mom${i===S.mo?' on':''}" style="left:${x}px;top:170px;width:360px;height:420px"><div class="mn">${i+1}</div><div style="position:absolute;left:10px;top:40px">${card(m,340,360)}</div></div>`);});
+      add(`<div class="mom${i===S.mo?' on':''}" style="left:${x}px;top:160px;width:360px;height:420px"><div class="mn">${i+1}</div><div style="position:absolute;left:10px;top:40px">${card(m,340,360)}</div></div>`);});
     const L=STORY[S.ln];
-    if(L)add(cFrame(`<b>${CH[L[0]].name}:</b>&nbsp;${T(LINES[L[1]].t)}`,640,{}));
+    if(L)add(bbSent(`<span><b>${CH[L[0]].name}:</b> ${T(LINES[L[1]].t)}</span>`));
   }else if(n===4){
     const s=SIT[S.si];
-    makeFig(s.c,560,150,500);add(prop(s.p,860,320,300,{pop:'s'+S.si}));
-    add(`<div class="stars" style="left:1240px;top:110px">${SIT.map((x,i)=>`<i class="${i<S.si||(i===S.si&&S.sfr>=2)?'on':''}">${STAR}</i>`).join('')}</div>`);
-    if(S.sfr===2)add(cFrame(T(s.full),130,{a:1}));
-    if(S.sfr===3)add(cFrame('Can I help?',130,{a:1}));
+    add(figB(s.c,100,600));
+    add(litC(s.c,60,150,{fs:36}));
+    add(prop(s.p,760,300,300,{pop:'s'+S.si}));
+    add(bbStars(SIT.filter((x,i)=>i<S.si||(i===S.si&&S.sfr>=2)).length,SIT.length,1200,170));
+    if(S.sfr===2)add(bbSent(s.full));
+    if(S.sfr===3)add(bbSent('Can I help?'));
   }else if(n===5){
-    add(`<div class="title" style="top:96px;font-size:54px">Kindness Mission</div>`);
-    add(starsRow(S.msaid.length,1280,104,{of:3}));
+    add(bbStars(S.msaid.length,3,650,640));
     MIS.forEach((m,i)=>{const done=S.msaid.includes(i),x=50+i*510;
-      add(`<div class="mom${i===S.mi?' on':''}${i!==S.mi&&!done?' dim':''}" id="m${i}" data-act="m:${i}" style="left:${x}px;top:200px;width:480px;height:440px;cursor:pointer"><div class="mn">${i+1}</div><div style="position:absolute;left:20px;top:50px">${done?scene(m.help,m.hp,440,360):scene([[m.c,m.e]],m.p,440,360)}</div></div>`);});
-    if(S.thx)add(cFrame('Thank you!',700,{a:1}));
+      add(`<div class="mom${i===S.mi?' on':''}${i!==S.mi&&!done?' dim':''}" id="m${i}" data-act="m:${i}" style="left:${x}px;top:160px;width:480px;height:450px;cursor:pointer"><div class="mn">${i+1}</div><div style="position:absolute;left:20px;top:50px">${done?scene(m.help,m.hp,440,360):scene([[m.c,m.e]],m.p,440,360)}</div></div>`);});
+    if(S.thx)add(bbSent('Thank you!'));
   }else if(n===6){
-    makeFig('alex',650,150,480);
+    add(figB('alex',490,480));
+    add(litC('alex',420,150,{fs:36}));
     add(prop('box',540,430,220,{z:6}));
-    if(S.ex===1){add(prop('pencilsFloor',760,600,160,{cls:'fall'}));}
-    if(S.efr===1)add(cFrame('I need help.',130,{a:1}));
-    if(S.efr===2)add(cFrame('Can I help?',130,{a:1}));
-    if(S.efr===3)add(cFrame('Yes, please! Thank you!',130,{a:1}));
-    if(S.ex===2)add(prop('torn',1100,250,260,{pop:'t2'}));
+    if(S.ex===1)add(prop('pencilsFloor',760,600,160,{cls:'fall'}));
+    if(S.ex===2)add(prop('torn',1100,300,260,{pop:'t2'}));
+    if(S.efr===1)add(bbSent('I need help.'));
+    if(S.efr===2)add(bbSent('Can I help?'));
+    if(S.efr===3)add(bbSent('Yes, please! Thank you!'));
   }
 }
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
@@ -144,7 +150,7 @@ function onDone(m){}
 function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'"Look at Zoe. What happened?"',q:1,f:()=>word('n_happened')},
-    {l:'Zoe: "Oh no! My picture!"',f:()=>sayLine('zoe','ohno')},
+    {l:'Zoe: "Oh no! My picture!"',f:()=>sayL('zoe','ohno')},
     {l:'"How does she feel?"',q:1,f:()=>word('n_howzoe'),m:'Sad.'},
     {l:'"What do you think Alex can say?"',q:1,f:()=>word('n_alexsay'),m:'Accept a simple prediction'},
     {l:'▶ Alex: "What\'s wrong, Zoe?" Zoe: "My picture!"',f:()=>talk([['alex','whatswrong_zoe'],['zoe','mypic']])}];
@@ -155,24 +161,24 @@ function stepsFor0(n,c,N){
       {l:'Not yet: model it, they try again',f:()=>word(d.k==='thanks'?'w_thanks':'w_'+d.k)}]:[])];}
   if(n===3)return[
     {l:'Picture 1: Zoe sees her torn picture',on:S.mo===0,f:()=>set({mo:0,ln:-1})},
-    {l:'The story, one line at a time (⏸ = pause for the child)',btns:STORY.map(([cc,k,m],i)=>({t:`${[0,2,5].includes(i)?'⏸ ':''}${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,f:()=>{set({mo:Math.max(S.mo,m),ln:i});sayLine(cc,k);}}))},
-    {l:'▶ Play the whole story',f:()=>{(async()=>{const t=++seqTok;for(let i=0;i<STORY.length;i++){if(t!==seqTok)return;const [cc,k,m]=STORY[i];set({mo:Math.max(S.mo,m),ln:i});sayLine(cc,k);await waitDone(cc,k);await wait(500);}})();}},
+    {l:'The story, one line at a time (⏸ = pause for the child)',btns:STORY.map(([cc,k,m],i)=>({t:`${[0,2,5].includes(i)?'⏸ ':''}${CH[cc].name}: ${LINES[k].t}`,on:S.ln===i,f:()=>{set({mo:Math.max(S.mo,m),ln:i});sayL(cc,k);}}))},
+    {l:'▶ Play the whole story',f:()=>{(async()=>{const t=++seqTok;for(let i=0;i<STORY.length;i++){if(t!==seqTok)return;const [cc,k,m]=STORY[i];set({mo:Math.max(S.mo,m),ln:i});sayL(cc,k);await waitDone(cc,k);await wait(500);}})();}},
     {l:'The child said it ✓ star',f:()=>fire({t:'celebrate'})},
     {l:'Model once',btns:[{t:'▶ My picture is torn.',f:()=>word('m_torn')},{t:'▶ Yes, please.',f:()=>word('m_yesplease')},{t:'▶ Thank you!',f:()=>word('m_thankyou')}]}];
   if(n===4){const s=SIT[S.si];return[
     {l:'Situation',btns:SIT.map((x,i)=>({t:`${'ABC'[i]}: ${CH[x.c].name}`,on:S.si===i,f:()=>{S.cast[4]=[x.c];S.expr[x.c]=x.e;set({si:i,sfr:0});}}))},
-    {l:`You (or Alex) ask: "${LINES[s.ask].t}"`,q:1,f:()=>sayLine('alex',s.ask),m:'The child answers as '+CH[s.c].name},
+    {l:`You (or Alex) ask: "${LINES[s.ask].t}"`,q:1,f:()=>sayL('alex',s.ask),m:'The child answers as '+CH[s.c].name},
     {l:`They answered ✓ show "${s.full}"`,f:()=>{set({sfr:2});fire({t:'celebrate'});}},
-    {l:'Not yet: two possible answers',btns:[{t:'▶ '+LINES[s.ans].t,f:()=>sayLine(s.c,s.ans)},{t:"▶ I'm sad.",f:()=>word('w_sad')}]},
-    ...(s.offer?[{l:'Invite the child to offer: "Can I help?"',q:1,f:()=>word('n_m3')},{l:'They offered ✓ "Can I help?" Isla: "Yes, please!"',f:()=>{set({sfr:3});S.expr.isla='happy';fire({t:'celebrate'});setTimeout(()=>sayLine('isla','yesplease2'),900);}}]
-      :S.si===1?[{l:'Then ask: "Can I help?"',q:1,f:()=>sayLine('alex','canihelp'),m:'Yes, please.'},{l:'They said "Yes, please." ✓',f:()=>{S.expr.leo='happy';set({sfr:2});fire({t:'celebrate'});}}]:[])];}
+    {l:'Not yet: two possible answers',btns:[{t:'▶ '+LINES[s.ans].t,f:()=>sayL(s.c,s.ans)},{t:"▶ I'm sad.",f:()=>word('w_sad')}]},
+    ...(s.offer?[{l:'Invite the child to offer: "Can I help?"',q:1,f:()=>word('n_m3')},{l:'They offered ✓ "Can I help?" Isla: "Yes, please!"',f:()=>{set({sfr:3});S.expr.isla='happy';fire({t:'celebrate'});setTimeout(()=>sayL('isla','yesplease2'),900);}}]
+      :S.si===1?[{l:'Then ask: "Can I help?"',q:1,f:()=>sayL('alex','canihelp'),m:'Yes, please.'},{l:'They said "Yes, please." ✓',f:()=>{S.expr.leo='happy';set({sfr:2});fire({t:'celebrate'});}}]:[])];}
   if(n===5){const m=MIS[S.mi];return[
     {l:'Mission',btns:MIS.map((x,i)=>({t:`${i+1}: ${CH[x.c].name}`,on:S.mi===i,f:()=>set({mi:i,thx:0})}))},
     {l:`"${LINES[m.q].t}"`,q:1,f:()=>word(m.q)},
     {l:'They said "Can I help?" ✓ show the friends helping + star',hot:1,f:()=>{if(!S.msaid.includes(S.mi)){set({msaid:S.msaid.concat([S.mi])});fire({t:'celebrate'});}}},
     {l:'Not yet: "Can I…" (then wait)',f:()=>word('n_cani')},
     {l:'After a mission: "What can the friend say?"',q:1,f:()=>word('n_friend'),m:'Thank you!'},
-    {l:'They said "Thank you!" ✓',f:()=>{set({thx:1});sayLine(m.c,'thankyou',{nb:1});}},
+    {l:'They said "Thank you!" ✓',f:()=>{set({thx:1});sayL(m.c,'thankyou');}},
     {l:S.mi<2?'Next mission →':'All missions done! ★',f:()=>{if(S.mi<2)set({mi:S.mi+1,thx:0});}}];}
   if(n===6)return[
     {l:'"Oh! Look at Alex. What\'s wrong?"',q:1,f:()=>{set({ex:1,efr:0});word('n_alex');},m:'The child answers as Alex: "I need help."'},
@@ -183,3 +189,8 @@ function stepsFor0(n,c,N){
     {l:'They offered ✓ star',f:()=>{set({efr:2});fire({t:'celebrate'});}}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look',"Look at Zoe. What's wrong?"],2:['listen','Look, listen and say it.'],3:['story','Listen to the story.'],4:['talk',"What's wrong? Can I help?"],5:['play','Kindness Mission! Help your friends.'],6:['talk','Alex needs help. What do you say?'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

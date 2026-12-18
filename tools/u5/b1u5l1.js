@@ -20,7 +20,7 @@ const LINE_ORDER=['hello','letsgo','whatsee','whatelse','see_tree','see_lake','s
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['leo'],3:['leo','isla'],4:['zoe'],5:['alex'],6:['leo'],7:['isla'],8:['isla','alex','leo','zoe']};
-const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,quiz:0,clue:null,res:null,rv:0,
   bin:'tree',fr:0,seen:[],mode:'rep',
   dk:null,dstate:0,found:[],
   mine:[],said:[],
@@ -66,64 +66,69 @@ const WORD_LIST=NATURE.concat(['What can you see?','I can see a ___.']);
 const GUIDE=GUIDE_U5;
 const RECAP=[{k:'tree',t:'Named park things'},{k:'lake',t:'Said "I can see a…"'},{k:'ask',t:'Asked "What can you see?"'}];
 const RECAP_STEPS=(c,N)=>[
-  {l:`${N}: "What can you see?"`,q:1,f:()=>{set({rq:true});sayLine(c,'whatsee');}},
+  {l:`${N}: "What can you see?"`,f:()=>{set({rq:true});sayL(c,'whatsee');}},
   {l:'The child chose (or taps one)',btns:NATURE.map(k=>({t:k,on:S.rk===k,f:()=>set({rk:k})}))},
   {l:'Not yet: model it once',f:()=>{if(S.rk)word('m_'+S.rk);}},
   {l:'Child asks you: show "What can you see?"',f:()=>set({rq:!S.rq}),on:S.rq}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);},seqL=bbSeq;
+const SKY='#E3F3FF',GRASS='#A6D97E';
+const pcard=(k,x,y,w,h,o)=>bbCard(k,x,y,w,h,Object.assign({html:PK(k),t:PWD(k)},o||{}));
 function scene(add,o){o=o||{};NATURE.forEach(k=>{const p=SPOT[k];add(pk(k,p.x,p.y,p.w,{h:p.h,hl:o.hl===k,ok:o.ok&&o.ok.includes(k),id:'s_'+k,attr:`data-act="p:${k}"`,svgx:'preserveAspectRatio="none"'}));});}
 function recapStage(add,makeFig,cast,nm){
-  parkBg(add,{sun:false});
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  NATURE.forEach((k,i)=>add(pk(k,450+(i%3)*270,200+Math.floor(i/3)*230,200,{hl:S.rk===k,attr:`data-act="rk:${k}"`})));
-  if(S.rq)add(cFrame('What can you see?',660,{q:1,left:450,w:1300,fs:48}));
-  if(S.rk)add(cFrame(`I can see ${T(anA(S.rk))}.`,760,{a:1,left:450,w:1300,fs:48}));
-  recapBadges(add);
+  bbRoom(add,SKY,GRASS);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  NATURE.forEach((k,i)=>add(pcard(k,520+(i%3)*300,160+Math.floor(i/3)*235,270,215,{on:S.rk===k,act:'rk:'+k,fs:40})));
+  if(S.rk)add(bbSent(`I can see ${T(anA(S.rk))}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  parkBg(add);
+  if(n===1||n===4)parkBg(add,{sun:false});else bbRoom(add,SKY,GRASS);
   if(n===1){
-    makeFig(cast[0],1400,150,480);
     scene(add,{hl:S.hl});
+    add(bbFig(face(cast[0],'happy'),1250,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
   }else if(n===2){
-    makeFig(cast[0],1420,150,420);
-    NATURE.forEach((k,i)=>add(wcard(k,70+(i%3)*400,130+Math.floor(i/3)*330,360,300,{hl:S.hl===k,ok:S.res===k,nolab:S.quiz&&!(S.res===k&&S.rv)})));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    NATURE.forEach((k,i)=>add(pcard(k,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
-    makeFig(cast[0],1290,150,420);makeFig(cast[1],1490,150,420);
-    scene(add,{});
-    const p=SPOT[S.bin],d=Math.max(p.w,p.h)+40;
-    add(`<div style="position:absolute;left:0;top:84px;width:1240px;height:816px;overflow:hidden;z-index:5;pointer-events:none"><div class="binoc" style="left:${p.x+p.w/2-d/2}px;top:${p.y-84+p.h/2-d/2}px;width:${d}px;height:${d}px"></div></div>`);
-    if(S.fr===1)add(cFrame(`I can see ${GAP}.`,720,{q:1,left:40,w:1180}));
-    if(S.fr===2)add(cFrame(`I can see ${T(anA(S.bin))}.`,720,{a:1,left:40,w:1180}));
+    const [a,b]=cast;
+    add(`<div style="position:absolute;left:60px;top:150px;width:500px;height:500px;border-radius:50%;border:16px solid #1A1A1A;background:#E3F3FF;overflow:hidden;z-index:3;box-shadow:0 0 0 10px #4A4A4A"><div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:${GRASS}"></div><div style="position:absolute;left:70px;top:60px;width:340px;height:340px">${PK(S.bin)}</div></div>`);
+    add(bbFig(face(a,'happy'),760,860,480)+bbFig(face(b,'happy'),1170,860,520));
+    if(S.last[a])add(bbLit(S.last[a],700,270,{tx:110}));
+    if(S.last[b])add(bbLitR(S.last[b],160,{fs:S.last[b]==='see2'?34:40}));
+    if(S.fr)add(bbPill(S.fr===1?`I can see ${GAP}.`:`I can see ${T(anA(S.bin))}.`,670,46,50));
   }else if(n===4){
-    makeFig(cast[0],1400,150,450);
     scene(add,{hl:S.hl,ok:S.seen});
-    add(`<div class="idea" style="left:1230px;top:130px">${S.mode==='rep'?'Say it!':S.mode==='you'?'You choose!':'Ask '+T(CH[cast[0]].name)+'!'}</div>`);
-    if(S.fr===1)add(cFrame(`I can see ${GAP}.`,740,{q:1,left:40,w:1180}));
-    if(S.fr===2&&S.hl)add(cFrame(`I can see ${T(anA(S.hl))}.`,740,{a:1,left:40,w:1180}));
-    if(S.fr===3)add(cFrame('What can you see?',740,{q:1,left:40,w:1180}));
-    if(S.seen.length)add(starsRow(S.seen.length,1230,210,{of:6}));
+    add(bbFig(face(cast[0],'happy'),1250,860,540));
+    add(bbStars(S.seen.length,6,700,128));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],215,{fs:36}));
+    if(S.fr===1)add(bbSent(`I can see ${GAP}.`));
+    if(S.fr===2&&S.hl)add(bbSent(`I can see ${T(anA(S.hl))}.`));
+    if(S.fr===3)add(bbSent('What can you see?'));
   }else if(n===5){
-    makeFig(cast[0],1460,150,330,{tag:false});
-    add(`<div class="box5" style="left:330px;top:150px;width:620px;height:540px"></div>`);
-    if(S.dk){const sil=S.dstate===1;add(`<div class="pp${sil?' sil':''}" style="left:390px;top:200px;width:500px;height:440px;z-index:4">${PK(S.dk,'preserveAspectRatio="xMidYMid meet"')}</div>`);}
-    add(`<div class="fog${S.dstate>=1?' open':''}" id="fog" style="left:330px;top:150px;width:620px;height:540px" data-act="fog"><b>?</b></div>`);
-    if(S.dk&&S.dstate<2)add(`<div class="idea" style="left:360px;top:720px;font-size:34px;max-width:900px;white-space:normal">👂 ${T(CLUE[S.dk])}</div>`);
-    if(S.dstate===2)add(cFrame(`I can see ${T(anA(S.dk))}.`,720,{a:1,left:330,w:900,fs:50}));
-    add(starsRow(S.found.length,1000,160,{of:6}));
-    NATURE.forEach((k,i)=>{if(S.found.includes(k))add(pk(k,1000+(i%3)*130,280+Math.floor(i/3)*130,110,{ok:1}));});
+    add(`<div class="box5" style="left:330px;top:150px;width:620px;height:520px"></div>`);
+    if(S.dk){const sil=S.dstate===1;add(`<div class="pp${sil?' sil':''}" style="left:390px;top:190px;width:500px;height:440px;z-index:4">${PK(S.dk,'preserveAspectRatio="xMidYMid meet"')}</div>`);}
+    add(`<div class="fog${S.dstate>=1?' open':''}" id="fog" style="left:330px;top:150px;width:620px;height:520px" data-act="fog"><b>?</b></div>`);
+    if(S.dstate===2)add(bbSent(`I can see ${T(anA(S.dk))}.`));
+    add(bbStars(S.found.length,6,990,150));
+    NATURE.forEach((k,i)=>{if(S.found.includes(k))add(pk(k,995+(i%3)*120,250+Math.floor(i/3)*120,105,{ok:1}));});
+    add(bbFig(face(cast[0],S.dstate===2?'excited':'happy'),1345,860,380));
   }else if(n===6){
-    makeFig(cast[0],1450,150,420);
-    add(`<div class="box5" style="left:50px;top:140px;width:1180px;height:540px;overflow:hidden;background:#BFE2FF"><div class="tl" style="top:6px">${T(nm?nm+"'s park":'My park')}</div><div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:#9ED36A;border-top:5px solid #1A1A1A"></div></div>`);
-    S.mine.forEach(k=>{const p=SPOT[k];add(pk(k,80+p.x*.8,150+(p.y-130)*.8,p.w*.8,{h:p.h*.8,hl:S.hl===k,ok:S.said.includes(k),pop:'mine'+k,attr:`data-act="rm:${k}"`,svgx:'preserveAspectRatio="none"'}));});
-    if(!S.mine.length)add(`<div class="idea" style="left:420px;top:380px">Choose three things!</div>`);
-    NATURE.forEach((k,i)=>add(pk(k,90+i*190,700,150,{dim:S.mine.includes(k),attr:`data-act="add:${k}"`})));
+    add(`<div class="box5" style="left:40px;top:150px;width:1180px;height:520px;overflow:hidden;background:#BFE2FF"><div class="tl" style="top:6px">${T(nm?nm+"'s park":'My park')}</div><div style="position:absolute;left:0;right:0;bottom:0;height:290px;background:#9ED36A;border-top:5px solid #1A1A1A"></div></div>`);
+    S.mine.forEach(k=>{const p=SPOT[k];add(pk(k,70+p.x*.8,160+(p.y-130)*.78,p.w*.8,{h:p.h*.78,hl:S.hl===k,ok:S.said.includes(k),pop:'mine'+k,attr:`data-act="rm:${k}"`,svgx:'preserveAspectRatio="none"'}));});
+    NATURE.forEach((k,i)=>add(pk(k,80+i*190,705,150,{dim:S.mine.includes(k),attr:`data-act="add:${k}"`})));
+    add(bbFig(face(cast[0],'happy'),1250,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],200,{fs:36}));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===2&&S.clue)return{t:`Find the ${S.clue}.`,k:'ask'};
+  if(n===5&&S.dk&&S.dstate<2)return{t:CLUE[S.dk],k:'ask'};
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -140,10 +145,10 @@ function onDone(m){}
 function newClue(){const left=NATURE.filter(k=>!S.found.includes(k)&&k!==S.dk);const k=pick(left.length?left:NATURE);set({dk:k,dstate:0});word('clue_'+k);}
 function stepsFor0(n,c,N){
   if(n===1)return[
-    {l:`${N}: "Let's go to the park!"`,f:()=>sayLine(c,'letsgo')},
-    {l:'You ask "What can you see?"',q:1,f:()=>word('n_whatsee'),m:'Accept anything: pointing, names, any language'},
+    {l:`${N}: "Let's go to the park!"`,f:()=>sayL(c,'letsgo')},
+    {l:'"What can you see?"',q:1,f:()=>word('n_whatsee'),m:'Accept anything: pointing, names, any language'},
     {l:'Light up a thing and play the word',btns:NATURE.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
-    {l:`${N}: "Look!"`,f:()=>sayLine(c,'look')},
+    {l:`${N}: "Look!"`,f:()=>sayL(c,'look')},
     {l:'Lights off',f:()=>set({hl:null})}];
   if(n===2)return[
     {l:'Play a word (lights it up)',btns:NATURE.map(k=>({t:'▶ '+k,on:S.hl===k&&!S.quiz,f:()=>{set({hl:k,clue:null,quiz:0});word('w_'+k);}}))},
@@ -157,17 +162,17 @@ function stepsFor0(n,c,N){
     {l:'Move the binoculars (or the child taps a thing)',btns:[{t:'Random',hot:1,f:()=>set({bin:pick(NATURE.filter(x=>x!==S.bin)),fr:0})}].concat(NATURE.map(k=>({t:k,on:S.bin===k,f:()=>set({bin:k,fr:0})})))},
     {l:`Model 1: ${nm(A)} "What can you see?" → ${nm(B)} "I can see ${anA(S.bin)}."`,f:()=>seqLines2([[A,'whatsee'],[B,'see_'+S.bin]])},
     {l:`Model 2 (other answer): ${nm(B)} "I can see a flower. What can you see?"`,f:()=>{set({bin:'flower',fr:0});seqLines2([[A,'whatsee'],[B,'see2']]);}},
-    {l:`Child's turn: ${nm(A)} asks + frame "I can see ___."`,q:1,f:()=>{set({fr:1});sayLine(A,'whatsee');}},
+    {l:`Child's turn: ${nm(A)} asks + frame "I can see ___."`,q:1,f:()=>{set({fr:1});sayL(A,'whatsee');}},
     {l:'They said it ✓ show the full sentence',f:()=>{set({fr:2});fire({t:'celebrate'});},m:`"I can see ${anA(S.bin)}."`},
     {l:'Not yet: model once, they try again',f:()=>{set({fr:1});word('m_'+S.bin);}},
     {l:'Hide the frame',f:()=>set({fr:0})}];}
   if(n===4)return[
     {l:'Mode',btns:[{t:'1. Say it (you light it)',on:S.mode==='rep',f:()=>set({mode:'rep',fr:0,hl:null})},{t:'2. Your choice',on:S.mode==='you',f:()=>set({mode:'you',fr:0,hl:null})},{t:'3. Child asks',on:S.mode==='ask',f:()=>set({mode:'ask',fr:3,hl:null})}]},
-    ...(S.mode==='rep'?[{l:`Light one + ${N}: "What can you see?"`,btns:NATURE.map(k=>({t:k,on:S.hl===k,q:1,f:()=>{set({hl:k,fr:1});sayLine(c,'whatsee');}}))}]:[]),
-    ...(S.mode==='you'?[{l:`${N}: "What can you see?"`,q:1,f:()=>{set({fr:1,hl:null});sayLine(c,'whatsee');}},{l:`${N}: "What else?"`,q:1,f:()=>{set({fr:1,hl:null});sayLine(c,'whatelse');}},
+    ...(S.mode==='rep'?[{l:`Light one + ${N}: "What can you see?"`,btns:NATURE.map(k=>({t:k,on:S.hl===k,q:1,f:()=>{set({hl:k,fr:1});sayL(c,'whatsee');}}))}]:[]),
+    ...(S.mode==='you'?[{l:`${N}: "What can you see?"`,q:1,f:()=>{set({fr:1,hl:null});sayL(c,'whatsee');}},{l:`${N}: "What else?"`,q:1,f:()=>{set({fr:1,hl:null});sayL(c,'whatelse');}},
       {l:'They named (tap it) ✓',btns:NATURE.map(k=>({t:k,on:S.seen.includes(k),f:()=>{set({hl:k,fr:2,seen:S.seen.includes(k)?S.seen:S.seen.concat([k])});}}))}]:[]),
     ...(S.mode==='rep'?[{l:'They said it ✓',f:()=>{if(S.hl)set({fr:2,seen:S.seen.includes(S.hl)?S.seen:S.seen.concat([S.hl])});}}]:[]),
-    ...(S.mode==='ask'?[{l:`They asked ✓ ${N} answers (lights it up)`,f:()=>{const k=pick(NATURE);set({hl:k,fr:2});sayLine(c,'see_'+k);}},{l:'Show the question frame again',f:()=>set({fr:3,hl:null})}]:[]),
+    ...(S.mode==='ask'?[{l:`They asked ✓ ${N} answers (lights it up)`,f:()=>{const k=pick(NATURE);set({hl:k,fr:2});sayL(c,'see_'+k);}},{l:'Show the question frame again',f:()=>set({fr:3,hl:null})}]:[]),
     {l:'Not yet: model once, they try again',f:()=>{if(S.mode==='ask')word('n_whatsee');else if(S.hl)word('m_'+S.hl);}},
     {l:'Clear ticks',f:()=>set({seen:[],hl:null,fr:0})}];
   if(n===5){const k=S.dk;return[
@@ -179,12 +184,17 @@ function stepsFor0(n,c,N){
     {l:'New game',f:()=>set({found:[],dk:null,dstate:0})}];}
   if(n===6)return[
     {l:'"Tell me about your park."',q:1,f:()=>word('n_tell')},
-    {l:`${N}: "What can you see?" / "What else?"`,btns:[{t:'What can you see?',q:1,f:()=>sayLine(c,'whatsee')},{t:'What else?',q:1,f:()=>sayLine(c,'whatelse')}]},
+    {l:`${N}: "What can you see?" / "What else?"`,btns:[{t:'What can you see?',q:1,f:()=>sayL(c,'whatsee')},{t:'What else?',q:1,f:()=>sayL(c,'whatelse')}]},
     {l:`Described (${S.said.length}): tap each thing they describe`,btns:S.mine.map(k=>({t:k,on:S.said.includes(k),f:()=>{set({hl:k,said:tog(S.said,k)});if(!S.said.includes(k)&&S.said.length===2)fire({t:'celebrate'});}}))},
-    {l:`${N} answers about the park ("I can see a …")`,btns:S.mine.map(k=>({t:k,f:()=>{set({hl:k});sayLine(c,'see_'+k);}}))},
+    {l:`${N} answers about the park ("I can see a …")`,btns:S.mine.map(k=>({t:k,f:()=>{set({hl:k});sayL(c,'see_'+k);}}))},
     {l:'Add a thing for them (if they ask)',btns:NATURE.filter(k=>!S.mine.includes(k)).map(k=>({t:'+ '+k,f:()=>{if(S.mine.length<3)set({mine:S.mine.concat([k])});}}))},
     {l:'Empty the park',f:()=>set({mine:[],said:[],hl:null})}];
   return[];
 }
 // Two characters speak in turn.
-async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t!==seqTok)return;S.active=cc;sayLine(cc,k);await waitDone(cc,k);await wait(300);}}
+async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t!==seqTok)return;S.active=cc;sayL(cc,k);await waitDone(cc,k);await wait(300);}}
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','What can you see? Say "I can see…"'],4:['talk','What else can you see?'],5:['play','Listen to the clue. What is it?'],6:['talk','Make your park! Tell me.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

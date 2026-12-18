@@ -21,11 +21,11 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['alex'],2:['leo'],3:['alex','leo'],4:['zoe'],5:['isla'],6:['leo'],7:['alex'],8:['isla','alex','leo','zoe']};
 // The zoo map: where each place is drawn.
-const MAP={tree:{x:30,y:110,w:370},bench:{x:470,y:200,w:270},rock:{x:430,y:470,w:270},water:{x:780,y:440,w:340},box:{x:1060,y:190,w:250}};
+const MAP={tree:{x:30,y:130,w:370},bench:{x:470,y:220,w:270},rock:{x:430,y:490,w:270},water:{x:780,y:460,w:340},box:{x:1060,y:210,w:250}};
 // A zoo layout: [animal, count, loc] for each place (one group per place).
 function newLayout(target){const pl=shuffle(PLACES);const an=shuffle(ANIS.filter(k=>k!==target));if(target)an.unshift(target);
   return pl.map((p,i)=>[an[i],Math.random()<.35?2:1,pick(PREPS[p])+'_'+p]);}
-const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,lay1:[['monkey',1,'in_tree'],['snake',1,'on_rock'],['penguin',2,'in_water'],['kangaroo',1,'in_box'],['zebra',1,'under_bench']],
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,quiz:0,clue:null,res:null,rv:0,lay1:[['monkey',1,'in_tree'],['snake',1,'on_rock'],['penguin',2,'in_water'],['kangaroo',1,'in_box'],['zebra',1,'under_bench']],
   dk:'penguin',dn:1,dl:'on_bench',dfr:0,
   gk:'lion',gn:1,gl:'under_tree',gfr:0,
   mlay:newLayout('lion'),mt:0,open:[],mres:null,stars:0,
@@ -79,63 +79,72 @@ const RECAP_STEPS=(c,N)=>[
   {l:'Animal',btns:ANIS.map(k=>({t:k,on:S.rk===k,f:()=>set({rk:k,rfr:0})}))},
   {l:'One or two',btns:[1,2].map(x=>({t:String(x),on:S.rn===x,f:()=>set({rn:x,rfr:0})}))},
   {l:'Place',btns:LOCS.map(l=>({t:locT(l),on:S.rl===l,f:()=>set({rl:l,rfr:0})}))},
-  {l:`${N} asks`,q:1,f:()=>{set({rfr:1});sayLine(c,qKey(S.rk,S.rn));}},
+  {l:`${N} asks`,q:1,f:()=>{set({rfr:1});sayL(c,qKey(S.rk,S.rn));}},
   {l:'They answered ✓ show the sentence',f:()=>set({rfr:2})},
   {l:'Child asks you: show the question',f:()=>set({rfr:1})}];
 
-/* ---------- student screen ---------- */
-function mapLayout(add,lay,o){o=o||{};lay.forEach((g,i)=>{const p=g[2].split('_')[1],m=MAP[p];
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const SKY='#E6F4FF',GRASS='#A3D483';
+const zcard=(k,x,y,w,h,o)=>bbCard(k,x,y,w,h,Object.assign({html:ZOO.svg(k),t:k},o||{}));
+// Slide 1 map is narrower: the guide stands on the right.
+const MAP1={tree:{x:30,y:140,w:330},bench:{x:420,y:230,w:240},rock:{x:380,y:490,w:250},water:{x:680,y:450,w:320},box:{x:760,y:170,w:230}};
+function mapLayout(add,lay,o){o=o||{};const M=o.m||MAP;lay.forEach((g,i)=>{const p=g[2].split('_')[1],m=M[p];
   add(placeScene(p,m.x,m.y,m.w,o.hidden&&!o.hidden(i)?[]:grp(g),{prep:g[2].split('_')[0],hla:o.hl===g[0],pattr:`data-act="pl:${p}"`}));});}
 function recapStage(add,makeFig,cast,nm){
-  zooBg(add);
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  const p=S.rl.split('_')[1];add(placeScene(p,560,170,440,Array(S.rn).fill(S.rk),{prep:S.rl.split('_')[0]}));
-  if(S.rfr===1)add(cFrame(ques(S.rk,S.rn),660,{q:1,left:450,w:1300}));
-  if(S.rfr===2)add(cFrame(sent(S.rk,S.rn,S.rl),660,{a:1,left:450,w:1300}));
-  recapBadges(add);
+  bbRoom(add,SKY,GRASS);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80,fs:36}));
+  const p=S.rl.split('_')[1];add(placeScene(p,600,160,440,Array(S.rn).fill(S.rk),{prep:S.rl.split('_')[0]}));
+  if(S.rfr===1)add(bbSent(ques(S.rk,S.rn)));
+  if(S.rfr===2)add(bbSent(sent(S.rk,S.rn,S.rl)));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  zooBg(add);
+  bbRoom(add,SKY,GRASS);
   if(n===1){
-    makeFig(cast[0],1460,150,400,{tag:false});
-    mapLayout(add,S.lay1,{hl:S.hl});
-    S.lay1.forEach(g=>{const p=g[2].split('_')[1],m=MAP[p];add(`<div style="position:absolute;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.w}px;z-index:7;cursor:pointer" data-act="a:${g[0]}"></div>`);});
+    mapLayout(add,S.lay1,{hl:S.hl,m:MAP1});
+    S.lay1.forEach(g=>{const p=g[2].split('_')[1],m=MAP1[p];add(`<div style="position:absolute;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.w}px;z-index:7;cursor:pointer" data-act="a:${g[0]}"></div>`);});
+    add(bbFig(face(cast[0],'happy'),1260,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],170,{fs:38}));
   }else if(n===2){
-    makeFig(cast[0],1420,150,420);
-    NEW.forEach((k,i)=>add(aCard(k,60+i*330,130,300,330,{hl:S.hl===k,ok:S.res===k,id:'c_'+k,attr:`data-act="c:${k}"`,nolab:S.quiz&&!(S.res===k&&S.rv)})));
-    ANI1.forEach((k,i)=>add(ani(k,70+i*215,520,170,{hl:S.hl===k,id:'c_'+k,attr:`data-act="c:${k}"`,lab:!S.quiz})));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:790px;font-size:40px">Listen and find!</div>`);
+    NEW.forEach((k,i)=>add(zcard(k,40+i*310,150,290,300,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
+    ANI1.forEach((k,i)=>add(ani(k,50+i*200,500,170,{hl:S.hl===k,id:'c_'+k,attr:`data-act="c:${k}"`,lab:!S.quiz})));
+    add(bbFig(face(cast[0],'happy'),1300,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],230));
   }else if(n===3){
-    makeFig(cast[0],250,150,440);makeFig(cast[1],1350,150,440);
-    const p=S.dl.split('_')[1];add(placeScene(p,560,160,460,Array(S.dn).fill(S.dk),{prep:S.dl.split('_')[0]}));
-    if(S.dfr===1)add(cFrame(ques(S.dk,S.dn),660));
-    if(S.dfr===2)add(cFrame(sent(S.dk,S.dn,S.dl),660,{a:1}));
-    if(S.dfr===3)add(cFrame(`${S.dn>1?"They're":"It's"} ${GAP} the ${GAP}.`,660,{q:1}));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
+    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80,fs:36}));
+    if(S.last[b])add(bbLitR(S.last[b],250,{fs:36}));
+    const p=S.dl.split('_')[1];add(placeScene(p,570,160,450,Array(S.dn).fill(S.dk),{prep:S.dl.split('_')[0]}));
+    if(S.dfr===1)add(bbSent(ques(S.dk,S.dn)));
+    if(S.dfr===2)add(bbSent(sent(S.dk,S.dn,S.dl)));
+    if(S.dfr===3)add(bbSent(`${S.dn>1?"They're":"It's"} ${GAP} the ${GAP}.`));
   }else if(n===4){
-    makeFig(cast[0],1360,150,460);
-    const p=S.gl.split('_')[1];add(placeScene(p,380,160,480,Array(S.gn).fill(S.gk),{prep:S.gl.split('_')[0]}));
-    if(S.gfr===1)add(cFrame(ques(S.gk,S.gn),680,{left:260,w:1150}));
-    if(S.gfr===2)add(cFrame(sent(S.gk,S.gn,S.gl),680,{a:1,left:260,w:1150}));
-    if(S.gfr===3)add(cFrame(`${S.gn>1?"They're":"It's"} ${GAP} the ${GAP}.`,680,{q:1,left:260,w:1150}));
+    add(bbFig(face(cast[0],'happy'),1290,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:36}));
+    const p=S.gl.split('_')[1];add(placeScene(p,380,160,470,Array(S.gn).fill(S.gk),{prep:S.gl.split('_')[0]}));
+    if(S.gfr===1)add(bbSent(ques(S.gk,S.gn)));
+    if(S.gfr===2)add(bbSent(sent(S.gk,S.gn,S.gl)));
+    if(S.gfr===3)add(bbSent(`${S.gn>1?"They're":"It's"} ${GAP} the ${GAP}.`));
   }else if(n===5){
-    makeFig(cast[0],1470,150,320,{tag:false});
-    const tg=S.mlay[S.mt];
     mapLayout(add,S.mlay,{hidden:i=>S.open.includes(i)});
     S.mlay.forEach((g,i)=>{const p=g[2].split('_')[1],m=MAP[p];add(`<div class="cloud${S.open.includes(i)?' open':''}" id="cl_${i}" style="left:${m.x+m.w*.1}px;top:${m.y+m.w*.1}px;width:${m.w*.8}px;height:${m.w*.8}px" data-act="cl:${i}">?</div>`);});
-    add(starsRow(S.stars,1150,100,{of:6}));
-    add(`<div class="idea" style="left:40px;top:770px;font-size:40px;display:flex;align-items:center;gap:12px"><span style="display:inline-block;width:70px;height:70px">${ZOO.svg(tg[0])}</span>${T(ques(tg[0],tg[1]))}</div>`);
-    if(S.mres)add(cFrame(S.mres,770,{a:1,left:640,w:1450,fs:44}));
+    add(bbStars(S.stars,6,30,790));
+    add(bbFig(face(cast[0],'happy'),1325,860,400));
   }else if(n===6){
-    makeFig(cast[0],1470,150,320,{tag:false});
     mapLayout(add,S.tlay,{hl:S.tq});
-    const at=S.tat?MAP[S.tat]:{x:1160,y:620,w:160};
+    const at=S.tat?MAP[S.tat]:{x:1160,y:640,w:160};
     add(`<div class="mk" style="left:${at.x+at.w/2-55}px;top:${S.tat?at.y-60:at.y}px">${ZOO.svg('hat')}</div>`);
-    if(S.tfr===1&&S.tq){const g=S.tlay.find(x=>x[0]===S.tq);add(cFrame(ques(g[0],g[1]),780,{q:1,left:40,w:1400,fs:46}));}
-    if(S.tfr===2&&S.tq){const g=S.tlay.find(x=>x[0]===S.tq);add(cFrame(sent(g[0],g[1],g[2]),780,{a:1,left:40,w:1400,fs:46}));}
+    add(bbFig(face(cast[0],'happy'),1325,860,400));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===2&&S.clue)return{t:`Find the ${S.clue}.`,k:'ask'};
+  if(n===5){if(S.mres)return{t:S.mres,k:'praise'};const tg=S.mlay[S.mt];return{t:ques(tg[0],tg[1]),k:'ask'};}
+  if(n===6&&S.tq){const g=S.tlay.find(x=>x[0]===S.tq);if(S.tfr===1)return{t:ques(g[0],g[1]),k:'ask'};if(S.tfr===2)return{t:sent(g[0],g[1],g[2]),k:'praise'};}
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -154,7 +163,7 @@ function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'"What can you see?"',q:1,f:()=>word('n_see'),m:'Accept names and pointing'},
     {l:'Light up an animal (or the child taps one)',btns:S.lay1.map(g=>({t:g[0],on:S.hl===g[0],f:()=>{set({hl:g[0]});}}))},
-    {l:`${N} wonders: "Where is the …?"`,btns:S.lay1.map(g=>({t:ques(g[0],g[1]),q:1,f:()=>{set({hl:g[0]});sayLine(c,qKey(g[0],g[1]));}}))},
+    {l:`${N} wonders: "Where is the …?"`,btns:S.lay1.map(g=>({t:ques(g[0],g[1]),q:1,f:()=>{set({hl:g[0]});sayL(c,qKey(g[0],g[1]));}}))},
     {l:'Lights off',f:()=>set({hl:null})}];
   if(n===2)return[
     {l:'Play a new word (lights it up)',btns:NEW.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k,clue:null,quiz:0});word('w_'+k);}}))},
@@ -168,14 +177,14 @@ function stepsFor0(n,c,N){
     {l:'Animal',btns:['penguin','monkey','zebra','snake'].map(k=>({t:k,on:S.dk===k,f:()=>set({dk:k,dfr:0})}))},
     {l:'One or two',btns:[1,2].map(x=>({t:x===1?'one':'two',on:S.dn===x,f:()=>set({dn:x,dfr:0})}))},
     {l:'Move it',btns:LOCS.map(l=>({t:locT(l),on:S.dl===l,f:()=>set({dl:l,dfr:0})}))},
-    {l:`▶ ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{set({dfr:1});(async()=>{const t=++seqTok;const q=qKey(S.dk,S.dn),r=aKey(S.dn,S.dl);sayLine(a,q);await waitDone(a,q);if(t!==seqTok)return;await wait(300);set({dfr:2});sayLine(b,r);})();}},
-    {l:`Another answer: ${nm(b)} "Look! It's ${locT(S.dl)}!"`,f:()=>{set({dfr:2,dn:1});sayLine(b,'lookits_'+S.dl);}},
-    {l:`Child's turn: ${nm(a)} asks, frame "___ the ___."`,q:1,f:()=>{set({dfr:3});sayLine(a,qKey(S.dk,S.dn));}},
+    {l:`▶ ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{set({dfr:1});(async()=>{const t=++seqTok;const q=qKey(S.dk,S.dn),r=aKey(S.dn,S.dl);sayL(a,q);await waitDone(a,q);if(t!==seqTok)return;await wait(300);set({dfr:2});sayL(b,r);})();}},
+    {l:`Another answer: ${nm(b)} "Look! It's ${locT(S.dl)}!"`,f:()=>{set({dfr:2,dn:1});sayL(b,'lookits_'+S.dl);}},
+    {l:`Child's turn: ${nm(a)} asks, frame "___ the ___."`,q:1,f:()=>{set({dfr:3});sayL(a,qKey(S.dk,S.dn));}},
     {l:'They said it ✓ show the full sentence',f:()=>set({dfr:2})},
     {l:'Not yet: model once, they try again',f:()=>{set({dfr:3});word(mKey(S.dn,S.dl));}}];}
   if(n===4)return[
     {l:'New picture',btns:[{t:'Random',hot:1,f:()=>set({gk:pick(ANIS.filter(k=>k!==S.gk)),gn:Math.random()<.4?2:1,gl:pick(LOCS),gfr:0})},{t:S.gn>1?'Make it one':'Make it two',f:()=>set({gn:S.gn>1?1:2,gfr:0})}]},
-    {l:`${N}: "${ques(S.gk,S.gn)}"`,q:1,f:()=>{set({gfr:1});sayLine(c,qKey(S.gk,S.gn));}},
+    {l:`${N}: "${ques(S.gk,S.gn)}"`,q:1,f:()=>{set({gfr:1});sayL(c,qKey(S.gk,S.gn));}},
     {l:'Frame "___ the ___." (if they need it)',f:()=>set({gfr:3})},
     {l:'They answered ✓ show the sentence',f:()=>set({gfr:2}),m:sent(S.gk,S.gn,S.gl)},
     {l:'Not yet: model once, they try again',f:()=>{set({gfr:3});word(mKey(S.gn,S.gl));}},
@@ -195,3 +204,8 @@ function stepsFor0(n,c,N){
     {l:'New zoo map',f:()=>set({tlay:newLayout(),tat:null,tq:null,tfr:0})}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look at the zoo! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','Where is it? In, on or under?'],4:['talk','Where is it? Tell me!'],5:['play','Where is it? Say the place!'],6:['talk','Be the zoo guide! Where is it?'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

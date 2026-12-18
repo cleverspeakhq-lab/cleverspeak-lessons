@@ -27,7 +27,7 @@ const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['alex'],3:['leo'],4:['zoe'],5:['isla'],6:['alex'],7:['zoe'],8:['isla'],9:['isla','alex','leo','zoe']};
 const SET5=()=>shuffle(['crayon','balloon','bag','pencil','marker','pot']).slice(0,5).map((k,i)=>[k,shuffle(CORE)[0]]);
 const newRounds=()=>shuffle(CORE).map(c=>({c,ch:shuffle([c].concat(shuffle(CORE.filter(x=>x!==c)).slice(0,3)))}));
-const STATE0=()=>({hl:null,mode:'cards',lab:true,obj:null,reveal:false,choice:null,ask:false,frameOn:false,the:false,turn:'me',set:SET5(),
+const STATE0=()=>({cap:null,lit:null,hl:null,mode:'cards',lab:true,obj:null,reveal:false,choice:null,ask:false,frameOn:false,the:false,turn:'me',set:SET5(),
   rounds:newRounds(),round:0,got:null,miss:[],res:{},spoken:{},showWord:false,sel:null,color:null,fills:{},mix:CORE.slice()});
 
 const SLIDES=[
@@ -75,7 +75,7 @@ const GUIDE=[['No answer','Two color choices, or the first sound. Don\'t play th
 const RECAP=[{k:'blob',col:COL.red,t:'Named colors'},{k:'ask',t:'Asked "What color is it?"'},{k:'pencil',col:COL.blue,t:'Told me about things'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Last color',btns:CORE.map(x=>({t:x,on:S.obj===x,f:()=>set({obj:x,reveal:false})}))},
-  {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!S.obj)set({obj:'blue'});sayLine(c,'whatcolor');}},
+  {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!S.obj)set({obj:'blue'});sayL(c,'whatcolor');}},
   {l:'Show the words (after they say it)',f:()=>set({reveal:!S.reveal}),on:S.reveal}];
 
 /* ---------- student screen ---------- */
@@ -100,58 +100,65 @@ function picSvg(fills,hl,act,areas){
 const PIC1={sky:'blue',sun:'yellow',cloud:'white',crown:null,walls:'red',roof:'black',door:'yellow'};
 const AREA_WORD={sky:'sky',sun:'sun',cloud:'cloud',walls:'house',roof:'roof',door:'door',crown:'tree'};
 const PIC7=['sun','roof','walls','crown'];
+const sayL=bbSay,seqL=bbSeq;
+function recapStage(add,makeFig,cast,nm){
+  bbRoom(add);
+  add(bbFig(face(cast[0],'excited'),60,860,560));
+  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
+  if(S.obj)add(bbCard('balloon',560,170,460,470,{html:CSObj.svg('balloon','',COL[S.obj]),t:S.reveal?S.obj:'',fs:54}));
+  else CORE.forEach((c,i)=>add(swatch(c,470+i*210,240,180,260,{lab:true})));
+  if(S.obj)add(bbSent(S.reveal?`It's ${S.obj}.`:`It's ${GAP}.`));
+}
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add);
   if(n===1){
-    makeFig(cast[0],230,150,540,{pose:'art'});
-    add(`<div class="easel" style="left:470px;top:120px;width:1020px;height:700px"><div style="position:absolute;left:0;top:0;width:1020px;height:700px">${picSvg(Object.assign({},PIC1,{crown:'white'}),S.hl,1,['sky','sun','cloud','walls','roof','door'])}</div></div>`);
+    add(`<div style="position:absolute;left:60px;top:160px;width:820px;height:562px;z-index:3">${picSvg(Object.assign({},PIC1,{crown:'white'}),S.hl,1,['sky','sun','cloud','walls','roof','door'])}</div>`);
+    add(bbFig(face(cast[0],'excited'),1240,860,600));
+    if(S.lit)add(bbLit(S.lit,920,160,{r:1,tx:140}));
   }else if(n===2){
-    makeFig(cast[0],230,150,500);
-    if(S.mode==='cards'){
-      add(`<div class="title" style="left:460px;text-align:left">Colors</div>`);
-      CORE.forEach((c,i)=>{const x=460+i*220;add(swatch(c,x,240,190,330,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+48,600,'play:'+c));});
-    }else{
-      add(`<div class="title" style="left:460px;text-align:left">Where is it?</div>`);
-      S.mix.forEach((c,i)=>add(swatch(c,460+i*220,260,190,260,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
-    }
+    add(bbFig(face(cast[0],'happy'),30,860,500));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
+    if(S.mode==='cards')CORE.forEach((c,i)=>{const x=430+i*225;add(swatch(c,x,270,195,330,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+52,620,'play:'+c));});
+    else S.mix.forEach((c,i)=>add(swatch(c,430+i*225,290,195,280,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
   }else if(n===3){
-    makeFig(cast[0],300,150,560);
-    add(frame('What color is it?',640,120,{q:1}));
+    add(bbFig(face(cast[0],'happy'),30,860,540));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
     if(S.obj){
-      add(objHtml('balloon',770,230,400,{pop:1,col:COL[S.obj]}));
-      add(frame(S.reveal?`It's ${T(S.obj)}.`:`It's ${GAP}.`,760,680,{a:S.reveal}));
-      if(S.choice&&!S.reveal)S.choice.forEach((c,i)=>add(swatch(c,1240,250+i*220,170,170,{})));
-    }
-    if(S.ask)add(frame('What color…?',1150,680,{q:1,fs:46}));
+      add(bbCard('balloon',580,170,440,470,{html:CSObj.svg('balloon','',COL[S.obj]),t:S.reveal?S.obj:'',fs:54}));
+      if(S.choice&&!S.reveal)S.choice.forEach((c,i)=>add(swatch(c,1150,190+i*230,180,190,{})));
+      add(bbSent(S.reveal?`It's ${S.obj}.`:(S.ask&&S.lit!=='yourturn'?'What color is it?':`It's ${GAP}.`)));
+    }else if(S.ask)add(bbSent('What color is it?'));
   }else if(n===4){
-    makeFig(cast[0],260,150,520);
+    add(bbFig(face(cast[0],'happy'),20,860,520));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
     const o=S.hl,oc=o?MYOBJ.find(m=>m[0]===o)[1]:null;
-    MYOBJ.forEach(([k,c],i)=>add(objHtml(DRAW[k],500+i*215,200,190,{card:1,h:210,col:COL[c],hl:o===k,dim:!!o&&o!==k,attr:`data-act="obj:${k}"`})));
+    MYOBJ.forEach(([k,c],i)=>add(bbCard(DRAW[k],320+i*250,270,220,260,{html:CSObj.svg(DRAW[k],'',COL[c]),t:'',on:o===k,dim:!!o&&o!==k,act:'obj:'+k})));
     const w=S.the?'The':'My';
-    add(frame(S.frameOn&&o?`${w} ${T(o)} is ${T(oc)}.`:`${w} ${GAP} is ${GAP}.`,620,560,{a:S.frameOn&&!!o}));
+    add(bbSent(S.frameOn&&o?`${w} ${o} is ${oc}.`:`${w} ${GAP} is ${GAP}.`));
   }else if(n===5){
-    makeFig(cast[0],260,150,520);
-    add(turnHtml(520,110));add(frame('What color is it?',1010,104,{q:1,fs:46}));
-    add(`<div style="position:absolute;left:500px;top:200px;width:1020px;height:560px;background:#FFF8F1;border:6px solid #C98B4E;border-radius:40px;z-index:2"></div>`);
-    S.set.forEach(([k,c],i)=>{const r=i<3?0:1,col=r?i-3:i;add(objHtml(k,(r?690:560)+col*310,230+r*260,220,{col:COL[c],hl:S.hl===i,attr:`data-act="obj:${i}"`}));});
-    if(S.frameOn)add(frame(`My ${GAP} is ${GAP}.`,700,780,{fs:44}));
+    add(bbFig(face(cast[0],'happy'),30,860,540));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:80}));
+    add(bbTurn(1150,150));
+    S.set.forEach(([k,c],i)=>{const r=i<3?0:1,col=r?i-3:i;add(bbCard(k,(r?660:490)+col*350,230+r*250,310,225,{html:CSObj.svg(k,'',COL[c]),t:'',on:S.hl===i,act:'obj:'+i}));});
+    if(S.frameOn)add(bbSent(`My ${GAP} is ${GAP}.`));
   }else if(n===6){
     const R=S.rounds[S.round];
-    makeFig(cast[0],230,150,480);
-    add(`<div class="title" style="left:460px;text-align:left">${S.got?'What color is it?':'Listen and click!'}</div>`);
-    add(spk(1380,108,'replay'));
-    R.ch.forEach((c,i)=>add(swatch(c,460+i*265,250,230,330,{ok:S.got===c,dim:!!S.got&&S.got!==c,lab:S.got===c&&S.showWord,attr:S.got?'':`data-act="pick:${c}" id="sw_${c}"`})));
-    if(S.got)add(frame(`It's ${GAP}.`,740,640,{}));
-    add(`<div class="dots5" style="left:760px;top:790px">${S.rounds.map((r,i)=>`<i class="${i===S.round?'on':(S.spoken[i]?'done':'')}"></i>`).join('')}</div>`);
+    add(bbFig(face(cast[0],S.got?'excited':'happy'),30,860,500));
+    if(S.lit)add(bbLit(S.lit,30,160,{tx:90}));
+    add(spk(1450,150,'replay'));
+    R.ch.forEach((c,i)=>add(swatch(c,420+i*265,250,230,320,{ok:S.got===c,dim:!!S.got&&S.got!==c,lab:S.got===c&&S.showWord,attr:S.got?'':`data-act="pick:${c}" id="sw_${c}"`})));
+    add(bbStars(Object.keys(S.spoken).length,5,640,600));
+    if(S.got)add(bbSent(`It's ${GAP}.`));
   }else if(n===7){
-    makeFig(cast[0],1420,150,480);
-    add(`<div class="easel" style="left:60px;top:110px;width:980px;height:672px">${picSvg(S.fills,S.sel,1,PIC7)}</div>`);
-    add(`<div class="pal" style="left:1090px;top:130px;flex-direction:column">${CORE.map(c=>`<div class="dab${S.color===c?' on':''}" style="background:${COL[c]}" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
-    add(frame(`I want ${GAP}.`,90,800,{fs:40}));add(frame(`The ${S.sel?T(AREA_WORD[S.sel]):GAP} is ${GAP}.`,500,800,{fs:40}));
+    add(`<div style="position:absolute;left:40px;top:160px;width:820px;height:562px;z-index:3">${picSvg(S.fills,S.sel,1,PIC7)}</div>`);
+    add(`<div class="pal" style="left:900px;top:190px;flex-direction:column;gap:12px">${CORE.map(c=>`<div class="dab${S.color===c?' on':''}" style="background:${COL[c]}" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
+    add(bbFig(face(cast[0],'happy'),1290,860,600));
+    if(S.lit)add(bbLit(S.lit,1060,160,{r:1,tx:110,fs:36}));
+    add(bbSent(S.sel?`The ${AREA_WORD[S.sel]} is ${GAP}.`:`I want ${GAP}.`));
   }
 }
-function afterRender(n){
-  if(n===8&&S.obj){const ov=stage.querySelector('#ov');ov.insertAdjacentHTML('beforeend',objHtml('balloon',660,570,210,{col:COL[S.obj],pop:1})+(S.reveal?frame(`It's ${T(S.obj)}.`,900,640,{a:1}):''));}
-}
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function pick(c){
@@ -173,28 +180,28 @@ function onDone(m){}
 function stepsFor(n,c,N){
   const cb=(isOn,f)=>CORE.map(x=>({t:x,on:isOn(x),f:()=>f(x)}));
   if(n===1)return[
-    {l:`${N}: "Look at all these colors!"`,f:()=>sayLine(c,'lookcolors')},
-    {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayLine(c,'whatcolors')},
+    {l:`${N}: "Look at all these colors!"`,f:()=>sayL(c,'lookcolors')},
+    {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayL(c,'whatcolors')},
     {l:'Light up the part they point at',btns:['walls','sun','sky','roof','cloud','door'].map(a=>({t:`${AREA_WORD[a]} (${PIC1[a]})`,on:S.hl===a,f:()=>set({hl:S.hl===a?null:a})}))},
     {l:'Model one color word (if they don\'t know it)',row:CORE.map(x=>'w_'+x),c:'narr'}];
   if(n===2){if(S.mode==='cards')return[
     {l:'Play a color (highlights the card)',btns:CORE.map(x=>({t:'▶ '+x,q:1,on:S.hl===x,f:()=>{set({hl:x});word('w_'+x);}}))},
     {l:'Mix them up, no words: "Where is …?"',f:()=>set({mode:'mix',mix:shuffle(CORE),hl:null})}];
     return[
-    {l:`${N} asks "Where is …?"`,btns:CORE.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayLine(c,'where_'+x);}}))},
+    {l:`${N} asks "Where is …?"`,btns:CORE.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayL(c,'where_'+x);}}))},
     {l:'Light up the one they pointed at',btns:cb(x=>S.hl===x,x=>set({hl:S.hl===x?null:x}))},
     {l:'Mix again',f:()=>set({mix:shuffle(CORE),hl:null})},
     {l:'Back to the cards with words',f:()=>set({mode:'cards',hl:null})}];}
   if(n===3){const o=S.obj;return[
-    {l:`Model red: ${N} "What color is it? It's red."`,f:()=>{set({obj:'red',reveal:true,choice:null});seqLines(c,['whatcolor','its_red']);}},
+    {l:`Model red: ${N} "What color is it? It's red."`,f:()=>{set({obj:'red',reveal:true,choice:null});seqL(c,['whatcolor','its_red']);}},
     {l:'Next color (answer stays hidden)',btns:cb(x=>o===x,x=>set({obj:x,reveal:false,choice:null}))},
-    {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!o)set({obj:'yellow'});sayLine(c,'whatcolor');}},
+    {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!o)set({obj:'yellow'});sayL(c,'whatcolor');}},
     {l:'Support: two color choices',f:()=>set({choice:S.choice?null:shuffle2(o||'yellow',(o||'yellow')==='black'?'white':'black')}),on:!!S.choice},
     {l:o?`Show "It's ${o}." (after they try)`:'Show the answer (choose a color first)',f:()=>{if(o)set({reveal:!S.reveal,choice:null});},on:S.reveal},
-    o?{l:`${N}: "It's ${o}."`,f:()=>{set({reveal:true,choice:null});sayLine(c,'its_'+o);}}:{l:'(the model line appears when a color is chosen)',note:''},
-    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayLine(c,'yourturn');},on:S.ask}];}
+    o?{l:`${N}: "It's ${o}."`,f:()=>{set({reveal:true,choice:null});sayL(c,'its_'+o);}}:{l:'(the model line appears when a color is chosen)',note:''},
+    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayL(c,'yourturn');},on:S.ask}];}
   if(n===4){const o=S.hl;return[
-    {l:`Model: ${N} "My pencil is red."`,f:()=>{set({hl:'pencil',frameOn:true});sayLine(c,'my_pencil');}},
+    {l:`Model: ${N} "My pencil is red."`,f:()=>{set({hl:'pencil',frameOn:true});sayL(c,'my_pencil');}},
     {l:'Light up the next one ("Tell me about it.")',btns:MYOBJ.map(([k,cc])=>({t:`${cc} ${k}`,on:o===k,f:()=>set({hl:o===k?null:k,frameOn:false})}))},
     {l:o?`Show "${S.the?'The':'My'} ${o} is …" (after they try)`:'Show the words (light one up first)',f:()=>{if(o)set({frameOn:!S.frameOn});},on:S.frameOn},
     {l:'Frame: "My" or "The"',btns:[{t:'My ___ is ___.',on:!S.the,f:()=>set({the:false})},{t:'The ___ is ___.',on:S.the,f:()=>set({the:true})}]},
@@ -202,23 +209,23 @@ function stepsFor(n,c,N){
   if(n===5){const i=S.hl,cur=i!=null&&S.set[i]?S.set[i][1]:null;return[
     {l:'Whose turn?',btns:[{t:"Teacher's turn",on:S.turn==='me',f:()=>set({turn:'me'})},{t:'Your turn',on:S.turn==='you',f:()=>set({turn:'you'})}]},
     {l:'Light up the object',btns:S.set.map(([k,cc],j)=>({t:`${cc} ${W(k)}`,on:i===j,f:()=>set({hl:i===j?null:j})}))},
-    {l:`${N} asks "What color is it?"`,q:1,f:()=>{set({turn:'me'});sayLine(c,'whatcolor');}},
+    {l:`${N} asks "What color is it?"`,q:1,f:()=>{set({turn:'me'});sayL(c,'whatcolor');}},
     cur?{l:`${N} reacts or answers (${cur})`,row:['yes_'+cur,'its_'+cur,'like_'+cur]}:{l:'(reactions appear when one is lit)',note:''},
-    {l:`${N}: "Your turn. Ask me."`,q:1,f:()=>{set({turn:'you'});sayLine(c,'yourturn');}},
+    {l:`${N}: "Your turn. Ask me."`,q:1,f:()=>{set({turn:'you'});sayL(c,'yourturn');}},
     {l:'Show "My ___ is ___." (for one description)',f:()=>set({frameOn:!S.frameOn}),on:S.frameOn},
     {l:'New objects',f:()=>set({set:SET5(),hl:null})}];}
   if(n===6){const R=S.rounds[S.round];return[
     {l:`Round ${S.round+1} of 5: ▶ Play the color (${R.c})`,q:1,f:()=>word('w_'+R.c),m:'Replay any time'},
-    {l:`${N}: "Listen and click!"`,f:()=>sayLine(c,'listen'),m:'First round only'},
+    {l:`${N}: "Listen and click!"`,f:()=>sayL(c,'listen'),m:'First round only'},
     S.got?{l:`Found ${R.c}${S.miss.length?' (second try)':''}! They said "It's ${R.c}." ✓ star`,btns:[{t:'Independent',hot:1,on:S.spoken[S.round]==='i',f:()=>rec('i')},{t:'Prompted',on:S.spoken[S.round]==='p',f:()=>rec('p')},{t:'After a model',on:S.spoken[S.round]==='m',f:()=>rec('m')}]}
       :{l:'They point but can\'t click? Click for them',btns:R.ch.map(x=>({t:x,f:()=>pick(x)}))},
-    S.got?{l:`${N} asks "What color is it?"`,q:1,f:()=>sayLine(c,'whatcolor')}:{l:`Wrong click? ${N}: "Listen again." + replay`,f:()=>{seqLinesThen(c,'again',()=>word('w_'+R.c));}},
+    S.got?{l:`${N} asks "What color is it?"`,q:1,f:()=>sayL(c,'whatcolor')}:{l:`Wrong click? ${N}: "Listen again." + replay`,f:()=>{seqLinesThen(c,'again',()=>word('w_'+R.c));}},
     S.got?{l:`Show the word "${R.c}" (after they say it)`,f:()=>set({showWord:!S.showWord}),on:S.showWord}:{l:'Score so far (panel only)',note:`Found first try: ${Object.values(S.res).filter(v=>v==='first').length} · Spoken after the click: ${Object.keys(S.spoken).length}`},
-    ...(S.got&&!S.spoken[S.round]?[{l:`Not yet: ${N} models "It's ${R.c}.", they try again`,f:()=>sayLine(c,'its_'+R.c)}]:[]),
+    ...(S.got&&!S.spoken[S.round]?[{l:`Not yet: ${N} models "It's ${R.c}.", they try again`,f:()=>sayL(c,'its_'+R.c)}]:[]),
     !S.spoken[S.round]?{l:'Next round opens after they say it',note:S.got?'Waiting for "It\'s '+R.c+'."':'Waiting for a click.'}:
     {l:S.round<4?`Next round →`:'Last round. New game?',f:()=>{if(S.round<4)set({round:S.round+1,got:null,miss:[],showWord:false});else set({rounds:newRounds(),round:0,got:null,miss:[],res:{},spoken:{},showWord:false});}}];}
   if(n===7){return[
-    {l:`${N} asks "What color do you want?"`,q:1,f:()=>sayLine(c,'whatwant')},
+    {l:`${N} asks "What color do you want?"`,q:1,f:()=>sayL(c,'whatwant')},
     {l:'Part of the picture',btns:PIC7.map(a=>({t:AREA_WORD[a],on:S.sel===a,f:()=>set({sel:S.sel===a?null:a})}))},
     {l:S.sel?`Color the ${AREA_WORD[S.sel]}`:'Color (choose a part first)',btns:CORE.map(x=>({t:x,on:!!S.sel&&S.fills[S.sel]===x,f:()=>{if(S.sel)fill(S.sel,x);else set({color:x});}}))},
     {l:`${N} reacts`,row:['greatchoice','likeit','why']},
@@ -226,4 +233,9 @@ function stepsFor(n,c,N){
   return[];
 }
 function rec(k){if(S.spoken[S.round])return;const t=tally[S.slide]||(tally[S.slide]={i:0,p:0,m:0});t[k]++;tallyLog.push({s:S.slide,k});saveT();const sp=Object.assign({},S.spoken);sp[S.round]=k;set({spoken:sp,showWord:true});fire({t:'celebrate'});}
-async function seqLinesThen(c,k,then){sayLine(c,k);await waitDone(c,k);await wait(200);then();}
+async function seqLinesThen(c,k,then){sayL(c,k);await waitDone(c,k);await wait(200);then();}
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look! What colors can you see?'],2:['listen','Listen and say the color.'],3:['talk',"What color is it? Say \"It's…\""],4:['talk','Tell me! "My pencil is red."'],5:['talk',"Ask \"What color is it?\" Then answer!"],6:['play','Listen and click! Then say the color.'],7:['choose','Color my picture! What color do you want?'],8:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

@@ -401,6 +401,144 @@ const shuffle2=(a,b)=>Math.random()<.5?[a,b]:[b,a];
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 
 
+/* =================== BASIC BOOK-PAGE STYLE + TOOLBOX (shared, 2026-12-18) ===================
+   Added by tools/build.py to every lesson that calls bbAfter(n). Marc's "back to basics" student slides:
+   a top bar (type label + one instruction; the teacher's question or praise shows HERE, never over the picture),
+   static characters with speech bubbles, a sentence pill, picture cards. Plus the Toolbox teacher panel helpers. */
+/* ---------- basic book-page look (student screen only) ---------- */
+(function(){const css=`
+.stage.bb .top,.stage.bb .title{display:none!important}
+.stage.bb .turnb{left:auto;right:30px;bottom:auto;top:128px;transform:none}
+.bbh{position:absolute;left:0;right:0;top:0;height:118px;background:#fff;border-bottom:6px solid #FF8C1A;display:flex;align-items:center;gap:28px;padding:0 44px;z-index:8;box-sizing:border-box}
+.bbt{display:flex;align-items:center;gap:12px;color:#fff;font:700 30px Fredoka,system-ui,sans-serif;letter-spacing:1px;padding:12px 26px 12px 18px;border-radius:99px;white-space:nowrap}
+.bbt svg{width:44px;height:44px}
+.bbi{font:700 52px/1.05 Fredoka,system-ui,sans-serif;color:#16223F;flex:1}
+.bbq{display:flex;align-items:center;gap:18px;color:#0E6E78;font-size:46px}.bbq.praise{color:#1E7A46}
+.bbq i{flex:none;width:66px;height:66px;border-radius:50%;background:#1E9BA8;color:#fff;display:grid;place-items:center;font:800 44px Fredoka,system-ui,sans-serif;font-style:normal}.bbq.praise i{background:#29965C;font-size:38px}
+.bbh.cap{background:#E8F7F8}
+.bbp{font:600 22px Nunito,system-ui,sans-serif;color:#8a93a8;text-align:right;white-space:nowrap}.bbp b{display:block;font:700 40px Fredoka,system-ui,sans-serif;color:#16223F}
+.bbt.look{background:#2E86DE}.bbt.listen{background:#8E44AD}.bbt.story{background:#E0559A}.bbt.choose{background:#1FA67A}.bbt.play{background:#F39C12}.bbt.talk{background:#EF6A4C}.bbt.review{background:#2C4A85}
+.bbf{position:absolute;z-index:3;pointer-events:none}.bbf img{height:100%;display:block}
+.bbo{position:absolute;z-index:3}.bbo svg{width:100%;height:100%;display:block}
+.bbb{position:absolute;z-index:6;background:#fff;border:5px solid #1A1A1A;border-radius:36px;padding:14px 30px;font:700 44px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}
+.bbb:after{content:"";position:absolute;width:34px;height:34px;background:#fff;border:5px solid #1A1A1A;border-top:0;border-left:0;bottom:-21px;left:var(--tx,50px);transform:rotate(45deg)}
+.bbb.r:after{left:auto;right:var(--tx,50px)}
+.bbb>span.bt{position:relative;z-index:1}
+.bbb.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.06)}.bbb.on:after{border-color:#EF8A68}
+.bbb.new{animation:bbpop .3s ease-out}@keyframes bbpop{from{transform:scale(.6);opacity:0}}
+.bbs{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#fff;border:6px solid #16223F;border-radius:40px;padding:14px 50px;font:700 64px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap;box-shadow:0 10px 0 rgba(22,34,63,.15)}
+.bbs .gap{display:inline-block;min-width:120px;height:.9em;border-bottom:6px solid #EF8A68;vertical-align:baseline;margin:0 6px}
+.bbc{position:absolute;z-index:5;background:#fff;border:6px solid #1A1A1A;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;box-sizing:border-box;box-shadow:0 10px 0 rgba(0,0,0,.12);cursor:pointer;transition:transform .2s}
+.bbc .pic{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}.bbc .pic svg{max-width:100%;max-height:100%;height:100%}
+.bbc .pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.bbc .lab{font:700 46px Fredoka,system-ui,sans-serif;color:#16223F;margin-top:10px;white-space:nowrap}.bbc .lab.hid{visibility:hidden}
+.bbc .num{position:absolute;left:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:#FF8C1A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbc.on{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68;transform:scale(1.04)}
+.bbc.ok{border-color:#29965C;box-shadow:0 0 0 8px #29965C}
+.bbc.bbdim{opacity:.35}
+.bbc .tick,.bbk{position:absolute;z-index:7;width:76px;height:76px;border-radius:50%;background:#29965C;color:#fff;font:700 50px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbc .tick{right:-20px;top:-20px}
+.bbn{position:absolute;top:150px;width:740px;height:620px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:#EAF3FB;z-index:2}
+.bbn .room{position:absolute;inset:0}
+.bbn .cap{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:5px solid #1A1A1A;font:700 34px Nunito,system-ui,sans-serif;color:#16223F;padding:14px 22px;z-index:8;text-align:center}
+.bbn .cap.on{background:#FFE9DF}
+.bbn .pn{position:absolute;left:16px;top:16px;z-index:9;width:62px;height:62px;border-radius:50%;background:#E0559A;color:#fff;font:700 38px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:5px solid #1A1A1A}
+.bbn .bbb{font-size:34px;padding:10px 22px}
+.bbspot{position:absolute;z-index:2;background:rgba(255,255,255,.85);border:5px solid #1A1A1A;border-radius:36px}
+.bbspot.noisy{background:rgba(255,236,224,.95)}.bbspot.sel{border-color:#EF8A68;box-shadow:0 0 0 8px #EF8A68}
+.bbspot[data-act]{cursor:pointer}
+.bbstars{position:absolute;z-index:7;display:flex;gap:8px}.bbstars i{width:70px;height:70px;display:block;opacity:.25;filter:grayscale(1)}.bbstars i.on{opacity:1;filter:none}.bbstars svg{width:100%;height:100%}
+.bbsay{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:6px solid #FF8C1A;z-index:8;display:flex;align-items:center;gap:22px;padding:0 44px;font:700 34px Nunito,system-ui,sans-serif;color:#8a93a8}
+.bbsay span{border:5px solid #16223F;border-radius:26px;padding:10px 26px;font:700 42px Fredoka,system-ui,sans-serif;color:#16223F}
+.bbz{position:absolute;z-index:4;font:700 70px Fredoka,system-ui,sans-serif;color:#2C4A85;pointer-events:none}
+.bbnote{position:absolute;z-index:4;font:700 90px Fredoka,system-ui,sans-serif;color:#EF8A68;pointer-events:none}
+.shake{animation:shake .5s}
+.bbcap{position:absolute;left:50%;transform:translateX(-50%);top:132px;white-space:nowrap;z-index:20;max-width:760px;display:flex;align-items:center;gap:16px;background:#fff;border:6px solid #1E9BA8;border-radius:34px;padding:12px 30px 12px 12px;font:700 48px/1.15 Fredoka,system-ui,sans-serif;color:#16223F;box-shadow:0 10px 0 rgba(0,0,0,.15);}
+.bbcap i{flex:none;width:70px;height:70px;border-radius:50%;background:#1E9BA8;color:#fff;display:grid;place-items:center;font:800 46px Fredoka,system-ui,sans-serif;font-style:normal}
+.bbcap.praise{border-color:#29965C}.bbcap.praise i{background:#29965C;font-size:40px}
+`;try{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}catch(e){}})();
+const BB_ICON={
+ look:'<svg viewBox="0 0 48 48"><path d="M4 24q20-22 40 0-20 22-40 0z" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="#fff"/></svg>',
+ listen:'<svg viewBox="0 0 48 48"><path d="M14 20a10 10 0 1 1 20 0c0 7-8 9-8 16a6 6 0 0 1-11 2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M20 21a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ story:'<svg viewBox="0 0 48 48"><path d="M24 12q-9-5-19-3v28q10-2 19 3 9-5 19-3V9q-10-2-19 3zM24 12v28" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>',
+ choose:'<svg viewBox="0 0 48 48"><path d="M18 6v22l-5-4q-4-3-6 1l10 14q3 4 8 4h8q7 0 8-7l2-12q0-4-4-4h-12V6q0-4-4-4t-5 4z" fill="#fff"/></svg>',
+ play:'<svg viewBox="0 0 48 48"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="#fff"/></svg>',
+ talk:'<svg viewBox="0 0 48 48"><path d="M4 8h26v16H14l-7 6v-6H4z" fill="#fff"/><path d="M34 18h10v16h-3v6l-7-6H20v-6h14z" fill="#fff" opacity=".8"/></svg>',
+ review:'<svg viewBox="0 0 48 48"><path d="M8 25l10 10L40 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const BB_NAME={look:'LOOK',listen:'LISTEN',story:'STORY',choose:'CHOOSE',play:'GAME',talk:'TALK',review:'REVIEW'};
+const BB_WAVES='<svg viewBox="0 0 110 130"><path d="M20 40q20 25 0 50" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M48 22q34 43 0 86" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/><path d="M76 6q48 59 0 118" fill="none" stroke="#EF8A68" stroke-width="11" stroke-linecap="round"/></svg>';
+const LEO_BOOK=A+'leo_book.png';
+const face=(c,e)=>EXPR_DIR+c+'_'+e+'.png';
+// The header: type label + one instruction. When the teacher asks or praises, the words show HERE (never over the picture).
+function bbHead(sl){const c=S.cap||(typeof bbQ==='function'?bbQ():null);const mid=c?`<div class="bbi bbq ${c.k}"><i>${c.k==='praise'?'★':'?'}</i><span>${T(c.t)}</span></div>`:`<div class="bbi">${T(sl.line)}</div>`;return `<div class="bbh${c?' cap':''}"><div class="bbt ${sl.type}">${BB_ICON[sl.type]}${BB_NAME[sl.type]}</div>${mid}<div class="bbp"><b>${S.slide+1}</b>of ${SLIDES.length}</div></div>`;}
+const bbFig=(src,x,bot,h)=>`<div class="bbf" style="left:${x}px;top:${bot-h}px;height:${h}px"><img src="${src}" alt=""></div>`;
+const bbObj=(k,x,y,w,h,o)=>`<div class="bbo${o&&o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o&&o.act?` data-act="${o.act}"`:''}${o&&o.id?` id="${o.id}"`:''}>${typeof U8!=='undefined'?U8.svg(k):CSObj.svg(k)}</div>`;
+const bbWaves=(x,y,s)=>`<div class="waves on" style="left:${x}px;top:${y}px;width:${s*.85}px;height:${s}px">${BB_WAVES}</div>`;
+// A speech bubble. key = the line it shows; it lights up while that line plays.
+const bbBub=(k,x,y,o)=>{o=o||{};const t=o.t||LINES[k].t;return `<div class="bbb${o.r?' r':''}${S.hl===k?' on':''}${o.cls?' '+o.cls:''}" style="left:${x}px;top:${y}px${o.fs?';font-size:'+o.fs+'px':''}${o.tx?';--tx:'+o.tx+'px':''}"><span class="bt">${T(t)}</span></div>`;};
+const bbSent=t=>`<div class="bbs">${/<span/.test(t)?t:T(t)}</div>`;
+const bbBg=f=>{let s='';f(x=>s+=x);return s;};
+const BB_STAR='<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14l25 54 59 7-44 40 12 58-52-30-52 30 12-58-44-40 59-7z" fill="#FFC83D" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/></svg>';
+const bbStars=(n,of,x,y)=>`<div class="bbstars" style="left:${x}px;top:${y}px">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}">${BB_STAR}</i>`).join('')}</div>`;
+// Header, question / praise caption: every Unit 8 slide 1..last-1 (slides set type + line).
+function bbAfter(n){const st=document.getElementById('stage');if(!st)return;const sl=SLIDES[S.slide];const on=n>0&&n<LAST&&!!sl.type;st.classList.toggle('bb',on);
+  const ov=st.querySelector('#ov');if(!ov||!on)return;
+  ov.querySelectorAll('.bbh').forEach(e=>e.remove());ov.insertAdjacentHTML('beforeend',bbHead(sl));}
+/* ---------- Toolbox teacher panel (2026-12-18, Marc: a guide of what you CAN do, not orders) ---------- */
+// ask: shows the question on the student screen (tap again to hide) and plays its recording if there is one.
+// praise: shows the praise with a little sparkle. stuck: ideas only (no button). Rewards are added by the player.
+const ask=(t,k)=>({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});if(k)word(k);}});
+let praiseT=null;
+const praise=(t,extra)=>({t,f:()=>{clearTimeout(praiseT);set({cap:{t,k:'praise'}});fire({t:'celebrate'});if(extra)extra();praiseT=setTimeout(()=>{if(S.cap&&S.cap.k==='praise'){set({cap:null});drawTeacher();}},4000);}});
+const tip=t=>({t});
+const playIt=(t,f,on)=>({t,f,on});
+// Toolbox made from a lesson's step list (lessons built before the Toolbox): questions -> You can ask, buttons and actions -> You can play,
+// "✓" steps -> When they say it, "Not yet" -> If they're stuck. The lesson's "no answer" help and tips are added as ideas.
+const BB_PRAISE=['Great job!','Well done!','Good try!'];
+function autoToolbox(n,steps,o){o=o||{};const sl=SLIDES[S.slide];const g={ask:[],play:[],game:[],praise:[],stuck:[]},extra=[];
+  const clean=l=>String(l).replace(/^▶\s*/,'').replace(/\s*\((?:or|frame)[^)]*\)\s*$/,'').trim();
+  steps.forEach(s=>{const l=s.l||'';
+    if(s.btns){if(!s.btns.length)return;const isQ=s.btns.every(b=>b.q);extra.push({g:isQ?'ask':'play',t:clean(l.replace(/\s*\(.*\)\s*$/,'')),items:s.btns.map(b=>({t:String(b.t).replace(/^▶\s*/,''),on:b.on,f:b.f}))});return;}
+    if(s.row||!s.f)return;
+    if(/✓/.test(l)){g.game.push({t:'✓ '+clean(l.replace(/\s*✓\s*/,': ')).replace(/:\s*$/,''),f:s.f});return;}
+    if(/^Not yet/i.test(l)){g.stuck.push({t:clean(l.replace(/^Not yet:?\s*/i,'')).replace(/^./,c=>c.toUpperCase()),f:s.f});return;}
+    if(s.q&&/^"/.test(l)){const t=l.replace(/^"/,'').replace(/".*$/,'');g.ask.push({t,on:!!(S.cap&&S.cap.t===t),f:()=>{if(S.cap&&S.cap.t===t){set({cap:null});return;}set({cap:{t,k:'ask'}});s.f();}});return;}
+    g.play.push({t:clean(l),on:s.on,f:s.f});});
+  (o.ask||[]).forEach(t=>g.ask.push(ask(t)));
+  (o.praise||BB_PRAISE).forEach(t=>g.praise.push(praise(t)));
+  (sl.br||[]).filter(b=>/no answer|silen/i.test(b[0])).map(b=>b[1]).concat(o.tips||[]).forEach(t=>g.stuck.push(tip(t)));
+  const out=[];
+  if(g.ask.length)out.push({g:'ask',items:g.ask});
+  if(g.play.length)out.push({g:'play',items:g.play});
+  extra.forEach(x=>out.push(x));
+  if(g.game.length)out.push({g:'game',t:'When they say it',items:g.game});
+  out.push({g:'praise',items:g.praise});
+  if(g.stuck.length)out.push({g:'stuck',items:g.stuck});
+  return out;}
+
+/* ---------- Shared basic helpers for the Book 1 roll-out (2026-12-18) ---------- */
+// A plain room: soft wall, wooden floor (floor starts at y 700). Nothing busy behind the picture.
+function bbRoom(add,wall,floor){add(`<div style="position:absolute;inset:0;background:${wall||'#FFF4E6'}"></div><div style="position:absolute;left:0;right:0;top:700px;bottom:0;background:${floor||'repeating-linear-gradient(90deg,#E3B27A 0 160px,#D9A56C 160px 320px)'};border-top:6px solid #1A1A1A"></div>`);}
+// A picture card: picture + word. o: t (word), html (picture), hid (hide word), on, ok, num, act, id, fs, col.
+function bbCard(k,x,y,w,h,o){o=o||{};const t=o.t!=null?o.t:CSObj.word(k);return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}${o.dim?' bbdim':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${o.html||CSObj.svg(k,'',o.col)}</div>${t===''?'':`<div class="lab${o.hid?' hid':''}"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(t)}</div>`}</div>`;}
+// A sentence pill at a set height (bbSent sits at the bottom). x: left edge, or centred when left out.
+function bbPill(t,y,fs,x){return `<div class="bbs" style="bottom:auto;top:${y}px;font-size:${fs||48}px${x!=null?`;left:${x}px;transform:none`:''}">${/<span/.test(t)?t:T(t)}</div>`;}
+// A bubble lit while its line plays (S.lit holds the line key).
+function bbLit(k,x,y,o){return bbBub(k,x,y,Object.assign({fs:40,cls:S.lit===k?'on':''},o||{}));}
+// Say a line and light its bubble.
+function bbSay(c,k){set({lit:k});sayLine(c,k,{nb:1});}
+function bbSeq(c,ks){ks.forEach((k,i)=>setTimeout(()=>bbSay(c,k),i*1800));}
+// "You can say:" strip along the bottom (150px).
+const bbSayStrip=a=>`<div class="bbsay">You can say:${a.map(t=>`<span>${T(t)}</span>`).join('')}</div>`;
+// Toolbox from steps, turning line rows (["whatneed","whatwant"]) into buttons that light the character's bubble.
+function bbRows(steps,c){return steps.map(s=>s.row?{l:s.l,btns:s.row.filter(k=>LINES[k]).map(k=>({t:LINES[k].t,f:()=>{if(s.c==='narr'||LINES[k].who==='narr'){if(LINES[k].q)set({cap:{t:LINES[k].t,k:'ask'}});word(k);}else bbSay(s.c||c,k);}}))}:s);}
+// "Teacher's turn / Your turn" chips (S.turn = 'me' or 'you').
+const bbTurn=(x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;z-index:6;display:flex;gap:8px">${['me','you'].map(t=>`<span style="padding:6px 18px;border-radius:99px;font:700 30px Fredoka,system-ui,sans-serif;border:4px solid #16223F;${S.turn===t?'background:#16223F;color:#fff':'background:#fff;color:#16223F;opacity:.5'}">${t==='me'?"Teacher's turn":'Your turn'}</span>`).join('')}</div>`;
+// A bubble for a friend on the right: right edge near x=right (default 1575), tail on the right.
+function bbLitR(k,y,o){o=Object.assign({fs:40},o||{});const t=o.t||LINES[k].t,w=t.length*o.fs*.52+70;return bbLit(k,Math.max(20,(o.right||1575)-w),y,Object.assign({r:1,tx:Math.min(110,Math.max(40,w/2-30))},o));}
+// Play a narrator question and show it in the top bar.
+function bbAsk(k){set({cap:{t:LINES[k].t,k:'ask'}});word(k);}
+
 /* =================== THIS LESSON =================== */
 // SEARCH: An interactive online English lesson for young children: six more colors (green, purple, orange, pink, gray, brown), What color is it? It's ..., Blue and yellow make green, I think ..., with a student screen and a floating teacher panel. Paint mixing animations, a spin-the-wheel color mix game, a color recipe challenge, a recap and a goodbye slide.
 const LESSON={id:'b1u2l4',title:"Colors and Mixing",num:4};
@@ -433,7 +571,7 @@ const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1',whatc
 ['red','yellow','blue','white','black'].forEach(c=>{SHARED_FROM['its_'+c]='b1u2l2';SHARED_FROM['w_'+c]='b1u2l2';});
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo'],2:['zoe'],3:['isla'],4:['alex'],5:['leo'],6:['zoe'],7:['isla'],8:['isla'],9:['isla','alex','leo','zoe']};
-const STATE0=()=>({hl:null,mode:'cards',mix:MORE.slice(),mixed:null,choice:null,chunks:0,obj:null,reveal:false,ask:false,
+const STATE0=()=>({cap:null,lit:null,hl:null,mode:'cards',mix:MORE.slice(),mixed:null,choice:null,chunks:0,obj:null,reveal:false,ask:false,
   spin:null,angle:0,combo:null,think:false,a:null,b:null,next:'a',idea:null,sent:false,newc:false,said:false});
 
 const SLIDES=[
@@ -481,7 +619,7 @@ const GUIDE=[['No answer','Offer two colors to choose from. Mix only after they 
 const RECAP=[{k:'blob',col:COL.green,t:'Six new colors'},{k:'pot',col:COL.purple,t:'Mixed colors'},{k:'ask',t:'Told a recipe'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Last color',btns:MORE.map(x=>({t:x,on:S.obj===x,f:()=>set({obj:x,reveal:false})}))},
-  {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!S.obj)set({obj:'orange'});sayLine(c,'whatcolor');}},
+  {l:`${N} asks "What color is it?"`,q:1,f:()=>{if(!S.obj)set({obj:'orange'});sayL(c,'whatcolor');}},
   {l:'Show the words (after they say it)',f:()=>set({reveal:!S.reveal}),on:S.reveal}];
 
 /* ---------- student screen ---------- */
@@ -511,72 +649,78 @@ function wheelSvg(){
 }
 let wheelAt=0;
 function sent(a,b,r){return `${T(cap(a))} and ${T(b)} make ${T(r)}.`;}
+const sayL=bbSay,seqL=bbSeq;
+function recapStage(add,makeFig,cast,nm){
+  bbRoom(add);
+  add(bbFig(face(cast[0],'excited'),60,860,560));
+  if(S.lit)add(bbLit(S.lit,60,160,{tx:80}));
+  if(S.obj){add(swatch(S.obj,600,190,380,420,{}));add(bbSent(S.reveal?`It's ${S.obj}.`:`It's ${GAP}.`));}
+  else MORE.forEach((c,i)=>add(swatch(c,440+i*180,260,160,260,{lab:true})));
+}
 function renderSlide(n,add,makeFig,cast,nm){
+  bbRoom(add);
   if(n===1){
-    makeFig(cast[0],170,110,360,{tag:false});
-    add(mixer('blue','yellow','green',S.mixed));
-    if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1150+i*190,560,160,160,{})));
-    if(S.mixed)add(frame('Blue and yellow make green.',470,140,{a:1}));
+    add(mixer('blue','yellow','green',S.mixed,-250));
+    add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1300,860,520));
+    if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1010+i*150,560,130,130,{})));
+    if(S.lit)add(bbLit(S.lit,S.lit==='whathappen'?640:1000,150,{r:1,tx:110,fs:34}));
+    if(S.mixed)add(bbSent('Blue and yellow make green.'));
   }else if(n===2){
-    makeFig(cast[0],210,150,480);
-    if(S.mode==='cards'){
-      add(`<div class="title" style="left:420px;text-align:left">Six more colors</div>`);
-      MORE.forEach((c,i)=>{const x=420+i*192;add(swatch(c,x,240,170,320,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+38,590,'play:'+c));});
-    }else{
-      add(`<div class="title" style="left:420px;text-align:left">Where is it?</div>`);
-      S.mix.forEach((c,i)=>add(swatch(c,420+i*192,260,170,260,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
-    }
+    add(bbFig(face(cast[0],'happy'),20,860,500));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    if(S.mode==='cards')MORE.forEach((c,i)=>{const x=300+i*210;add(swatch(c,x,260,185,320,{lab:true,hl:S.hl===c,attr:`data-act="sw:${c}"`}));add(spk(x+46,610,'play:'+c));});
+    else S.mix.forEach((c,i)=>add(swatch(c,300+i*210,280,185,280,{hl:S.hl===c,attr:`data-act="sw:${c}"`})));
   }else if(n===3){
-    makeFig(cast[0],150,110,360,{tag:false});
-    add(mixer('blue','yellow','green',S.mixed));
+    add(mixer('blue','yellow','green',S.mixed,-250));
+    add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1300,860,520));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:36}));
     const ch=['Blue and yellow','make','green.'];
-    add(`<div class="chunks" style="top:120px">${ch.map((t,i)=>`<span class="${i<S.chunks?'hl':'off'}">${T(t)}</span>`).join('')}</div>`);
+    if(S.chunks)add(bbSent(ch.map((t,i)=>`<span style="${i<S.chunks?'':'opacity:.2'}">${T(t)}</span>`).join(' ')));
   }else if(n===4){
-    makeFig(cast[0],230,150,500);
-    add(frame('What color is it?',520,110,{q:1,fs:48}));
-    OBJ4.forEach(([k,c],i)=>{const r=i<3?0:1,col=i%3;add(objHtml(k,520+col*330,210+r*300,250,{card:1,h:260,col:COL[c],hl:S.hl===i,dim:S.hl!=null&&S.hl!==i,attr:`data-act="obj:${i}"`}));});
-    if(S.hl!=null){const c=OBJ4[S.hl][1];add(frame(S.reveal?`It's ${T(c)}.`:`It's ${GAP}.`,1200,110,{a:S.reveal,fs:48}));}
-    if(S.ask)add(frame('What color…?',1120,800,{q:1,fs:40}));
+    add(bbFig(face(cast[0],'happy'),20,860,520));
+    if(S.lit)add(bbLit(S.lit,20,160,{tx:80}));
+    OBJ4.forEach(([k,c],i)=>{const r=i<3?0:1,col=i%3;add(bbCard(k,470+col*350,175+r*285,300,255,{html:CSObj.svg(k,'',COL[c]),t:'',on:S.hl===i,dim:S.hl!=null&&S.hl!==i,act:'obj:'+i}));});
+    if(S.hl!=null){const c=OBJ4[S.hl][1];add(bbSent(S.reveal?`It's ${c}.`:`It's ${GAP}.`));}
+    else if(S.ask)add(bbSent('What color is it?'));
   }else if(n===5){
-    add(`<div class="wheel" style="left:90px;top:200px;width:560px;height:560px"><div class="disc" id="disc">${wheelSvg()}</div><svg class="ptr" viewBox="0 0 60 70"><path d="M30 66L6 10h48z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/></svg></div>`);
-    add(`<div class="title" style="left:110px;text-align:left;top:100px;font-size:52px">Spin the wheel!</div>`);
+    add(`<div class="wheel" style="left:50px;top:170px;width:540px;height:540px"><div class="disc" id="disc">${wheelSvg()}</div><svg class="ptr" viewBox="0 0 60 70"><path d="M30 66L6 10h48z" fill="#EF8A68" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/></svg></div>`);
     if(S.combo){const [a,b,r]=MIX[S.combo],late=S.spin&&!animSeen.has('cmb'+S.spin)?' style="animation:popin .5s 3s both"':'';
-      add(`<div id="cmb"${late}>`+objHtml('blob',840,220,220,{col:COL[a]})+`<div style="position:absolute;left:1080px;top:270px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+objHtml('blob',1160,220,220,{col:COL[b]})
-        +bowl(950,500,320,S.mixed?r:null)+`</div>`);
-      if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1300+i*150,560,130,130,{})));
-      if(S.think&&!S.mixed)add(frame(`I think ${GAP}.`,880,770,{q:1,fs:44}));
-      if(S.mixed)add(frame(sent(a,b,r),820,770,{a:1,fs:48}));
+      add(`<div id="cmb"${late}>`+objHtml('blob',650,260,200,{col:COL[a]})+`<div style="position:absolute;left:870px;top:300px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+objHtml('blob',950,260,200,{col:COL[b]})
+        +bowl(750,490,300,S.mixed?r:null)+`</div>`);
+      if(S.choice&&!S.mixed)S.choice.forEach((c,i)=>add(swatch(c,1080+i*130,520,110,110,{})));
+      if(S.think&&!S.mixed)add(bbSent(`I think ${GAP}.`));
+      if(S.mixed)add(bbSent(`${cap(a)} and ${b} make ${r}.`));
     }
-    makeFig(cast[0],720,110,300,{tag:false});
+    add(bbFig(face(cast[0],S.mixed?'excited':'happy'),1320,860,480));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
   }else if(n===6){
-    makeFig(cast[0],1460,150,420);
-    add(`<div class="title" style="left:80px;text-align:left;font-size:52px;top:100px">My color recipe</div>`);
-    add(`<div class="pal" style="left:80px;top:190px;flex-wrap:wrap;width:240px">${ALL.map(c=>`<div class="dab" style="background:${COL[c]};width:84px;height:84px" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
-    const pot=(c,x,slot)=>`<div class="obj${S.next===slot?" hl":""}" style="left:${x}px;top:250px;width:230px;height:230px" data-act="pot:${slot}">${c?CSObj.svg('pot','',COL[c]):CSObj.svg('pot','','#EEF2F9')}</div>`;
-    add(pot(S.a,420,'a')+`<div style="position:absolute;left:670px;top:300px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+pot(S.b,740,'b'));
+    add(`<div class="pal" style="left:40px;top:170px;flex-wrap:wrap;width:330px;gap:14px">${ALL.map(c=>`<div class="dab" style="background:${COL[c]};width:84px;height:84px" data-act="col:${c}" title="${c}"></div>`).join('')}</div>`);
+    const pot=(c,x,slot)=>`<div class="obj${S.next===slot?" hl":""}" style="left:${x}px;top:250px;width:220px;height:220px" data-act="pot:${slot}">${c?CSObj.svg('pot','',COL[c]):CSObj.svg('pot','','#EEF2F9')}</div>`;
+    add(pot(S.a,400,'a')+`<div style="position:absolute;left:635px;top:300px;font:700 90px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+pot(S.b,710,'b'));
     const known=S.a&&S.b?mixOf(S.a,S.b):null;
     const res=S.idea?(S.idea==='real'&&known?MIX[known][2]:S.idea):null;
-    add(bowl(1010,280,320,res&&res!=='real'?res:null));
-    if(S.idea&&S.idea!=='real')add(`<div class="idea" style="left:1060px;top:520px">Your idea!</div>`);
-    const nm2=c=>c?T(c):GAP;
-    add(frame(S.sent&&res?`${nm2(S.a&&cap(S.a))} and ${nm2(S.b)} make ${T(res)}.`:`${S.a?T(cap(S.a)):GAP} and ${S.b?T(S.b):GAP} make ${GAP}.`,420,640,{a:S.sent&&!!res,fs:50}));
-    if(S.think)add(frame(`I think ${GAP}.`,420,770,{q:1,fs:42}));
+    add(bowl(970,290,300,res&&res!=='real'?res:null));
+    if(S.idea&&S.idea!=='real')add(`<div class="idea" style="left:1010px;top:510px">Your idea!</div>`);
+    add(bbFig(face(cast[0],'happy'),1330,860,480));
+    if(S.lit)add(bbLit(S.lit,1000,150,{r:1,tx:110,fs:34}));
+    add(bbPill(S.sent&&res?`${cap(S.a)} and ${S.b} make ${res}.`:`${S.a?T(cap(S.a)):GAP} and ${S.b?T(S.b):GAP} make ${GAP}.`,590,46,400));
+    if(S.think)add(bbSent(`I think ${GAP}.`));
   }else if(n===7){
-    makeFig(cast[0],1370,150,460);
-    add(`<div class="title" style="left:120px;text-align:left;font-size:52px;top:100px">My color recipe</div>`);
-    add(`<div style="position:absolute;left:110px;top:190px;width:1080px;height:440px;background:#fff;border:6px solid var(--navy);border-radius:36px;box-shadow:0 10px 0 rgba(22,34,63,.18);z-index:2"></div>`);
-    const circ=(c,x,q)=>`<div style="position:absolute;left:${x}px;top:260px;width:240px;height:240px;border-radius:50%;border:8px solid var(--navy);background:${c?COL[c]:'#EEF2F9'};z-index:3;display:grid;place-items:center;font:700 100px Fredoka,system-ui,sans-serif;color:#5b6785">${c?'':q}</div>`;
+    add(`<div style="position:absolute;left:40px;top:170px;width:1000px;height:400px;background:#fff;border:6px solid var(--navy);border-radius:36px;box-shadow:0 10px 0 rgba(22,34,63,.18);z-index:2"></div>`);
+    const circ=(c,x,q)=>`<div style="position:absolute;left:${x}px;top:240px;width:230px;height:230px;border-radius:50%;border:8px solid var(--navy);background:${c?COL[c]:'#EEF2F9'};z-index:3;display:grid;place-items:center;font:700 100px Fredoka,system-ui,sans-serif;color:#5b6785">${c?'':q}</div>`;
     const m=S.combo?MIX[S.combo]:null;
-    add(circ(m&&m[0],170,'?')+`<div style="position:absolute;left:430px;top:300px;font:700 110px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+circ(m&&m[1],500,'?')+`<div style="position:absolute;left:760px;top:300px;font:700 110px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">=</div>`+circ(m&&S.mixed?m[2]:null,850,'?'));
-    if(m&&S.sent)add(`<div class="chunks" style="top:540px;left:110px;right:auto;width:1080px">${[cap(m[0])+' and '+m[1],'make',m[2]+'.'].map(t=>`<span class="hl" style="font-size:48px">${T(t)}</span>`).join('')}</div>`);
-    if(S.newc)add(`<div class="pal" style="left:140px;top:690px">${MORE.map(c=>`<div class="dab${S.hl===c?' on':''}" style="background:${COL[c]}" data-act="new:${c}"></div>`).join('')}</div>`);
+    add(circ(m&&m[0],90,'?')+`<div style="position:absolute;left:335px;top:280px;font:700 100px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">+</div>`+circ(m&&m[1],420,'?')+`<div style="position:absolute;left:665px;top:280px;font:700 100px Fredoka,system-ui,sans-serif;color:var(--navy);z-index:3">=</div>`+circ(m&&S.mixed?m[2]:null,760,'?'));
+    if(S.newc)add(`<div class="pal" style="left:60px;top:610px">${MORE.map(c=>`<div class="dab${S.hl===c?' on':''}" style="background:${COL[c]}" data-act="new:${c}"></div>`).join('')}</div>`);
+    add(bbFig(face(cast[0],'happy'),1310,860,520));
+    if(S.lit)add(bbLit(S.lit,1060,150,{r:1,tx:110,fs:34}));
+    if(m&&S.sent)add(bbSent(`${cap(m[0])} and ${m[1]} make ${m[2]}.`));
   }
 }
-function afterRender(n){
+function bbQ(){return null;}
+function afterRender(n){bbAfter(n);
   if(n===5){const d=stage.querySelector('#disc');if(d){const target=S.angle||0;
     if(S.spin&&fresh('spin'+S.spin)){d.style.transition='none';d.style.transform=`rotate(${wheelAt}deg)`;void d.offsetWidth;d.style.transition='';d.style.transform=`rotate(${target}deg)`;animSeen.add('cmb'+S.spin);}
     else d.style.transform=`rotate(${target}deg)`;wheelAt=target;}}
-  if(n===8&&S.obj){const ov=stage.querySelector('#ov');ov.insertAdjacentHTML('beforeend',swatch(S.obj,660,580,200,200,{})+(S.reveal?frame(`It's ${T(S.obj)}.`,900,640,{a:1}):''));}
 }
 
 /* ---------- teacher panel ---------- */
@@ -597,48 +741,48 @@ function onDone(m){}
 function stepsFor(n,c,N){
   const two=(a,b)=>shuffle2(a,b);
   if(n===1)return[
-    {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayLine(c,'whatcolorssee')},
-    {l:`${N} asks "What do you think will happen if we mix them?"`,q:1,f:()=>sayLine(c,'whathappen')},
+    {l:`${N} asks "What colors can you see?"`,q:1,f:()=>sayL(c,'whatcolorssee')},
+    {l:`${N} asks "What do you think will happen if we mix them?"`,q:1,f:()=>sayL(c,'whathappen')},
     {l:'Support: two choices (green or purple)',f:()=>set({choice:S.choice?null:two('green','purple')}),on:!!S.choice},
     {l:'After THEIR guess: model "I think it\'s green."',row:['think_green'],m:'Before the mix'},
     {l:'They guessed? Mix the paint!',f:()=>{set({mixed:S.mixed?null:uid(),choice:null});if(!S.mixed)return;fire({t:'celebrate'});setExprFor(c,'surprised');},on:!!S.mixed},
-    {l:`${N}: "Blue and yellow make green."`,f:()=>sayLine(c,'make_by')}];
+    {l:`${N}: "Blue and yellow make green."`,f:()=>sayL(c,'make_by')}];
   if(n===2){if(S.mode==='cards')return[
     {l:'Play a color (lights the card)',btns:MORE.map(x=>({t:'▶ '+x,q:1,on:S.hl===x,f:()=>{set({hl:x});word('w_'+x);}}))},
-    {l:`At green: ${N} "Blue and yellow make green."`,f:()=>sayLine(c,'make_by'),m:'Optional'},
+    {l:`At green: ${N} "Blue and yellow make green."`,f:()=>sayL(c,'make_by'),m:'Optional'},
     {l:'Mix them up, no words: "Where is …?"',f:()=>set({mode:'mix',mix:shuffle(MORE),hl:null})}];
     return[
-    {l:`${N} asks "Where is …?"`,btns:MORE.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayLine(c,'where_'+x);}}))},
+    {l:`${N} asks "Where is …?"`,btns:MORE.map(x=>({t:x,q:1,f:()=>{set({hl:null});sayL(c,'where_'+x);}}))},
     {l:'Light up the one they pointed at',btns:MORE.map(x=>({t:x,on:S.hl===x,f:()=>set({hl:S.hl===x?null:x})}))},
     {l:'Mix again',f:()=>set({mix:shuffle(MORE),hl:null})},
     {l:'Back to the cards with words',f:()=>set({mode:'cards',hl:null})}];}
   if(n===3)return[
     {l:'Mix the paint (blue and yellow → green)',f:()=>set({mixed:S.mixed?null:uid()}),on:!!S.mixed},
     {l:'Light up the parts as you say them',btns:[{t:'"Blue and yellow"',on:S.chunks>=1,f:()=>set({chunks:S.chunks>=1?0:1})},{t:'"make"',on:S.chunks>=2,f:()=>set({chunks:2})},{t:'"green."',on:S.chunks>=3,f:()=>set({chunks:3})}]},
-    {l:`${N}: "Blue and yellow make green."`,f:()=>{set({chunks:3,mixed:S.mixed||uid()});sayLine(c,'make_by');}},
+    {l:`${N}: "Blue and yellow make green."`,f:()=>{set({chunks:3,mixed:S.mixed||uid()});sayL(c,'make_by');}},
     {l:`${N} asks`,row:['whatmakesgreen','whatmake']},
     {l:`${N} answers (if you swap roles)`,row:['bandy','its_green']},
     {l:'Start again',f:()=>set({mixed:null,chunks:0})}];
   if(n===4){const i=S.hl,col=i!=null?OBJ4[i][1]:null;return[
     {l:'Light up an object (answer hidden)',btns:OBJ4.map(([k,cc],j)=>({t:`${cc} ${W(k)}`,on:i===j,f:()=>set({hl:i===j?null:j,reveal:false})}))},
-    {l:`${N} asks "What color is it?"`,q:1,f:()=>sayLine(c,'whatcolor')},
+    {l:`${N} asks "What color is it?"`,q:1,f:()=>sayL(c,'whatcolor')},
     {l:col?`Show "It's ${col}." (after they try)`:'Show the answer (light one up first)',f:()=>{if(col)set({reveal:!S.reveal});},on:S.reveal},
-    col?{l:`${N}: "It's ${col}."`,f:()=>{set({reveal:true});sayLine(c,'its_'+col);}}:{l:'(the answer line appears when one is lit)',note:''},
-    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayLine(c,'yourturn');},on:S.ask}];}
+    col?{l:`${N}: "It's ${col}."`,f:()=>{set({reveal:true});sayL(c,'its_'+col);}}:{l:'(the answer line appears when one is lit)',note:''},
+    {l:`Swap: ${N} "Your turn. Ask me." + cue card`,q:1,f:()=>{set({ask:true});sayL(c,'yourturn');},on:S.ask}];}
   if(n===5){const m=S.combo?MIX[S.combo]:null;return[
-    {l:`${N}: "Spin the wheel!"`,f:()=>sayLine(c,'spin')},
+    {l:`${N}: "Spin the wheel!"`,f:()=>sayL(c,'spin')},
     {l:'Spin (random), or choose the mix',btns:[{t:'🎡 Spin',hot:1,f:()=>doSpin()}].concat(MIXK.map(k=>({t:`${MIX[k][0]} + ${MIX[k][1]}`,on:S.combo===k,f:()=>doSpin(k)})))},
     {l:`${N} asks`,row:['whatsee','whatthink']},
     m?{l:'Support',btns:[{t:'"I think ___." card',on:S.think,f:()=>set({think:!S.think})},{t:'Two choices',on:!!S.choice,f:()=>set({choice:S.choice?null:shuffle2(m[2],MIX[MIXK[(MIXK.indexOf(S.combo)+1)%3]][2])})}]}:{l:'Support (spin first)',note:''},
     m&&!S.mixed?{l:`They said a guess ✓ show the mix (${m[2]})`,f:()=>set({mixed:uid(),choice:null,think:false,said:false}),m:'Any color counts. It\'s a guess, not a test.'}:m?{l:`Mix shown: ${m[2]}`,note:`Now wait for "${sent(m[0],m[1],m[2])}"`}:{l:'Spin first',note:'The mix opens only after a spoken guess.'},
-    ...(m&&!S.mixed?[{l:`Not yet (no guess): model "I think it's ${m[2]}.", they try again`,f:()=>sayLine(c,'think_'+m[2])}]:[]),
+    ...(m&&!S.mixed?[{l:`Not yet (no guess): model "I think it's ${m[2]}.", they try again`,f:()=>sayL(c,'think_'+m[2])}]:[]),
     m&&S.mixed?{l:`They said "${sent(m[0],m[1],m[2])}" ✓ star`,f:()=>{if(S.said)return;set({said:true});fire({t:'celebrate'});},on:!!S.said}:{l:'(the result sentence comes after the mix)',note:''},
-    ...(m&&S.mixed?[{l:`Not yet: ${N} says it, they try again`,f:()=>sayLine(c,'make_'+S.combo)}]:[]),
+    ...(m&&S.mixed?[{l:`Not yet: ${N} says it, they try again`,f:()=>sayL(c,'make_'+S.combo)}]:[]),
     {l:'Skip this one / clear',f:()=>set({combo:null,mixed:null,choice:null,think:false,said:false})}];}
   if(n===6){const known=S.a&&S.b?mixOf(S.a,S.b):null;return[
     {l:'First paint',btns:ALL.map(x=>({t:x,on:S.a===x,f:()=>pickCol(x,'a')}))},
     {l:'Second paint',btns:ALL.map(x=>({t:x,on:S.b===x,f:()=>pickCol(x,'b')}))},
-    {l:known?`${N} asks "What color do they make?"`:`${N} asks "What do you think?"`,q:1,f:()=>sayLine(c,known?'whatmake':'whatthink2')},
+    {l:known?`${N} asks "What color do they make?"`:`${N} asks "What do you think?"`,q:1,f:()=>sayL(c,known?'whatmake':'whatthink2')},
     {l:'"I think ___." card',f:()=>set({think:!S.think}),on:S.think},
     known?{l:`Known mix: show the real result (${MIX[known][2]})`,f:()=>set({idea:S.idea==='real'?null:'real'}),on:S.idea==='real'}
       :{l:'Their idea (shown as "Your idea", not a fact)',btns:ALL.map(x=>({t:x,on:S.idea===x,f:()=>set({idea:S.idea===x?null:x})}))},
@@ -646,15 +790,20 @@ function stepsFor(n,c,N){
     {l:`${N} reacts`,row:known?['make_'+known,'wow']:['nice','wow']},
     {l:'Clear',f:()=>set({a:null,b:null,next:'a',idea:null,sent:false,think:false})}];}
   if(n===7){const m=S.combo?MIX[S.combo]:null;return[
-    {l:`${N}: "Tell me your color recipe."`,q:1,f:()=>sayLine(c,'recipe')},
+    {l:`${N}: "Tell me your color recipe."`,q:1,f:()=>sayL(c,'recipe')},
     {l:'They chose (fills the two circles)',btns:MIXK.map(k=>({t:`${MIX[k][0]} + ${MIX[k][1]}`,on:S.combo===k,f:()=>set({combo:k,mixed:null,sent:false})}))},
     {l:m?`Show the result (${m[2]})`:'Show the result (choose first)',f:()=>{if(m)set({mixed:S.mixed?null:uid()});},on:!!S.mixed},
     {l:'Show the sentence (after they try)',f:()=>{if(m)set({sent:!S.sent,mixed:S.mixed||uid()});},on:S.sent},
     {l:`${N} asks one follow-up`,row:['whatmake','likecolor']},
-    {l:`End: ${N} "Tell me a new color." (shows the six)`,q:1,f:()=>{set({newc:true});sayLine(c,'newcolor');}},
+    {l:`End: ${N} "Tell me a new color." (shows the six)`,q:1,f:()=>{set({newc:true});sayL(c,'newcolor');}},
     S.newc?{l:'Light up the color they named',btns:MORE.map(x=>({t:x,on:S.hl===x,f:()=>set({hl:S.hl===x?null:x})}))}:{l:'(the six colors show after step 6)',note:''}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What happens when we mix them?'],2:['listen','Listen and say the color.'],3:['listen','Blue and yellow make green!'],4:['talk',"What color is it? Say \"It's…\""],5:['play','Spin! Guess the color. Then say it.'],6:['choose','Choose two colors. What do they make?'],7:['talk','Tell me your color recipe!'],8:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
@@ -1015,7 +1164,6 @@ function drawTeacher(){
     <img src="${A}logo-white.png" alt="Cleverspeak">
     <span class="sp"></span>
     <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
-    <div class="clock" title="Time on this slide. It restarts on every slide."><b id="tClock">0:00</b><small id="tLesson">this slide</small></div>
     <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}${window.CSTrans?CSTrans.button():''}
     <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
     <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
