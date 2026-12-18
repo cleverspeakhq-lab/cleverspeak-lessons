@@ -789,7 +789,7 @@ const sayL=(c,k)=>bbSay(c,k);
 function recapStage(add,makeFig,cast,nm){
   bbRoom(add,WALL);
   add(bbFig(face(cast[0],'excited'),30,860,520));
-  add(bbLit('x',30,160,{tx:80,fs:30,t:'Which one do you like?'}));
+  add(bbLit('x',30,160,{tx:80,fs:26,t:'Which one do you like?'}));
   PH.forEach(([k],i)=>add(phCard(k,400+(i%3)*300,160+Math.floor(i/3)*250,270,225,{fs:28,hl:S.ph===k,act:'ph:'+k})));
   if(S.rtok)add(`<div class="token" style="left:${S.rtok==='t'?1020:720}px;top:430px;width:150px;height:150px">${CSObj.svg('token')}</div>`);
 }
