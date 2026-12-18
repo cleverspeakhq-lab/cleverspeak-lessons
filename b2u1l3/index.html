@@ -986,20 +986,20 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Check the sound: press a step and make sure the student hears it.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Story opening',stage:'Stage 1 · Story opening · 2 min',min:2,slots:0,
-  say:'Zoe\'s picture is torn. "Look at Zoe. What happened?" "How does she feel?" "What do you think Alex can say?" Don\'t show the solution yet.',does:'Says what happened, how Zoe feels, guesses what Alex says.',goal:'Understands the problem and predicts.',
-  br:[['Says "Picture."','"Yes! Her picture is torn."'],['Says "Sad."','"Yes! She feels sad."'],['Says "What\'s wrong?"','Wow! Play Alex\'s line.'],['No answer','Point to the torn picture: "Oh no!"']],
-  tips:['Accept a simple prediction.']},
+  say:"\"Look at Zoe. What happened?\" \"How does she feel?\" \"What can Alex say?\"",does:'Says what happened, how Zoe feels, guesses what Alex says.',goal:"sad",
+  br:[["Says \"Sad.\"", "\"Yes! Zoe feels sad.\""], ["Says \"Picture.\"", "\"Yes! Her picture is torn.\""], ["No answer", "\"Sad or excited?\""]],
+  tips:["Accept any simple idea."]},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'One picture at a time: help, worried, sad, Thank you. "Look! Alex can help. Help. Can you say help?" "How does Zoe feel? Sad or excited?" Last picture: "What can Zoe say?" Model "Thank you!"',does:'Says help, sad, Thank you.',goal:'Knows help and the useful phrases.',
-  br:[['Says it','Show the word. Next picture.'],['No answer','Gesture, say it once, wait.'],['Says "Thanks."','Perfect! "Thank you!"']],
+  say:"Point and say each word. The child says it after you. Act it with your face and hands.",does:'Says help, sad, Thank you.',goal:"help, worried, sad, Thank you!",
+  br:[["Says it", "\"Yes! Help!\" Next one."], ["Points, no word", "\"Can you say help?\""], ["No answer", "Say it together."]],
   tips:['Use pictures and gestures. Keep it short.','No extra helping phrases.']},
  {n:3,title:'The story',stage:'Stage 3 · Story model · 4 min',min:4,slots:0,
-  say:'Play the story in order, four pictures. Pause after "What\'s wrong, Zoe?" (child answers as Zoe), after "Can I help?" (child: "Yes, please."), and at the end (child: "Thank you!").',does:'Answers as Zoe at the pauses.',goal:'Says at least one question or helpful phrase.',
-  br:[['Says "My picture."','"Yes! My picture is torn." Go on.'],['Says "Yes, please."','Celebrate! Next picture.'],['Says "Thank you!"','"You\'re a kind friend!"'],['No answer','Play the line, then invite again.']],
-  tips:['A one word answer is fine before the full phrase.']},
+  say:"Read the story, one picture at a time. Act the voices. Then ask \"How does Zoe feel now?\"",does:'Answers as Zoe at the pauses.',goal:"What's wrong? / Can I help? / Yes, please.",
+  br:[["Joins in", "Great! Read it together."], ["Says \"Happy!\"", "\"Yes! Zoe feels happy now.\""], ["No answer", "Point to the pictures and read again."]],
+  tips:["Read with feeling."]},
  {n:4,title:"What's wrong?",stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
-  say:'Three situations: Zoe (torn picture), Leo (pencils on the floor), Isla (can\'t find her book). Ask "What\'s wrong, ___?" The child answers as the friend. With Leo and Isla, the child also offers "Can I help?"',does:'Answers as the friend, offers help.',goal:'Answers "What\'s wrong?" and offers help.',
-  br:[['Says "My pencils!"','"Oh no! Can I help?" Wait for "Yes, please."'],['Says "Can I help?"','"Yes, please!" Celebrate.'],['One word','Recast: "My picture is torn."'],['No answer','Offer two answers to choose from.']],
+  say:"Read the bubble. The child asks \"What's wrong?\" and \"Can I help?\" Tap the picture for the next friend.",does:'Answers as the friend, offers help.',goal:"What's wrong? / Can I help?",
+  br:[["Asks \"What's wrong?\"", "Answer as the friend."], ["Says \"Can I help?\"", "\"Yes, please!\" Celebrate."], ["No answer", "Point to the sentence."]],
   tips:['The suggested answer appears only after the child tries.']},
  {n:5,title:'Kindness Mission',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
   say:'Three friends need help. For each one: "What can you say?" The child says "Can I help?" and only then the helping picture appears. After one mission: "What can the friend say?" (Thank you!)',does:'Says "Can I help?" to move the story on.',goal:'Offers help with Can I help?',
@@ -1007,8 +1007,8 @@ const SLIDES=[
   br:[['Says "Can I help?"','Press it: the friends help. Star!'],['Says "Help!"','"Can I…?" Wait for the rest.'],['Taps, says nothing','It shakes. "What can you say?"'],['Says "Thank you!"','Lovely! "Who says thank you?"']],
   tips:['A silent tap never counts.','If they forget: model "Can I…" and wait.']},
  {n:6,title:'Be a helpful friend',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:0,
-  say:'Alex\'s box is spilling. "Oh! Look at Alex. What\'s wrong?" The child answers as Alex ("I need help."). "What can you say to Alex?" (Can I help?) You: "Yes, please! Thank you!" Then swap: you need help, the child asks "What\'s wrong?"',does:'Asks or answers What\'s wrong? and offers help.',goal:'A short helping exchange.',
-  br:[['Asks "What\'s wrong?"','"My picture is torn."'],['Offers "Can I help?"','"Yes, please! Thank you!"'],['Says only "Help."','"Can I help? Yes, please!"'],['Does the whole exchange','Celebrate! That\'s the stretch.']],
+  say:"Read the bubble. The child asks \"What's wrong?\" and \"Can I help?\" You answer as Alex: \"Yes, please! Thank you!\"",does:'Asks or answers What\'s wrong? and offers help.',goal:"Can I help? / Yes, please! / Thank you!",
+  br:[["Asks", "Answer as Alex."], ["Helps without words", "\"What can you say?\" Point to the sentences."], ["No answer", "Point to \"Can I help?\""]],
   tips:['Keep it open and conversational. No matching.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
   say:'"Today you learned how to help a friend. What can you say when someone needs help?" (Can I help?) Finish with "Thank you!"',does:'Says "Can I help?"',goal:'Celebrate. Record the assessment below.',
@@ -1045,21 +1045,18 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(litC('zoe',600,150,{fs:36,tx:150})+litCR('alex',150,{fs:36}));
   }else if(n===2){
     add(figB('zoe',1290,420));
-    const d=CARDS[S.ck];
-    if(d)add(pcardB(330,150,820,560,card(d,700,400),{t:S.clab.includes(S.ck)?d.t:'',fs:56}));
+    CARDS.forEach((d,i)=>add(pcardB(80+(i%2)*590,160+Math.floor(i/2)*290,560,270,card(d,440,180),{t:d.t,fs:40})));
   }else if(n===3){
-    MOM.forEach((m,i)=>{if(i>S.mo)return;const x=40+i*390;
-      add(`<div class="mom${i===S.mo?' on':''}" style="left:${x}px;top:160px;width:360px;height:420px"><div class="mn">${i+1}</div><div style="position:absolute;left:10px;top:40px">${card(m,340,360)}</div></div>`);});
-    const L=STORY[S.ln];
-    if(L)add(bbSent(`<span><b>${CH[L[0]].name}:</b> ${T(LINES[L[1]].t)}</span>`));
+    MOM.forEach((m,i)=>{const x=40+i*390;
+      add(`<div class="mom" style="left:${x}px;top:150px;width:360px;height:400px"><div class="mn">${i+1}</div><div style="position:absolute;left:10px;top:30px">${card(m,340,350)}</div></div>`);
+      add(`<div style="position:absolute;left:${x}px;top:565px;width:360px;z-index:6;display:flex;flex-direction:column;gap:8px">${(m.lines.length?m.lines:[['zoe','ohno']]).map(([c,k])=>`<div style="background:#fff;border:4px solid #16223F;border-radius:18px;padding:6px 12px;font:700 26px/1.2 Fredoka,system-ui,sans-serif;color:#16223F"><span style="color:#8a6bd1">${CH[c].name}:</span> ${T(LINES[k].t)}</div>`).join('')}</div>`);});
   }else if(n===4){
     const s=SIT[S.si];
     add(figB(s.c,100,600));
-    add(litC(s.c,60,150,{fs:36}));
-    add(prop(s.p,760,300,300,{pop:'s'+S.si}));
-    add(bbStars(SIT.filter((x,i)=>i<S.si||(i===S.si&&S.sfr>=2)).length,SIT.length,1200,170));
-    if(S.sfr===2)add(bbSent(s.full));
-    if(S.sfr===3)add(bbSent('Can I help?'));
+    add(bbLit('x',60,150,{fs:36,tx:80,t:s.full}));
+    add(prop(s.p,760,300,300,{pop:'s'+S.si,attr:'data-act="sn"'}));
+    add(`<div class="dots5" style="left:1200px;top:300px;flex-direction:column">${SIT.map((x,i)=>`<i class="${i===S.si?'on':''}"></i>`).join('')}</div>`);
+    add(bbSent("What's wrong? / Can I help?"));
   }else if(n===5){
     add(bbStars(S.msaid.length,3,650,640));
     MIS.forEach((m,i)=>{const done=S.msaid.includes(i),x=50+i*510;
@@ -1071,9 +1068,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(prop('box',540,430,220,{z:6}));
     if(S.ex===1)add(prop('pencilsFloor',760,600,160,{cls:'fall'}));
     if(S.ex===2)add(prop('torn',1100,300,260,{pop:'t2'}));
-    if(S.efr===1)add(bbSent('I need help.'));
-    if(S.efr===2)add(bbSent('Can I help?'));
-    if(S.efr===3)add(bbSent('Yes, please! Thank you!'));
+    add(bbSayStrip(["What's wrong?",'Can I help?','Yes, please!','Thank you!']));
   }
 }
 function bbQ(){return null;}
@@ -1081,6 +1076,7 @@ function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
+  if(n===4&&a.v==='sn'){const si=(S.si+1)%SIT.length,s=SIT[si];const E=Object.assign({},S.expr);E[s.c]=s.e;set({si,expr:E});}
   if(n===5&&t==='m'&&!S.msaid.includes(+k))fire({t:'shake',sel:'#m'+k});}
 function onDone(m){}
 function stepsFor0(n,c,N){
@@ -1130,6 +1126,7 @@ function stepsFor0(n,c,N){
 const BB_TYPE={1:['look',"Look at Zoe. What's wrong?"],2:['listen','Look, listen and say it.'],3:['story','Listen to the story.'],4:['talk',"What's wrong? Can I help?"],5:['play','Kindness Mission! Help your friends.'],6:['talk','Alex needs help. What do you say?'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
+const BB_INIT={1:{last:{zoe:'ohno'}},4:()=>({si:0,expr:Object.assign({},S.expr,{zoe:'sad'})}),6:{last:{alex:'needhelp'}}};
 
 /* =================== PLAYER (Lesson standard v1, Unit 2+ build) =================== */
 const LAST=SLIDES.length-1,RECAP_SLIDE=LAST-1; // last two slides: recap, goodbye
