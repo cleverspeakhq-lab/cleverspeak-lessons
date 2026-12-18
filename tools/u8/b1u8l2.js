@@ -133,7 +133,6 @@ function renderSlide(n,add,makeFig,cast,nm){
       add(ccard(a,x,y,560,320,{num:i+1,on:S.hl===a,ok:S.res===a,id:'c_'+a,act:'c:'+a,hid:S.quiz&&!(S.res===a&&S.rv)}));
       const anim=S.hl===a&&S.go?goState('c'+a+S.go):0;
       add(carHtml(a,CARD_COL[a],x+(a==='quiet'||a==='noisy'?130:190),y+30,240,{z:6,go:anim,dx:a==='fast'?120:a==='slow'?60:0,loud:anim&&a==='noisy',attr:`data-act="c:${a}"`}));});
-    if(S.clue)add(bbBub('find_'+S.clue,1060,170,{r:1,tx:120,fs:40}));
   }else if(n===3){
     const [a,b]=cast,m=MODEL[S.mi],g=goState(S.mgo?'m'+S.mgo:0),s=m.n>1?'p':'s',yes=m.a===m.q;
     const ans=yes?['yes_'+s]:['no_'+s,`f_${s}_${m.a}`];
@@ -179,6 +178,8 @@ function renderSlide(n,add,makeFig,cast,nm){
 }
 function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
 function seqL(c,ks){set({hl:ks[0]});seqLines(c,ks);}
+// A listening clue shows in the top bar, never over the cards.
+function bbQ(){return S.clue&&SLIDES[S.slide].n===2&&LINES['find_'+S.clue]?{t:LINES['find_'+S.clue].t,k:'ask'}:null;}
 function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */

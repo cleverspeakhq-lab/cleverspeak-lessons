@@ -133,7 +133,6 @@ function renderSlide(n,add,makeFig,cast,nm){
     [0,1,2].forEach(p=>add(`<div style="position:absolute;left:${40+p*410}px;top:150px;width:390px;height:720px;border-radius:40px;background:rgba(255,255,255,.55);border:4px dashed #C98B4E;z-index:1"></div>`));
     CARDS.forEach((id,i)=>{const adj=IT[id].adj;add(icd(id,adj,55+Math.floor(i/2)*410,i%2?520:170,360,330,{num:i+1,on:S.hl===id,ok:S.res===id,id:'c_'+id,act:'c:'+id,hid:S.quiz&&!(S.res===id&&S.rv)}));});
     add(bbFig(face(cast[0],'happy'),1265,880,560));
-    if(S.clue)add(bbBub('find_'+S.clue,1080,170,{r:1,tx:120,fs:40}));
   }else if(n===3){
     const m=MODEL[S.md],[a,b]=cast,alt=S.hl===m.alt;
     add(bbBg(STORE));
@@ -152,7 +151,7 @@ function renderSlide(n,add,makeFig,cast,nm){
     DIMS[d].forEach((adj,i)=>{const ex=CARDS.find(id=>IT[id].adj===adj);add(icd(ex,adj,40,180+i*330,250,300,{fs:44,on:S.gfr>=2&&it.adj===adj}));});
     add(bbFig(face(cast[0],'happy'),1180,800,560));
     const fr=S.gfr;
-    add(bbBub(fr>=3?tk:qk,1000,170,{fs:40,r:1,tx:150}));
+    add(bbBub(fr>=3?tk:qk,1040,170,{fs:40,r:1,tx:150}));
     if(fr===2)add(bbSent(it.n>1?`They're ${it.adj}.`:`It's ${it.adj}.`));
     if(fr===3)add(bbSent(sentGap(it)));
     if(fr===4)add(bbSent(sent(it)));
@@ -183,6 +182,8 @@ function renderSlide(n,add,makeFig,cast,nm){
   }
 }
 function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
+// A listening clue shows in the top bar, never over the cards.
+function bbQ(){return S.clue&&SLIDES[S.slide].n===2&&LINES['find_'+S.clue]?{t:LINES['find_'+S.clue].t,k:'ask'}:null;}
 function afterRender(n){bbAfter(n);playFx();}
 
 /* ---------- teacher panel ---------- */
