@@ -22,7 +22,7 @@ const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['alex'],3:['leo'],4:['zoe'],5:['isla'],6:['alex'],7:['zoe'],8:['isla','alex','leo','zoe']};
 // Each friend's own preferences (pretend). Nobody likes everything.
 const CPREF={isla:{juice:'y',chicken:'y',fish:'n',icecream:'y'},alex:{juice:'y',chicken:'n',fish:'y',icecream:'y'},leo:{juice:'n',chicken:'y',fish:'n',icecream:'y'},zoe:{juice:'y',chicken:'y',fish:'y',icecream:'n'}};
-const STATE0=()=>({hl:null,clue:null,res:null,lp:{},lfr:null,one:'fish',ans:null,ofr:0,zs:false,
+const STATE0=()=>({cap:null,lit:null,hl:null,clue:null,res:null,lp:{},lfr:null,one:'fish',ans:null,ofr:0,zs:false,
   pend:null,tray:{},mode:'you',stars:0,mine:{},tpick:{y:'chicken',n:'juice'},topen:{y:false,n:false},rmine:{}});
 
 const SLIDES=[
@@ -67,71 +67,87 @@ const RECAP=[{k:'chicken',t:'Named foods'},{k:'like',t:'Said "I like…" / "I do
 const RECAP_STEPS=(c,N)=>[
   {l:'Child taps a food: like, then don\'t like, then off',note:'Or set it for them below.'},
   {l:'Set',btns:FOODS.map(k=>({t:`${FW(k)}: ${S.rmine[k]==='y'?'👍':S.rmine[k]==='n'?'👎':'–'}`,f:()=>cycle('rmine',k)}))},
-  {l:`${N}: "What about you?"`,q:1,f:()=>sayLine(c,'whatabout')}];
+  {l:`${N}: "What about you?"`,q:1,f:()=>sayL(c,'whatabout')}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
 const nextPref=v=>v==='y'?'n':v==='n'?undefined:'y';
 function cycle(key,k){const m=Object.assign({},S[key]);const v=nextPref(m[k]);if(v)m[k]=v;else delete m[k];set({[key]:m});}
+// A plain room: soft wall, wooden floor. Nothing busy behind the picture.
+function room(add){add(`<div style="position:absolute;inset:0;background:#FFF4E6"></div><div style="position:absolute;left:0;right:0;top:700px;bottom:0;background:repeating-linear-gradient(90deg,#E3B27A 0 160px,#D9A56C 160px 320px);border-top:6px solid #1A1A1A"></div>`);}
+// A food card: picture + word.
+function fcard(k,x,y,w,h,o){o=o||{};return `<div class="bbc${o.on?' on':''}${o.ok?' ok':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.act?` data-act="${o.act}"`:''}${o.id?` id="${o.id}"`:''}>${o.num?`<div class="num">${o.num}</div>`:''}${o.ok?'<div class="tick">✓</div>':''}<div class="pic">${CSObj.svg(k)}</div><div class="lab"${o.fs?` style="font-size:${o.fs}px"`:''}>${T(FW(k))}</div></div>`;}
+// A smaller sentence pill at a set height (for two sentences on one slide).
+const pillAt=(t,y,fs)=>`<div class="bbs" style="bottom:auto;top:${y}px;font-size:${fs||48}px">${/<span/.test(t)?t:T(t)}</div>`;
+const likeS=(v,k)=>(v==='y'?'I like ':"I don't like ")+FW(k)+'.';
+const bub=(k,x,y,o)=>bbBub(k,x,y,Object.assign({fs:40,cls:'on'},o||{}));
 function recapStage(add,makeFig,cast,nm){
-  homeBg(add);
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  FOODS.forEach((k,i)=>{add(`<div class="pcard" style="left:${440+i*210}px;top:220px;width:190px;height:240px;font-size:28px" data-act="rc:${k}">${CSObj.svg(k)}<span>${T(FW(k))}</span></div>`);add(prefMark(S.rmine[k],440+i*210+120,190,80));});
+  room(add);
+  add(bbFig(face(cast[0],'excited'),40,860,540));
+  FOODS.forEach((k,i)=>{add(fcard(k,420+i*285,280,250,290,{fs:38,act:'rc:'+k,on:!!S.rmine[k]}));add(prefMark(S.rmine[k],420+i*285+180,255,84));});
+  if(S.lit)add(bub(S.lit,40,160,{tx:80}));
   const y=FOODS.find(k=>S.rmine[k]==='y'),n=FOODS.find(k=>S.rmine[k]==='n');
-  if(y)add(cFrame(`I like ${T(FW(y))}.`,520,{a:1,left:440,w:1300,fs:50}));
-  if(n)add(cFrame(`I don't like ${T(FW(n))}.`,630,{a:1,left:440,w:1300,fs:50}));
-  recapBadges(add);
+  if(y)add(pillAt(likeS('y',y),600,44));
+  if(n)add(pillAt(likeS('n',n),710,44));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  homeBg(add);
+  room(add);
   if(n===1){
-    makeFig(cast[0],1370,150,480);
-    add(`<div class="cloth" style="left:180px;top:470px;width:1000px;height:70px"></div>`+table(160,520,1040));
-    FOODS.forEach((k,i)=>add(dish(k,200+i*240,330,220,{hl:S.hl===k,lab:S.hl===k,attr:`data-act="f:${k}"`})));
+    add(`<div class="cloth" style="left:120px;top:500px;width:1000px;height:70px"></div>`+table(100,550,1040));
+    FOODS.forEach((k,i)=>add(dish(k,140+i*240,360,220,{hl:S.hl===k,lab:S.hl===k,attr:`data-act="f:${k}"`})));
+    add(bbFig(face(cast[0],'excited'),1240,860,600));
+    if(S.lit)add(bub(S.lit,1280,170,{tx:70}));
   }else if(n===2){
-    makeFig(cast[0],1410,150,440);
-    FOODS.forEach((k,i)=>add(`<div class="pcard${S.hl===k?' hl':''}${S.res===k?' ok':''}" id="c_${k}" style="left:${70+i*320}px;top:200px;width:290px;height:380px;font-size:44px" data-act="c:${k}">${CSObj.svg(k)}<span>${T(FW(k))}</span></div>`));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:640px;font-size:40px">Listen and find!</div>`);
+    FOODS.forEach((k,i)=>add(fcard(k,40+i*300,200,270,380,{num:i+1,on:S.hl===k,ok:S.res===k,id:'c_'+k,act:'c:'+k})));
+    add(bbFig(face(cast[0],'happy'),1250,860,500));
   }else if(n===3){
-    makeFig(cast[0],230,150,470);
-    FOODS.forEach((k,i)=>{add(`<div class="pcard${S.hl===k?' hl':''}" style="left:${440+i*280}px;top:200px;width:250px;height:320px;font-size:36px">${CSObj.svg(k)}<span>${T(FW(k))}</span></div>`);add(prefMark(S.lp[k],440+i*280+170,160,110));});
-    if(S.lfr)add(cFrame(S.lfr.v==='y'?`I like ${T(FW(S.lfr.k))}.`:`I don't like ${T(FW(S.lfr.k))}.`,600,{a:1,left:440,w:1200}));
+    add(bbFig(face(cast[0],'happy'),30,860,560));
+    FOODS.forEach((k,i)=>{add(fcard(k,420+i*290,300,260,320,{fs:38,on:S.hl===k}));add(prefMark(S.lp[k],420+i*290+180,270,96));});
+    if(S.lit)add(bub(S.lit,40,160,{tx:80}));
+    if(S.lfr)add(bbSent(likeS(S.lfr.v,S.lfr.k)));
   }else if(n===4){
-    makeFig(cast[0],1350,150,470);
-    add(`<div class="pcard" style="left:380px;top:150px;width:420px;height:460px;font-size:54px">${CSObj.svg(S.one)}<span>${T(FW(S.one))}</span></div>`);
-    ['y','n'].forEach((v,i)=>add(`<div class="pp${S.ans===v?' hl':''}${S.ans&&S.ans!==v?' dim':''}" style="left:${860+i*0}px;top:${170+i*230}px;width:190px;height:190px" data-act="a:${v}">${CSObj.svg(v==='y'?'like':'nolike')}</div>`));
-    if(S.ofr===1)add(cFrame(`Do you like ${T(FW(S.one))}?`,680,{q:1,left:380,w:1000}));
-    if(S.ofr===2&&S.ans)add(cFrame(S.ans==='y'?`I like ${T(FW(S.one))}.`:`I don't like ${T(FW(S.one))}.`,680,{a:1,left:380,w:1000}));
-    if(S.zs)add(cFrame('What about you?',780,{q:1,left:380,w:1000,fs:44}));
+    add(fcard(S.one,300,170,420,470,{fs:54}));
+    ['y','n'].forEach((v,i)=>add(`<div class="pp${S.ans===v?' hl':''}${S.ans&&S.ans!==v?' dim':''}" style="left:770px;top:${190+i*230}px;width:190px;height:190px" data-act="a:${v}">${CSObj.svg(v==='y'?'like':'nolike')}</div>`));
+    add(bbFig(face(cast[0],S.zs?'excited':'happy'),1260,860,600));
+    if(S.lit)add(bub(S.lit,1010,160,{r:1,tx:110}));
+    if(S.zs)add(bbSent('What about you?'));
+    else if(S.ofr===2&&S.ans)add(bbSent(likeS(S.ans,S.one)));
   }else if(n===5){
-    makeFig(cast[0],1480,150,300,{tag:false});
     const own=S.mode==='you'?(nm?nm+"'s tray":'My tray'):CH[cast[0]].name+"'s tray";
-    add(`<div class="ptray" style="left:430px;top:480px;width:620px;height:300px"><div class="tl">${T(own)}</div></div>`);
-    add(`<div class="tray" style="left:1090px;top:490px;width:330px;height:290px"><div class="tl">No, thanks</div></div>`);
-    add(`<div class="tray" style="left:40px;top:110px;width:190px;height:700px"></div>`);
+    add(`<div class="tray" style="left:40px;top:150px;width:190px;height:590px"></div>`);
+    add(`<div class="ptray" style="left:300px;top:460px;width:620px;height:270px"><div class="tl">${T(own)}</div></div>`);
+    add(`<div class="tray" style="left:960px;top:460px;width:300px;height:270px"><div class="tl">No, thanks</div></div>`);
     let iy=0,ino=0;
     FOODS.forEach((k,i)=>{const t=S.tray[k];
-      if(!t&&S.pend!==k)add(pp(k,60,120+i*170,150,{attr:`data-act="pick:${k}"`}));
-      if(t==='y'){add(pp(k,470+iy*145,550,140,{pop:'ty'+k+S.mode}));iy++;}
-      if(t==='n'){add(pp(k,1110+(ino%2)*150,520+Math.floor(ino/2)*130,120,{pop:'tn'+k+S.mode,dim:false}));ino++;}});
-    if(S.pend){add(pp(S.pend,640,120,190,{hl:1,pop:'pend'+S.pend}));
-      add(cFrame(S.mode==='you'?`I like ${GAP}. / I don't like ${GAP}.`:`Do you like ${T(FW(S.pend))}?`,340,{q:1,left:300,w:1100,fs:40}));}
-    add(starsRow(S.stars,430,105,{of:8}));
+      if(!t&&S.pend!==k)add(pp(k,70,165+i*143,130,{attr:`data-act="pick:${k}"`}));
+      if(t==='y'){add(pp(k,330+iy*145,520,135,{pop:'ty'+k+S.mode}));iy++;}
+      if(t==='n'){add(pp(k,985+(ino%2)*135,490+Math.floor(ino/2)*118,112,{pop:'tn'+k+S.mode}));ino++;}});
+    add(bbStars(S.stars,8,270,155));
+    if(S.pend)add(pp(S.pend,520,240,170,{hl:1,pop:'pend'+S.pend}));
+    add(bbFig(face(cast[0],'happy'),1300,860,520));
+    if(S.lit)add(bub(S.lit,930,170,{r:1,tx:110}));
+    if(S.pend)add(S.mode==='you'?pillAt(`I like ${GAP}. / I don't like ${GAP}.`,760,46):bbSent(`Do you like ${FW(S.pend)}?`));
   }else if(n===6){
-    makeFig(cast[0],1460,150,400,{tag:false});
-    add(`<div class="tray" style="left:60px;top:160px;width:640px;height:480px"><div class="tl">${T(nm||'You')}</div></div>`);
-    add(`<div class="tray" style="left:760px;top:160px;width:640px;height:480px"><div class="tl">Teacher</div></div>`);
-    FOODS.forEach((k,i)=>{add(pp(k,90+i*150,190,140,{hl:!!S.mine[k],attr:`data-act="m:${k}"`}));add(prefMark(S.mine[k],90+i*150+80,170,64));});
+    add(`<div class="tray" style="left:40px;top:180px;width:720px;height:480px"><div class="tl">${T(nm||'You')}</div></div>`);
+    add(`<div class="tray" style="left:800px;top:180px;width:540px;height:480px"><div class="tl">Teacher</div></div>`);
+    FOODS.forEach((k,i)=>{add(pp(k,70+i*170,210,140,{hl:!!S.mine[k],attr:`data-act="m:${k}"`}));add(prefMark(S.mine[k],70+i*170+86,190,64));});
     const y=FOODS.find(k=>S.mine[k]==='y'),no=FOODS.find(k=>S.mine[k]==='n');
-    if(y)add(`<div style="position:absolute;left:90px;top:400px;z-index:4">${pp(y,0,0,150).replace('position:absolute','')}</div>`+prefMark('y',250,420,90)+`<div class="frame a" style="left:350px;top:430px;font-size:34px;padding:6px 20px">I like ${T(FW(y))}.</div>`);
-    if(no)add(prefMark('n',250,530,90)+`<div class="frame a" style="left:350px;top:540px;font-size:30px;padding:6px 16px">I don't like ${T(FW(no))}.</div>`);
-    ['y','n'].forEach((v,i)=>{const k=S.tpick[v],op=S.topen[v];const x=800+i*300;
-      add(`<div class="comp" style="left:${x}px;top:220px;width:260px;height:300px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
-      if(op){add(pp(k,x+40,250,180,{pop:'tp'+v+k}));add(prefMark(v,x+170,470,80));}});
-    add(cFrame('What about you?',690,{q:1,left:900,w:1500,fs:44}));
+    const row=(v,k,yy)=>add(pp(k,70,yy,120)+prefMark(v,170,yy+40,70)+`<div style="position:absolute;left:260px;top:${yy+30}px;z-index:4;font:700 40px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(likeS(v,k))}</div>`);
+    if(y)row('y',y,380);
+    if(no)row('n',no,520);
+    ['y','n'].forEach((v,i)=>{const k=S.tpick[v],op=S.topen[v];const x=830+i*255;
+      add(`<div class="comp" style="left:${x}px;top:230px;width:225px;height:290px"><div class="lid${op?' open':''}"><b>?</b></div></div>`);
+      if(op){add(pp(k,x+25,260,175,{pop:'tp'+v+k}));add(prefMark(v,x+140,450,80));}});
+    add(bbFig(face(cast[0],'happy'),1370,740,330));
+    if(S.lit)add(bub(S.lit,1000,560,{r:1,tx:110,fs:36}));
+    add(`<div class="bbsay">You can say:${['I like juice.',"I don't like fish.",'What about you?'].map(t=>`<span>${T(t)}</span>`).join('')}</div>`);
   }
 }
-function afterRender(n){}
+// The line that is playing lights its bubble (S.lit); S.hl stays the food that is lit up.
+function sayL(c,k){set({lit:k});sayLine(c,k,{nb:1});}
+function seqL(c,ks){ks.forEach((k,i)=>setTimeout(()=>sayL(c,k),i*1800));}
+// A listening clue shows in the top bar, never over the picture.
+function bbQ(){const n=SLIDES[S.slide].n;return n===2&&S.clue?{t:`Find the ${FW(S.clue)}.`,k:'ask'}:null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function place(k,v){const t=Object.assign({},S.tray);t[k]=v;const done=FOODS.every(x=>t[x]);set({tray:t,pend:null,stars:Math.min(8,S.stars+1)});if(done)setTimeout(()=>fire({t:'celebrate'}),400);}
@@ -147,9 +163,9 @@ function onAct(a){
 function onDone(m){}
 function stepsFor0(n,c,N){
   if(n===1)return[
-    {l:'You ask "What can you see?"',q:1,f:()=>word('n_see'),m:'Accept pointing or any word'},
+    {l:'"What can you see?"',q:1,f:()=>word('n_see'),m:'Accept pointing or any word'},
     {l:'Light up a food and play the word',btns:FOODS.map(k=>({t:'▶ '+FW(k),on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
-    {l:`${N}: "Yum!"`,f:()=>sayLine(c,'yum')},
+    {l:`${N}: "Yum!"`,f:()=>sayL(c,'yum')},
     {l:'Lights off',f:()=>set({hl:null})}];
   if(n===2)return[
     {l:'Play a word (lights it up)',btns:FOODS.map(k=>({t:'▶ '+FW(k),on:S.hl===k,f:()=>{set({hl:k,clue:null});word('w_'+k);}}))},
@@ -157,16 +173,16 @@ function stepsFor0(n,c,N){
     {l:'Quick check: "Find the …"',btns:FOODS.map(k=>({t:FW(k),on:S.clue===k,q:1,f:()=>{set({clue:k,res:null,hl:null});word('find_'+k);}}))},
     {l:S.res?`Found: ${FW(S.res)} ✓ Now they say it`:S.clue?`Waiting for: ${FW(S.clue)}`:'—',note:'Wrong taps shake.'}];
   if(n===3)return[
-    {l:`${N}: "I like …" (thumb up)`,btns:FOODS.map(k=>({t:FW(k),on:S.lp[k]==='y',f:()=>{const lp=Object.assign({},S.lp);lp[k]='y';set({lp,hl:k,lfr:{k,v:'y'}});sayLine(c,'ilike_'+k);}}))},
-    {l:`${N}: "I don't like …" (thumb down)`,btns:FOODS.map(k=>({t:FW(k),on:S.lp[k]==='n',f:()=>{const lp=Object.assign({},S.lp);lp[k]='n';set({lp,hl:k,lfr:{k,v:'n'}});sayLine(c,'idl_'+k);}}))},
-    {l:`${N}: "What about you?"`,q:1,f:()=>sayLine(c,'whatabout')},
+    {l:`${N}: "I like …" (thumb up)`,btns:FOODS.map(k=>({t:FW(k),on:S.lp[k]==='y',f:()=>{const lp=Object.assign({},S.lp);lp[k]='y';set({lp,hl:k,lfr:{k,v:'y'}});sayL(c,'ilike_'+k);}}))},
+    {l:`${N}: "I don't like …" (thumb down)`,btns:FOODS.map(k=>({t:FW(k),on:S.lp[k]==='n',f:()=>{const lp=Object.assign({},S.lp);lp[k]='n';set({lp,hl:k,lfr:{k,v:'n'}});sayL(c,'idl_'+k);}}))},
+    {l:`${N}: "What about you?"`,q:1,f:()=>sayL(c,'whatabout')},
     {l:'Clear',f:()=>set({lp:{},lfr:null,hl:null})}];
   if(n===4){const z=CPREF[c][S.one];return[
     {l:'Food',btns:FOODS.map(k=>({t:FW(k),on:S.one===k,f:()=>set({one:k,ans:null,ofr:0,zs:false})}))},
     {l:`"Do you like ${FW(S.one)}?"`,q:1,f:()=>{set({ofr:1});word('n_doyou_'+S.one);}},
     {l:'Their answer (or they tap a thumb)',btns:[{t:'👍 Yes',on:S.ans==='y',f:()=>set({ans:'y'})},{t:'👎 No',on:S.ans==='n',f:()=>set({ans:'n'})}]},
     {l:'Model the full sentence (frame shows)',f:()=>{if(!S.ans)return;set({ofr:2});word((S.ans==='y'?'ml_':'md_')+S.one);},m:'Then invite them to say it'},
-    {l:`${N} shares: "${z==='y'?'I like':'I don\'t like'} ${FW(S.one)}." + "What about you?"`,f:()=>{set({zs:true});seqLines(c,[(z==='y'?'ilike_':'idl_')+S.one,'whatabout']);}},
+    {l:`${N} shares: "${z==='y'?'I like':'I don\'t like'} ${FW(S.one)}." + "What about you?"`,f:()=>{set({zs:true});seqL(c,[(z==='y'?'ilike_':'idl_')+S.one,'whatabout']);}},
     {l:'Next food',f:()=>{const i=FOODS.indexOf(S.one);set({one:FOODS[(i+1)%4],ans:null,ofr:0,zs:false});}}];}
   if(n===5){const p=S.pend,cp=p&&CPREF[c][p];return S.mode==='you'?[
     {l:p?`Waiting for: "I like ${FW(p)}." or "I don't like ${FW(p)}."`:'The child taps a food',note:p?'No words, no move.':'Or ask "Do you like…?"'},
@@ -177,14 +193,19 @@ function stepsFor0(n,c,N){
     {l:`Round 2: ${N}'s tray (the child asks)`,f:()=>set({mode:'char',tray:{},pend:null})},
     {l:'Start again',f:()=>set({tray:{},pend:null,stars:0})}]:[
     {l:p?`The child asks: "Do you like ${FW(p)}?"`:'The child taps a food, then asks',note:p?'Wait for the question.':''},
-    {l:p?`They asked ✓ ${N}: "${cp==='y'?'I like':'I don\'t like'} ${FW(p)}."`:'—',f:()=>{if(!p)return;sayLine(c,(cp==='y'?'ilike_':'idl_')+p);setTimeout(()=>place(p,cp),1600);}},
-    {l:`${N}: "What about you?"`,q:1,f:()=>sayLine(c,'whatabout')},
+    {l:p?`They asked ✓ ${N}: "${cp==='y'?'I like':'I don\'t like'} ${FW(p)}."`:'—',f:()=>{if(!p)return;sayL(c,(cp==='y'?'ilike_':'idl_')+p);setTimeout(()=>place(p,cp),1600);}},
+    {l:`${N}: "What about you?"`,q:1,f:()=>sayL(c,'whatabout')},
     {l:'Back to the child\'s tray',f:()=>set({mode:'you',tray:{},pend:null})}];}
   if(n===6)return[
     {l:'The child taps foods: like, don\'t like, off',note:'One like and one don\'t like.'},
     {l:'Your hidden cards',btns:FOODS.map(k=>({t:'👍 '+FW(k),on:S.tpick.y===k,f:()=>set({tpick:{y:k,n:S.tpick.n===k?S.tpick.y:S.tpick.n}})})).concat(FOODS.map(k=>({t:'👎 '+FW(k),on:S.tpick.n===k,f:()=>set({tpick:{n:k,y:S.tpick.y===k?S.tpick.n:S.tpick.y}})})))},
     {l:'They asked "What about you?" → open a card',btns:[{t:'Open 👍',on:S.topen.y,f:()=>set({topen:{y:!S.topen.y,n:S.topen.n}})},{t:'Open 👎',on:S.topen.n,f:()=>set({topen:{y:S.topen.y,n:!S.topen.n}})}]},
-    {l:`${N}: "What about you?"`,q:1,f:()=>sayLine(c,'whatabout')},
+    {l:`${N}: "What about you?"`,q:1,f:()=>sayL(c,'whatabout')},
     {l:'Start again',f:()=>set({mine:{},topen:{y:false,n:false}})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look! What food can you see?'],2:['listen','Listen and say. Find the food!'],3:['listen','Listen. Thumbs up or thumbs down?'],4:['talk','Do you like it? Say "I like…" or "I don\'t like…"'],5:['play','Pick a food. Say "I like…" or "I don\'t like…"'],6:['talk','Tell me two foods. Then ask "What about you?"'],7:['review','Look what you can do! Say it.']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,stepsAll(n));}
