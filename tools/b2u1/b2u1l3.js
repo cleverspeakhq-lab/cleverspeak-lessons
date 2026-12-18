@@ -64,7 +64,7 @@ const SLIDES=[
  {n:4,title:"What's wrong?",stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
   say:"Read the bubble. The child asks \"What's wrong?\" and \"Can I help?\" Tap the picture for the next friend.",does:'Answers as the friend, offers help.',goal:"What's wrong? / Can I help?",
   br:[["Asks \"What's wrong?\"", "Answer as the friend."], ["Says \"Can I help?\"", "\"Yes, please!\" Celebrate."], ["No answer", "Point to the sentence."]],
-  tips:['The suggested answer appears only after the child tries.']},
+  tips:['Point to the sentence if they need help.']},
  {n:5,title:'Kindness Mission',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
   say:'Three friends need help. For each one: "What can you say?" The child says "Can I help?" and only then the helping picture appears. After one mission: "What can the friend say?" (Thank you!)',does:'Says "Can I help?" to move the story on.',goal:'Offers help with Can I help?',
   rules:'Rule: say "Can I help?" A tap does nothing.',

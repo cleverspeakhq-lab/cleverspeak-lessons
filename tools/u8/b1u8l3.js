@@ -48,7 +48,7 @@ const SLIDES=[
   br:[['Says "Noisy!"','"Yes! It\'s noisy!" Cover your ears.'],['Says "Leo sad."','"Hmm, Leo is reading. What can he say?"'],['No answer','Play the drum, cover your ears, point to Leo.']],
   tips:['Keep it light. Nobody is in trouble.']},
  {n:2,type:'listen',line:'Listen and say. Do the action.',title:'Kind words',stage:'New words · 4 min',min:4,slots:0,floor:false,
-  say:'Say each card with its action (please be quiet: finger on lips, OK: thumbs up, I\'m sorry: hand on heart, thanks: hand out). The child copies. Then hide the words.',does:'Copies each phrase with the action.',goal:"Please be quiet.",
+  say:'Say each card with its action (please be quiet: finger on lips, OK: thumbs up, I\'m sorry: hand on heart, thanks: hand out). The child copies.',does:'Copies each phrase with the action.',goal:"Please be quiet.",
   br:[['Says it with the action','"Yes!" Next card.'],['Says "Quiet!"','"Please be quiet." Add "please".'],['No answer','Do the action together, then say it.']],
   tips:['A soft, smiling voice for "Please be quiet." Not a shout.']},
  {n:3,type:'story',line:'Listen to the story.',title:'Story, page 1',stage:'Story · 2 min',min:2,slots:0,floor:false,

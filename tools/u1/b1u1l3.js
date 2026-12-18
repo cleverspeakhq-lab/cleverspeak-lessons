@@ -32,7 +32,7 @@ const SLIDES=[
   tips:["Tap a picture to light it up."]},
  {n:2,title:'Classroom things',goal:"pen, pencil, eraser, ruler",min:4,slots:1,say:"Point and say each word. The child says it after you. Ask \"Which one do you use to write?\"",does:'Points or picks, then says the word.',
   br:[["Says it", "\"Yes, pencil!\" Next one."], ["Points to the pencil", "\"Yes! A pencil.\""], ["No answer", "Say it together."]],
-  tips:['Show one object at a time, or a small group.','Show the word only after the student says it (or after you model it).','A real pen or pencil from your desk works even better than the picture.']},
+  tips:['A real pen or pencil from your desk works even better than the picture.']},
  {n:3,title:'What is it?',goal:"What is it? / It's a pen.",min:4,slots:1,say:"Ask \"What is it?\" The child says \"It's a pen.\" Tap the picture for the next one.",does:'Names the object. Word first, then "It\'s a…" if ready.',
   br:[["Says \"pencil\"", "\"Yes, it's a pencil!\""], ["Says \"It's pen\"", "\"It's a pen. Good!\""], ["Unsure", "\"Pen or pencil?\""]],
   tips:["\"a\" is part of the phrase, not a grammar point."]},
