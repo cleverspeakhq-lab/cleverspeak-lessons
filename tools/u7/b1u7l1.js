@@ -23,7 +23,7 @@ const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo'],2:['zoe'],3:['alex','isla'],4:['leo'],5:['zoe'],6:['alex'],7:['isla'],8:['isla','alex','leo','zoe']};
 const NOTES=['arm','hand','leg','foot'];
 const GAMEW=['hands','arm','fingers','legs','foot','toes','arms','hand','feet','finger','leg','toe'];
-const STATE0=()=>({hl:null,notes:{},quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,notes:{},quiz:0,clue:null,res:null,rv:0,
   mw:'arm',mfr:0,gw:'hand',gfr:0,pickw:null,
   sw:pick(GAMEW),sst:0,stars:0,sdone:[],
   ch:[],chfr:1,mvw:null,mvk:0,rw:'hands',rfr:0});
@@ -71,64 +71,76 @@ const GUIDE=GUIDE_U7;
 const RECAP=[{k:'hands',t:'Named body parts'},{k:'ask',t:'Asked "What\'s this?"'},{k:'move',t:'Gave move instructions'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Body part (lights up)',btns:ALLW.map(w=>({t:w,on:S.rw===w,f:()=>set({rw:w,rfr:0})}))},
-  {l:`${N}: "${whatQ(S.rw)}"`,q:1,f:()=>{set({rfr:1});sayLine(c,isPl(S.rw)?'whatsthese':'whatsthis');}},
+  {l:`${N}: "${whatQ(S.rw)}"`,q:1,f:()=>{set({rfr:1});sayL(c,isPl(S.rw)?'whatsthese':'whatsthis');}},
   {l:`They answered ✓ show "${thisIs(S.rw)}"`,f:()=>{set({rfr:2});moveIt(S.rw);}},
   {l:'Child asks you: show the question',f:()=>set({rfr:1})}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const WALL='#EEF4FF';
+// A picture card in the basic style. o: hl, ok, nolab (word hidden), nol (no word line), act, id, fs.
+const wC=(svg,label,x,y,w,h,o)=>{o=o||{};return bbCard('',x,y,w,h,{html:svg,t:o.nol?'':label,on:o.hl,ok:o.ok,hid:o.nolab,act:o.act,id:o.id,fs:o.fs});};
 function recapStage(add,makeFig,cast,nm){
-  sciBg(add,{table:false});
-  add(`<div class="title" style="left:400px;right:auto;top:100px;text-align:left;font-size:52px;background:#fff;border:5px solid var(--navy);border-radius:999px;padding:10px 34px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  add(poster(560,200,330,560,Object.assign({hl:[S.rw]},mvOn())));
-  if(S.rfr===1)add(cFrame(whatQ(S.rw),700,{q:1,left:920,w:600,fs:46}));
-  if(S.rfr===2)add(cFrame(T(thisIs(S.rw)),700,{a:1,left:920,w:600,fs:46}));
-  recapBadges(add);
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  add(poster(520,160,330,560,Object.assign({hl:[S.rw]},mvOn())));
+  if(S.rfr===1)add(bbPill(whatQ(S.rw),300,46,900));
+  if(S.rfr===2)add(bbPill(thisIs(S.rw),420,46,900));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  sciBg(add,{table:n===1});
+  bbRoom(add,WALL);
   if(n===1){
-    makeFig(cast[0],1350,150,480);
-    const X=560,Y=110,PW=400,PH=730;
+    const X=560,Y=140,PW=400,PH=700;
     add(poster(X,Y,PW,PH,Object.assign({hl:S.hl?[S.hl]:[]},mvOn())));
     NOTES.forEach(w=>{const [px,py]=ppt(X,Y,PW,PH,...PPOS[w]);add(`<div class="note7${S.notes[w]?' open':''}" style="left:${px-60}px;top:${py-55}px;width:120px;height:110px" data-act="note:${w}">?</div>`);});
+    add(bbFig(face(cast[0],'happy'),1250,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
   }else if(n===2){
-    makeFig(cast[0],1420,150,420);
-    WORDS1.forEach((w,i)=>add(wCard(partSvg(w),w,70+(i%3)*400,130+Math.floor(i/3)*330,360,300,{hl:S.hl===w,ok:S.res===w,id:'c_'+w,attr:`data-act="c:${w}"`,nolab:S.quiz&&!(S.res===w&&S.rv)})));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{hl:S.hl===w,ok:S.res===w,id:'c_'+w,act:'c:'+w,nolab:S.quiz&&!(S.res===w&&S.rv)})));
   }else if(n===3){
-    makeFig(cast[0],260,150,460);makeFig(cast[1],1340,150,460);
-    add(poster(600,110,400,560,Object.assign({hl:[S.mw]},mvOn())));
-    if(S.mfr===1)add(cFrame(whatQ(S.mw),700));
-    if(S.mfr===2)add(cFrame(T(thisIs(S.mw)),700,{a:1}));
-    if(S.mfr===3)add(cFrame(isPl(S.mw)?`These are my ${GAP}.`:`This is my ${GAP}.`,700,{q:1}));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
+    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80}));
+    if(S.last[b])add(bbLitR(S.last[b],160));
+    add(poster(600,150,400,520,Object.assign({hl:[S.mw]},mvOn())));
+    if(S.mfr===1)add(bbSent(whatQ(S.mw)));
+    if(S.mfr===2)add(bbSent(thisIs(S.mw)));
+    if(S.mfr===3)add(bbSent(isPl(S.mw)?`These are my ${GAP}.`:`This is my ${GAP}.`));
   }else if(n===4){
-    makeFig(cast[0],1350,150,470);
-    add(poster(420,110,360,600,Object.assign({hl:[S.pickw||S.gw]},mvOn())));
-    WORDS1.forEach((w,i)=>add(wCard(partSvg(w),w,830+(i%2)*200,120+Math.floor(i/2)*200,180,180,{fs:28,hl:S.pickw===w,attr:`data-act="p:${w}"`,nolab:1})));
+    add(bbFig(face(cast[0],'happy'),1290,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:36}));
+    add(poster(380,150,340,560,Object.assign({hl:[S.pickw||S.gw]},mvOn())));
+    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,770+(i%2)*200,150+Math.floor(i/2)*190,175,175,{hl:S.pickw===w,act:'p:'+w,nol:1})));
     const w=S.pickw||S.gw;
-    if(S.gfr===1)add(cFrame(whatQ(w),730,{left:300,w:1100}));
-    if(S.gfr===2)add(cFrame(T(thisIs(w)),730,{a:1,left:300,w:1100}));
-    if(S.gfr===3)add(cFrame(isPl(w)?`These are my ${GAP}.`:`This is my ${GAP}.`,730,{q:1,left:300,w:1100}));
+    if(S.gfr===1)add(bbSent(whatQ(w)));
+    if(S.gfr===2)add(bbSent(thisIs(w)));
+    if(S.gfr===3)add(bbSent(isPl(w)?`These are my ${GAP}.`:`This is my ${GAP}.`));
   }else if(n===5){
-    makeFig(cast[0],1350,150,460);
-    const X=500,Y=110,PW=400,PH=640;
+    const X=560,Y=150,PW=400,PH=600;
     add(poster(X,Y,PW,PH,Object.assign({hl:[S.sw],id:'sposter',attr:'data-act="poster"'},mvOn())));
-    if(S.sst===0){const [px,py]=ppt(X,Y,PW,PH,...PPOS[S.sw]);add(`<div class="bigq" style="left:${Math.min(px+30,X+PW-40)}px;top:${py-120}px">?</div>`);}
-    add(starsRow(S.stars,40,120,{of:6}));
-    if(S.sst===0)add(`<div class="idea" style="left:960px;top:200px">${T(whatQ(S.sw))}</div>`);
-    if(S.sst>=1)add(cFrame(T(thisIs(S.sw)),770,{a:1,left:300,w:900}));
+    if(S.sst===0){const [px,py]=ppt(X,Y,PW,PH,...PPOS[S.sw]);add(`<div class="bigq" style="left:${Math.min(px+30,X+PW-40)}px;top:${Math.max(130,py-120)}px">?</div>`);}
+    add(bbStars(S.stars,6,40,150));
+    add(bbFig(face(cast[0],S.sst===2?'excited':'happy'),1250,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180,{fs:34}));
   }else if(n===6){
-    makeFig(cast[0],1470,150,430);
-    add(`<div class="title" style="left:60px;right:auto;top:100px;text-align:left;font-size:48px">${T(nm?nm+' is Simon!':'You are Simon!')}</div>`);
-    [0,1,2].forEach(i=>{const w=S.ch[i];add(`<div class="slot7${w?' on':''}" style="left:${60+i*330}px;top:180px;width:300px;height:300px">${w?'':i+1}</div>`);
-      if(w)add(wCard(partSvg(w,{nohl:1}),`${CAPW(VERB[w])} your ${w}!`,70+i*330,190,280,280,{fs:26,ok:1,attr:`data-act="rm:${i}"`}));});
-    add(poster(1060,170,240,440,Object.assign({hl:S.mvw?[S.mvw]:[]},mvOn())));
-    WORDS1.forEach((w,i)=>add(wCard(partSvg(w),w,60+i*165,560,150,150,{fs:24,nolab:1,attr:`data-act="add:${w}"`})));
-    if(S.chfr)add(cFrame(`Move your ${GAP}!`,740,{q:1,left:60,w:1000,fs:46}));
+    [0,1,2].forEach(i=>{const w=S.ch[i];add(`<div class="slot7${w?' on':''}" style="left:${60+i*320}px;top:150px;width:290px;height:300px">${w?'':i+1}</div>`);
+      if(w)add(wC(partSvg(w,{nohl:1}),`${CAPW(VERB[w])} your ${w}!`,65+i*320,155,280,290,{fs:26,ok:1,act:'rm:'+i}));});
+    add(poster(1030,150,230,440,Object.assign({hl:S.mvw?[S.mvw]:[]},mvOn())));
+    WORDS1.forEach((w,i)=>add(wC(partSvg(w),w,60+i*160,500,145,145,{nol:1,act:'add:'+w})));
+    if(S.chfr)add(bbSent(`Move your ${GAP}!`));
+    add(bbFig(face(cast[0],'happy'),1320,860,400));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],360,{fs:36,right:1570}));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===2&&S.clue)return{t:`Find the ${S.clue}.`,k:'ask'};
+  if(n===5&&S.sst===0)return{t:whatQ(S.sw),k:'ask'};
+  if(n===5&&S.sst>=1)return{t:thisIs(S.sw),k:'praise'};
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -145,11 +157,11 @@ function addCh(w){if(S.ch.length>=3)return;set({ch:S.ch.concat([w])});moveIt(w);
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1)return[
-    {l:`${N}: "It's Science Day!"`,f:()=>sayLine(c,'sciday')},
+    {l:`${N}: "It's Science Day!"`,f:()=>sayL(c,'sciday')},
     {l:'"What can you see?"',q:1,f:()=>word('n_see'),m:'Accept guesses, pointing, any word'},
     {l:'"What do you think it is?"',q:1,f:()=>word('n_guess')},
     {l:'Open a note (or the child taps one) and play the word',btns:NOTES.map(w=>({t:w,on:!!S.notes[w],f:()=>{const b=Object.assign({},S.notes);b[w]=!b[w];set({notes:b,hl:b[w]?w:null});if(b[w]){word('w_'+w);moveIt(w);}}}))},
-    {l:`${N}: "Wow!"`,f:()=>sayLine(c,'wow')},
+    {l:`${N}: "Wow!"`,f:()=>sayL(c,'wow')},
     {l:'Cover them all again',f:()=>set({notes:{},hl:null})}];
   if(n===2)return[
     {l:'Play a word (lights it up). Move that part!',btns:WORDS1.map(w=>({t:'▶ '+w,on:S.hl===w,f:()=>{set({hl:w,clue:null,quiz:0});word('w_'+w);}}))},
@@ -161,27 +173,27 @@ function stepsFor0(n,c,N){
     {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
   if(n===3){const [a,b]=cast,w=S.mw,q=isPl(w)?'whatsthese':'whatsthis';return[
     {l:'Body part',btns:ALLW.map(x=>({t:x,on:S.mw===x,f:()=>set({mw:x,mfr:0})}))},
-    {l:`▶ Play the talk: ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{set({mfr:1});(async()=>{const t=++seqTok;sayLine(a,q);await waitDone(a,q);if(t!==seqTok)return;await wait(300);set({mfr:2});moveIt(w);sayLine(b,'is_'+w);await waitDone(b,'is_'+w);if(t!==seqTok)return;await wait(250);sayLine(a,'cool');})();}},
-    {l:`Another answer: ${nm(b)} "My ${w}! Look!"`,f:()=>{set({mfr:0});moveIt(w);sayLine(b,'my_'+w);}},
-    {l:'One line at a time',btns:[{t:`${nm(a)}: ${whatQ(w)}`,f:()=>{set({mfr:1});sayLine(a,q);}},{t:`${nm(b)}: ${thisIs(w)}`,f:()=>{set({mfr:2});moveIt(w);sayLine(b,'is_'+w);}},{t:`${nm(a)}: Cool!`,f:()=>sayLine(a,'cool')}]},
-    {l:`Child's turn: ${nm(a)} asks, frame "${isPl(w)?'These are':'This is'} my ___."`,q:1,f:()=>{set({mfr:3});sayLine(a,q);}},
+    {l:`▶ Play the talk: ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{set({mfr:1});(async()=>{const t=++seqTok;sayL(a,q);await waitDone(a,q);if(t!==seqTok)return;await wait(300);set({mfr:2});moveIt(w);sayL(b,'is_'+w);await waitDone(b,'is_'+w);if(t!==seqTok)return;await wait(250);sayL(a,'cool');})();}},
+    {l:`Another answer: ${nm(b)} "My ${w}! Look!"`,f:()=>{set({mfr:0});moveIt(w);sayL(b,'my_'+w);}},
+    {l:'One line at a time',btns:[{t:`${nm(a)}: ${whatQ(w)}`,f:()=>{set({mfr:1});sayL(a,q);}},{t:`${nm(b)}: ${thisIs(w)}`,f:()=>{set({mfr:2});moveIt(w);sayL(b,'is_'+w);}},{t:`${nm(a)}: Cool!`,f:()=>sayL(a,'cool')}]},
+    {l:`Child's turn: ${nm(a)} asks, frame "${isPl(w)?'These are':'This is'} my ___."`,q:1,f:()=>{set({mfr:3});sayL(a,q);}},
     {l:'They said it ✓ show the full sentence',f:()=>{set({mfr:2});moveIt(w);}},
     {l:'Not yet: model once, they try again',f:()=>{set({mfr:3});word('m_is_'+w);}}];}
   if(n===4){const w=S.pickw||S.gw,q=isPl(w)?'whatsthese':'whatsthis';return[
     {l:'Part that lights up',btns:[{t:'Random',hot:1,f:()=>set({gw:pick(ALLW.filter(x=>x!==S.gw)),gfr:0,pickw:null})}].concat(ALLW.map(x=>({t:x,on:S.gw===x&&!S.pickw,f:()=>set({gw:x,gfr:0,pickw:null})})))},
-    {l:`${N}: "${whatQ(w)}"`,q:1,f:()=>{set({gfr:1});sayLine(c,q);}},
+    {l:`${N}: "${whatQ(w)}"`,q:1,f:()=>{set({gfr:1});sayL(c,q);}},
     {l:`They answered ✓ show "${thisIs(w)}"`,f:()=>{set({gfr:2});moveIt(w);}},
     {l:'Not yet: model once, they try again',f:()=>{set({gfr:1});word('m_is_'+w);}},
     {l:'Child chooses: "Which one?" (they tap a card or point)',f:()=>{set({gfr:3});word('n_which');}},
     {l:'They said a part ✓ (one or two?)',btns:WORDS1.map(x=>({t:x,on:S.pickw===x,f:()=>{set({pickw:x,gfr:2});moveIt(x);}})).concat(WORDS1.map(x=>({t:PLURAL[x],on:S.pickw===PLURAL[x],f:()=>{set({pickw:PLURAL[x],gfr:2});moveIt(PLURAL[x]);}})))},
-    {l:`Swap: the child asks "${whatQ(w)}" → ${N} answers`,f:()=>{set({gfr:2});moveIt(w);sayLine(c,'is_'+w);}}];}
+    {l:`Swap: the child asks "${whatQ(w)}" → ${N} answers`,f:()=>{set({gfr:2});moveIt(w);sayL(c,'is_'+w);}}];}
   if(n===5){const st=S.sst,w=S.sw;return[
     {l:st===0?`Lit up: ${w}. Waiting for the child to name it`:st===1?`Named ✓ Now Simon says the move`:'Moved ✓ Next part',note:st===0?'Tapping the poster only shakes it.':''},
     {l:`"${whatQ(w)}"`,q:1,f:()=>word(isPl(w)?'n_whatsthese':'n_whatsthis')},
     {l:`They named it ✓ star + "${thisIs(w)}"`,f:()=>{if(S.sst!==0)return;set({sst:1,stars:Math.min(6,S.stars+1),sdone:S.sdone.concat([w])});fire({t:'celebrate'});}},
     {l:'Not yet: "Say it first!" then model',f:()=>{word('n_first');setTimeout(()=>word('m_is_'+w),1400);}},
-    {l:`${N}: "Simon says: ${VERB[w]} your ${w}!"`,hot:1,f:()=>{if(S.sst===0){word('n_first');return;}set({sst:2});moveIt(w);sayLine(c,'ss_'+w);}},
-    {l:`Trick: ${N} "${CAPW(VERB[w])} your ${w}!" (no Simon says)`,f:()=>{if(S.sst===0){word('n_first');return;}sayLine(c,'tr_'+w);}},
+    {l:`${N}: "Simon says: ${VERB[w]} your ${w}!"`,hot:1,f:()=>{if(S.sst===0){word('n_first');return;}set({sst:2});moveIt(w);sayL(c,'ss_'+w);}},
+    {l:`Trick: ${N} "${CAPW(VERB[w])} your ${w}!" (no Simon says)`,f:()=>{if(S.sst===0){word('n_first');return;}sayL(c,'tr_'+w);}},
     {l:'"Simon didn\'t say! Freeze!"',f:()=>word('n_freeze')},
     {l:'Next part',hot:1,f:()=>{const left=GAMEW.filter(x=>x!==S.sw&&!S.sdone.includes(x));set({sw:pick(left.length?left:GAMEW),sst:0,mvw:null});}},
     {l:'New game',f:()=>set({stars:0,sdone:[],sw:pick(GAMEW),sst:0,mvw:null})}];}
@@ -189,9 +201,14 @@ function stepsFor0(n,c,N){
     {l:'"Tell me how to move!"',q:1,f:()=>word('n_tell')},
     {l:'Frame "Move your ___!" on/off',f:()=>set({chfr:S.chfr?0:1}),on:!!S.chfr},
     {l:'They said it ✓ tap the part (one or two?) and do the move',btns:ALLW.map(w=>({t:`${VERB[w]} ${w}`,f:()=>addCh(w)}))},
-    {l:`${N}: "OK!" (then you do it)`,f:()=>sayLine(c,'ok')},
-    {l:`${N}: "Look at me!" and does it too`,f:()=>{if(S.ch.length)moveIt(S.ch[S.ch.length-1]);sayLine(c,'lookme');}},
+    {l:`${N}: "OK!" (then you do it)`,f:()=>sayL(c,'ok')},
+    {l:`${N}: "Look at me!" and does it too`,f:()=>{if(S.ch.length)moveIt(S.ch[S.ch.length-1]);sayL(c,'lookme');}},
     {l:'Ask about one: "What are these?"',q:1,f:()=>word('n_whatsthese')},
     {l:'Empty the slots',f:()=>set({ch:[],mvw:null})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look',"It's Science Day! What can you see?"],2:['listen','Listen, find and say!'],3:['listen','What\'s this? Say "This is my…"'],4:['talk',"What's this? What are these?"],5:['play','Say it first! Then Simon says.'],6:['talk','You are Simon! Tell me how to move.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

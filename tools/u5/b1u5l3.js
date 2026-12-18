@@ -35,7 +35,7 @@ const GUIDED=['kite','ball','bag'],CHAL=['car','ball2','kite2'],TOOLS=['ladder',
 const DLG_ASK=[['a','pleasehelp'],['h','sure'],['a','thanks'],['h','welcome']];
 // Windy Day Rescue: where each kite piece blew to.
 const WSPOT={sail:{x:70,y:190,w:150,h:180,on:'tree'},bow1:{x:395,y:560,w:110,h:60,on:'rock'},bow2:{x:110,y:590,w:110,h:60,on:'flower'},tail:{x:650,y:500,w:90,h:150,on:'lake'},string:{x:670,y:200,w:130,h:200,on:'hill'}};
-const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,kitein:'tree',
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,quiz:0,clue:null,res:null,rv:0,kitein:'tree',
   panel:0,
   gp:'kite',role:'help',said:[],
   have:[],sel:null,wstate:0,stars:0,
@@ -84,10 +84,14 @@ const RECAP=[{k:'help',t:'Asked for help'},{k:'can',t:'Said "Sure!"'},{k:'kiteob
 const RECAP_STEPS=(c,N)=>[
   {l:'Problem',btns:CHAL.concat(GUIDED).map(p=>({t:`${PWD(PROB[p].it)} / ${PROB[p].f}`,on:S.rp===p,f:()=>set({rp:p,rsaid:[]})}))},
   {l:'Tick what they say',btns:PHR.map(([k,t])=>({t,on:S.rsaid.includes(k),f:()=>set({rsaid:tog(S.rsaid,k)})}))},
-  {l:`${N} answers`,btns:[{t:'"Sure!"',f:()=>sayLine(c,'sure')},{t:'"You\'re welcome!"',f:()=>sayLine(c,'welcome')}]},
-  {l:`${N} asks them: "Can you help me?"`,q:1,f:()=>sayLine(c,'canyouhelp')}];
+  {l:`${N} answers`,btns:[{t:'"Sure!"',f:()=>sayL(c,'sure')},{t:'"You\'re welcome!"',f:()=>sayL(c,'welcome')}]},
+  {l:`${N} asks them: "Can you help me?"`,f:()=>sayL(c,'canyouhelp')}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const SKY='#E3F3FF',GRASS='#A6D97E';
+const pcard=(k,x,y,w,h,o)=>bbCard(k,x,y,w,h,Object.assign({html:PK(k),t:PWD(k)},o||{}));
+const chipL=(t,x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;z-index:6;background:#fff;border:4px solid #16223F;border-radius:99px;padding:2px 22px;font:700 32px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(t)}</div>`;
 function itemOn(p,x,y,w,h){const P=PROB[p],it=P.it,s=w*.34;const pos={tree:[.5,.18],lake:[.5,.45],hill:[.5,.12],river:[.45,.42],rock:[.55,.18]}[P.f];
   return `<div style="position:absolute;left:${x+w*pos[0]-s/2}px;top:${y+h*pos[1]}px;width:${s}px;height:${s}px;transform:rotate(${it==='kiteobj'?-14:0}deg)">${PK(it,'style="width:100%;height:100%"')}</div>`;}
 // A park problem in a frame (positions inside are relative to the card). o.solved hides the stuck thing.
@@ -95,71 +99,84 @@ function probCard(p,x,y,w,h,o){o=o||{};const P=PROB[p],fx=w*.18,fy=h*.08,fw=w*.6
   return `<div class="ccard${o.hl?' hl':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"${o.attr?' '+o.attr:''}><div class="sc"></div><div class="gr"></div>
   <div style="position:absolute;left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px">${PK(P.f,'style="width:100%;height:100%" preserveAspectRatio="none"')}</div>${o.solved?'':itemOn(p,fx,fy,fw,fh)}</div>`;}
 // The dialogue strip: four turns, the child's turns stay empty until they say them.
-function dlgStrip(turns,kid,said,x,y,names){return turns.map(([w,k],i)=>{const isKid=w===kid,done=!isKid||said.includes(i);
+function dlgStrip(turns,kid,said,x,y,names,o){o=o||{};const fs=o.fs||36,gap=o.gap||92;return turns.map(([w,k],i)=>{const isKid=w===kid,done=!isKid||said.includes(i);
   const who=isKid?(names.kid):names.other;
-  return `<div class="frame${isKid?(done?' a':' q'):''}" style="left:${x}px;top:${y+i*92}px;font-size:36px;padding:4px 26px"><b style="font-size:24px;opacity:.75;margin-right:10px">${T(who)}</b>${done?T(PHT[k]):GAP}</div>`;}).join('');}
+  return `<div class="frame${isKid?(done?' a':' q'):''}" style="left:${x}px;top:${y+i*gap}px;font-size:${fs}px;padding:4px 26px"><b style="font-size:${Math.round(fs*.66)}px;opacity:.75;margin-right:10px">${T(who)}</b>${done?T(PHT[k]):GAP}</div>`;}).join('');}
 function recapStage(add,makeFig,cast,nm){
-  parkBg(add,{sun:false});
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  if(S.rp)add(probCard(S.rp,460,200,360,300,{}));
-  PHR.forEach(([k,t],i)=>add(`<div class="frame${S.rsaid.includes(k)?' a':''}" style="left:860px;top:${200+i*96}px;font-size:36px;padding:4px 26px">${T(t)}</div>`));
-  recapBadges(add);
+  bbRoom(add,SKY,GRASS);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  if(S.rp)add(probCard(S.rp,520,170,360,300,{}));
+  PHR.forEach(([k,t],i)=>add(`<div class="frame${S.rsaid.includes(k)?' a':''}" style="left:930px;top:${170+i*96}px;font-size:36px;padding:4px 26px">${T(t)}</div>`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  parkBg(add,{wind:n===1||n===3||n===5,sun:n!==5&&n!==4&&n!==3});
+  if(n===1||n===5)parkBg(add,{wind:1,sun:false});else bbRoom(add,SKY,GRASS);
   if(n===1){
-    makeFig(cast[0],1350,150,480);
     add(pk('tree',300,150,520,{h:600}));
     add(`<div class="pp${S.hl==='kite'?' hl':''}" style="left:470px;top:180px;width:200px;height:200px;transform:rotate(-20deg);z-index:4" data-act="kite">${PK('kiteobj')}</div>`);
+    add(bbFig(face(cast[0],S.last[cast[0]]?'sad':'happy'),1250,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
   }else if(n===2){
-    makeFig(cast[0],1420,150,420);
-    WORDS3.forEach((k,i)=>add(wcard(k,70+(i%3)*400,130+Math.floor(i/3)*330,360,300,{hl:S.hl===k,ok:S.res===k,nolab:S.quiz&&!(S.res===k&&S.rv)})));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    WORDS3.forEach((k,i)=>add(pcard(k,420+(i%3)*390,150+Math.floor(i/3)*285,360,260,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
-    const P=S.panel;add(`<div class="pno">${P+1} / 5</div>`);
-    makeFig('zoe',300,190,460);makeFig('leo',1300,190,460);
-    if(P<4)add(pk('tree',600,170,400,{h:480}));
-    if(P===0)add(`<div class="pp" style="left:820px;top:110px;width:180px;height:180px;transform:rotate(-14deg)">${PK('kiteobj')}</div>`);
-    if(P===1||P===2)add(`<div class="pp" style="left:720px;top:200px;width:170px;height:170px;transform:rotate(-30deg);z-index:4">${PK('kiteobj')}</div>`);
-    if(P===3)add(`<div class="pp pop" style="left:420px;top:330px;width:170px;height:170px;transform:rotate(-10deg);z-index:4">${PK('kiteobj')}</div>`);
-    if(P===4){add(pk('lake',560,390,480,{h:300}));add(`<div class="pp" style="left:740px;top:460px;width:110px;height:110px;z-index:4">${PK('ball')}</div>`);}
-    add(`<div class="cap" id="cap">${T(LINES[PANELS[P].n].t)}</div>`);
+    const P=S.panel,p=PANELS[P],nl=p.n;
+    add(`<div style="position:absolute;left:60px;top:145px;width:1480px;height:735px;border:6px solid #1A1A1A;border-radius:30px;overflow:hidden;background:linear-gradient(#E3F3FF 0 62%,#A6D97E 62%);z-index:1"></div>`);
+    add(`<div style="position:absolute;left:50%;transform:translateX(-50%);top:162px;z-index:9;background:#E0559A;color:#fff;font:700 34px Fredoka,system-ui,sans-serif;border:5px solid #1A1A1A;border-radius:999px;padding:4px 22px">Picture ${P+1} of 5</div>`);
+    const fz=P===1?'sad':P===3?'excited':'happy',fl=P===4?'sad':P===3?'happy':'happy';
+    add(bbFig(face('zoe',fz),110,775,440)+bbFig(face('leo',fl),1190,775,440));
+    if(P<4)add(pk('tree',640,330,320,{h:390}));
+    if(P===0)add(`<div class="pp" style="left:980px;top:250px;width:170px;height:170px;transform:rotate(-14deg);z-index:4">${PK('kiteobj')}</div>`);
+    if(P===1||P===2)add(`<div class="pp" style="left:720px;top:350px;width:150px;height:150px;transform:rotate(-30deg);z-index:4">${PK('kiteobj')}</div>`);
+    if(P===3)add(`<div class="pp pop" style="left:440px;top:430px;width:160px;height:160px;transform:rotate(-10deg);z-index:4">${PK('kiteobj')}</div>`);
+    if(P===4){add(pk('lake',560,420,480,{h:280}));add(`<div class="pp" style="left:740px;top:490px;width:110px;height:110px;z-index:4">${PK('ball')}</div>`);}
+    const used={leo:0,zoe:0};
+    p.lines.forEach(([c,k])=>{const u=used[c]++;add(c==='zoe'?bbLit(k,[90,470][u],230,{fs:38,tx:70}):bbLitR(k,230,{fs:38,right:[1520,1100][u]}));});
+    add(`<div style="position:absolute;left:66px;right:66px;top:790px;height:84px;z-index:8;background:${S.lit===nl?'#FFE9DF':'#fff'};border-top:5px solid #1A1A1A;border-radius:0 0 26px 26px;font:700 40px Nunito,system-ui,sans-serif;color:#16223F;display:flex;align-items:center;justify-content:center">${T(LINES[nl].t)}</div>`);
   }else if(n===4){
-    makeFig(cast[0],1430,150,440);
-    GUIDED.forEach((p,i)=>add(probCard(p,60+i*230,130,210,170,{hl:S.gp===p,attr:`data-act="gp:${p}"`})));
-    add(probCard(S.gp,60,330,500,420,{solved:S.said.includes(2)||S.said.includes(3)}));
+    add(bbFig(face(cast[0],'happy'),1290,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:38}));
+    GUIDED.forEach((p,i)=>add(probCard(p,60+i*230,150,210,170,{hl:S.gp===p,attr:`data-act="gp:${p}"`})));
+    add(probCard(S.gp,60,345,500,400,{solved:S.said.includes(2)||S.said.includes(3)}));
     const kid=S.role==='help'?'h':'a';
-    add(`<div class="idea" style="left:1000px;top:200px;font-size:34px">${S.role==='help'?'You help!':'You ask!'}</div>`);
-    add(dlgStrip(DLG_ASK,kid,S.said,620,330,{kid:nm||'You',other:CH[cast[0]].name}));
+    add(chipL(S.role==='help'?'You help!':'You ask!',620,345));
+    add(dlgStrip(DLG_ASK,kid,S.said,620,420,{kid:nm||'You',other:CH[cast[0]].name},{gap:88}));
   }else if(n===5){
-    makeFig(cast[0],1450,150,400);
     add(pk('tree',30,170,240,{h:330}));add(pk('hill',560,170,360,{h:260}));add(pk('lake',480,460,400,{h:260}));add(pk('rock',330,540,220,{h:200}));add(pk('flower',70,520,160,{h:180}));
     KP.forEach(p=>{if(S.have.includes(p))return;const w=WSPOT[p];add(`<div class="kpiece wob${S.sel===p?' hl':''}" id="kp_${p}" style="left:${w.x}px;top:${w.y}px;width:${w.w}px;height:${w.h}px" data-act="kp:${p}">${pieceSvg(p)}</div>`);});
-    add(`<div class="box5" style="left:960px;top:150px;width:300px;height:560px"><div class="tl">Zoe's kite</div></div>`);
-    add(`<div class="kbuild${fresh('kb'+S.have.length)&&S.have.length?' pop':''}" style="left:980px;top:200px;width:260px;height:480px">${kiteSvg(S.have,{ghost:1})}</div>`);
-    add(starsRow(S.stars,980,730,{of:5}));
-    if(S.sel&&S.wstate===0)add(cFrame(`Please help me! / Can you help me?`,94,{q:1,left:40,w:1300,fs:40}));
+    add(`<div class="box5" style="left:930px;top:150px;width:280px;height:560px"><div class="tl">Zoe's kite</div></div>`);
+    add(`<div class="kbuild${fresh('kb'+S.have.length)&&S.have.length?' pop':''}" style="left:940px;top:200px;width:260px;height:480px">${kiteSvg(S.have,{ghost:1})}</div>`);
+    add(bbStars(S.stars,5,900,730));
+    add(bbFig(face(cast[0],'happy'),1320,860,400));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],360,{fs:34,right:1570}));
   }else if(n===6){
-    makeFig(cast[0],1460,150,380,{tag:false});
-    CHAL.forEach((p,i)=>add(probCard(p,40+i*200,120,180,140,{hl:S.cp===p,attr:`data-act="cp:${p}"`})));
-    if(S.cp){add(probCard(S.cp,40,300,520,440,{solved:S.csolved}));
-      if(S.csolved)add(`<div class="pp pop" style="left:1180px;top:360px;width:150px;height:150px">${PK(PROB[S.cp].it)}</div>`);
-      TOOLS.forEach((t,i)=>add(pk(t,620+i*190,580,160,{hl:S.ctool===t,attr:`data-act="tool:${t}"`})));}
-    else add(`<div class="idea" style="left:120px;top:420px">Choose a problem!</div>`);
-    add(`<div class="idea" style="left:660px;top:130px;font-size:30px;background:#fff">${S.crole==='ask'?'Who can help?':T(CH[S.chelper].name)+' needs help!'}</div>`);
-    ORDER.forEach((c,i)=>add(faceDot(c,660+i*130,200,110,{hl:S.chelper===c,attr:`data-act="hp:${c}"`})));
-    const kid=S.crole==='ask'?'a':'h';
-    if(S.cp)add(dlgStrip(DLG_ASK,kid,S.csaid,620,330,{kid:nm||'You',other:CH[S.chelper].name}).replace(/top:(\d+)px/g,(m,y)=>'top:'+(330+(+y-330)*.6)+'px').replace(/font-size:36px/g,'font-size:28px'));
+    const h=S.chelper;
+    add(bbFig(face(h,S.csolved?'excited':'happy'),1330,860,400));
+    CHAL.forEach((p,i)=>add(probCard(p,40+i*200,150,180,140,{hl:S.cp===p,attr:`data-act="cp:${p}"`})));
+    ORDER.forEach((c,i)=>add(faceDot(c,660+i*130,160,110,{hl:h===c,attr:`data-act="hp:${c}"`})));
+    if(S.crole==='help')add(chipL(CH[h].name+' needs help!',1180,190));
+    if(S.last[h])add(bbLitR(S.last[h],360,{fs:34,right:1570}));
+    if(S.cp){add(probCard(S.cp,40,320,520,420,{solved:S.csolved}));
+      if(S.csolved)add(`<div class="pp pop" style="left:400px;top:580px;width:140px;height:140px;z-index:6">${PK(PROB[S.cp].it)}</div>`);
+      TOOLS.forEach((t,i)=>add(pk(t,620+i*190,590,150,{hl:S.ctool===t,attr:`data-act="tool:${t}"`})));
+      const kid=S.crole==='ask'?'a':'h';
+      add(dlgStrip(DLG_ASK,kid,S.csaid,620,320,{kid:nm||'You',other:CH[h].name},{fs:30,gap:64}));}
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===2&&S.clue)return{t:`Find ${S.clue==='help'?'help':'the '+PWD(S.clue)}.`,k:'ask'};
+  if(n===5&&S.sel&&S.wstate===0)return{t:`Ask ${CH[stageCast()[0]].name} for help!`,k:'ask'};
+  if(n===6&&S.crole==='ask'&&!S.cp)return{t:'Choose a problem!',k:'ask'};
+  if(n===6&&S.crole==='ask')return{t:'Who can help?',k:'ask'};
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 let storyTok=0;
 async function playPanel(P){const t=++storyTok;const p=PANELS[P];
-  say('narr',p.n,{cap:1,nb:1});await waitDone('narr',p.n);await wait(400);
-  for(const [c,k] of p.lines){if(t!==storyTok)return;sayLine(c,k,{cap:1});await waitDone(c,k);await wait(650);}}
+  set({lit:p.n});say('narr',p.n,{nb:1});await waitDone('narr',p.n);await wait(400);
+  for(const [c,k] of p.lines){if(t!==storyTok)return;bbSay(c,k);await waitDone(c,k);await wait(650);}}
 function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='kite'){set({hl:'kite'});word('w_kiteobj');}
@@ -173,11 +190,11 @@ function onAct(a){
 function onDone(m){}
 function stepsFor0(n,c,N){
   if(n===1)return[
-    {l:'You ask "What happened?"',q:1,f:()=>word('n_what'),m:'Accept any idea'},
-    {l:`${N}: "Oh no! My kite!"`,f:()=>sayLine(c,'ohno')},
+    {l:'"What happened?"',q:1,f:()=>word('n_what'),m:'Accept any idea'},
+    {l:`${N}: "Oh no! My kite!"`,f:()=>sayL(c,'ohno')},
     {l:'"What can she say?"',q:1,f:()=>word('n_whatsay')},
     {l:'Light up the kite and play the word',f:()=>{set({hl:'kite'});word('w_kiteobj');}},
-    {l:`They said "Help!" → ${N}: "Please help me!"`,f:()=>sayLine(c,'pleasehelp')}];
+    {l:`They said "Help!" → ${N}: "Please help me!"`,f:()=>sayL(c,'pleasehelp')}];
   if(n===2)return[
     {l:'Play a word (lights it up)',btns:WORDS3.map(k=>({t:'▶ '+PWD(k),on:S.hl===k&&!S.quiz,f:()=>{set({hl:k,clue:null,quiz:0});word('w_'+k);}}))},
     {l:'Mix it up: "Find the …" (words hide)',btns:[{t:'Random',hot:1,f:()=>{const k=pick(WORDS3.filter(x=>x!==S.res));set({clue:k,res:null,hl:null,quiz:1,rv:0});word('find_'+k);}}].concat(WORDS3.map(k=>({t:PWD(k),on:S.clue===k,q:1,f:()=>{set({clue:k,res:null,hl:null,quiz:1,rv:0});word('find_'+k);}})))},
@@ -187,31 +204,31 @@ function stepsFor0(n,c,N){
     {l:'Replay the clue',f:()=>{if(S.clue)word('find_'+S.clue);}},
     {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
   if(n===3){const P=S.panel,p=PANELS[P];return[
-    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i});}}))},
+    {l:'Picture',btns:PANELS.map((x,i)=>({t:String(i+1),on:P===i,f:()=>{storyTok++;stopSpeechAll();set({panel:i,lit:null});}}))},
     {l:`▶ Play picture ${P+1}`,q:1,f:()=>playPanel(P),m:'Words light up'},
     ...(P===1?[{l:'PAUSE first: "What can she say?"',q:1,f:()=>word('n_whatsay')}]:[]),
     ...(P===2?[{l:'"Who can help?"',q:1,f:()=>word('n_who')}]:[]),
-    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayLine(cc,k,{cap:1})}))}]:[]),
-    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1});}}}];}
+    ...(p.lines.length?[{l:'Replay one line',btns:p.lines.map(([cc,k])=>({t:`${nm(cc)}: ${LINES[k].t}`,f:()=>sayL(cc,k)}))}]:[]),
+    {l:P<4?`Next picture (${P+2}) →`:'Story finished',f:()=>{if(P<4){storyTok++;stopSpeechAll();set({panel:P+1,lit:null});}}}];}
   if(n===4){const kid=S.role==='help'?'h':'a',nxt=DLG_ASK.findIndex((d,i)=>d[0]===kid&&!S.said.includes(i));return[
     {l:'Problem (or the child taps one)',btns:GUIDED.map(p=>({t:`${PWD(PROB[p].it)} in the ${PROB[p].f}`,on:S.gp===p,f:()=>set({gp:p,said:[]})}))},
     {l:'Who asks?',btns:[{t:`1. ${N} asks, child helps`,on:S.role==='help',f:()=>set({role:'help',said:[]})},{t:`2. Child asks ${N}`,on:S.role==='ask',f:()=>set({role:'ask',said:[]})}]},
     ...(S.role==='help'?[
-      {l:`${N} asks`,btns:[{t:'"Please help me!"',q:1,f:()=>sayLine(c,'pleasehelp')},{t:'"Can you help me?"',q:1,f:()=>sayLine(c,'canyouhelp')}]},
-      {l:'Child said "Sure!" ✓',f:()=>{set({said:S.said.concat([1])});sayLine(c,'thanks');},m:`${N} then says "Thank you!"`},
+      {l:`${N} asks`,btns:[{t:'"Please help me!"',q:1,f:()=>sayL(c,'pleasehelp')},{t:'"Can you help me?"',q:1,f:()=>sayL(c,'canyouhelp')}]},
+      {l:'Child said "Sure!" ✓',f:()=>{set({said:S.said.concat([1])});sayL(c,'thanks');},m:`${N} then says "Thank you!"`},
       {l:'Child said "You\'re welcome!" ✓',f:()=>{set({said:S.said.concat([3])});fire({t:'celebrate'});}}]
     :[
       {l:'"What can you say?"',q:1,f:()=>word('n_whatyou')},
-      {l:'Child asked for help ✓',f:()=>{set({said:S.said.concat([0])});sayLine(c,'sure');},m:'Either way of asking is right'},
-      {l:`Child said "Help!" → ${N}: "Sure! I can help."`,f:()=>{sayLine(c,'surehelp');},m:'Then model "Please help me."'},
-      {l:'Child said "Thank you!" ✓',f:()=>{set({said:S.said.concat([2])});sayLine(c,'welcome');fire({t:'celebrate'});}}]),
+      {l:'Child asked for help ✓',f:()=>{set({said:S.said.concat([0])});sayL(c,'sure');},m:'Either way of asking is right'},
+      {l:`Child said "Help!" → ${N}: "Sure! I can help."`,f:()=>{sayL(c,'surehelp');},m:'Then model "Please help me."'},
+      {l:'Child said "Thank you!" ✓',f:()=>{set({said:S.said.concat([2])});sayL(c,'welcome');fire({t:'celebrate'});}}]),
     {l:'Not yet: model their line once',f:()=>{if(nxt>=0)word('m_'+DLG_ASK[nxt][1]);},m:nxt>=0?`Plays "${PHT[DLG_ASK[nxt][1]]}"`:'All done'},
     {l:'Start again',f:()=>set({said:[]})}];}
   if(n===5){const p=S.sel;return[
     {l:!p?'The child taps a piece (it only lights up)':S.wstate===0?`Piece: ${KPW[p]} (by the ${WSPOT[p].on}). Waiting for "Please help me!"`:'Back ✓ Next piece',note:p&&S.wstate===0?'Either way of asking is right.':''},
-    {l:`They asked ✓ ${N}: "Sure!" and the piece comes back`,f:()=>{if(!p||S.wstate!==0)return;sayLine(c,'sure');set({have:S.have.concat([p]),sel:null,wstate:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});}},
-    {l:`They said only "Help!" ✓ ${N}: "Sure! I can help."`,f:()=>{if(!p||S.wstate!==0)return;sayLine(c,'surehelp');set({have:S.have.concat([p]),sel:null,wstate:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});},m:'Then model "Please help me."'},
-    {l:`They said "Thank you!" → ${N}: "You're welcome!"`,f:()=>sayLine(c,'welcome')},
+    {l:`They asked ✓ ${N}: "Sure!" and the piece comes back`,f:()=>{if(!p||S.wstate!==0)return;sayL(c,'sure');set({have:S.have.concat([p]),sel:null,wstate:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});}},
+    {l:`They said only "Help!" ✓ ${N}: "Sure! I can help."`,f:()=>{if(!p||S.wstate!==0)return;sayL(c,'surehelp');set({have:S.have.concat([p]),sel:null,wstate:1,stars:Math.min(5,S.stars+1)});fire({t:'celebrate'});},m:'Then model "Please help me."'},
+    {l:`They said "Thank you!" → ${N}: "You're welcome!"`,f:()=>sayL(c,'welcome')},
     {l:'Not yet: model it, they try again',btns:[{t:'"Please help me!"',f:()=>word('m_pleasehelp')},{t:'"Can you help me?"',f:()=>word('m_canyouhelp')}]},
     {l:'Pick a piece for them',btns:KP.filter(x=>!S.have.includes(x)).map(x=>({t:`${KPW[x]} (${WSPOT[x].on})`,on:p===x,f:()=>set({sel:x,wstate:0})}))},
     {l:'New game (blow it apart again)',f:()=>set({have:[],sel:null,wstate:0,stars:0})}];}
@@ -220,15 +237,20 @@ function stepsFor0(n,c,N){
     {l:'Problem (or the child taps one)',btns:CHAL.map(p=>({t:`${PWD(PROB[p].it)} / ${PROB[p].f}`,on:S.cp===p,f:()=>set({cp:p,csaid:[],csolved:false,ctool:null})}))},
     {l:'Friend (or the child taps a face)',btns:ORDER.map(x=>({t:CH[x].name,on:h===x,f:()=>set({chelper:x})}))},
     ...(S.crole==='ask'?[
-      {l:'Child asked ✓ friend: "Sure!"',f:()=>{set({csaid:S.csaid.concat([0])});sayLine(h,'sure');}},
+      {l:'Child asked ✓ friend: "Sure!"',f:()=>{set({csaid:S.csaid.concat([0])});sayL(h,'sure');}},
       {l:'They chose a tool: fix it!',f:()=>{set({csolved:true});fire({t:'celebrate'});},m:S.ctool?`Tool: ${S.ctool}`:'Any tool works'},
-      {l:'Child said "Thank you!" ✓ friend: "You\'re welcome!"',f:()=>{set({csaid:S.csaid.concat([2])});sayLine(h,'welcome');}}]
+      {l:'Child said "Thank you!" ✓ friend: "You\'re welcome!"',f:()=>{set({csaid:S.csaid.concat([2])});sayL(h,'welcome');}}]
     :[
-      {l:'Friend asks',btns:[{t:'"Can you help me?"',q:1,f:()=>sayLine(h,'canyouhelp')},{t:'"Please help me!"',q:1,f:()=>sayLine(h,'pleasehelp')}]},
+      {l:'Friend asks',btns:[{t:'"Can you help me?"',q:1,f:()=>sayL(h,'canyouhelp')},{t:'"Please help me!"',q:1,f:()=>sayL(h,'pleasehelp')}]},
       {l:'Child said "Sure!" ✓ (they choose a tool, then fix it)',f:()=>set({csaid:S.csaid.concat([1])})},
-      {l:'Fixed! Friend: "Thank you!"',f:()=>{set({csolved:true});fire({t:'celebrate'});sayLine(h,'thanks');}},
+      {l:'Fixed! Friend: "Thank you!"',f:()=>{set({csolved:true});fire({t:'celebrate'});sayL(h,'thanks');}},
       {l:'Child said "You\'re welcome!" ✓',f:()=>set({csaid:S.csaid.concat([3])})}]),
     {l:'Not yet: model their line once',f:()=>{const i=DLG_ASK.findIndex((d,j)=>d[0]===kid&&!S.csaid.includes(j));if(i>=0)word('m_'+DLG_ASK[i][1]);}},
     {l:'Next problem',f:()=>{const left=CHAL.filter(x=>x!==S.cp);set({cp:pick(left),csaid:[],csolved:false,ctool:null});}}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What happened? What can she say?'],2:['listen','Listen, find and say!'],3:['story','Listen to the story.'],4:['talk','Can you help me? Sure!'],5:['play','Ask for help. Build the kite!'],6:['talk','Park problems! Ask and help.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

@@ -23,7 +23,7 @@ const LINE_ORDER=['hello','can_kangaroo_hop','yes','no','tc_walk','yeslook','loo
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo'],2:['isla'],3:['zoe','isla'],4:['zoe'],5:['alex'],6:['leo'],7:['zoe'],8:['isla','alex','leo','zoe']};
-const STATE0=()=>({hl:null,mv:null,hide:0,said:[],play:null,
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,mv:null,hide:0,said:[],play:null,
   ma:'kangaroo',mm:'hop',mfr:0,mact:null,
   ga:'penguin',gm:'swim',gfr:0,gact:null,gpre:{},
   la:null,lane:null,lok:null,stars:0,lfr:0,
@@ -75,69 +75,77 @@ const RECAP=[{k:'kangaroo',t:'Move words'},{k:'yes',t:'Answered can / can\'t'},{
 const RECAP_STEPS=(c,N)=>[
   {l:'Animal',btns:ANIS.slice(0,6).map(a=>({t:a,on:S.ka===a,f:()=>set({ka:a,kfr:0})}))},
   {l:'Move',btns:MOVES.map(m=>({t:m+' ('+ABT(ABL[S.ka][m])+')',on:S.km===m,f:()=>set({km:m,kfr:0})}))},
-  {l:`${N}: "${qT(S.ka,S.km)}"`,q:1,f:()=>{set({kfr:1});sayLine(c,`can_${S.ka}_${S.km}`);}},
+  {l:`${N}: "${qT(S.ka,S.km)}"`,q:1,f:()=>{set({kfr:1});sayL(c,`can_${S.ka}_${S.km}`);}},
   {l:'They answered ✓ show the answer',f:()=>set({kfr:2})},
   {l:'Child asks you: show the question frame',f:()=>set({kfr:1})}];
 
-/* ---------- student screen ---------- */
-function lab(add){MOVES.forEach((m,i)=>{add(`<div class="lane${S.lane===m?' hl':''}" style="left:330px;top:${110+i*165}px;width:1050px;height:145px;background:${LANE[m]}"><div class="ic">${ZOO.svg(REPA[m])}</div></div>`);});}
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const SKY='#E6F4FF',GRASS='#A3D483';
+function lab(add){MOVES.forEach((m,i)=>{add(`<div class="lane${S.lane===m?' hl':''}" style="left:330px;top:${140+i*160}px;width:980px;height:140px;background:${LANE[m]}"><div class="ic">${ZOO.svg(REPA[m])}</div></div>`);});}
 function recapStage(add,makeFig,cast,nm){
-  zooBg(add);
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
+  bbRoom(add,SKY,GRASS);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80,fs:36}));
   const yes=isYes(S.ka,S.km);
-  add(ani(S.ka,620,190,380,{cls:S.kfr===2?(yes?'loop m-'+S.km:'m-no'):''}));
-  if(S.kfr===1)add(cFrame(qT(S.ka,S.km),640,{q:1,left:450,w:1300}));
-  if(S.kfr===2)add(cFrame(yes?'Yes, they can.':"No, they can't.",640,{a:1,left:450,w:1300}));
-  recapBadges(add);
+  add(ani(S.ka,620,170,380,{cls:S.kfr===2?(yes?'loop m-'+S.km:'m-no'):''}));
+  if(S.kfr===1)add(bbSent(qT(S.ka,S.km)));
+  if(S.kfr===2)add(bbSent(yes?'Yes, they can.':"No, they can't."));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  zooBg(add);
+  bbRoom(add,SKY,GRASS);
   if(n===1){
-    makeFig(cast[0],1460,150,400,{tag:false});
-    add(placeScene('water',860,360,360,[]));
-    const P={run:[120,440,260],hop:[520,250,250],swim:[930,400,200],walk:[420,520,300]};
+    add(placeScene('water',880,380,340,[]));
+    // Each animal has its own lane, so nobody runs into anybody (Marc 2026-12-18).
+    const P={run:[40,540,200],hop:[560,240,230],swim:[920,420,190],walk:[520,500,260]};
     MOVES.forEach(m=>{const a=REPA[m],p=P[m];add(ani(a,p[0],p[1],p[2],{hl:S.hl===a,cls:S.play===m?'loop m-'+m:'',attr:`data-act="a:${m}"`,z:m==='swim'?3:5}));});
-    add(`<div class="ani" style="left:860px;top:360px;width:360px;height:360px;z-index:4;clip-path:inset(70% 0 0 0);pointer-events:none"><div class="aw">${ZOO.svg('water')}</div></div>`);
+    add(`<div class="ani" style="left:880px;top:380px;width:340px;height:340px;z-index:4;clip-path:inset(70% 0 0 0);pointer-events:none"><div class="aw">${ZOO.svg('water')}</div></div>`);
+    add(bbFig(face(cast[0],'happy'),1260,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
   }else if(n===2){
-    makeFig(cast[0],1440,150,400);
-    MOVES.forEach((m,i)=>add(`<div class="pcard${S.hl===m?' hl':''}${S.said.includes(m)?' ok':''}" style="left:${40+(i%2)*640}px;top:${120+Math.floor(i/2)*340}px;width:600px;height:310px;font-size:48px;background:${LANE[m]}" data-act="mv:${m}"><div class="ani${S.mv===m?' loop m-'+m:''}" style="position:relative;left:auto;top:auto;width:200px;height:200px">${'<div class="aw">'+ZOO.svg(REPA[m])+'</div>'}</div>${S.hide&&!S.said.includes(m)?'<span style="visibility:hidden">·</span>':`<span>${m}</span>`}</div>`));
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    MOVES.forEach((m,i)=>add(`<div class="pcard${S.hl===m?' hl':''}${S.said.includes(m)?' ok':''}" style="left:${440+(i%2)*560}px;top:${150+Math.floor(i/2)*300}px;width:520px;height:280px;font-size:48px;background:${LANE[m]};overflow:hidden" data-act="mv:${m}"><div class="ani${S.mv===m?' loop m-'+m:''}" style="position:relative;left:auto;top:auto;width:180px;height:180px">${'<div class="aw">'+ZOO.svg(REPA[m])+'</div>'}</div>${S.hide&&!S.said.includes(m)?'<span style="visibility:hidden">·</span>':`<span>${m}</span>`}</div>`));
   }else if(n===3){
-    makeFig(cast[0],230,150,440);makeFig(cast[1],1370,150,440);
-    const yes=isYes(S.ma,S.mm);
-    add(`<div class="lane" style="left:430px;top:200px;width:760px;height:400px;background:${LANE[S.mm]}"></div>`);
-    add(ani(S.ma,580,240,320,{cls:S.mact==='go'?(yes?'loop m-'+S.mm:'m-no'):'',pop:'ma'+S.ma}));
-    if(S.mfr===1)add(cFrame(qT(S.ma,S.mm),640));
-    if(S.mfr===2)add(cFrame(yes?'Yes, they can.':"No, they can't.",640,{a:1}));
-    if(S.mfr===3)add(cFrame(`No, they can't. They can ${S.ma==='elephant'?'walk':Object.keys(ABL[S.ma]).find(m=>ABL[S.ma][m]==='y')}.`,640,{a:1,fs:48}));
+    const [a,b]=cast,yes=isYes(S.ma,S.mm);
+    add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
+    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80,fs:36}));
+    if(S.last[b])add(bbLitR(S.last[b],160,{fs:38}));
+    add(`<div class="lane" style="left:480px;top:170px;width:660px;height:400px;background:${LANE[S.mm]}"></div>`);
+    add(ani(S.ma,640,210,320,{cls:S.mact==='go'?(yes?'loop m-'+S.mm:'m-no'):'',pop:'ma'+S.ma}));
+    if(S.mfr===1)add(bbSent(qT(S.ma,S.mm)));
+    if(S.mfr===2)add(bbSent(yes?'Yes, they can.':"No, they can't."));
+    if(S.mfr===3)add(bbPill(`No, they can't. They can ${S.ma==='elephant'?'walk':Object.keys(ABL[S.ma]).find(m=>ABL[S.ma][m]==='y')}.`,630,48));
   }else if(n===4){
-    makeFig(cast[0],1380,150,460);
     const yes=isYes(S.ga,S.gm,S.gpre);
-    add(`<div class="lane" style="left:160px;top:170px;width:960px;height:420px;background:${LANE[S.gm]}"></div>`);
-    add(ani(S.ga,420,210,340,{cls:S.gact==='go'?(yes?'loop m-'+S.gm:'m-no'):'',pop:'ga'+S.ga+S.gm}));
-    if(S.gfr===1)add(cFrame(qT(S.ga,S.gm),660,{left:160,w:1250}));
-    if(S.gfr===2)add(cFrame(yes?`Yes, they can. They can ${S.gm}.`:"No, they can't.",660,{a:1,left:160,w:1250,fs:50}));
+    add(bbFig(face(cast[0],'happy'),1290,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:36}));
+    add(`<div class="lane" style="left:140px;top:170px;width:960px;height:400px;background:${LANE[S.gm]}"></div>`);
+    add(ani(S.ga,400,200,340,{cls:S.gact==='go'?(yes?'loop m-'+S.gm:'m-no'):'',pop:'ga'+S.ga+S.gm}));
+    if(S.gfr===1)add(bbPill(qT(S.ga,S.gm),610,50,140));
+    if(S.gfr===2)add(bbPill(yes?`Yes, they can. They can ${S.gm}.`:"No, they can't.",610,50,140));
   }else if(n===5){
-    makeFig(cast[0],1480,150,300,{tag:false});
     lab(add);
-    if(S.la&&S.lane){const i=MOVES.indexOf(S.lane);add(ani(S.la,520,112+i*165,140,{cls:S.lok==='y'?'loop m-'+S.lane:'m-no',z:6}));}
-    else if(S.la)add(ani(S.la,120,330,180,{hl:1,pop:'la'+S.la}));
-    ANIS.forEach((a,i)=>add(ani(a,30+(i%2)*140,120+Math.floor(i/2)*150,120,{dim:S.la===a,attr:`data-act="la:${a}"`})));
-    add(starsRow(S.stars,1110,800,{of:6}));
-    if(S.la&&!S.lane)add(`<div class="idea" style="left:400px;top:780px;font-size:40px">What can ${T(PLW(S.la))} do?</div>`);
-    if(S.lfr&&S.lane)add(cFrame(`${CAPW(PLW(S.la))} ${S.lok==='y'?'can':"can't"} ${S.lane}.`,780,{a:1,left:330,w:1100,fs:48}));
+    if(S.la&&S.lane){const i=MOVES.indexOf(S.lane);add(ani(S.la,520,140+i*160,140,{cls:S.lok==='y'?'loop m-'+S.lane:'m-no',z:6}));}
+    else if(S.la)add(ani(S.la,720,300,220,{hl:1,pop:'la'+S.la,z:6}));
+    ANIS.forEach((a,i)=>add(ani(a,30+(i%2)*140,140+Math.floor(i/2)*145,120,{dim:S.la===a,attr:`data-act="la:${a}"`})));
+    add(bbStars(S.stars,6,830,780));
+    add(bbFig(face(cast[0],'happy'),1340,860,380));
   }else if(n===6){
-    makeFig(cast[0],1470,150,320,{tag:false});
-    add(`<div class="title" style="left:60px;right:auto;top:100px;text-align:left;font-size:48px">${T(nm?nm+"'s animal report":'My animal report')}</div>`);
-    add(`<div class="rep" style="left:400px;top:180px;width:960px;height:520px"></div>`);
-    if(S.ra){add(ani(S.ra,430,220,300,{pop:'ra'+S.ra}));
+    add(`<div class="rep" style="left:380px;top:150px;width:920px;height:540px"></div>`);
+    if(S.ra){add(ani(S.ra,410,190,300,{pop:'ra'+S.ra}));
       const R=[['name',S.ra,`It's ${AW(S.ra)}.`],['can',REPA[S.rcan],`They can ${S.rcan}.`],['cant','no',`They can't ${S.rcant}.`],['like','g_sorry',`I like ${PLW(S.ra)}.`]];
-      R.forEach(([k,ic,t],i)=>add(`<div class="rep" style="border:0;box-shadow:none;background:none;left:760px;top:${210+i*120}px;width:600px;height:110px"><div class="row6${S.rows.includes(k)?'':' off'}" style="top:10px;left:0"><span class="ic">${ZOO.svg(ic)}</span>${T(t)}</div></div>`));}
-    else add(`<div class="idea" style="left:640px;top:400px">Choose an animal!</div>`);
-    ANIS.forEach((a,i)=>add(ani(a,60+i*135,720,120,{hl:S.ra===a,attr:`data-act="ra:${a}"`})));
+      R.forEach(([k,ic,t],i)=>add(`<div class="rep" style="border:0;box-shadow:none;background:none;left:740px;top:${180+i*120}px;width:550px;height:110px"><div class="row6${S.rows.includes(k)?'':' off'}" style="top:10px;left:0"><span class="ic">${ZOO.svg(ic)}</span>${T(t)}</div></div>`));}
+    ANIS.forEach((a,i)=>add(ani(a,40+i*128,715,115,{hl:S.ra===a,attr:`data-act="ra:${a}"`})));
+    add(bbFig(face(cast[0],'happy'),1340,860,380));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===5&&S.la&&!S.lane)return{t:`What can ${PLW(S.la)} do?`,k:'ask'};
+  if(n===5&&S.la&&S.lane&&S.lfr)return{t:`${CAPW(PLW(S.la))} ${S.lok==='y'?'can':"can't"} ${S.lane}.`,k:'praise'};
+  if(n===6&&!S.ra)return{t:'Choose an animal!',k:'ask'};
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -154,7 +162,7 @@ function stepsFor0(n,c,N){
   if(n===1)return[
     {l:'"What can you see? What are they doing?"',q:1,f:()=>{word('n_doing');}},
     {l:'Make an animal move (or the child taps one)',btns:MOVES.map(m=>({t:`${REPA[m]} (${m})`,on:S.play===m,f:()=>{set({play:S.play===m?null:m,hl:REPA[m]});word('w_'+m);}}))},
-    {l:`${N}: "Look!"`,f:()=>sayLine(c,'look')},
+    {l:`${N}: "Look!"`,f:()=>sayL(c,'look')},
     {l:'Everyone stops',f:()=>set({play:null,hl:null})}];
   if(n===2)return[
     {l:'Play a word (the animal moves)',btns:MOVES.map(m=>({t:'▶ '+m,on:S.mv===m,f:()=>{set({mv:m,hl:m});word('w_'+m);}}))},
@@ -165,19 +173,19 @@ function stepsFor0(n,c,N){
     {l:'Not yet: play the word, they try again',f:()=>{if(S.mv)word('w_'+S.mv);}}];
   if(n===3){const [a,b]=cast,yes=isYes(S.ma,S.mm);return[
     {l:'Example',btns:[['kangaroo','hop'],['elephant','hop'],['penguin','swim'],['snake','walk']].map(([x,m])=>({t:qT(x,m),on:S.ma===x&&S.mm===m,f:()=>set({ma:x,mm:m,mfr:0,mact:null})}))},
-    {l:`▶ ${nm(a)} asks, ${nm(b)} answers, the animal tries`,q:1,f:()=>{set({mfr:1,mact:null});(async()=>{const t=++seqTok;const q=`can_${S.ma}_${S.mm}`;sayLine(a,q);await waitDone(a,q);if(t!==seqTok)return;await wait(300);set({mfr:2,mact:'go'});sayLine(b,yes?'yes':'no');if(!yes){await waitDone(b,'no');if(t!==seqTok)return;await wait(250);const ok=MOVES.find(m=>ABL[S.ma][m]==='y');set({mfr:3});sayLine(b,'tc_'+ok);}})();}},
-    {l:`Another answer: ${nm(b)} "Yes! Look!"`,f:()=>{set({mfr:2,mact:'go'});sayLine(b,'yeslook');},m:'Only for a "yes" example'},
-    {l:`Child's turn: ${nm(a)} asks`,q:1,f:()=>{set({mfr:1,mact:null});sayLine(a,`can_${S.ma}_${S.mm}`);}},
+    {l:`▶ ${nm(a)} asks, ${nm(b)} answers, the animal tries`,q:1,f:()=>{set({mfr:1,mact:null});(async()=>{const t=++seqTok;const q=`can_${S.ma}_${S.mm}`;sayL(a,q);await waitDone(a,q);if(t!==seqTok)return;await wait(300);set({mfr:2,mact:'go'});sayL(b,yes?'yes':'no');if(!yes){await waitDone(b,'no');if(t!==seqTok)return;await wait(250);const ok=MOVES.find(m=>ABL[S.ma][m]==='y');set({mfr:3});sayL(b,'tc_'+ok);}})();}},
+    {l:`Another answer: ${nm(b)} "Yes! Look!"`,f:()=>{set({mfr:2,mact:'go'});sayL(b,'yeslook');},m:'Only for a "yes" example'},
+    {l:`Child's turn: ${nm(a)} asks`,q:1,f:()=>{set({mfr:1,mact:null});sayL(a,`can_${S.ma}_${S.mm}`);}},
     {l:'They answered ✓ the animal tries + answer shows',f:()=>set({mfr:2,mact:'go'})},
     {l:'Not yet: model once, they try again',f:()=>word(yes?'m_yes':'m_no')}];}
   if(n===4){const v=S.gpre[S.ga+'_'+S.gm]||ABL[S.ga][S.gm];return[
     {l:'Animal',btns:[{t:'Random',hot:1,f:()=>set({ga:pick(ANIS),gm:pick(MOVES),gfr:0,gact:null})}].concat(ANIS.map(a=>({t:a,on:S.ga===a,f:()=>set({ga:a,gfr:0,gact:null})})))},
     {l:'Move',btns:MOVES.map(m=>({t:`${m} (${ABT(ABL[S.ga][m])})`,on:S.gm===m,f:()=>set({gm:m,gfr:0,gact:null})}))},
     ...(ABL[S.ga][S.gm]==='?'?[{l:'Pretend: the child decides',btns:[['y','Yes, they can'],['n',"No, they can't"]].map(([x,t])=>({t,on:v===x,f:()=>{const p=Object.assign({},S.gpre);p[S.ga+'_'+S.gm]=x;set({gpre:p});}}))}]:[]),
-    {l:`${N}: "${qT(S.ga,S.gm)}"`,q:1,f:()=>{set({gfr:1,gact:null});sayLine(c,`can_${S.ga}_${S.gm}`);}},
+    {l:`${N}: "${qT(S.ga,S.gm)}"`,q:1,f:()=>{set({gfr:1,gact:null});sayL(c,`can_${S.ga}_${S.gm}`);}},
     {l:'They answered ✓ the animal tries',f:()=>set({gfr:2,gact:'go'}),m:v==='y'?'Yes, they can.':v==='n'?"No, they can't.":'Pretend: choose above'},
     {l:'Not yet: model once, they try again',f:()=>word(v==='y'?'m_yes':'m_no')},
-    {l:`Swap: the child asks → ${N} answers`,f:()=>{set({gfr:2,gact:'go'});sayLine(c,v==='y'?'yes':'no');}}];}
+    {l:`Swap: the child asks → ${N} answers`,f:()=>{set({gfr:2,gact:'go'});sayL(c,v==='y'?'yes':'no');}}];}
   if(n===5){const a=S.la;return[
     {l:a?`Animal: ${a}. Waiting for a full sentence`:'The child taps an animal',note:a?MOVES.map(m=>`${m}: ${ABT(ABL[a][m])}`).join(' · '):'Or pick one for them below.'},
     {l:'Pick for them',btns:ANIS.map(x=>({t:x,on:a===x,f:()=>set({la:x,lane:null,lok:null,lfr:0})}))},
@@ -196,3 +204,8 @@ function stepsFor0(n,c,N){
     {l:'Clear the report',f:()=>set({ra:null,rows:[]})}];}
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','What are they doing?'],2:['listen','Run, hop, swim, walk! Say and show.'],3:['listen','Can they? Yes, they can. No, they can\'t.'],4:['talk','Can they? Tell me!'],5:['play','Say it and the animal moves!'],6:['talk','Make an animal report! Tell me.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

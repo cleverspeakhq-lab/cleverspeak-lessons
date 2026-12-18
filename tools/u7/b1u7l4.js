@@ -21,7 +21,7 @@ const LINE_ORDER=['hello','goodmorning','whatmorning','whatbed','whatcan','i_was
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['isla'],2:['leo'],3:['leo','zoe'],4:['alex'],5:['leo'],6:['zoe'],7:['isla'],8:['isla','alex','leo','zoe']};
-const STATE0=()=>({hl:null,item:null,quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,item:null,quiz:0,clue:null,res:null,rv:0,
   m:'wash_face',mfr:0,g:'wash_hands',gfr:0,pair:['brush_hair','brush_teeth'],gpick:null,
   night:0,tray:shuffle(AK),placed:[],rk:0,stars:0,
   cn:0,mine:[],cfr:1,rw:'brush_teeth',rfr:0});
@@ -68,67 +68,78 @@ const GUIDE=[['"Teeth!"','"I brush my teeth!" Accept the word, expand it.'],['"I
 const RECAP=[{k:'brush_teeth',t:'Said "I brush my…"'},{k:'wash_hands',t:'Said "I wash my…"'},{k:'sun',t:'Told a routine'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Action (lights up)',btns:AK.map(k=>({t:APH[k],on:S.rw===k,f:()=>set({rw:k,rfr:0})}))},
-  {l:`${N}: "What do you do in the morning?"`,q:1,f:()=>{set({rfr:1});sayLine(c,'whatmorning');}},
+  {l:`${N}: "What do you do in the morning?"`,q:1,f:()=>{set({rfr:1});sayL(c,'whatmorning');}},
   {l:`They answered ✓ show "I ${APH[S.rw]}."`,f:()=>set({rfr:2})},
-  {l:`${N}: "What can you do?" → frame "I can ___."`,q:1,f:()=>{set({rfr:3});sayLine(c,'whatcan');}}];
+  {l:`${N}: "What can you do?" → frame "I can ___."`,q:1,f:()=>{set({rfr:3});sayL(c,'whatcan');}}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const WALL='#E8F6F8';
+const bbSentS=t=>bbSent(t).replace('class="bbs"','class="bbs" style="font-size:46px"');
+const wC=(svg,label,x,y,w,h,o)=>{o=o||{};return bbCard('',x,y,w,h,{html:svg,t:o.nol?'':label,on:o.hl,ok:o.ok,hid:o.nolab,act:o.act,id:o.id,fs:o.fs,dim:o.dim});};
+const acardB=(k,x,y,w,h,o)=>{o=o||{};const h2=wC(SCI.svg(k),APH[k],x,y,w,h,Object.assign({fs:30},o));return o.cls?h2.replace('class="bbc','class="bbc '+o.cls):h2;};
 function recapStage(add,makeFig,cast,nm){
-  bathBg(add,0);
-  add(`<div class="title" style="left:400px;right:auto;top:100px;text-align:left;font-size:52px;background:#fff;border:5px solid var(--navy);border-radius:999px;padding:10px 34px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  AK.forEach((k,i)=>add(acard(k,450+(i%2)*400,220+Math.floor(i/2)*280,360,250,{hl:S.rw===k,attr:`data-act="rk:${k}"`})));
-  if(S.rfr===1)add(cFrame('What do you do in the morning?',800,{q:1,left:420,w:900,fs:40}));
-  if(S.rfr===2)add(cFrame(`I ${T(APH[S.rw])}.`,800,{a:1,left:420,w:900,fs:44}));
-  if(S.rfr===3)add(cFrame(`I can ${GAP}.`,800,{q:1,left:420,w:900,fs:44}));
-  recapBadges(add);
+  bbRoom(add,WALL);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80,fs:34}));
+  AK.forEach((k,i)=>add(acardB(k,520+(i%2)*400,160+Math.floor(i/2)*280,360,250,{hl:S.rw===k,act:'rk:'+k})));
+  if(S.rfr===1)add(bbSentS('What do you do in the morning?'));
+  if(S.rfr===2)add(bbSent(`I ${APH[S.rw]}.`));
+  if(S.rfr===3)add(bbSent(`I can ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  bathBg(add,(n===5||n===6)&&S.night);
+  if(n===1)bathBg(add,0);else bbRoom(add,WALL);
   if(n===1){
-    makeFig(cast[0],1080,150,470);
-    ITEMS.forEach(([it,ac],i)=>add(`<div class="sciobj${S.item===it?' pop':''}" style="left:${120+i*190}px;top:${560}px;width:170px;height:170px;cursor:pointer;z-index:5${S.item===it?';filter:drop-shadow(0 0 12px #EF8A68)':''}" data-act="it:${it}">${SCI.svg(it)}</div>`));
-    add(`<div class="stable" style="left:90px;top:720px;width:800px"></div>`);
-    if(S.item){const ac=ITEMS.find(x=>x[0]===S.item)[1];add(`<div class="frame7" style="left:1230px;top:150px;width:300px;height:300px;border-radius:50%;border-color:#2C4A85">${SCI.svg(ac)}</div>`);
-      if(S.hl===ac)add(`<div class="idea" style="left:1230px;top:470px;font-size:34px">${T(APH[ac])}</div>`);}
+    ITEMS.forEach(([it,ac],i)=>add(`<div class="sciobj${S.item===it?' pop':''}" style="left:${120+i*190}px;top:540px;width:170px;height:170px;cursor:pointer;z-index:5${S.item===it?';filter:drop-shadow(0 0 12px #EF8A68)':''}" data-act="it:${it}">${SCI.svg(it)}</div>`));
+    add(`<div class="stable" style="left:90px;top:700px;width:800px"></div>`);
+    if(S.item){const ac=ITEMS.find(x=>x[0]===S.item)[1];add(`<div class="frame7" style="left:900px;top:180px;width:300px;height:300px;border-radius:50%;border-color:#2C4A85">${SCI.svg(ac)}</div>`);
+      if(S.hl===ac)add(`<div style="position:absolute;left:870px;top:500px;width:360px;text-align:center;z-index:6"><span style="background:#fff;border:4px solid #16223F;border-radius:99px;padding:4px 22px;font:700 36px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(APH[ac])}</span></div>`);}
+    add(bbFig(face(cast[0],'happy'),1250,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],170,{fs:38}));
   }else if(n===2){
-    makeFig(cast[0],1420,150,420);
-    AK.forEach((k,i)=>add(acard(k,80+(i%2)*560,120+Math.floor(i/2)*350,500,320,{fs:40,hl:S.hl===k,ok:S.res===k,id:'c_'+k,attr:`data-act="c:${k}"`,nolab:S.quiz&&!(S.res===k&&S.rv)})));
-    if(S.clue)add(`<div class="idea" style="left:1150px;top:800px;font-size:36px">Listen and find!</div>`);
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    AK.forEach((k,i)=>add(acardB(k,440+(i%2)*560,150+Math.floor(i/2)*300,520,280,{fs:40,hl:S.hl===k,ok:S.res===k,id:'c_'+k,act:'c:'+k,nolab:S.quiz&&!(S.res===k&&S.rv)})));
   }else if(n===3){
-    makeFig(cast[0],260,150,460);makeFig(cast[1],1340,150,460);
-    add(acard(S.m,560,130,480,420,{fs:40,pop:1}));
-    if(S.mfr===1)add(cFrame('What do you do in the morning?',620,{fs:46}));
-    if(S.mfr===2)add(cFrame(`I ${T(APH[S.m])}.`,620,{a:1}));
-    if(S.mfr===3)add(cFrame(`I can ${T(APH[S.m])}!`,620,{a:1}));
-    if(S.mfr===4)add(cFrame(`I ${GAP} my ${GAP}.`,620,{q:1}));
+    const [a,b]=cast;
+    add(bbFig(face(a,'happy'),40,860,520)+bbFig(face(b,'happy'),1250,860,520));
+    if(S.last[a])add(bbLit(S.last[a],40,160,{tx:80,fs:32}));
+    if(S.last[b])add(bbLitR(S.last[b],160,{fs:38}));
+    add(acardB(S.m,640,250,420,400,{fs:40}));
+    if(S.mfr===1)add(bbSentS('What do you do in the morning?'));
+    if(S.mfr===2)add(bbSent(`I ${APH[S.m]}.`));
+    if(S.mfr===3)add(bbSent(`I can ${APH[S.m]}!`));
+    if(S.mfr===4)add(bbSent(`I ${GAP} my ${GAP}.`));
   }else if(n===4){
-    makeFig(cast[0],1350,150,470);
-    if(S.gfr<3)add(acard(S.g,360,130,520,440,{fs:40}));
-    else S.pair.forEach((k,i)=>add(acard(k,140+i*560,150,500,400,{fs:40,hl:S.gpick===k,attr:`data-act="p:${k}"`})));
-    if(S.gfr===1)add(cFrame('What do you do in the morning?',650,{left:200,w:1100,fs:44}));
-    if(S.gfr===2)add(cFrame(`I ${T(APH[S.g])}.`,650,{a:1,left:200,w:1100}));
-    if(S.gfr===3)add(cFrame(S.gpick?`I can ${T(APH[S.gpick])}!`:`I can ${GAP}.`,650,{a:!!S.gpick,q:!S.gpick,left:200,w:1100}));
+    add(bbFig(face(cast[0],'happy'),1290,860,520));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],160,{fs:34}));
+    if(S.gfr<3)add(acardB(S.g,300,170,520,440,{fs:40}));
+    else S.pair.forEach((k,i)=>add(acardB(k,60+i*460,170,420,420,{fs:36,hl:S.gpick===k,act:'p:'+k})));
+    if(S.gfr===1)add(bbSentS('What do you do in the morning?'));
+    if(S.gfr===2)add(bbSent(`I ${APH[S.g]}.`));
+    if(S.gfr===3)add(bbSent(S.gpick?`I can ${APH[S.gpick]}!`:`I can ${GAP}.`));
   }else if(n===5){
-    makeFig(cast[0],1460,150,380,{tag:false});
-    add(`<div class="sciobj" style="left:40px;top:180px;width:150px;height:150px">${SCI.svg(S.night?'moon':'sun')}</div>`);
-    [0,1,2,3].forEach(i=>{add(`<div class="slot7${i===S.placed.length?' on':''}" style="left:${220+i*300}px;top:140px;width:270px;height:260px">${i+1}</div>`);
-      const k=S.placed[i];if(k)add(acard(k,220+i*300,140,270,260,{ok:1,cls:fresh('pl'+i+k+S.rk)?'pop':''}));});
-    S.tray.filter(k=>!S.placed.includes(k)).forEach((k,j)=>add(acard(k,220+j*300,480,270,260,{id:'t_'+k,attr:`data-act="t:${k}"`})));
-    add(starsRow(S.stars,40,110,{of:4}));
-    if(S.placed.length>=4)add(`<div class="idea" style="left:500px;top:560px;font-size:48px">${S.night?'Good night!':'Ready for the day!'}</div>`);
-    else add(`<div class="idea" style="left:500px;top:790px;font-size:38px;background:#fff">${S.night?'What do you do at bedtime?':'What do you do in the morning?'}</div>`);
+    add(`<div class="sciobj" style="left:40px;top:180px;width:130px;height:130px">${SCI.svg(S.night?'moon':'sun')}</div>`);
+    [0,1,2,3].forEach(i=>{add(`<div class="slot7${i===S.placed.length?' on':''}" style="left:${200+i*290}px;top:150px;width:260px;height:250px">${i+1}</div>`);
+      const k=S.placed[i];if(k)add(acardB(k,200+i*290,150,260,250,{ok:1,cls:fresh('pl'+i+k+S.rk)?'pop':''}));});
+    S.tray.filter(k=>!S.placed.includes(k)).forEach((k,j)=>add(acardB(k,200+j*290,450,260,250,{id:'t_'+k,act:'t:'+k})));
+    add(bbStars(S.stars,4,200,760));
+    add(bbFig(face(cast[0],S.placed.length>=4?'excited':'happy'),1340,860,380));
   }else if(n===6){
-    makeFig(cast[0],1470,150,400,{tag:false});
-    add(`<div class="title" style="left:60px;right:auto;top:100px;text-align:left;font-size:46px">${T((nm?nm+"'s ":'My ')+(S.night?'bedtime':'morning'))}</div>`);
-    add(`<div class="sciobj" style="left:1100px;top:95px;width:95px;height:95px">${SCI.svg(S.night?"moon":"sun")}</div>`);
-    [0,1,2,3].forEach(i=>{const k=S.mine[i];add(`<div class="slot7${k?' on':''}" style="left:${60+i*330}px;top:200px;width:300px;height:280px">${k?'':i+1}</div>`);
-      if(k)add(k==='other'?`<div class="rcard ok" style="left:${60+i*330}px;top:200px;width:300px;height:280px"><div style="font:700 140px/1 Fredoka">?</div><span>something else</span></div>`:acard(k,60+i*330,200,300,280,{ok:1,attr:`data-act="rm:${i}"`}));});
-    AK.forEach((k,i)=>add(acard(k,60+i*250,540,230,190,{fs:22,dim:S.mine.includes(k),attr:`data-act="add:${k}"`})));
-    if(S.cfr)add(cFrame(`I ${GAP} my ${GAP}.`,760,{q:1,left:60,w:1100,fs:44}));
+    add(`<div class="sciobj" style="left:1220px;top:160px;width:90px;height:90px">${SCI.svg(S.night?"moon":"sun")}</div>`);
+    [0,1,2,3].forEach(i=>{const k=S.mine[i];add(`<div class="slot7${k?' on':''}" style="left:${60+i*290}px;top:150px;width:270px;height:270px">${k?'':i+1}</div>`);
+      if(k)add(k==='other'?`<div class="rcard ok" style="left:${60+i*290}px;top:150px;width:270px;height:270px"><div style="font:700 140px/1 Fredoka">?</div><span>something else</span></div>`:acardB(k,60+i*290,150,270,270,{ok:1,act:'rm:'+i,fs:26}));});
+    AK.forEach((k,i)=>add(acardB(k,60+i*250,470,230,190,{fs:22,dim:S.mine.includes(k),act:'add:'+k})));
+    if(S.cfr)add(bbSent(`I ${GAP} my ${GAP}.`));
+    add(bbFig(face(cast[0],'happy'),1310,860,420));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],330,{fs:36}));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===2&&S.clue)return{t:`Find: ${APH[S.clue]}.`,k:'ask'};
+  if(n===5){if(S.placed.length>=4)return{t:S.night?'Good night!':'Ready for the day!',k:'praise'};return{t:S.night?'What do you do at bedtime?':'What do you do in the morning?',k:'ask'};}
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function place(k){if(S.placed.includes(k)||S.placed.length>=4)return;const placed=S.placed.concat([k]);set({placed,stars:Math.min(4,S.stars+1),rk:S.rk+1});fire({t:'celebrate'});}
@@ -145,7 +156,7 @@ function onDone(m){}
 function stepsFor0(n,c,N){
   const cast=stageCast();
   if(n===1){const ac=S.item?ITEMS.find(x=>x[0]===S.item)[1]:null;return[
-    {l:`${N}: "Good morning!"`,f:()=>sayLine(c,'goodmorning')},
+    {l:`${N}: "Good morning!"`,f:()=>sayL(c,'goodmorning')},
     {l:'"What can you see?"',q:1,f:()=>word('n_see')},
     {l:'Show a thing (or the child taps one): a picture shows the action',btns:ITEMS.map(([it])=>({t:it,on:S.item===it,f:()=>set({item:it,hl:null})}))},
     {l:'"What does Isla do?"',q:1,f:()=>word('n_guess'),m:'Accept miming and any guess'},
@@ -160,23 +171,23 @@ function stepsFor0(n,c,N){
     {l:S.quiz?'Show all the words again':'Words are showing',f:()=>set({quiz:0,clue:null,res:null})}];
   if(n===3){const [a,b]=cast,k=S.m;return[
     {l:'Action',btns:AK.map(x=>({t:APH[x],on:S.m===x,f:()=>set({m:x,mfr:0})}))},
-    {l:`▶ Play the talk: ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{set({mfr:1});(async()=>{const t=++seqTok;sayLine(a,'whatmorning');await waitDone(a,'whatmorning');if(t!==seqTok)return;await wait(300);set({mfr:2});sayLine(b,'i_'+k);await waitDone(b,'i_'+k);if(t!==seqTok)return;await wait(250);sayLine(a,'metoo');})();}},
-    {l:`Another answer: ${nm(b)} "I can ${APH[k]}! All by myself!"`,f:()=>{set({mfr:3});(async()=>{const t=++seqTok;sayLine(b,'can_'+k);await waitDone(b,'can_'+k);if(t!==seqTok)return;await wait(250);sayLine(b,'myself');await waitDone(b,'myself');if(t!==seqTok)return;sayLine(a,'great');})();}},
-    {l:'One line at a time',btns:[{t:`${nm(a)}: What do you do…?`,f:()=>{set({mfr:1});sayLine(a,'whatmorning');}},{t:`${nm(b)}: I ${APH[k]}.`,f:()=>{set({mfr:2});sayLine(b,'i_'+k);}},{t:`${nm(b)}: I can…`,f:()=>{set({mfr:3});sayLine(b,'can_'+k);}},{t:`${nm(a)}: Me too!`,f:()=>sayLine(a,'metoo')}]},
-    {l:`Child's turn: ${nm(a)} asks, frame "I ___ my ___."`,q:1,f:()=>{set({mfr:4});sayLine(a,'whatmorning');}},
+    {l:`▶ Play the talk: ${nm(a)} asks, ${nm(b)} answers`,q:1,f:()=>{set({mfr:1});(async()=>{const t=++seqTok;sayL(a,'whatmorning');await waitDone(a,'whatmorning');if(t!==seqTok)return;await wait(300);set({mfr:2});sayL(b,'i_'+k);await waitDone(b,'i_'+k);if(t!==seqTok)return;await wait(250);sayL(a,'metoo');})();}},
+    {l:`Another answer: ${nm(b)} "I can ${APH[k]}! All by myself!"`,f:()=>{set({mfr:3});(async()=>{const t=++seqTok;sayL(b,'can_'+k);await waitDone(b,'can_'+k);if(t!==seqTok)return;await wait(250);sayL(b,'myself');await waitDone(b,'myself');if(t!==seqTok)return;sayL(a,'great');})();}},
+    {l:'One line at a time',btns:[{t:`${nm(a)}: What do you do…?`,f:()=>{set({mfr:1});sayL(a,'whatmorning');}},{t:`${nm(b)}: I ${APH[k]}.`,f:()=>{set({mfr:2});sayL(b,'i_'+k);}},{t:`${nm(b)}: I can…`,f:()=>{set({mfr:3});sayL(b,'can_'+k);}},{t:`${nm(a)}: Me too!`,f:()=>sayL(a,'metoo')}]},
+    {l:`Child's turn: ${nm(a)} asks, frame "I ___ my ___."`,q:1,f:()=>{set({mfr:4});sayL(a,'whatmorning');}},
     {l:'They said it ✓ show the full sentence',f:()=>set({mfr:2})},
     {l:'Not yet: model once, they try again',f:()=>{set({mfr:4});word('m_i_'+k);}}];}
   if(n===4)return[
     {l:'Card',btns:[{t:'Random',hot:1,f:()=>set({g:pick(AK.filter(k=>k!==S.g)),gfr:0,gpick:null})}].concat(AK.map(k=>({t:APH[k],on:S.g===k&&S.gfr<3,f:()=>set({g:k,gfr:0,gpick:null})})))},
-    {l:`${N}: "What do you do in the morning?"`,q:1,f:()=>{set({gfr:1});sayLine(c,'whatmorning');}},
+    {l:`${N}: "What do you do in the morning?"`,q:1,f:()=>{set({gfr:1});sayL(c,'whatmorning');}},
     {l:`They answered ✓ show "I ${APH[S.g]}."`,f:()=>set({gfr:2})},
     {l:'Not yet: model once, they try again',f:()=>{set({gfr:1});word('m_i_'+S.g);}},
-    {l:`Choose: two cards + ${N} "What can you do?"`,q:1,f:()=>{set({pair:shuffle(AK).slice(0,2),gfr:3,gpick:null});sayLine(c,'whatcan');}},
+    {l:`Choose: two cards + ${N} "What can you do?"`,q:1,f:()=>{set({pair:shuffle(AK).slice(0,2),gfr:3,gpick:null});sayL(c,'whatcan');}},
     {l:'They chose and said it ✓',btns:S.pair.map(k=>({t:`I can ${APH[k]}`,on:S.gpick===k,f:()=>set({gpick:k,gfr:3})}))},
-    {l:`Swap: the child asks → ${N} answers`,f:()=>{set({gfr:2});sayLine(c,'i_'+S.g);}}];
+    {l:`Swap: the child asks → ${N} answers`,f:()=>{set({gfr:2});sayL(c,'i_'+S.g);}}];
   if(n===5){const left=S.tray.filter(k=>!S.placed.includes(k)),done=S.placed.length>=4;return[
     {l:done?'Routine built! ★':`Box ${S.placed.length+1}: waiting for a spoken action`,note:done?'':'Tapping a card only shakes it.'},
-    {l:S.night?`${N}: "What do you do at bedtime?"`:`${N}: "What do you do in the morning?"`,q:1,f:()=>sayLine(c,S.night?'whatbed':'whatmorning')},
+    {l:S.night?`${N}: "What do you do at bedtime?"`:`${N}: "What do you do in the morning?"`,q:1,f:()=>sayL(c,S.night?'whatbed':'whatmorning')},
     {l:'They said it ✓ that card jumps in + star',btns:left.map(k=>({t:`I ${APH[k]}`,f:()=>place(k)}))},
     {l:'Not yet: "Say it first!" then model',btns:left.map(k=>({t:'▶ '+APH[k],f:()=>{word('n_first');setTimeout(()=>word('m_i_'+k),1300);}}))},
     {l:'"What next?"',q:1,f:()=>word('n_next')},
@@ -185,9 +196,14 @@ function stepsFor0(n,c,N){
     {l:'Morning or bedtime? (the child chooses)',btns:[{t:'☀ Morning',on:!S.night,f:()=>set({night:0,mine:[]})},{t:'☾ Bedtime',on:!!S.night,f:()=>set({night:1,mine:[]})}]},
     {l:S.night?'"Tell me about your bedtime."':'"Tell me about your morning."',q:1,f:()=>word(S.night?'n_tellbed':'n_tell')},
     {l:'They said it ✓ tap the card (in their order)',btns:AK.filter(k=>!S.mine.includes(k)).map(k=>({t:`I ${APH[k]}`,f:()=>{if(S.mine.length<4)set({mine:S.mine.concat([k])});}})).concat([{t:'Something else ✓',f:()=>{if(S.mine.length<4)set({mine:S.mine.concat(['other'])});}}])},
-    {l:`${N}: "Me too!"`,f:()=>sayLine(c,'metoo')},
-    {l:`${N}: "What can you do?" (all by yourself)`,q:1,f:()=>sayLine(c,'whatcan')},
+    {l:`${N}: "Me too!"`,f:()=>sayL(c,'metoo')},
+    {l:`${N}: "What can you do?" (all by yourself)`,q:1,f:()=>sayL(c,'whatcan')},
     {l:'Frame "I ___ my ___." on/off',f:()=>set({cfr:S.cfr?0:1}),on:!!S.cfr},
     {l:'Empty the boxes',f:()=>set({mine:[]})}];
   return[];
 }
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Good morning! What does Isla do?'],2:['listen','Listen, find and say!'],3:['listen','What do you do in the morning?'],4:['talk','What do you do? What can you do?'],5:['play','Say it and build the routine!'],6:['talk','Tell me about your morning!'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}

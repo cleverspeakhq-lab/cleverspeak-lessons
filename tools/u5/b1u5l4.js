@@ -23,7 +23,7 @@ const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo'],2:['alex'],3:['leo','isla'],4:['zoe'],5:['alex'],6:['isla'],7:['leo'],8:['isla','alex','leo','zoe']};
 // Where the creatures hide on the intro slide.
 const HIDE={turtle:{x:560,y:560,w:150},frog:{x:330,y:540,w:130},spider:{x:120,y:250,w:120},ant:{x:880,y:640,w:90}};
-const STATE0=()=>({hl:null,quiz:0,clue:null,res:null,rv:0,
+const STATE0=()=>({cap:null,lit:null,last:{},hl:null,quiz:0,clue:null,res:null,rv:0,
   max:5,mk:'ant',mn:3,fr:0,
   g:[{k:'frog',n:3},{k:'turtle',n:2}],gi:0,cnt:[],gfr:0,
   sk:'frog',sn:2,sopen:false,speek:false,stars:0,
@@ -71,75 +71,86 @@ const GUIDE=GUIDE_U5;
 const RECAP=[{k:'frog',t:'Named creatures'},{k:'ant',t:'Counted: "I can see three…"'},{k:'ask',t:'Asked "How many?"'}];
 const RECAP_STEPS=(c,N)=>[
   {l:'Group',btns:BUGS.map(k=>({t:k,on:S.rk===k,f:()=>set({rk:k,ra:false,rq:false})})).concat([{t:'Count −',f:()=>set({rn:Math.max(1,S.rn-1),ra:false})},{t:'Count +',f:()=>set({rn:Math.min(S.max,S.rn+1),ra:false})}])},
-  {l:`${N}: "How many ${S.rk}s?"`,q:1,f:()=>{set({rq:true});sayLine(c,'hm_'+S.rk);}},
+  {l:`${N}: "How many ${S.rk}s?"`,f:()=>{set({rq:true});sayL(c,'hm_'+S.rk);}},
   {l:'They answered ✓ show the sentence',f:()=>set({ra:true}),m:`"I can see ${qty(S.rn,S.rk)}."`},
   {l:'Not yet: model it once',f:()=>word(`m${S.rn}_${S.rk}`)},
   {l:`Child asks you: show "How many ${S.rk}s?"`,f:()=>set({rq:!S.rq}),on:S.rq}];
 
-/* ---------- student screen ---------- */
+/* ---------- student screen: basic book-page style (2026-12-18, Marc) ---------- */
+const sayL=(c,k)=>{const L=Object.assign({},S.last);L[c]=k;set({last:L});bbSay(c,k);};
+const SKY='#E3F3FF',GRASS='#A6D97E';
+const pcard=(k,x,y,w,h,o)=>bbCard(k,x,y,w,h,Object.assign({html:PK(k),t:PWD(k)},o||{}));
 function numTag(n,x,y){return `<div class="numchip" style="left:${x}px;top:${y}px">${n}</div>`;}
+const meadow=(x,y,w,h,hl)=>`<div class="box5${hl?' hl':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#BFE2FF;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:#9ED36A;border-top:5px solid #1A1A1A"></div></div>`;
 function recapStage(add,makeFig,cast,nm){
-  parkBg(add,{sun:false});
-  add(`<div class="title" style="left:440px;right:auto;text-align:left;font-size:56px">Look what you can do!</div>`);
-  makeFig(cast[0],230,150,470);
-  add(`<div class="box5" style="left:450px;top:200px;width:620px;height:330px"></div>`+bugGroup(S.rk,S.rn,470,215,580,300,{pop:'rg'+S.rk+S.rn}));
-  if(S.rq)add(cFrame(`How many ${S.rk}s?`,580,{q:1,left:450,w:1300,fs:48}));
-  if(S.ra)add(cFrame(`I can see ${T(qty(S.rn,S.rk))}.`,690,{a:1,left:450,w:1300,fs:48}));
-  recapBadges(add);
+  bbRoom(add,SKY,GRASS);
+  add(bbFig(face(cast[0],'excited'),30,860,520));
+  if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+  add(`<div class="box5" style="left:520px;top:160px;width:640px;height:340px"></div>`+bugGroup(S.rk,S.rn,540,175,600,310,{pop:'rg'+S.rk+S.rn}));
+  if(S.rq)add(bbPill(`How many ${S.rk}s?`,530,46,520));
+  if(S.ra)add(bbSent(`I can see ${T(qty(S.rn,S.rk))}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
-  parkBg(add,{sun:n===1||n===2});
+  if(n===1)parkBg(add,{sun:false});else bbRoom(add,SKY,GRASS);
   if(n===1){
-    makeFig(cast[0],1380,150,480);
     add(pk('tree',60,170,300,{h:380}));add(pk('lake',480,470,420,{h:280}));add(pk('rock',290,560,220,{h:190}));add(pk('flower',860,530,160,{h:190}));
-    add(`<div class="pp" style="left:1060px;top:150px;width:200px;height:200px;transform:rotate(12deg)">${CSObj.svg('magnifier')}</div>`);
+    add(`<div class="pp" style="left:950px;top:150px;width:200px;height:200px;transform:rotate(12deg)">${CSObj.svg('magnifier')}</div>`);
     BUGS.forEach(k=>{const h=HIDE[k];add(pk(k,h.x,h.y,h.w,{hl:S.hl===k,attr:`data-act="p:${k}"`,z:5}));});
+    add(bbFig(face(cast[0],'happy'),1250,860,540));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],180));
   }else if(n===2){
-    makeFig(cast[0],1420,150,420);
-    BUGS.forEach((k,i)=>add(wcard(k,70+(i%2)*600,130+Math.floor(i/2)*340,560,310,{hl:S.hl===k,ok:S.res===k,nolab:S.quiz&&!(S.res===k&&S.rv),fs:46})));
-    if(S.clue)add(`<div class="idea" style="left:500px;top:800px;font-size:40px">Listen and find!</div>`);
+    add(bbFig(face(cast[0],'happy'),30,860,520));
+    if(S.last[cast[0]])add(bbLit(S.last[cast[0]],30,160,{tx:80}));
+    BUGS.forEach((k,i)=>add(pcard(k,500+(i%2)*540,150+Math.floor(i/2)*290,500,265,{on:S.hl===k,ok:S.res===k,hid:S.quiz&&!(S.res===k&&S.rv),id:'c_'+k,act:'c:'+k})));
   }else if(n===3){
-    makeFig(cast[0],1290,150,420);makeFig(cast[1],1490,150,420);
-    add(`<div class="box5" style="left:80px;top:140px;width:1000px;height:480px;border-radius:50%;border-width:14px;background:rgba(223,240,255,.9)"></div>`);
-    add(bugGroup(S.mk,S.mn,180,190,800,380,{pop:'m'+S.mk+S.mn}));
-    if(S.fr===1)add(cFrame(`I can see ${GAP} ${GAP}.`,690,{q:1,left:80,w:1100}));
-    if(S.fr===2)add(cFrame(`I can see ${T(qty(S.mn,S.mk))}.`,690,{a:1,left:80,w:1100}));
-    if(S.fr===3)add(cFrame(`How many ${S.mk}s?`,690,{q:1,left:80,w:1100}));
+    const [a,b]=cast;
+    add(`<div class="box5" style="left:60px;top:150px;width:820px;height:500px;border-radius:50%;border-width:14px;background:rgba(223,240,255,.9)"></div>`);
+    add(bugGroup(S.mk,S.mn,140,200,660,400,{pop:'m'+S.mk+S.mn}));
+    add(bbFig(face(a,'happy'),940,860,480)+bbFig(face(b,'happy'),1250,860,520));
+    if(S.last[a])add(bbLit(S.last[a],890,260,{fs:36,tx:90}));
+    if(S.last[b])add(bbLitR(S.last[b],160));
+    if(S.fr===1)add(bbPill(`I can see ${GAP} ${GAP}.`,675,46,60));
+    if(S.fr===2)add(bbPill(`I can see ${T(qty(S.mn,S.mk))}.`,675,46,60));
+    if(S.fr===3)add(bbPill(`How many ${S.mk}s?`,675,46,60));
   }else if(n===4){
-    makeFig(cast[0],1430,150,440);
-    S.g.forEach((g,i)=>{const x=50+i*620;add(`<div class="box5${S.gi===i?' hl':''}" style="left:${x}px;top:140px;width:580px;height:420px" data-act="gi:${i}"></div>`);
-      const per=Math.min(g.n,3),rows=Math.ceil(g.n/per),s=Math.min(540/per,380/rows)*.9;
-      for(let j=0;j<g.n;j++){const r=Math.floor(j/per),cI=j%per,inRow=Math.min(per,g.n-r*per);const ix=x+290-inRow*s/2+cI*s,iy=160+190-rows*s/2+r*s;
+    add(bbFig(face(cast[0],'happy'),1290,860,480));
+    if(S.last[cast[0]])add(bbLitR(S.last[cast[0]],270,{fs:36}));
+    S.g.forEach((g,i)=>{const x=50+i*580;add(`<div class="box5${S.gi===i?' hl':''}" style="left:${x}px;top:150px;width:540px;height:410px" data-act="gi:${i}"></div>`);
+      const per=Math.min(g.n,3),rows=Math.ceil(g.n/per),s=Math.min(500/per,370/rows)*.9;
+      for(let j=0;j<g.n;j++){const r=Math.floor(j/per),cI=j%per,inRow=Math.min(per,g.n-r*per);const ix=x+270-inRow*s/2+cI*s,iy=165+190-rows*s/2+r*s;
         const ci=S.gi===i?S.cnt.indexOf(j):-1;
         add(`<div class="gi" style="left:${ix}px;top:${iy}px;width:${s}px;height:${s}px;cursor:pointer" data-act="ct:${i}.${j}">${PK(g.k)}</div>`);
-        if(ci>=0)add(numTag(ci+1,ix+s/2-45,iy-70));}});
+        if(ci>=0)add(numTag(ci+1,ix+s/2-45,Math.max(125,iy-70)));}});
     const g=S.g[S.gi];
-    if(S.gfr===1)add(cFrame(`I can see ${GAP} ${GAP}.`,620,{q:1,left:50,w:1240}));
-    if(S.gfr===2)add(cFrame(`I can see ${T(qty(g.n,g.k))}.`,620,{a:1,left:50,w:1240}));
-    if(S.gfr===3)add(cFrame(`How many ${GAP}?`,620,{q:1,left:50,w:1240}));
+    if(S.gfr===1)add(bbSent(`I can see ${GAP} ${GAP}.`));
+    if(S.gfr===2)add(bbSent(`I can see ${T(qty(g.n,g.k))}.`));
+    if(S.gfr===3)add(bbSent(`How many ${GAP}?`));
   }else if(n===5){
-    makeFig(cast[0],1450,150,400);
-    add(starsRow(S.stars,1000,130,{of:6}));
-    add(`<div class="box5" style="left:120px;top:150px;width:820px;height:520px;background:#BFE2FF;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:#9ED36A;border-top:5px solid #1A1A1A"></div></div>`);
+    add(bbStars(S.stars,6,980,150));
+    add(meadow(120,150,820,520));
     add(pk(HOME[S.sk],330,260,400,{h:340,z:3}));
     add(bugGroup(S.sk,S.sn,170,230,720,400,{sil:!S.sopen,z:5,pop:S.sopen?'sp'+S.stars:null}));
     let lv='';for(let i=0;i<14;i++){lv+=`<i style="left:${(i%5)*170-20+(Math.floor(i/5)%2)*80}px;top:${Math.floor(i/5)*170-10}px;transform:rotate(${(i*47)%90-45}deg)"></i>`;}
     add(`<div class="leaves${S.sopen?' open':''}" id="lv" style="left:120px;top:150px;width:820px;height:520px;${S.sopen?'':S.speek?'opacity:.35;':'opacity:.82;'}" data-act="lv">${lv}</div>`);
-    if(!S.sopen)add(cFrame(`I can see ${GAP} ${GAP}.`,700,{q:1,left:120,w:900,fs:48}));
-    else add(cFrame(`I can see ${T(qty(S.sn,S.sk))}.`,700,{a:1,left:120,w:900,fs:48}));
+    add(bbSent(S.sopen?`I can see ${T(qty(S.sn,S.sk))}.`:`I can see ${GAP} ${GAP}.`));
+    add(bbFig(face(cast[0],S.sopen?'excited':'happy'),1300,860,420));
   }else if(n===6){
-    makeFig(cast[0],1470,150,360,{tag:false});
-    PLACES.forEach((p,i)=>add(pk(p,40+i*150,110,130,{hl:S.place===p,attr:`data-act="pl:${p}"`})));
-    add(`<div class="box5" style="left:40px;top:270px;width:620px;height:480px;background:#BFE2FF;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:#9ED36A;border-top:5px solid #1A1A1A"></div></div>`);
-    if(S.place){add(pk(S.place,180,330,340,{h:300,z:3}));if(S.pk)add(bugGroup(S.pk,S.pn,70,420,560,300,{z:5,pop:'r'+S.place+S.pk+S.pn}));}
-    else add(`<div class="idea" style="left:140px;top:470px">Choose a place!</div>`);
-    BUGS.forEach((k,i)=>add(pk(k,700+i*150,130,120,{hl:S.pk===k,attr:`data-act="bk:${k}"`})));
-    add(`<div class="box5 hl" style="left:700px;top:300px;width:620px;height:450px"><div class="tl">${T(nm?nm+"'s nature report":'My nature report')}</div></div>`);
-    S.rep.forEach((r,i)=>{const y=340+i*130;add(pk(r.p,730,y,110,{pop:'rp'+i}));add(numTag(r.n,880,y+10));add(pk(r.k,1000,y,110,{pop:'rk'+i}));
-      add(`<div class="idea" style="left:1120px;top:${y+30}px;font-size:28px;background:#fff">${T(qty(r.n,r.k))}</div>`);});
+    PLACES.forEach((p,i)=>add(pk(p,40+i*150,150,120,{hl:S.place===p,attr:`data-act="pl:${p}"`})));
+    add(meadow(40,290,620,460));
+    if(S.place){add(pk(S.place,180,340,340,{h:290,z:3}));if(S.pk)add(bugGroup(S.pk,S.pn,70,430,560,300,{z:5,pop:'r'+S.place+S.pk+S.pn}));}
+    BUGS.forEach((k,i)=>add(pk(k,700+i*150,150,120,{hl:S.pk===k,attr:`data-act="bk:${k}"`})));
+    add(`<div class="box5 hl" style="left:700px;top:300px;width:600px;height:450px"><div class="tl">${T(nm?nm+"'s nature report":'My nature report')}</div></div>`);
+    S.rep.forEach((r,i)=>{const y=340+i*130;add(pk(r.p,720,y,100,{pop:'rp'+i}));add(numTag(r.n,835,y+5));add(pk(r.k,950,y,100,{pop:'rk'+i}));
+      add(`<div style="position:absolute;left:1065px;top:${y+30}px;z-index:6;font:700 30px Fredoka,system-ui,sans-serif;color:#16223F;white-space:nowrap">${T(qty(r.n,r.k))}</div>`);});
+    add(bbFig(face(cast[0],'happy'),1330,860,400));
   }
 }
-function afterRender(n){}
+function bbQ(){const n=SLIDES[S.slide].n;
+  if(n===2&&S.clue)return{t:`Find the ${S.clue}.`,k:'ask'};
+  if(n===5&&!S.sopen)return{t:"Who's hiding? How many?",k:'ask'};
+  if(n===6&&!S.place)return{t:'Choose a place!',k:'ask'};
+  return null;}
+function afterRender(n){bbAfter(n);}
 
 /* ---------- teacher panel ---------- */
 function onAct(a){
@@ -160,10 +171,10 @@ function newGroups(){const ks=shuffle(BUGS).slice(0,2);set({g:ks.map(k=>({k,n:rn
 function stepsFor0(n,c,N){
   const maxRow={l:'Counting range',btns:[{t:'Up to 3',on:S.max===3,f:()=>set({max:3,mn:Math.min(S.mn,3),sn:Math.min(S.sn,3),rn:Math.min(S.rn,3)})},{t:'Up to 5',on:S.max===5,f:()=>set({max:5})}]};
   if(n===1)return[
-    {l:`${N}: "Look closely!"`,f:()=>sayLine(c,'look')},
-    {l:'You ask "What can you see?"',q:1,f:()=>word('n_whatsee'),m:'Accept pointing, names, any language'},
+    {l:`${N}: "Look closely!"`,f:()=>sayL(c,'look')},
+    {l:'"What can you see?"',q:1,f:()=>word('n_whatsee'),m:'Accept pointing, names, any language'},
     {l:'Light up a creature and play the word',btns:BUGS.map(k=>({t:'▶ '+k,on:S.hl===k,f:()=>{set({hl:k});word('w_'+k);}}))},
-    {l:`${N}: "What else?"`,q:1,f:()=>sayLine(c,'whatelse')},
+    {l:`${N}: "What else?"`,q:1,f:()=>sayL(c,'whatelse')},
     {l:'Lights off',f:()=>set({hl:null})}];
   if(n===2)return[
     {l:'Play a word (lights it up)',btns:BUGS.map(k=>({t:'▶ '+k,on:S.hl===k&&!S.quiz,f:()=>{set({hl:k,clue:null,quiz:0});word('w_'+k);}}))},
@@ -178,16 +189,16 @@ function stepsFor0(n,c,N){
     {l:'Group under the magnifier',btns:[{t:'Random',hot:1,f:()=>set({mk:pick(BUGS),mn:rnd(1,S.max),fr:0})}].concat(BUGS.map(k=>({t:k,on:S.mk===k,f:()=>set({mk:k,fr:0})}))).concat([{t:'−',f:()=>set({mn:Math.max(1,S.mn-1),fr:0})},{t:'+',f:()=>set({mn:Math.min(S.max,S.mn+1),fr:0})}])},
     {l:`Model 1: ${nm(A)} "What can you see?" → ${nm(B)} "I can see ${qty(S.mn,S.mk)}."`,f:()=>seqLines2([[A,'whatsee'],[B,`see${S.mn}_${S.mk}`]])},
     {l:`Model 2 (short answer): ${nm(A)} "How many ${S.mk}s?" → ${nm(B)} "${cap(qty(S.mn,S.mk))}!"`,f:()=>{set({fr:3});seqLines2([[A,'hm_'+S.mk],[B,`ans${S.mn}_${S.mk}`]]);}},
-    {l:`Child's turn: ${nm(A)} asks + frame`,q:1,f:()=>{set({fr:1});sayLine(A,'whatsee');}},
+    {l:`Child's turn: ${nm(A)} asks + frame`,q:1,f:()=>{set({fr:1});sayL(A,'whatsee');}},
     {l:'They said it ✓ show the full sentence',f:()=>{set({fr:2});fire({t:'celebrate'});},m:`"I can see ${qty(S.mn,S.mk)}."`},
     {l:'Not yet: model once, they try again',f:()=>{set({fr:1});word(`m${S.mn}_${S.mk}`);}}];}
   if(n===4){const g=S.g[S.gi];return[
     maxRow,
     {l:'Group (or the child taps a box)',btns:S.g.map((x,i)=>({t:`${x.n} ${x.k}s`,on:S.gi===i,f:()=>set({gi:i,cnt:[],gfr:0})})).concat([{t:'New groups',hot:1,f:newGroups}])},
-    {l:`${N}: "How many ${g.k}s?"`,q:1,f:()=>{set({gfr:1,cnt:[]});sayLine(c,'hm_'+g.k);},m:'The child taps each one to count'},
+    {l:`${N}: "How many ${g.k}s?"`,q:1,f:()=>{set({gfr:1,cnt:[]});sayL(c,'hm_'+g.k);},m:'The child taps each one to count'},
     {l:'They answered ✓ show the sentence',f:()=>{set({gfr:2});fire({t:'celebrate'});},m:`"I can see ${qty(g.n,g.k)}."`},
     {l:'Swap: the child asks. Show "How many ___?"',f:()=>set({gfr:3}),on:S.gfr===3},
-    {l:`They asked ✓ ${N} answers`,f:()=>{set({gfr:2});sayLine(c,`see${g.n}_${g.k}`);}},
+    {l:`They asked ✓ ${N} answers`,f:()=>{set({gfr:2});sayL(c,`see${g.n}_${g.k}`);}},
     {l:'Not yet: model once, they try again',f:()=>{if(S.gfr===3)word('nhm_'+g.k);else word(`m${g.n}_${g.k}`);}},
     {l:'Clear the counting',f:()=>set({cnt:[]})}];}
   if(n===5)return[
@@ -209,4 +220,9 @@ function stepsFor0(n,c,N){
     {l:'Clear the report',f:()=>set({rep:[],place:null,pk:null,pn:0})}];
   return[];
 }
-async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t!==seqTok)return;S.active=cc;sayLine(cc,k);await waitDone(cc,k);await wait(300);}}
+async function seqLines2(pairs){const t=++seqTok;for(const [cc,k] of pairs){if(t!==seqTok)return;S.active=cc;sayL(cc,k);await waitDone(cc,k);await wait(300);}}
+
+/* ---------- Basic style + Toolbox panel (2026-12-18, Marc) ---------- */
+const BB_TYPE={1:['look','Look closely! What can you see?'],2:['listen','Listen, find and say!'],3:['listen','How many? Say "I can see…"'],4:['talk','Count them! How many?'],5:['play',"Who's hiding? Say it to open!"],6:['talk','Make a nature report! Tell me.'],7:['review','Look what you can do!']};
+SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
+function toolbox(n){return autoToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
