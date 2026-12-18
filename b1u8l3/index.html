@@ -1033,27 +1033,27 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:0,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.']},
  {n:1,type:'look',line:'Look. Is it noisy or quiet?',title:'Noisy or quiet?',stage:'Warm-up · 2 min',min:2,slots:0,floor:false,
-  say:'Play the drum. "Is it noisy or quiet?" Then: "Leo is reading. What can Leo say?"',does:'Says noisy or quiet, guesses.',goal:'Notices that someone needs quiet.',
+  say:'The child taps the drum. Ask "Is it noisy or quiet?" Then: "Leo is reading. What can Leo say?"',does:'Says noisy or quiet, guesses.',goal:"noisy, quiet",
   br:[['Says "Noisy!"','"Yes! It\'s noisy!" Cover your ears.'],['Says "Leo sad."','"Hmm, Leo is reading. What can he say?"'],['No answer','Play the drum, cover your ears, point to Leo.']],
   tips:['Keep it light. Nobody is in trouble.']},
  {n:2,type:'listen',line:'Listen and say. Do the action.',title:'Kind words',stage:'New words · 4 min',min:4,slots:0,floor:false,
-  say:'Say each card with its action (please be quiet: finger on lips, OK: thumbs up, I\'m sorry: hand on heart, thanks: hand out). The child copies. Then hide the words.',does:'Copies each phrase with the action.',goal:'Says Please be quiet. / OK. / I\'m sorry. / Thanks.',
+  say:'Say each card with its action (please be quiet: finger on lips, OK: thumbs up, I\'m sorry: hand on heart, thanks: hand out). The child copies. Then hide the words.',does:'Copies each phrase with the action.',goal:"Please be quiet.",
   br:[['Says it with the action','"Yes!" Next card.'],['Says "Quiet!"','"Please be quiet." Add "please".'],['No answer','Do the action together, then say it.']],
   tips:['A soft, smiling voice for "Please be quiet." Not a shout.']},
  {n:3,type:'story',line:'Listen to the story.',title:'Story, page 1',stage:'Story · 2 min',min:2,slots:0,floor:false,
-  say:'Read picture 1, then picture 2. Pause: "Is it noisy or quiet? What can Leo say?"',does:'Listens and guesses.',goal:'Hears that the drum is noisy.',
+  say:'Read picture 1, then picture 2. Pause: "Is it noisy or quiet? What can Leo say?"',does:'Listens and guesses.',goal:"Please be quiet.",
   br:[['Says "Please be quiet."','"Yes! Let\'s see." Next page.'],['Says "Stop!"','"Hmm. A kind way?"'],['No answer','Point to Leo\'s face. Read it again.']],
   tips:['Read the bubbles in two voices. Point to each one as you read.']},
  {n:4,type:'story',line:'Listen to the story.',title:'Story, page 2',stage:'Story · 2 min',min:2,slots:0,floor:false,
-  say:'Read picture 3, then picture 4. Ask: "What does Leo say? What does Alex say?"',does:'Listens, says the lines.',goal:'Hears a kind request, a sorry and a thanks.',
+  say:'Read picture 3, then picture 4. Ask: "What does Leo say? What does Alex say?"',does:'Listens, says the lines.',goal:"Please be quiet. OK. I'm sorry. Thanks.",
   br:[['Says the line','"Yes! Leo says that!"'],['Says "Sorry."','"Yes! Alex says I\'m sorry."'],['No answer','Read the bubble again, they copy.']],
   tips:['Leo smiles when he asks. Kind voice, kind face.']},
  {n:5,type:'choose',line:'The baby is sleeping. What do you say?',title:'The baby is sleeping',stage:'Practice · 2 min',min:2,slots:0,floor:false,
-  say:'Play the noise. "The baby is sleeping. What do you say?" The child says (or points to) "Please be quiet." Zoe says sorry. The child says thanks.',does:'Asks kindly, then says thanks.',goal:'Chooses the right phrase.',
+  say:'Look: the car is noisy. "The baby is sleeping. What do you say?" The child says (or points to) "Please be quiet." Zoe says sorry. The child says thanks.',does:'Asks kindly, then says thanks.',goal:"Please be quiet.",
   br:[['Says "Please be quiet."','Zoe says sorry. "And now?" (Thanks!)'],['Points to Thanks','"Hmm. The baby is sleeping. Zoe is noisy."'],['Says "Thank you."','Great! Accept it.']],
   tips:['Pointing is fine, then ask them to say it.']},
  {n:6,type:'choose',line:'Zoe asks you. What do you say?',title:'Your robot is noisy',stage:'Practice · 2 min',min:2,slots:0,floor:false,
-  say:'Play the robot. Zoe: "Please be quiet." The child answers "OK. I\'m sorry." Zoe says thanks.',does:'Says "OK. I\'m sorry."',goal:'Answers a kind request.',
+  say:'The robot is noisy. Zoe: "Please be quiet." The child answers "OK. I\'m sorry." Zoe says thanks.',does:'Says "OK. I\'m sorry."',goal:"OK. I'm sorry.",
   br:[['Says "OK. I\'m sorry."','Zoe: "Thanks!" Celebrate.'],['Says "Sorry."','Accept it, model "OK. I\'m sorry."'],['No answer','Point to the card, say it together.']],
   tips:['"Oops! Sorry!" is great too.']},
  {n:7,type:'play',line:'Make it quiet! Say "Please be quiet."',title:'Make it quiet!',stage:'Game · 5 min',min:5,slots:0,floor:false,
@@ -1062,11 +1062,11 @@ const SLIDES=[
   br:[['Asks kindly','✓ The noise stops. Star.'],['Says only "Quiet!"','Model "Please be quiet.", they try again.'],['Taps, says nothing','More noise! "What do you say?"']],
   tips:['Whisper more as the room gets quieter.']},
  {n:8,type:'talk',line:'Leo is reading. Alex is noisy. Help Leo!',title:'Help Leo!',stage:'Talk · 3 min',min:3,slots:0,floor:false,
-  say:'You are Alex. The child asks kindly. Answer in different ways: "OK. I\'m sorry." / "Why?" / "But it\'s fun!" The child keeps it kind.',does:'Solves it with kind words.',goal:'Requests, responds and thanks in a short talk.',
+  say:'You are Alex. The child asks kindly. Answer in different ways: "OK. I\'m sorry." / "Why?" / "But it\'s fun!" The child keeps it kind.',does:'Solves it with kind words.',goal:"Please be quiet.",
   br:[['Asks kindly','Answer "Why?" or "OK. I\'m sorry."'],['Explains ("Leo is reading.")','Great! "Oh! OK."'],['Asks again after "But it\'s fun!"','"Oh, OK. I\'m sorry." It worked!']],
   tips:['"Why?" is a bonus. Accept any simple reason.']},
  {n:9,type:'review',line:'Look what you can do! Point and say.',title:'Review',stage:'Review · 1 min',min:1,slots:0,floor:false,
-  say:'Point to a card. The child says it on their own. Tick each one.',does:'Says each phrase on their own.',goal:'Celebrate. Record the assessment below.',
+  say:'Point to a card. The child says it on their own. Tick each one.',does:'Says each phrase on their own.',goal:"Please be quiet. Thanks.",
   br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Do the action, then celebrate.']],
   tips:['Kind words help everyone.']},
  {n:10,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
@@ -1090,13 +1090,13 @@ function renderSlide(n,add,makeFig,cast,nm){
   if(n===1){
     add(bbBg(readBg));add(bbHead(sl));
     add(bbFig(LEO_BOOK,330,760,470)+bbFig(face('alex','excited'),830,760,470)+bbObj('drum',1080,470,220,230,{act:'drum',id:'drum'}));
-    if(S.hl==='drum')add(bbWaves(1310,360,170)+bbWaves(1000,330,110)+bbBub('boom',1070,190,{tx:120}));
+    add(bbWaves(1310,360,170)+bbWaves(1000,330,110)+bbBub('boom',1070,190,{tx:120}));
     add(bbCard('snd_quiet',40,620,300,250,{t:'quiet',act:'w:quiet',on:S.pick==='quiet'})+bbCard('snd_noisy',1260,620,300,250,{t:'noisy',act:'w:noisy',on:S.pick==='noisy'}));
   }else if(n===2){
     add(bbBg(b=>storeBg(b,{noShelves:1,plain:1})));add(bbHead(sl));
-    PH.forEach(([k],i)=>add(bbCard(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,ok:S.said.includes(k),hid:S.hide&&!S.said.includes(k),act:'ph:'+k})));
+    PH.forEach(([k],i)=>add(bbCard(k,i%2?660:60,i<2?170:540,i%2?330:560,330,{num:i+1,on:S.hl===k,act:'ph:'+k})));
     add(bbFig(face('zoe','happy'),1120,880,640));
-    if(S.hl&&PHT[S.hl])add(bbBub(S.hl,1020,220,{fs:40,tx:170,t:PHT[S.hl],cls:'on'}));
+    {const k=S.hl&&PHT[S.hl]?S.hl:PH[0][0];add(bbBub(k,1020,220,{fs:40,tx:170,t:PHT[k],cls:'on'}));}
   }else if(n===3){
     add(`<div style="position:absolute;inset:0;background:#FFF3F8"></div>`);add(bbHead(sl));
     add(panel(40,1,bbFig(LEO_BOOK,70,530,330)+bbFig(face('alex','excited'),400,530,330)+bbObj('drum',560,380,130,140)+bbBub('lookdrum',330,90,{fs:36,tx:110}),'s1'));

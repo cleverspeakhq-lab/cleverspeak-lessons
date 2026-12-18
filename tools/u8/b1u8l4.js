@@ -50,34 +50,34 @@ const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',
   tips:['Character voices are off: you read the speech bubbles. To use computer voices, open More controls.','The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Look outside!',stage:'Stage 1 · Introduction · 2 min',min:2,slots:1,
-  say:'The toy store window. A train, a bus, a truck and a boat go by. "What can you see? How do we get there?" The child taps one to make it go. Accept any word, sound or pointing.',does:'Points, names or makes vehicle sounds.',goal:'Notices different ways to travel.',
-  br:[['Names one','"Yes! A train! Choo choo!"'],['Makes the sound','Great! "Beep beep! A bus!"'],['Says it in their language','"Yes! In English: boat!"'],['No answer','Tap the train together. "Look!"']],
-  tips:['Don\'t teach yet. Just look, listen and guess.']},
+  say:"Look out of the window. Ask \"What can you see?\" The child taps a vehicle to make it go and names it.",does:'Points, names or makes vehicle sounds.',goal:"bus, truck, train, boat",
+  br:[["Names it", "\"Yes! A bus!\""], ["Makes the sound", "\"Yes! Beep beep! A bus!\""]],
+  tips:[]},
  {n:2,title:'Getting around',stage:'Stage 2 · Discover words · 4 min',min:4,slots:1,
-  say:'Tap each card: the word and the sound play. Do a gesture (bus: big wheel, truck: honk, train: arms like wheels, boat: waves). Then mix it up: "Find the boat." The words hide.',does:'Copies the gesture, finds and says the word.',goal:'Recognizes and says bus, truck, train, boat (and car).',
-  br:[['Finds it and says it','"Yes! Boat!" Next clue.'],['Finds it, says nothing','"What\'s this?" Wait.'],['Mixes bus and truck','Show both: windows = bus, big box = truck.'],['Only the gesture','Great! "And the word?" Wait.']],
-  tips:['Car is a review word from earlier units.']},
+  say:"Point to each card and say it with a gesture: bus = big wheel, truck = honk, train = arms like wheels, boat = waves. The child says it and copies. Then: \"Find the boat.\"",does:'Copies the gesture, finds and says the word.',goal:"bus, truck, train, boat, car",
+  br:[["Says it", "\"Yes!\""], ["Points, says nothing", "\"What's this?\" Wait."]],
+  tips:[]},
  {n:3,title:'This, that, these, those',stage:'Stage 3 · Language model · 4 min',min:4,slots:2,
-  say:'Isla asks, Alex answers. Near (on the counter, hand): "What\'s this?" "It\'s a bus." Far (in the window, pointing): "What\'s that?" "It\'s a truck." Many near: "What are these?" "They\'re boats." Many far: "What are those?" "They\'re trains."',does:'Listens, points near and far, then answers.',goal:'Hears this / that / these / those and It\'s a ___. / They\'re ___.',
-  br:[['Answers "Bus."','"It\'s a bus!" Show the frame.'],['Says "It\'s boats."','"Many: They\'re boats!" Count them together.'],['Points the right way','Great! "Yes! That one is far."'],['No answer','Play the talk again, then the frame.']],
-  tips:['Touch the counter for this / these. Point out of the window for that / those.','One thing: this, that. More than one: these, those.']},
+  say:"Read the bubbles: Isla asks, Alex answers. Near = hand on it (this, these). Far = point (that, those). Tap the picture for the next one.",does:'Listens, points near and far, then answers.',goal:"What's this? What's that? What are these? What are those?",
+  br:[["Says \"A bus.\"", "\"It's a bus!\" Point to the sentence."], ["Full sentence", "Great! Next one."]],
+  tips:["One: It's a bus. Many: They're boats."]},
  {n:4,title:'Your turn',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:1,
-  say:'Put a vehicle near or far, one or many. Leo asks the right question. The child answers. Then swap: put one out, the child asks Leo.',does:'Answers, then asks the right question.',goal:'Answers and asks with this / that / these / those.',
-  br:[['Says "It\'s a truck."','Celebrate. Next one.'],['Says "They\'re truck."','"They\'re trucks!" Recast with the -s.'],['Asks "What\'s this?" for a far one','Point far: "What\'s that?" They ask again.'],['No answer','Give the start: "They\'re…"']],
-  tips:['Keep it moving. Mix near / far and one / many.']},
+  say:"Read Leo's question. The child answers. Tap the picture for a new one. Then the child asks you.",does:'Answers, then asks the right question.',goal:"It's a ___. / They're ___.",
+  br:[["Answers", "Great! New picture."], ["Asks you", "Answer with the full sentence."]],
+  tips:[]},
  {n:5,title:'Where Is My Ride?',stage:'Stage 5 · Game · 5 min',min:5,slots:1,
-  say:'The child is looking for their ride (the picture at the top). Four cards: two on the counter, two in the window, some with one thing, some with many. The child asks the right question ("What are those?"). Only then the card turns over and Leo answers. Find the ride!',does:'Asks this / that / these / those to turn each card.',goal:'Chooses and asks the right question.',
+  say:'The child is looking for their ride (the picture at the top). Four cards: two on the counter, two in the window, some with one thing, some with many. The child asks the right question ("What are those?"). Only then the card turns over and Leo answers. Find the ride!',does:'Asks this / that / these / those to turn each card.',goal:"What are those? They're trains!",
   rules:'Rule: ask the right question to turn a card. Tapping does nothing.',
   br:[['Asks the right question','Turn it! Leo answers. Star.'],['Asks "What\'s this?" for a far card','"Is it near? Point!" They try again.'],['Taps, says nothing','The card shakes. "Ask me!"'],['Finds the ride','"That\'s my ride!" Celebrate.']],
   tips:['One "?" = one thing. Three "?" = many things.','Any clear question counts. Praise the asking.']},
  {n:6,title:'Plan a trip',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:1,
-  say:'"Where do you want to go?" The zoo or the park, across the river. "How do we get there? Choose two." The child chooses two and tells you ("A bus and a boat."). Ask about them: "What\'s that?" Then go!',does:'Chooses a place and two kinds of transportation and talks about them.',goal:'Plans a journey with two kinds of transportation.',
-  br:[['Says "Bus. Boat."','"A bus and a boat! Cool!"'],['Says "Train" for the river','"Hmm, the river! What can go on water?"'],['Describes ("a big bus")','Great! Accept every extra word.'],['Asks you','Plan your own trip and tell them.']],
-  tips:['Any plan that works is right. Let them change their mind.']},
+  say:"Ask \"Where do you want to go?\" The child taps the zoo or the park, then two rides. They tell you: \"A bus and a boat.\"",does:'Chooses a place and two kinds of transportation and talks about them.',goal:"How do we get there? A bus and a boat.",
+  br:[["Tells you", "\"Great! Let's go!\""], ["Only taps", "\"How do we get there?\" Wait."]],
+  tips:[]},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'Point near or far, one or many. The child asks the right question and you answer. Then you ask and they answer. Praise asking.',does:'Asks one question and answers one.',goal:'Celebrate. Record the assessment below.',
-  br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Point near / far, give the start, then celebrate.']],
-  tips:['Praise the questions especially.']},
+  say:"The child taps a word at the bottom and asks the question. You answer. Then you ask, they answer.",does:'Asks one question and answers one.',goal:"What's that? It's a truck.",
+  br:[["Does it alone", "\"You did it all by yourself!\""], ["Needs help", "Read the sentence together."]],
+  tips:[]},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',
   tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
@@ -101,10 +101,7 @@ function recapStage(add,makeFig,cast,nm){
   add(bbFig(face(cast[0],'excited'),20,840,480));
   const m=MODEL[S.rk];zones(add,!m.far,m.far);
   add(vehHtml(m.v,m.far,m.many,m.far?900:320,{hl:1,pop:'r'+S.rk}));
-  if(S.rfr===1)add(topSent(`What ${GAP}?`));
-  if(S.rfr===3)add(topSent(QW[S.rk]));
-  if(S.rfr===2)add(topSent(QW[S.rk]+' '+ansOf(m.v,m.many)));
-  if(isA(S.hl))add(bbBub(S.hl,60,300,{fs:40,tx:80}));
+  add(topSent(QW[S.rk]+' '+ansOf(m.v,m.many)));
   add(`<div class="bbsay">Point:${Object.keys(MODEL).map(k=>`<span data-act="rk:${k}" style="cursor:pointer${S.rk===k?';background:#FFE9DF;border-color:#EF8A68':''}">${MODEL[k].far?'👉':'✋'} ${k}</span>`).join('')}</div>`);
 }
 function renderSlide(n,add,makeFig,cast,nm){
@@ -116,8 +113,8 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbBub(S.hl&&LINES['w_'+S.hl]?'w_'+S.hl:'n_see',1020,170,{fs:44,r:1,tx:80,t:S.hl&&VEH.includes(S.hl)?`A ${S.hl}!`:'What can you see?'}));
   }else if(n===2){
     add(`<div style="position:absolute;inset:0;background:#FFF1E0"></div>`);
-    VEH.forEach((v,i)=>add(vcard(v,50+(i%2)*560,150+Math.floor(i/2)*350,520,320,{num:i+1,on:S.hl===v,ok:S.res===v,id:'c_'+v,act:'c:'+v,hid:S.quiz&&!(S.res===v&&S.rv)})));
-    add(vcard('car',1150,150,240,230,{num:5,fs:36,on:S.hl==='car',ok:S.res==='car',id:'c_car',act:'c:car',hid:S.quiz&&!(S.res==='car'&&S.rv)}));
+    VEH.forEach((v,i)=>add(vcard(v,50+(i%2)*560,150+Math.floor(i/2)*350,520,320,{num:i+1,on:S.hl===v,id:'c_'+v,act:'c:'+v})));
+    add(vcard('car',1150,150,240,230,{num:5,fs:36,on:S.hl==='car',id:'c_car',act:'c:car'}));
     add(bbFig(face(cast[0],'happy'),1220,880,470));
   }else if(n===3){
     const [a,b]=cast,m=MODEL[S.mk],ak=(m.many?'ap_':'a_')+m.v,alt=S.hl==='alt_'+S.mk;
@@ -125,18 +122,17 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(vehHtml(m.v,m.far,m.many,m.far?(m.many?880:1000):(m.many?300:400),{pop:'m'+S.mk,cls:m.v==='boat'&&m.far?'bob':''}));
     add(bbFig(face(a,'surprised'),20,840,440)+bbFig(face(b,'happy'),1340,840,400));
     add(bbBub('q_'+S.mk,60,150,{fs:42,tx:80}));
-    if(S.mfr!==3)add(bbBub(alt?'alt_'+S.mk:ak,1080,150,{fs:42,r:1,tx:120}));
-    add(S.mfr===3?bbSent(m.many?`They're ${GAP}.`:`It's a ${GAP}.`):S.mfr===2?bbSent(alt?LINES['alt_'+S.mk].t:ansOf(m.v,m.many)):bbSent(QW[S.mk]));
+    add(bbBub(alt?'alt_'+S.mk:ak,1080,150,{fs:42,r:1,tx:120}));
+    add(`<div data-act="nm" style="position:absolute;left:300px;top:150px;width:1000px;height:560px;z-index:2;cursor:pointer"></div>`);
+    add(bbSent(m.many?`They're ${GAP}.`:`It's a ${GAP}.`));
   }else if(n===4){
     const q=qOf(S.gfar,S.gmany);
     zones(add,!S.gfar,S.gfar);
     add(vehHtml(S.gv,S.gfar,S.gmany,S.gfar?(S.gmany?880:1000):(S.gmany?300:400),{pop:'g'+S.gv+S.gfar+S.gmany,cls:S.gv==='boat'&&S.gfar?'bob':''}));
     add(bbFig(face(cast[0],isA(S.hl)?'happy':'surprised'),20,840,440));
-    if(isA(S.hl))add(bbBub(S.hl,60,150,{fs:42,tx:80}));
-    else if(S.gfr===1)add(bbBub('q_'+q,60,150,{fs:42,tx:80}));
-    if(S.gfr===1)add(bbSent(S.gmany?`They're ${GAP}.`:`It's a ${GAP}.`));
-    if(S.gfr===2)add(bbSent(ansOf(S.gv,S.gmany)));
-    if(S.gfr===3)add(bbSent(`What ${GAP}?`));
+    add(bbBub('q_'+q,60,150,{fs:42,tx:80}));
+    add(`<div data-act="ng" style="position:absolute;left:300px;top:150px;width:1250px;height:560px;z-index:2;cursor:pointer"></div>`);
+    add(bbSent(S.gmany?`They're ${GAP}.`:`It's a ${GAP}.`));
   }else if(n===5){
     zones(add,0,0);
     add(bbFig(face(cast[0],S.rfound?'excited':'happy'),20,840,400));
@@ -153,14 +149,13 @@ function renderSlide(n,add,makeFig,cast,nm){
     const start=[60,420],river=[700,470],dests={zoo:[1180,250],park:[1180,520]};
     add(`<div class="spot" style="left:${start[0]}px;top:${start[1]}px">${U8.svg('store')}</div>`);
     Object.keys(dests).forEach(d=>add(`<div class="spot${S.dest===d?' hl':''}" style="left:${dests[d][0]}px;top:${dests[d][1]}px" data-act="d:${d}">${U8.svg(d)}</div>`));
-    [0,1].forEach(i=>{const v=S.legs[i];add(`<div class="spot" style="left:${i?900:380}px;top:${i?160:230}px;width:150px;height:150px;border-radius:26px;padding:6px;background:${v?'#fff':'rgba(255,255,255,.6)'}"><div style="font:700 40px Fredoka;color:#16223F;position:absolute;left:-14px;top:-22px;background:#FFC83D;border:4px solid #1A1A1A;border-radius:50%;width:54px;height:54px;display:grid;place-items:center">${i+1}</div>${v?U8.svg(vkey(v)):''}</div>`);});
+    [0,1].forEach(i=>{const v=S.legs[i];add(`<div class="spot" style="left:${i?900:380}px;top:${i?300:230}px;width:150px;height:150px;border-radius:26px;padding:6px;background:${v?'#fff':'rgba(255,255,255,.6)'}"><div style="font:700 40px Fredoka;color:#16223F;position:absolute;left:-14px;top:-22px;background:#FFC83D;border:4px solid #1A1A1A;border-radius:50%;width:54px;height:54px;display:grid;place-items:center">${i+1}</div>${v?U8.svg(vkey(v)):''}</div>`);});
     ALLV.forEach((v,i)=>add(`<div class="spot${S.legs.includes(v)?' hl':''}" style="left:${300+i*190}px;top:680px;width:170px;height:120px;border-radius:24px;padding:8px;z-index:4" data-act="lg:${v}">${U8.svg(vkey(v))}</div>`));
     const P=[start,river,S.dest?dests[S.dest]:river][S.tp],F=[start,river,S.dest?dests[S.dest]:river][S.tpf];
     const v=S.legs[Math.max(0,S.tp-1)]||'bus';const mv=S.tp!==S.tpf&&fresh('tp'+S.tp+S.dest+S.legs.join());
     add(`<div class="mk2${mv?' mv':''}" style="left:${P[0]+20}px;top:${P[1]+40}px;--fx:${F[0]-P[0]}px;--fy:${F[1]-P[1]}px">${U8.svg(vkey(v))}</div>`);
     const ps=t=>bbSent(t).replace('class="bbs"','class="bbs" style="top:130px;bottom:auto;left:40px;transform:none;font-size:44px"');
-    if(S.said)add(ps(`A ${S.legs[0]||'___'} and a ${S.legs[1]||'___'}.`));
-    else if(S.dest)add(ps(`How do we get to the ${S.dest}?`));
+    add(ps(`How do we get to the ${S.dest||'___'}? A ${S.legs[0]||'___'} and a ${S.legs[1]||'___'}.`));
   }
 }
 function sayL(c,k){set({hl:k});sayLine(c,k,{nb:1});}
@@ -173,6 +168,8 @@ function onAct(a){
   const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===1&&t==='v')goV(k);
   if(n===2&&t==='c'){if(S.clue){if(k===S.clue){set({res:k,clue:null,hl:k});fire({t:'celebrate'});}else fire({t:'shake',sel:'#c_'+k});}else if(!S.quiz){set({hl:k});word('w_'+k);setTimeout(()=>fx(VSND[k]),600);}}
+  if(n===3&&t==='nm'){const ks=Object.keys(MODEL);set({mk:ks[(ks.indexOf(S.mk)+1)%ks.length]});}
+  if(n===4&&t==='ng')set({gv:pick(VEH),gfar:Math.random()<.5?1:0,gmany:Math.random()<.5?1:0});
   if(n===5&&t==='qc'){set({cfr:+k});fire({t:'shake',sel:'#qc'+k});} // tapping alone never turns it
   if(n===6&&t==='d')set({dest:k});
   if(n===6&&t==='lg'){const l=S.legs.includes(k)?S.legs.filter(x=>x!==k):S.legs.concat([k]).slice(-2);set({legs:l,tp:0,tpf:0});}
