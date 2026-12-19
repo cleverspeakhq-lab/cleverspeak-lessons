@@ -105,3 +105,14 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | Scene | art room in the character art style | classroom backdrop + drawn art shelf and pictures (`artRoom()` in `tools/b2u1/prelude.js`) | Book 2 Unit 1 |
 | Objects | torn picture, tape, art folder, coloured pencils, art set, loudspeaker, glass of water, chair, pillow, ball, speech bubbles | simple flat drawings in `tools/b2u1/prelude.js` (`B2.svg('torn')`) | Book 2 Unit 1 |
 | Book 2 | cover for the lessons page | Cleverspeak mark | Lessons page |
+
+## Book 2 Unit 2 (Helping and Caring)
+
+| Who / what | Needed | Temporary now | Used in |
+|---|---|---|---|
+| Leo | sitting on the ground holding his lower leg (mild ouch, no injury shown) | standing front pose, worried face + red "ouch" marks on his leg (`hurtFig()` in `tools/b2u2/prelude.js`) | Book 2 Unit 2 Lesson 1 |
+| Alex, Isla | holding a hand / holding an arm | front pose, worried face + "ouch" marks on that part | Book 2 Unit 2 Lesson 1 |
+| All four | pointing to head, hand, arm, leg | front pose + an orange ring on the part (`bodyPic()`) | Book 2 Unit 2 Lesson 1 |
+| Alex, Isla, Zoe, Leo | dropping crayons, picking up, opening an art box, looking for a ruler, carrying a box together, handing things over ("Here you are") | face close-ups or front poses + drawn objects | Book 2 Unit 2 Lessons 2, 3, 4 |
+| Scene | outdoor play area in the character art style | flat sky, grass, trees (`playArea()`) | Book 2 Unit 2 Lesson 1 |
+| Objects + actions | crayons, art box (closed/open), pencil, ruler, bag, carry box, messy/clean art table, bookshelf; action pictures carry, pick up, open, find, clean up, put away, share | simple flat drawings in `tools/b2u2/prelude.js` | Book 2 Unit 2 |
