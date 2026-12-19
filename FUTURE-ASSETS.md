@@ -142,3 +142,36 @@ All drawn as simple flat temporary art in `tools/b2x_art.js` (shared by Units 4 
 | Clocks | 1 to 12 o'clock faces | drawn clock | Unit 7 Lesson 3 |
 | School | English, art, math, music subject cards; calendar; Monday to Sunday day cards | flat drawings | Unit 8 |
 | Faces | sleepy (Book 2 Unit 1 Lesson 2) | copy of the tired face (`shared/expressions/*_sleepy.png`) | Book 2 Unit 1 |
+
+## Book 3 Unit 1 (Things to Eat)
+Temporary flat drawings in tools/b3u1/prelude.js (end of file). Replace with final art when ready:
+- Snacks: popcorn, pretzels, ice pops, hot chocolate
+- Lunch: noodles, dumplings, beans, corn
+- Vegetables: onion, pepper, cabbage, potato, tomato, mushroom, carrot (single + plural versions), eggs
+- Meals: fruit salad, vegetable soup, omelet, smoothie; cooking pot; picture-only soup recipe card; tick / cross marks
+- No cooking or eating poses for the characters yet (standing art + food pictures used instead)
+
+## Book 3 Units 2 to 4 (Around Town, People in Town, Getting Together)
+Temporary flat drawings in tools/b3_art.js. Replace with final art when ready:
+- Town places (picture signs, no words): park, movie theater, supermarket, post office, department store, library, restaurant, animal hospital; town map; T-junction direction map; direction arrows
+- Town actions: shop, watch a movie, borrow books, mail letters, buy groceries
+- Workers (head and shoulders, not the main characters): cashier, librarian, postal worker, salesperson, server, vet, cook, bus driver, pilot, firefighter, doctor; job-action pictures
+- Shop items with price tags: umbrella, cap, watch, wallet
+- Health: headache, stomachache, fever, cough (generic child)
+- Extended family: aunt, uncle, cousins
+- Tableware in each friend's colour; chopsticks, scissors, computer, ruler; use pictures (eat noodles, cut paper, draw a line, type words)
+- Flags (simplified): Japan, South Korea, Vietnam, Mexico, Brazil. Check against official flags before final art.
+- No action poses for the characters (shopping, reading, mailing, cooking): face + picture used instead
+
+## Book 3 Units 5 to 8 (Fun in the Park, Helping Out, Out and About, Things We Use)
+Temporary flat drawings in tools/b3_art2.js. Replace with final art when ready:
+- Full-body park people (not the main characters): tall, short, old, young, strong, weak, man, woman, boy, girl; named people Mark, June, Lucy, Amy, Tom, Ben, Sam, Kim
+- The friends' own things, big: Isla's bow, Zoe's headband, Leo's glasses, Alex's backpack; thumbs up (nice)
+- hard / soft / heavy / light pictures (marble, pillow, sofa, balloon with arrows), big box of books
+- Chores: make my bed, clean my room, do laundry, walk the dog, set the table, wash the dishes, sweep the floor, take out the garbage, water the plants, wash the car, clean up
+- How-often week strips (always / sometimes / never); before school / after school; come over (house); Saturday calendar; don't run / don't jump signs; ready / not yet / no marks
+- Places: beach, aquarium, pool, bookstore, pharmacy, bakery, hair salon, coffee shop, flower shop; clue pictures for each
+- Clocks with half hours (4:30, 12:30, 2:30, 5:00); weather cloudy, windy, stormy; today / yesterday calendars
+- Classroom things: dictionary, calculator, stapler, globe, tablet, folder, bookshelf, wall, posters, paintbrushes, glue sticks, sharpeners, magazines (plural = 3 copies)
+- Spelling: cat, bus, sun + letter tiles
+- No action poses for the characters (doing chores, swimming, spelling): face + picture used instead
