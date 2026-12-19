@@ -116,3 +116,13 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | Alex, Isla, Zoe, Leo | dropping crayons, picking up, opening an art box, looking for a ruler, carrying a box together, handing things over ("Here you are") | face close-ups or front poses + drawn objects | Book 2 Unit 2 Lessons 2, 3, 4 |
 | Scene | outdoor play area in the character art style | flat sky, grass, trees (`playArea()`) | Book 2 Unit 2 Lesson 1 |
 | Objects + actions | crayons, art box (closed/open), pencil, ruler, bag, carry box, messy/clean art table, bookshelf; action pictures carry, pick up, open, find, clean up, put away, share | simple flat drawings in `tools/b2u2/prelude.js` | Book 2 Unit 2 |
+
+## Book 2 Unit 3 (Food and Choices)
+
+| Who / what | Needed | Temporary now | Used in |
+|---|---|---|---|
+| Isla | standing behind a cafe counter, serving / handing over food | front pose behind a drawn counter (`counter()` in `tools/b2u3/prelude.js`) | Book 2 Unit 3 Lesson 1 |
+| Zoe, Alex | Zoe offering a snack, Alex eating / saying "No, thank you" | face close-ups beside the food | Book 2 Unit 3 Lesson 3 |
+| All four | sitting at a lunch table, holding spoon / fork / cup | front poses behind a drawn table (`lunchTable()`) | Book 2 Unit 3 |
+| Scene | small cafe with picture menu in the character art style | plain wall, drawn menu board + counter (`cafe()`) | Book 2 Unit 3 Lessons 1 |
+| Objects | sandwich, soup, pasta, salad, burger, milk, lemonade, apples, bananas, grapes, carrots, cheese, fruit bowl, crackers, yogurt, muffin, spoon, fork, cup, plate, tray, thumbs up/down | simple flat drawings in `tools/b2u3/prelude.js` | Book 2 Unit 3 |
