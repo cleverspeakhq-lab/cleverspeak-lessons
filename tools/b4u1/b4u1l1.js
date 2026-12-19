@@ -1,0 +1,89 @@
+// SEARCH: An interactive online English lesson for older beginners (Book 4, comic style): Hi, I'm ___. What's your name? Nice to meet you. This is ___. The crew MJ, Mark, Nell, June and Lucy meet the student after school, a comic about meeting someone new, an Introduce the Crew speaking game, a join-the-crew chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// Book 4 Unit 1 Lesson 1 "Hello, I'm..." (Jaypee's brief, 2026-12-19). Comic look (tools/b4_comic.js), Teacher Reads, 9 slides = cover + 7 stages + goodbye.
+const SP={id:'b4u1l1',title:"Hello, I'm...",num:1,
+ goal:"Hi. I'm ___. / What's your name? / Nice to meet you. / This is ___.",frames:["Hi. I'm ___.","What's your name?","Nice to meet you.","This is ___."],
+ words:ORDER.map(c=>({k:c,t:`I'm ${CH[c].name}.`})),
+ s1:{line:'Meet the crew! Say hello.',bub:[['mj','Hi!',230,190]]},
+ dia:{line:'Read the comic. Who says what?',panels:[
+  {lines:[['mj',"Hi. I'm MJ. What's your name?"]]},{lines:[['mark',"I'm Mark."]]},{lines:[['mj','Nice to meet you.']]}]},
+ prac:{line:'Introduce a friend: "This is ___."',items:[],pills:['This is ___.']},
+ game:{name:'Introduce the Crew',line:'Say it, then open the card!',ask:'What do you say?',done:'You met the crew!',w:340,h:500,fs:28,
+  rounds:[
+   {c:'june',name:'June',before:{html:()=>c4card([['june','happy']],"June: Hi! What's your name?")},after:{html:()=>c4card([['june','laughing']],'June: Nice to meet you!',{sfx:'COOL!'})},say:"I'm ___.",lab:'You said your name!'},
+   {c:'lucy',name:'Lucy',before:{html:()=>c4card([['lucy','neutral']],'Ask her name.')},after:{html:()=>c4card([['lucy','happy']],"Lucy: I'm Lucy.")},say:"What's your name?",lab:'You asked her name!'},
+   {c:'nell',name:'Nell + Mark',before:{html:()=>c4card([['nell','neutral'],['mark','happy']],'Introduce Mark to Nell.')},after:{html:()=>c4card([['nell','happy'],['mark','laughing']],'Nell: Hi, Mark!')},say:'Nell, this is Mark.',lab:'You introduced Mark!'},
+   {c:'mark',name:'Mark',before:{html:()=>c4card([['mark','happy']],"Mark: Hi! I'm Mark.")},after:{html:()=>c4card([['mark','excited']],'Mark: Nice to meet you!',{sfx:'YES!'})},say:'Nice to meet you.',lab:'Nice to meet you!'}]},
+ talk:{line:'Join the crew! What would you say?',strip:["Hi! I'm ___.","What's your name?","Nice to meet you.","This is ___."],
+  replies:[['mj',"Hi! I'm MJ. What's your name?"],['june','Nice to meet you!'],['lucy',"Hi! I'm Lucy."],['nell',"This is Mark."]]},
+ recap:{ask:'Say one thing from today.',items:['Hi.',"I'm ___.","What's your name?",'Nice to meet you.','This is ___.'],pills:[],badges:['Said hi and their name','Asked "What\'s your name?"','Said "Nice to meet you."','Introduced a friend']},
+ skills:['Greets someone appropriately','Says their own name using "I\'m ___"','Asks "What\'s your name?"','Responds with "Nice to meet you"','Introduces another person using "This is ___"'],
+ notes:{
+  1:{say:'Read MJ\'s bubble: "Hi!" Then: "We\'re meeting the crew. Let\'s say hello." Invite the child to greet one friend.',does:'Says "Hi" or "Hello". If ready: "I\'m ___."',tips:['Low pressure: no need to learn all five names today.']},
+  2:{say:'Read each friend: "I\'m MJ." "I\'m Mark."… Then ask "What\'s your name?" and pause. The child can then ask one friend "What\'s your name?"',does:'Says "I\'m ___." and asks one friend.',tips:['A name alone is fine: recast it, "I\'m Alex. Nice to meet you."','Not a name test: no matching or quizzing.']},
+  3:{say:'Read the three panels, changing your voice for MJ and Mark. Then do it with the child: you are MJ, the child answers. Swap if ready.',does:'Answers "I\'m ___." and says "Nice to meet you."',tips:['If they say only "Nice", recast the whole phrase and invite another try.']},
+  4:{say:'Read June: "Nell, this is Lucy." and Nell: "Hi, Lucy!" Then tap two friends on the right: the child introduces one to the other.',does:'Says "This is ___." and greets the friend.',tips:['Pointing is understanding: model "This is ___." and invite them to say it.']},
+  5:{say:'Read each card\'s prompt. The child speaks first; only then unlock and open the card. One round with help, the next with less.',does:'Greets, says their name, asks a name, introduces a friend.'},
+  6:{say:'Read only: "You are meeting the crew. What would you say?" Then follow the child. Tap a friend\'s reply only when it helps.',does:'Starts the chat, says their name, asks a name, introduces a friend.',tips:['They can be themselves or a pretend person.','Assess communication, not a fixed order.']},
+  7:{say:'Read the recap phrases. Give one specific comment: "You introduced yourself." "You asked Mark his name." Light what they did.',does:'Says one phrase again, then goodbye.'}},
+};
+const _M=b2xMake(SP);
+const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,FACE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=_M;
+const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 4 (comic art is drawn by the slides)
+const STATE0=()=>Object.assign(_M.STATE0(),{active:'mj',expr:{}});
+SLIDES.forEach(s=>{if(s.n===3)s.type='story';if(s.n===2)s.line='Meet the crew. Say your name!';});
+function render1(add){c4bg(add,'paper');
+  add(c4pan(40,140,1520,730,c4grpOn('all',1508,718,1.05),{cap:'After school…'}));
+  add(bbLit('s1_0',150,330,{t:LINES.s1_0.t,fs:54,tx:60}));
+  add(c4sfx('NEW FRIEND?',1180,170,{rot:6,fs:64}));
+  add(c4you(1180,700,"Hi! I'm ___.",{fs:44,tx:260}));}
+function render2(add){c4bg(add,'paper');
+  ORDER.forEach((c,i)=>{const x=36+i*312,on=S.cur===c;
+    add(`<div class="c4p" style="left:${x}px;top:150px;width:290px;height:400px;cursor:pointer;${on?'box-shadow:0 0 0 8px #EF8A68,8px 8px 0 #111':''}" data-act="c:${c}"><div class="in">${c4thumbBox(c)}</div></div>`);
+    add(c4tag(c,x+12,128));
+    add(bbBub('w_'+c,x+20,470,{t:LINES['w_'+c].t,fs:38,tx:110,cls:on?'on':''}));});
+  add(c4pills(["What's your name?",'→',"I'm ___."],700,52));}
+function render3(add){c4bg(add,'paper');
+  add(c4pan(30,140,500,600,c4grpOn('mj',488,588,1.7),{num:1,rot:-1}));
+  add(c4pan(550,140,500,600,c4grpOn('mark',488,588,1.7),{num:2}));
+  add(c4pan(1070,140,500,600,c4head('mj','happy',-10,250,290)+c4head('mark','happy',230,240,300,{flip:1}),{num:3,rot:1,bg:'#BFE3F5',dots:1}));
+  add(bbLit('d0_0',60,470,{t:LINES.d0_0.t,fs:36,tx:80}));
+  add(bbLit('d1_0',640,500,{t:LINES.d1_0.t,fs:40,tx:80}));
+  add(bbLit('d2_0',1110,190,{t:LINES.d2_0.t,fs:40,tx:80}));
+  add(c4pills(["What's your name?",'→',"I'm ___.",'→','Nice to meet you.'],775,40,18));}
+function render4(add){c4bg(add,'grid');
+  add(c4pan(30,140,860,620,c4fig('june','point',40,600,470)+c4fig('lucy','wave',330,600,450)+c4fig('nell','stand',600,600,460),{bg:'#D8EFFA',dots:1}));
+  add(bbLit('d3_0',60,170,{t:'Nell, this is Lucy.',fs:38,tx:70}));
+  add(bbLit('d3_1',560,240,{t:'Hi, Lucy!',fs:40,r:1,tx:60}));
+  add(`<div style="position:absolute;left:930px;top:140px;font:400 44px Bangers,Impact,sans-serif;letter-spacing:2px;color:#16223F;z-index:5">YOUR TURN: TAP TWO FRIENDS</div>`);
+  ORDER.forEach((c,i)=>{const x=930+(i%3)*215,y=200+Math.floor(i/3)*250,on=S.sel.includes(c);
+    add(pcardB(x,y,195,225,c4headBox(c,'happy'),{t:CH[c].name,on,act:'s:'+c,fs:30}));});
+  const [a,b]=S.sel;add(c4pills([a&&b?`${CH[b].name}, this is ${CH[a].name}.`:'This is ___.'],790,50));}
+function render5(add){c4bg(add,'navy');gameCards(add,G,{w:SP.game.w,h:SP.game.h,fs:SP.game.fs,y:150});}
+const R6={mj:[110,170],june:[560,190],lucy:[760,250],nell:[360,180]};
+function render6(add){c4bg(add,'paper');
+  add(c4pan(30,140,1000,600,c4grpOn('all',988,588,1.1),{cap:'The crew'}));
+  SP.talk.replies.forEach((r,i)=>{const k='r_'+i;if(S.lit===k)add(bbLit(k,R6[r[0]][0],R6[r[0]][1],{t:r[1],fs:34,tx:60}));});
+  add(c4sfx('YOUR TURN!',1110,170,{rot:-4,fs:70,col:'#EF8A68'}));
+  add(c4you(1090,290,'',{fs:120,tx:80,w:440,h:240}));
+  add(c4say(SP.talk.strip));}
+function recapStage(add){c4bg(add,'paper');
+  add(c4pan(30,140,640,440,c4grpOn('all',628,428,1.15)));
+  add(c4sfx('LOOK WHAT YOU CAN DO!',40,610,{fs:52,rot:-2,col:'#FFD84D'}));
+  SP.recap.items.forEach((t,i)=>add(`<div class="bbb${S.rk===t?' on':''}" style="left:${710+(i%2)*40}px;top:${150+i*118}px;font-size:38px;cursor:pointer;white-space:nowrap" data-act="rk:${T(t)}">${T(t).replace(/___/g,GAP)}</div>`));
+  recapBadgesB(add,1180,150,390);}
+function renderSlide(n,add){({1:render1,2:render2,3:render3,4:render4,5:render5,6:render6})[n](add);}
+// Lines that are only in the comic on slide 4 (teacher reads them; the buttons light the bubbles).
+LINES.d3_0={t:'Nell, this is Lucy.',f:'happy'};LINES.d3_1={t:'Hi, Lucy!',f:'happy'};
+function bbQ(){return b2xQ(SP);}
+function afterRender(n){c4After(n);}
+function onAct(a){const n=SLIDES[S.slide].n,p=String(a.v).split(':');
+  if(n===2&&p[0]==='c'){set({cur:p[1]});return;}
+  if(n===4&&p[0]==='s'){const k=p[1];set({sel:S.sel.includes(k)?S.sel.filter(x=>x!==k):S.sel.concat([k]).slice(-2)});return;}
+  if(n===7&&p[0]==='rk'){set({rk:p.slice(1).join(':')});return;}
+  b2xAct(SP,a);}
+function onDone(m){}
+function stepsFor0(n,c,N){
+  if(n===1)return[{l:'Play the line',btns:[{t:'MJ: Hi!',on:S.lit==='s1_0',f:()=>sayL('mj','s1_0')}]}];
+  if(n===4)return[{l:'Play the comic',btns:chipBtns([['june','d3_0'],['nell','d3_1']])},{l:'Clear the two friends',f:()=>set({sel:[]})}];
+  return b2xSteps(SP,n);}
+function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]||'mj'));}
