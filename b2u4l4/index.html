@@ -1161,7 +1161,7 @@ function b2xMake(SP){
 function wordGrid(add,items,o){o=o||{};const n=items.length,per=o.per||(n<=5?n:Math.ceil(n/2)),rows=Math.ceil(n/per),gap=o.gap||22,
   W=o.W||1600,x0=o.x||0,y0=o.y||130,ch=o.ch||(rows>1?280:420),cw=o.cw||Math.min(o.maxw||400,(W-60-(per-1)*gap)/per);
   for(let r=0;r<rows;r++){const row=items.slice(r*per,(r+1)*per),rx=x0+(W-(row.length*cw+(row.length-1)*gap))/2;
-    row.forEach((w,i)=>add(pcardB(rx+i*(cw+gap),y0+r*(ch+gap),cw,ch,pbox(w.p||w.k,cw-30,ch-(o.nolab?30:80)),{t:o.nolab?'':(w.t||w.k),on:(o.on||S.cur)===w.k,act:(o.act||'c')+':'+w.k,fs:o.fs||Math.min(ch>300?50:38,Math.floor(cw/Math.max(6,Math.max(...items.map(w=>String(w.t||w.k).length))*.56)))})));}}
+    row.forEach((w,i)=>add(pcardB(rx+i*(cw+gap),y0+r*(ch+gap),cw,ch,pbox(w.p||w.k,cw-30,ch-(o.nolab?30:80)),{t:o.nolab?'':(w.t||w.k),on:(o.on||S.cur)===w.k,act:(o.act||'c')+':'+w.k,fs:Math.min(o.fs||99,ch>300?50:38,Math.floor(cw/Math.max(6,Math.max(...items.map(w=>String(w.t||w.k).length))*.56)))})));}}
 function b2xRender(SP,n,add){
   const bg=SP.bg||(a=>bbRoom(a,WALL2));
   if(SP.render&&SP.render[n]){SP.render[n](add);return;}

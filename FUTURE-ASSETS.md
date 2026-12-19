@@ -150,3 +150,15 @@ Temporary flat drawings in tools/b3u1/prelude.js (end of file). Replace with fin
 - Vegetables: onion, pepper, cabbage, potato, tomato, mushroom, carrot (single + plural versions), eggs
 - Meals: fruit salad, vegetable soup, omelet, smoothie; cooking pot; picture-only soup recipe card; tick / cross marks
 - No cooking or eating poses for the characters yet (standing art + food pictures used instead)
+
+## Book 3 Units 2 to 4 (Around Town, People in Town, Getting Together)
+Temporary flat drawings in tools/b3_art.js. Replace with final art when ready:
+- Town places (picture signs, no words): park, movie theater, supermarket, post office, department store, library, restaurant, animal hospital; town map; T-junction direction map; direction arrows
+- Town actions: shop, watch a movie, borrow books, mail letters, buy groceries
+- Workers (head and shoulders, not the main characters): cashier, librarian, postal worker, salesperson, server, vet, cook, bus driver, pilot, firefighter, doctor; job-action pictures
+- Shop items with price tags: umbrella, cap, watch, wallet
+- Health: headache, stomachache, fever, cough (generic child)
+- Extended family: aunt, uncle, cousins
+- Tableware in each friend's colour; chopsticks, scissors, computer, ruler; use pictures (eat noodles, cut paper, draw a line, type words)
+- Flags (simplified): Japan, South Korea, Vietnam, Mexico, Brazil. Check against official flags before final art.
+- No action poses for the characters (shopping, reading, mailing, cooking): face + picture used instead
