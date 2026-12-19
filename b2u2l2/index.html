@@ -803,8 +803,8 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
     // action pictures (slide 2 cards)
     a_carry:box(46,50,108,84)+hand(40,136,-20,1.1)+`<g transform="translate(200 0) scale(-1 1)">${hand(40,136,-20,1.1)}</g>`+`<path d="M20 60h-12M24 90h-16M190 60h-12" stroke="#8C97A6" stroke-width="5" stroke-linecap="round"/>`,
     a_pickup:`<path d="M10 182h180" stroke="#C98B4E" stroke-width="8" stroke-linecap="round"/>`+crayon(70,160,-10,CC[0],60)+crayon(110,172,8,CC[1],50)+hand(110,120,30,1.2)+arrow(160,150,160,50),
-    a_open:artbox(1)+arrow(30,60,30,10),
-    a_find:ruler(100,140,-10,.9)+`<g transform="translate(-6 -30) scale(.85)">${''}</g><circle cx="88" cy="88" r="46" fill="rgba(223,241,255,.6)" ${st}/><path d="M122 122l44 44" stroke="#1A1A1A" stroke-width="20" stroke-linecap="round"/><path d="M122 122l44 44" stroke="#8B5A2B" stroke-width="10" stroke-linecap="round"/>`,
+    a_open:`<path d="M30 100h140v80H30z" fill="#914FA8" ${st}/><g transform="rotate(-38 30 100)"><rect x="30" y="80" width="140" height="22" rx="6" fill="#B57CC9" ${st}/></g><rect x="40" y="108" width="120" height="62" rx="6" fill="#fff" ${s3}/>${CC.map((c,i)=>`<circle cx="${58+(i%3)*42}" cy="${124+Math.floor(i/3)*28}" r="10" fill="${c}" ${s3}/>`).join('')}<path d="M150 70q30-10 34-46" fill="none" stroke="#EF8A68" stroke-width="9" stroke-linecap="round"/><path d="M172 18l14 6-2 16" fill="none" stroke="#EF8A68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    a_find:`<rect x="20" y="130" width="120" height="50" rx="6" fill="#1E6FD9" ${st}/><rect x="40" y="118" width="110" height="18" rx="4" fill="#E53935" ${s3}/><clipPath id="fl"><circle cx="122" cy="84" r="52"/></clipPath><circle cx="122" cy="84" r="52" fill="#EAF6FF"/><g clip-path="url(#fl)">${ruler(120,84,-20,1.4)}</g><circle cx="122" cy="84" r="52" fill="none" ${st} stroke-width="8"/><path d="M84 122l-44 44" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M84 122l-44 44" stroke="#8B5A2B" stroke-width="12" stroke-linecap="round"/>`+spark(180,24,14),
     a_putaway:crayBox(56,96,.9)+crayon(76,40,-90,CC[5],56)+crayon(120,46,-90,CC[2],56)+arrow(170,20,170,90),
     a_share:pencil(56,70,20,.7)+pencil(146,70,-20,.7)+hand(46,140,-30,1)+`<g transform="translate(200 0) scale(-1 1)">${hand(46,140,-30,1)}</g>`+`<path d="M80 150q20 14 40 0" fill="none" stroke="#E53935" stroke-width="6" stroke-linecap="round"/><path d="M100 136q-10-12-18-2q-6 10 18 22q24-12 18-22q-8-10-18 2z" fill="#E53935" ${s3}/>`,
     a_cleanup:table+paper(20,86,-14,'#E53935')+`<g transform="rotate(-20 130 90)"><rect x="96" y="70" width="70" height="40" rx="10" fill="#5FA8E6" ${st}/></g>`+spark(170,46,14)+spark(140,24,9)+`<path d="M60 60q20-12 40 0" stroke="#8C97A6" stroke-width="5" fill="none" stroke-linecap="round"/>`,
@@ -827,18 +827,18 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
 const FIG_ASP={isla:410/712,alex:556/820,leo:508/820,zoe:370/746};
 const PART={isla:{head:[.5,.22],hand:[.17,.63],arm:[.24,.52],leg:[.42,.76]},alex:{head:[.5,.16],hand:[.37,.48],arm:[.24,.53],leg:[.38,.8]},
   leo:{head:[.5,.16],hand:[.38,.44],arm:[.27,.5],leg:[.4,.76]},zoe:{head:[.55,.2],hand:[.22,.66],arm:[.27,.53],leg:[.4,.78]}};
-const OUCH_SVG='<svg viewBox="0 0 100 100"><g stroke="#E53935" stroke-width="7" stroke-linecap="round"><path d="M50 4v16M50 80v16M4 50h16M80 50h16M17 17l11 11M72 72l11 11M83 17L72 28M28 72L17 83"/></g><circle cx="50" cy="50" r="22" fill="none" stroke="#FF8C1A" stroke-width="6" stroke-dasharray="8 7"/></svg>';
+const OUCH_SVG='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#FF3B30" opacity=".35"/><g stroke="#E53935" stroke-width="7" stroke-linecap="round"><path d="M50 4v16M50 80v16M4 50h16M80 50h16M17 17l11 11M72 72l11 11M83 17L72 28M28 72L17 83"/></g><circle cx="50" cy="50" r="22" fill="none" stroke="#FF8C1A" stroke-width="6" stroke-dasharray="8 7"/></svg>';
 function partXY(c,part,x,top,h){const [fx,fy]=PART[c][part],w=h*FIG_ASP[c];return [x+fx*w,top+fy*h];}
 const ouchAt=(cx,cy,s)=>`<div class="ouch" style="left:${cx-s/2}px;top:${cy-s/2}px;width:${s}px;height:${s}px">${OUCH_SVG}</div>`;
 // A full figure on the floor with ouch marks on one body part (face = worried, mild).
-function hurtFig(c,part,x,h,o){o=o||{};const bot=o.bot||860,top=bot-h;const [px,py]=partXY(c,part,x,top,h);return bbFig(face(c,o.e||'worried'),x,bot,h)+ouchAt(px,py,o.s||h*.3);}
+function hurtFig(c,part,x,h,o){o=o||{};const bot=o.bot||860,top=bot-h;const [px,py]=partXY(c,part,x,top,h);return bbFig(face(c,o.e||'worried'),x,bot,h)+ouchAt(px,py,o.s||h*.42);}
 // A figure inside a card (W x H box) with a ring (pointing) or ouch marks on a body part.
 function bodyPic(c,part,W,H,o){o=o||{};const h=H,w=h*FIG_ASP[c],[fx,fy]=PART[c][part],s=o.s||h*.22;
   const mark=o.ouch?ouchAt(fx*w,fy*h,s):`<div class="ring" style="left:${fx*w-s/2}px;top:${fy*h-s/2}px;width:${s}px;height:${s}px"></div>`;
   return `<div class="bodyp" style="width:${w}px;height:${h}px"><img src="${face(c,o.e||'happy')}" alt="">${mark}</div>`;}
 // A round "peek hole" that shows only the hurt part, zoomed in (Careful Observer game).
-function peekPic(c,part,s,zoom){const Hb=s*(zoom||2.4),w=Hb*FIG_ASP[c],[fx,fy]=PART[c][part];
-  return `<div class="peek" style="position:relative;width:${s}px;height:${s}px"><img src="${face(c,'worried')}" alt="" style="height:${Hb}px;left:${s/2-fx*w}px;top:${s/2-fy*Hb}px">${ouchAt(s/2,s/2,s*.55)}</div>`;}
+function peekPic(c,part,s,zoom){const Hb=s*(zoom||1.8),w=Hb*FIG_ASP[c],[fx,fy]=PART[c][part];
+  return `<div class="peek" style="position:relative;width:${s}px;height:${s}px"><img src="${face(c,'worried')}" alt="" style="height:${Hb}px;left:${s/2-fx*w}px;top:${s/2-fy*Hb}px"><div style="position:absolute;left:${s/2-s*.2}px;top:${s/2-s*.2}px;width:${s*.4}px;height:${s*.4}px;border-radius:50%;background:radial-gradient(#FF3B30AA,#FF3B3000 70%)"></div></div>`;}
 // Outdoor play area: sky + grass (no words).
 function playArea(add){add(`<div style="position:absolute;inset:0;background:linear-gradient(#CDEBFF,#EAF6FF)"></div><div style="position:absolute;left:0;right:0;top:700px;bottom:0;background:#8FD16A;border-top:6px solid #1A1A1A"></div>`+
   `<svg style="position:absolute;left:0;top:120px;width:1600px;height:580px;z-index:1" viewBox="0 0 1600 580" aria-hidden="true"><circle cx="1480" cy="90" r="50" fill="#FFE07A"/><g fill="#fff" stroke="#1A1A1A" stroke-width="4"><path d="M180 120q0-40 50-36q20-30 60-10q40-10 46 30q30 6 20 30H190q-20 0-10-14z"/></g><g transform="translate(40 380)"><rect x="40" y="60" width="26" height="140" fill="#8B5A2B" stroke="#1A1A1A" stroke-width="5"/><circle cx="53" cy="50" r="70" fill="#2EA44F" stroke="#1A1A1A" stroke-width="5"/></g><g transform="translate(1380 420)"><rect x="40" y="60" width="26" height="100" fill="#8B5A2B" stroke="#1A1A1A" stroke-width="5"/><circle cx="53" cy="44" r="60" fill="#2EA44F" stroke="#1A1A1A" stroke-width="5"/></g></svg>`);}
@@ -851,7 +851,7 @@ const panel=(i,x,y,w,h,html,on)=>`<div class="mom${on?' on':''}" style="left:${x
 // Generic speaking game (Book 2 Unit 2): rounds of cards. A card opens only after the teacher marks "they said it", then the child taps it.
 // G = [{before, after, lab, say}] ; state: dr (round), dsaid, dopen [], stars.
 function gameCards(add,G,o){o=o||{};const n=G.length,gap=30,w=o.w||Math.min(480,(1520-(n-1)*gap)/n),x0=(1600-(n*w+(n-1)*gap))/2,h=o.h||480;
-  G.forEach((g,r)=>{const open=S.dopen.includes(r);add(pcardB(x0+r*(w+gap),o.y||150,w,h,open?g.after:g.before,{t:open?g.lab:'',ok:open,on:!open&&S.dr===r,act:'d:'+r,id:'d'+r,fs:o.fs||36}));});
+  G.forEach((g,r)=>{const open=S.dopen.includes(r);add(pcardB(x0+r*(w+gap),o.y||150,w,h,open?g.after:locked(g.before,S.dsaid&&S.dr===r),{t:open?g.lab:'',ok:open,on:!open&&S.dr===r,act:'d:'+r,id:'d'+r,fs:o.fs||36}));});
   add(bbStars(S.stars,n,800-n*39,o.sy||650));}
 function gameAct(G,t,k,after){if(t!=='d')return;const r=+k;if(r!==S.dr||!S.dsaid||S.dopen.includes(r)){fire({t:'shake',sel:'#d'+r});return;}gameOpen(G,r,after);}
 function gameOpen(G,r,after){set({dopen:S.dopen.concat([r]),stars:S.stars+1,dsaid:0,dr:r+1});fire({t:'celebrate'});if(after)after(r);}
@@ -868,6 +868,11 @@ function gameQ(G,o){if(S.dr>=G.length)return{t:o.done,k:'praise'};if(!S.dsaid)re
 // A face close-up with a big prop beside it (or two faces + prop under them). W x H box.
 function sc2(faces,p,W,H){if(faces.length>1)return scene(faces,p,W,H,{propUnder:1});const s=Math.min(H*.8,W*.56),pw=W-s-10;
   return `<div class="scn" style="width:${W}px;height:${H}px">${fp(faces[0][0],faces[0][1],s,{x:0,y:(H-s)/2})}${p?`<div class="pp" style="left:${s+10}px;top:${(H-pw)/2}px;width:${pw}px;height:${pw}px">${B2.svg(p)}</div>`:''}</div>`;}
+
+// A bubble with a number badge so the reading order is clear (1, 2, 3).
+function nbub(k,x,y,num,o){return bbLit(k,x,y,Object.assign({t:LINES[k].t},o||{}))+`<div style="position:absolute;left:${x-22}px;top:${y-22}px;z-index:7;width:50px;height:50px;border-radius:50%;background:#2C4A85;color:#fff;border:4px solid #1A1A1A;font:700 30px/42px Fredoka,system-ui,sans-serif;text-align:center">${num}</div>`;}
+const LOCK='<svg viewBox="0 0 40 40" style="width:100%;height:100%"><rect x="7" y="17" width="26" height="20" rx="4" fill="#FFC83D" stroke="#1A1A1A" stroke-width="3"/><path d="M13 17v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1A1A1A" stroke-width="3"/></svg>';
+const locked=(html,on)=>`<div style="position:relative;width:100%;height:100%;background:${on?'#FFF3C4':'#FFF8E1'};border-radius:20px;display:flex;align-items:center;justify-content:center">${html}<div style="position:absolute;right:10px;top:10px;width:64px;height:64px">${on?'':LOCK}</div></div>`;
 
 /* =================== BASIC BOOK-PAGE STYLE + TOOLBOX (shared, 2026-12-18) ===================
    Added by tools/build.py to every lesson that calls bbAfter(n). Marc's "back to basics" student slides:
@@ -1046,7 +1051,7 @@ const LINE_ORDER=['hello','canihelp','yesplease','nothanks','thankyou','great','
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['alex','isla'],2:['isla'],3:['alex','isla'],4:['alex'],5:['alex'],6:['isla','leo'],7:['isla'],8:['isla','alex','leo','zoe']};
-const FACE0={1:{alex:'surprised',isla:'happy'},3:{alex:'happy',isla:'happy'},6:{isla:'worried',leo:'worried'}};
+const FACE0={4:{alex:'surprised',zoe:'worried',leo:'worried'},1:{alex:'surprised',isla:'happy'},3:{alex:'happy',isla:'happy'},6:{isla:'worried',leo:'worried'}};
 const ACT=[{k:'carry',t:'carry',p:'a_carry'},{k:'pickup',t:'pick up',p:'a_pickup'},{k:'open',t:'open',p:'a_open'},{k:'find',t:'find',p:'a_find'}];
 // Slide 4 situations and slide 5 missions (manuscript: Alex crayons, Zoe art box, Leo ruler)
 const SIT=[{c:'alex',e:'surprised',p:'crayonsFloor',ans:'Yes, please.'},{c:'zoe',e:'worried',p:'artbox',ans:'No, thank you.'},{c:'leo',e:'worried',p:'a_find',ans:'Yes, please.'}];
@@ -1099,7 +1104,7 @@ function renderSlide(n,add){
   if(n===1){
     add(prop('crayonsFloor',520,600,200,{z:6}));
     add(figB('alex',280,440)+figB('isla',900,420));
-    add(bbLit('s1_a',100,170,{t:LINES.s1_a.t,tx:220})+bbLit('s1_a2',150,300,{t:LINES.s1_a2.t,tx:200})+bbLit('s1_i',840,250,{t:LINES.s1_i.t,tx:140}));
+    add(nbub('s1_a',100,180,1,{tx:220})+nbub('s1_i',840,220,2,{tx:150})+nbub('s1_a2',480,330,3,{tx:40}));
   }else if(n===2){
     ACT.forEach((a,i)=>add(pcardB(40+i*390,150,360,540,B2.svg(a.p),{t:a.t,on:S.cur===a.k,act:'c:'+a.k,fs:52})));
   }else if(n===3){
@@ -1108,7 +1113,7 @@ function renderSlide(n,add){
     add(chips([['isla','d1'],['alex','d2'],['isla','d3'],['alex','d4']],880,160,690,42));
     add(bbSent('Can I help? / Yes, please.'));
   }else if(n===4){
-    SIT.forEach((s,i)=>add(pcardB(60+i*500,150,460,530,sc2([[s.c,s.e]],s.p,420,380),{t:CH[s.c].name,fs:44})));
+    SIT.forEach((s,i)=>{const x=40+i*530;add(figB(s.c,x,420,{bot:740})+prop(s.p,x+250,470,220,{z:6}));});
     add(bbSent('Can I help? / Yes, please. / No, thank you.'));
   }else if(n===5){
     gameCards(add,G,{h:500,fs:40});

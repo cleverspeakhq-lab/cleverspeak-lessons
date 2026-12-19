@@ -26,7 +26,7 @@ const BODY=[{k:'head',c:'isla'},{k:'hand',c:'alex'},{k:'arm',c:'zoe'},{k:'leg',c
 const HURT=[{c:'alex',k:'hand'},{c:'isla',k:'arm'},{c:'leo',k:'leg'}];
 const G=HURT.map(h=>({name:CH[h.c].name,say:`My ${h.k} hurts.`,c:h.c,k:h.k,
   before:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#2C4A85 0 26px,#24366E 26px 52px);border-radius:20px">${peekPic(h.c,h.k,260)}</div>`,
-  after:bodyPic(h.c,h.k,300,380,{ouch:1,e:'worried'}),lab:`My ${h.k} hurts.`}));
+  after:bodyPic(h.c,h.k,300,380,{ouch:1,e:'worried',s:150}),lab:`My ${h.k} hurts.`}));
 const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},cur:null,dr:0,dsaid:0,dopen:[],stars:0,rk:null});
 
 const SLIDES=[
@@ -77,18 +77,18 @@ function recapStage(add){
 function renderSlide(n,add){
   if(n===1||n===3)playArea(add);else bbRoom(add,WALL2);
   if(n===1){
-    add(prop('ball',230,600,120));
-    add(hurtFig('leo','leg',660,440)+figB('isla',1000,420)+figB('alex',1260,440));
-    add(bbLit('s1_leo',420,170,{t:LINES.s1_leo.t,tx:260})+bbLit('s1_isla',880,280,{t:LINES.s1_isla.t,tx:150})+bbLitR('s1_alex',170,{t:LINES.s1_alex.t,tx:110}));
+    add(prop('ball',480,610,110));
+    add(figB('isla',160,420)+hurtFig('leo','leg',640,440)+figB('alex',1150,440));
+    add(nbub('s1_isla',80,230,1,{tx:200})+nbub('s1_leo',560,190,2,{tx:216})+nbub('s1_alex',1060,230,3,{tx:240}));
   }else if(n===2){
     BODY.forEach((b,i)=>add(pcardB(40+i*390,150,360,560,bodyPic(b.c,b.k,300,440),{t:b.k,on:S.cur===b.k,act:'c:'+b.k,fs:50})));
   }else if(n===3){
     add(prop('ball',60,610,100));
-    add(figB('isla',170,400)+hurtFig('leo','leg',440,420)+figB('alex',720,420));
+    add(figB('isla',170,440,{bot:740})+hurtFig('leo','leg',440,460,{bot:740})+figB('alex',720,460,{bot:740}));
     add(chips([['isla','d1'],['leo','d2'],['alex','d3'],['leo','d4']],990,160,580,42));
     add(bbSent(`Are you OK? / My ${GAP} hurts.`));
   }else if(n===4){
-    HURT.forEach((h,i)=>add(pcardB(60+i*500,150,460,560,bodyPic(h.c,h.k,330,440,{ouch:1,e:'worried'}),{t:CH[h.c].name,fs:44})));
+    HURT.forEach((h,i)=>add(pcardB(60+i*500,150,460,560,bodyPic(h.c,h.k,330,440,{ouch:1,e:'worried',s:180}),{t:CH[h.c].name,fs:44})));
     add(bbSent(`My ${GAP} hurts. / Are you OK?`));
   }else if(n===5){
     gameCards(add,G,{h:520,fs:40});

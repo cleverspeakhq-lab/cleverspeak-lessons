@@ -69,18 +69,18 @@ function renderSlide(n,add){
   if(n===1){
     add(prop('mess',560,420,420,{h:330})+prop('cbox',1000,610,150,{z:6}));
     add(figB('isla',60,420)+figB('alex',330,440)+figB('zoe',1160,420)+figB('leo',1380,440));
-    add(bbLit('s1_i',30,170,{t:LINES.s1_i.t,tx:120})+bbLit('s1_a',420,290,{t:LINES.s1_a.t,tx:100})+bbLit('s1_z',1130,200,{t:LINES.s1_z.t,tx:110}));
+    add(nbub('s1_i',40,180,1,{tx:120})+nbub('s1_a',420,300,2,{tx:100})+nbub('s1_z',1130,220,3,{tx:110}));
   }else if(n===2){
     ACT.forEach((a,i)=>add(pcardB(40+i*390,150,360,540,B2.svg(a.p),{t:a.t,on:S.cur===a.k,act:'c:'+a.k,fs:50})));
   }else if(n===3){
-    add(panel(1,40,140,740,250,scene([['alex','excited'],['isla','happy'],['zoe','happy']],'mess',600,230),false));
-    add(panel(2,820,140,740,250,scene([['leo','happy'],['zoe','happy']],'crayons',500,230),false));
-    add(chips([['alex','d1'],['isla','d2'],['zoe','d3'],['alex','d4']],40,410,740,38));
-    add(chips([['leo','d5'],['zoe','d6'],['leo','d7']],820,410,740,38));
+    add(panel(1,40,140,740,320,scene([['alex','excited'],['isla','happy'],['zoe','happy']],'mess',680,300),false));
+    add(panel(2,820,140,740,320,scene([['leo','happy'],['zoe','happy']],'crayons',560,300),false));
+    add(chips([['alex','d1'],['isla','d2'],['zoe','d3'],['alex','d4']],40,478,740,36));
+    add(chips([['leo','d5'],['zoe','d6'],['leo','d7']],820,478,740,36));
   }else if(n===4){
-    [['crayonsFloor','put away'],['cbox','carry'],['sharepencils','share']].forEach(([p],i)=>add(pcardB(60+i*500,150,460,400,B2.svg(p),{t:'',fs:40})));
-    add(bbPill('Here you are. / Thank you.',580,48));
-    add(bbSent(`Let's ${GAP}.`));
+    add(prop('crayonsFloor',150,450,270)+figB('alex',560,440,{bot:740})+prop('cbox',800,500,220,{z:6}));
+    add(figB('leo',1080,440,{bot:740})+prop('sharepencils',1270,520,160,{z:6})+figB('zoe',1380,420,{bot:740}));
+    add(bbSent(`Let's ${GAP}. / Here you are. / Thank you.`));
   }else if(n===5){
     gameCards(add,G,{w:350,h:460,fs:40});
   }else if(n===6){

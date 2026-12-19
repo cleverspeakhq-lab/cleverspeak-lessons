@@ -23,7 +23,7 @@ const MOM=[{f:[['zoe','surprised']],p:'pencil',l:[['zoe','s1a']]},{f:[['zoe','ha
 const STORY=MOM.slice(1).flatMap(m=>m.l);
 // Lost and Found rounds (manuscript): finder, object, the two friends to ask (first one says no), owner.
 const RND=[{f:'zoe',o:'pencil',ask:['alex','isla'],own:'isla'},{f:'alex',o:'book',ask:['zoe','leo'],own:'zoe'},{f:'isla',o:'ruler',ask:['zoe','alex'],own:'alex'}];
-const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},cur:null,r:0,dsaid:0,asked:[],won:[],rk:null});
+const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},cur:null,pg:0,r:0,dsaid:0,asked:[],won:[],rk:null});
 
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',tips:['The student\'s name carries over from earlier lessons. Check it at the top.']},
@@ -34,7 +34,7 @@ const SLIDES=[
   say:'Point and say each word. The child says it after you. Then point and ask "What is this?"',does:'Says pencil, book, bag, ruler.',goal:'pencil, book, bag, ruler',
   br:[['Says it','"Yes! Ruler!" Next one.'],['Points, no word','"Can you say bag?"'],['No answer','Two choices: "Book or bag?"']],tips:['No extra classroom words.']},
  {n:3,title:'The story',stage:'Stage 3 · Story model · 4 min',min:4,slots:0,
-  say:'Read the story picture by picture. Pause so the child is Zoe: "Is this your pencil?" Then the child answers as Alex or Isla.',does:'Asks "Is this your pencil?" and answers yes or no.',goal:'Excuse me. / Is this your pencil? / Yes, it is. / No, it isn\'t.',
+  say:'Read the story picture by picture (two pages: tap › for pictures 3 and 4). Pause so the child is Zoe: "Is this your pencil?" Then the child answers as Alex or Isla.',does:'Asks "Is this your pencil?" and answers yes or no.',goal:'Excuse me. / Is this your pencil? / Yes, it is. / No, it isn\'t.',
   br:[['Says "Pencil?"','"Is this your pencil?" Model once.'],['Joins in','Great! Read it together.'],['No answer','Point to the lines and read again.']],tips:['Read with feeling. Keep yes and no with the right friend.']},
  {n:4,title:'Is this your…?',stage:'Stage 4 · Rehearse the exchange · 4 min',min:4,slots:0,
   say:'Point to a thing. The child asks "Excuse me. Is this your book?" You answer "Yes, it is." or "No, it isn\'t." Do pencil, book, ruler.',does:'Asks "Is this your ___?"',goal:'Excuse me. Is this your ___?',
@@ -74,9 +74,10 @@ function renderSlide(n,add){
   }else if(n===2){
     OBJ.forEach((o,i)=>add(pcardB(40+i*390,150,360,540,B2.svg(o.p),{t:o.k,on:S.cur===o.k,act:'c:'+o.k,fs:52})));
   }else if(n===3){
-    MOM.forEach((m,i)=>{const x=30+i*390;
-      add(panel(i+1,x,140,370,250,m.f.length>1?scene(m.f,m.p,330,230):sc2(m.f,m.p,330,200),false));
-      add(chips(m.l,x,405,370,32));});
+    [0,1].forEach(j=>{const i=S.pg*2+j,m=MOM[i],x=120+j*700;
+      add(panel(i+1,x,140,660,370,m.f.length>1?scene(m.f,m.p,560,340):sc2(m.f,m.p,560,300),false));
+      add(chips(m.l,x,530,660,40));});
+    add(bbPager(S.pg,2,300));
   }else if(n===4){
     add(figB('zoe',60,460,{bot:700}));
     ['pencil','book','ruler'].forEach((k,i)=>add(pcardB(420+i*390,150,350,380,B2.svg(k),{t:k,fs:44})));
@@ -103,6 +104,7 @@ function afterRender(n){bbAfter(n);}
 /* ---------- teacher panel ---------- */
 function onAct(a){const n=SLIDES[S.slide].n,[t,k]=String(a.v).split(':');
   if(n===2&&t==='c')set({cur:k});
+  if(n===3&&t==='pg')set({pg:Math.max(0,Math.min(1,S.pg+(+k)))});
   if(n===5&&t==='a')askFriend(k);
   if(n===7&&t==='rk')set({rk:k});}
 function askFriend(c){const R=RND[S.r];if(!R||!S.dsaid||S.asked.includes(c)||S.won.includes(S.r)){fire({t:'shake',sel:'#a'+c});return;}
@@ -113,7 +115,7 @@ function onDone(m){}
 function stepsFor0(n,c,N){
   if(n===1)return[{l:'Play the lines',btns:chipBtns([['zoe','s1a'],['zoe','s1b']])}];
   if(n===2)return[{l:'Say the word',btns:OBJ.map(o=>({t:o.k,on:S.cur===o.k,f:()=>{set({cur:o.k});word('w_'+o.k);}}))}];
-  if(n===3)return[{l:'Play one line',btns:chipBtns(STORY)},{l:'▶ Play the whole story',f:()=>playAll([['zoe','s1a']].concat(STORY))}];
+  if(n===3)return[{l:'Page',btns:[{t:'Pictures 1-2',on:S.pg===0,f:()=>set({pg:0})},{t:'Pictures 3-4',on:S.pg===1,f:()=>set({pg:1})}]},{l:'Play one line',btns:chipBtns(STORY)},{l:'▶ Play the whole story',f:()=>playAll([['zoe','s1a']].concat(STORY))}];
   if(n===5){const R=RND[S.r];return[
     {l:'Round',btns:RND.map((x,i)=>({t:`${i+1}: ${x.o}`,on:S.r===i,f:()=>set({r:i,dsaid:0,asked:[],won:S.won.filter(w=>w<i)})}))},
     ...(R?[{l:`"Excuse me. Is this your ${R.o}?"`,q:1,f:()=>set({cap:{t:`Excuse me. Is this your ${R.o}?`,k:'ask'}})},

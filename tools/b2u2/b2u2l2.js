@@ -14,7 +14,7 @@ const LINE_ORDER=['hello','canihelp','yesplease','nothanks','thankyou','great','
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['alex','isla'],2:['isla'],3:['alex','isla'],4:['alex'],5:['alex'],6:['isla','leo'],7:['isla'],8:['isla','alex','leo','zoe']};
-const FACE0={1:{alex:'surprised',isla:'happy'},3:{alex:'happy',isla:'happy'},6:{isla:'worried',leo:'worried'}};
+const FACE0={4:{alex:'surprised',zoe:'worried',leo:'worried'},1:{alex:'surprised',isla:'happy'},3:{alex:'happy',isla:'happy'},6:{isla:'worried',leo:'worried'}};
 const ACT=[{k:'carry',t:'carry',p:'a_carry'},{k:'pickup',t:'pick up',p:'a_pickup'},{k:'open',t:'open',p:'a_open'},{k:'find',t:'find',p:'a_find'}];
 // Slide 4 situations and slide 5 missions (manuscript: Alex crayons, Zoe art box, Leo ruler)
 const SIT=[{c:'alex',e:'surprised',p:'crayonsFloor',ans:'Yes, please.'},{c:'zoe',e:'worried',p:'artbox',ans:'No, thank you.'},{c:'leo',e:'worried',p:'a_find',ans:'Yes, please.'}];
@@ -67,7 +67,7 @@ function renderSlide(n,add){
   if(n===1){
     add(prop('crayonsFloor',520,600,200,{z:6}));
     add(figB('alex',280,440)+figB('isla',900,420));
-    add(bbLit('s1_a',100,170,{t:LINES.s1_a.t,tx:220})+bbLit('s1_a2',150,300,{t:LINES.s1_a2.t,tx:200})+bbLit('s1_i',840,250,{t:LINES.s1_i.t,tx:140}));
+    add(nbub('s1_a',100,180,1,{tx:220})+nbub('s1_i',840,220,2,{tx:150})+nbub('s1_a2',480,330,3,{tx:40}));
   }else if(n===2){
     ACT.forEach((a,i)=>add(pcardB(40+i*390,150,360,540,B2.svg(a.p),{t:a.t,on:S.cur===a.k,act:'c:'+a.k,fs:52})));
   }else if(n===3){
@@ -76,7 +76,7 @@ function renderSlide(n,add){
     add(chips([['isla','d1'],['alex','d2'],['isla','d3'],['alex','d4']],880,160,690,42));
     add(bbSent('Can I help? / Yes, please.'));
   }else if(n===4){
-    SIT.forEach((s,i)=>add(pcardB(60+i*500,150,460,530,sc2([[s.c,s.e]],s.p,420,380),{t:CH[s.c].name,fs:44})));
+    SIT.forEach((s,i)=>{const x=40+i*530;add(figB(s.c,x,420,{bot:740})+prop(s.p,x+250,470,220,{z:6}));});
     add(bbSent('Can I help? / Yes, please. / No, thank you.'));
   }else if(n===5){
     gameCards(add,G,{h:500,fs:40});
