@@ -142,3 +142,11 @@ All drawn as simple flat temporary art in `tools/b2x_art.js` (shared by Units 4 
 | Clocks | 1 to 12 o'clock faces | drawn clock | Unit 7 Lesson 3 |
 | School | English, art, math, music subject cards; calendar; Monday to Sunday day cards | flat drawings | Unit 8 |
 | Faces | sleepy (Book 2 Unit 1 Lesson 2) | copy of the tired face (`shared/expressions/*_sleepy.png`) | Book 2 Unit 1 |
+
+## Book 3 Unit 1 (Things to Eat)
+Temporary flat drawings in tools/b3u1/prelude.js (end of file). Replace with final art when ready:
+- Snacks: popcorn, pretzels, ice pops, hot chocolate
+- Lunch: noodles, dumplings, beans, corn
+- Vegetables: onion, pepper, cabbage, potato, tomato, mushroom, carrot (single + plural versions), eggs
+- Meals: fruit salad, vegetable soup, omelet, smoothie; cooking pot; picture-only soup recipe card; tick / cross marks
+- No cooking or eating poses for the characters yet (standing art + food pictures used instead)
