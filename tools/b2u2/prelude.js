@@ -141,9 +141,18 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
     a_putaway:crayBox(56,96,.9)+crayon(76,40,-90,CC[5],56)+crayon(120,46,-90,CC[2],56)+arrow(170,20,170,90),
     a_share:pencil(56,70,20,.7)+pencil(146,70,-20,.7)+hand(46,140,-30,1)+`<g transform="translate(200 0) scale(-1 1)">${hand(46,140,-30,1)}</g>`+`<path d="M80 150q20 14 40 0" fill="none" stroke="#E53935" stroke-width="6" stroke-linecap="round"/><path d="M100 136q-10-12-18-2q-6 10 18 22q24-12 18-22q-8-10-18 2z" fill="#E53935" ${s3}/>`,
     a_cleanup:table+paper(20,86,-14,'#E53935')+`<g transform="rotate(-20 130 90)"><rect x="96" y="70" width="70" height="40" rx="10" fill="#5FA8E6" ${st}/></g>`+spark(170,46,14)+spark(140,24,9)+`<path d="M60 60q20-12 40 0" stroke="#8C97A6" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    lunchbox:`<path d="M70 70q0-30 30-30t30 30" fill="none" ${st} stroke-width="9"/><rect x="30" y="66" width="140" height="104" rx="16" fill="#2EA44F" ${st}/><path d="M30 104h140" ${st}/><rect x="88" y="96" width="24" height="18" rx="4" fill="#FFC83D" ${s3}/><circle cx="60" cy="140" r="9" fill="#fff"/><circle cx="140" cy="140" r="9" fill="#fff"/>`,
+    bottle:`<rect x="82" y="18" width="36" height="22" rx="4" fill="#E53935" ${st}/><path d="M78 40h44v18q22 10 22 34v80q0 12-12 12H68q-12 0-12-12V92q0-24 22-34z" fill="#8EC5F0" ${st}/><path d="M60 110h80v40H60z" fill="#5FA8E6" opacity=".8"/><path d="M72 92v60" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`,
+    notebook:`<rect x="46" y="28" width="116" height="150" rx="8" fill="#FF8C1A" ${st}/>${[0,1,2,3,4,5].map(i=>`<circle cx="46" cy="${46+i*24}" r="7" fill="#fff" ${s3}/>`).join('')}<rect x="76" y="58" width="66" height="30" rx="5" fill="#fff" ${s3}/><path d="M84 68h50M84 78h34" stroke="#8C97A6" stroke-width="4"/>`,
+    pcase:`<rect x="20" y="70" width="160" height="70" rx="35" fill="#8E44AD" ${st}/><path d="M40 82h120" stroke="#FFC83D" stroke-width="6" stroke-dasharray="10 6"/><rect x="150" y="74" width="16" height="22" rx="4" fill="#FFC83D" ${s3}/>`+pencil(60,58,-12,.45),
+    a_close:artbox(0)+arrow(100,10,100,56),
+    a_fix:`<rect x="26" y="40" width="148" height="130" rx="6" fill="#fff" ${st}/><path d="M100 40l-8 22 10 20-10 22 8 22-10 22 6 22" fill="none" stroke="#8C97A6" stroke-width="3" stroke-dasharray="6 5"/><circle cx="60" cy="80" r="16" fill="#FFC83D" ${s3}/><path d="M40 150q40-30 70-10" stroke="#2EA44F" stroke-width="6" fill="none"/><rect x="78" y="62" width="48" height="20" rx="3" fill="#FFF3B0" opacity=".9" ${s3} transform="rotate(-8 102 72)"/><rect x="76" y="118" width="48" height="20" rx="3" fill="#FFF3B0" opacity=".9" ${s3} transform="rotate(6 100 128)"/>`+spark(176,30,14),
+    a_wipe:table+paper(20,86,-14,'#E53935')+`<g transform="rotate(-20 130 90)"><rect x="96" y="70" width="70" height="40" rx="10" fill="#5FA8E6" ${st}/></g>`+spark(170,46,14)+spark(140,24,9)+`<path d="M60 70q30-16 60 0" stroke="#8C97A6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>`,
+    a_cleanup2:box(100,110,84,64)+paper(14,40,-14,'#E53935')+paper(50,90,12,'#1E6FD9')+crayon(20,150,-20,CC[0],40)+arrow(70,70,120,100),
     sharepencils:pencil(70,90,-10,.8)+pencil(130,110,170,.8)+pencil(100,140,5,.8),
     shelf:`<rect x="20" y="20" width="160" height="170" fill="#C98B4E" ${st}/><path d="M20 76h160M20 132h160" ${st}/>`+['#E53935','#1E6FD9','#2EA44F','#FFC83D','#8E44AD'].map((c,i)=>`<rect x="${32+i*28}" y="${30+(i%2)*6}" width="22" height="${40-(i%2)*6}" fill="${c}" ${s3}/><rect x="${36+i*28}" y="${88+((i+1)%2)*6}" width="22" height="${38-((i+1)%2)*6}" fill="${CC[(i+2)%6]}" ${s3}/>`).join(''),
   };
+  X['water bottle']=X.bottle;X['pencil case']=X.pcase;
   const svg0=B2.svg,has0=B2.has;
   B2.svg=(k,o)=>X[k]?`<svg viewBox="0 0 200 200" aria-hidden="true"${o&&o.style?` style="${o.style}"`:''}>${X[k]}</svg>`:svg0(k,o);
   B2.has=k=>!!X[k]||has0(k);
@@ -158,8 +167,8 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
 `;document.head.appendChild(s);}catch(e){}})();
 // Body parts on the approved full-body art: fraction of the picture's width / height (viewer's left side).
 const FIG_ASP={isla:410/712,alex:556/820,leo:508/820,zoe:370/746};
-const PART={isla:{head:[.5,.22],hand:[.17,.63],arm:[.24,.52],leg:[.42,.76]},alex:{head:[.5,.16],hand:[.37,.48],arm:[.24,.53],leg:[.38,.8]},
-  leo:{head:[.5,.16],hand:[.38,.44],arm:[.27,.5],leg:[.4,.76]},zoe:{head:[.55,.2],hand:[.22,.66],arm:[.27,.53],leg:[.4,.78]}};
+const PART={isla:{head:[.5,.22],hand:[.17,.63],arm:[.24,.52],leg:[.42,.76],tummy:[.5,.56],knee:[.4,.8],elbow:[.21,.56]},alex:{head:[.5,.16],hand:[.37,.48],arm:[.24,.53],leg:[.38,.8],tummy:[.52,.58],knee:[.37,.83],elbow:[.25,.5]},
+  leo:{head:[.5,.16],hand:[.38,.44],arm:[.27,.5],leg:[.4,.76],tummy:[.5,.56],knee:[.4,.78],elbow:[.21,.49]},zoe:{head:[.55,.2],hand:[.22,.66],arm:[.27,.53],leg:[.4,.78],tummy:[.55,.56],knee:[.4,.76],elbow:[.23,.57]}};
 const OUCH_SVG='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#FF3B30" opacity=".35"/><g stroke="#E53935" stroke-width="7" stroke-linecap="round"><path d="M50 4v16M50 80v16M4 50h16M80 50h16M17 17l11 11M72 72l11 11M83 17L72 28M28 72L17 83"/></g><circle cx="50" cy="50" r="22" fill="none" stroke="#FF8C1A" stroke-width="6" stroke-dasharray="8 7"/></svg>';
 function partXY(c,part,x,top,h){const [fx,fy]=PART[c][part],w=h*FIG_ASP[c];return [x+fx*w,top+fy*h];}
 const ouchAt=(cx,cy,s)=>`<div class="ouch" style="left:${cx-s/2}px;top:${cy-s/2}px;width:${s}px;height:${s}px">${OUCH_SVG}</div>`;

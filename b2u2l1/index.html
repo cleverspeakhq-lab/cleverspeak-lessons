@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What Happened? Book 2 Unit 2 Lesson 1</title>
-<meta name="claude:search" content="An interactive online English lesson for young children (Book 2, Beginner Plus): body parts head, hand, arm, leg, My ___ hurts. Are you OK?, Leo bumps his leg while playing and friends check on him, a Careful Observer game where a covered card opens only after the child says what hurts, a Check on a Friend conversation, a recap and a goodbye slide, with a student screen and a floating teacher panel.">
+<meta name="claude:search" content="An interactive online English lesson for young children (Book 2, Beginner Plus): body parts head, elbow, tummy, knee, My ___ hurts. Are you OK?, Leo bumps his knee while playing and friends check on him, a Careful Observer game where a covered card opens only after the child says what hurts, a Check on a Friend conversation, a recap and a goodbye slide, with a student screen and a floating teacher panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -808,9 +808,18 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
     a_putaway:crayBox(56,96,.9)+crayon(76,40,-90,CC[5],56)+crayon(120,46,-90,CC[2],56)+arrow(170,20,170,90),
     a_share:pencil(56,70,20,.7)+pencil(146,70,-20,.7)+hand(46,140,-30,1)+`<g transform="translate(200 0) scale(-1 1)">${hand(46,140,-30,1)}</g>`+`<path d="M80 150q20 14 40 0" fill="none" stroke="#E53935" stroke-width="6" stroke-linecap="round"/><path d="M100 136q-10-12-18-2q-6 10 18 22q24-12 18-22q-8-10-18 2z" fill="#E53935" ${s3}/>`,
     a_cleanup:table+paper(20,86,-14,'#E53935')+`<g transform="rotate(-20 130 90)"><rect x="96" y="70" width="70" height="40" rx="10" fill="#5FA8E6" ${st}/></g>`+spark(170,46,14)+spark(140,24,9)+`<path d="M60 60q20-12 40 0" stroke="#8C97A6" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    lunchbox:`<path d="M70 70q0-30 30-30t30 30" fill="none" ${st} stroke-width="9"/><rect x="30" y="66" width="140" height="104" rx="16" fill="#2EA44F" ${st}/><path d="M30 104h140" ${st}/><rect x="88" y="96" width="24" height="18" rx="4" fill="#FFC83D" ${s3}/><circle cx="60" cy="140" r="9" fill="#fff"/><circle cx="140" cy="140" r="9" fill="#fff"/>`,
+    bottle:`<rect x="82" y="18" width="36" height="22" rx="4" fill="#E53935" ${st}/><path d="M78 40h44v18q22 10 22 34v80q0 12-12 12H68q-12 0-12-12V92q0-24 22-34z" fill="#8EC5F0" ${st}/><path d="M60 110h80v40H60z" fill="#5FA8E6" opacity=".8"/><path d="M72 92v60" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`,
+    notebook:`<rect x="46" y="28" width="116" height="150" rx="8" fill="#FF8C1A" ${st}/>${[0,1,2,3,4,5].map(i=>`<circle cx="46" cy="${46+i*24}" r="7" fill="#fff" ${s3}/>`).join('')}<rect x="76" y="58" width="66" height="30" rx="5" fill="#fff" ${s3}/><path d="M84 68h50M84 78h34" stroke="#8C97A6" stroke-width="4"/>`,
+    pcase:`<rect x="20" y="70" width="160" height="70" rx="35" fill="#8E44AD" ${st}/><path d="M40 82h120" stroke="#FFC83D" stroke-width="6" stroke-dasharray="10 6"/><rect x="150" y="74" width="16" height="22" rx="4" fill="#FFC83D" ${s3}/>`+pencil(60,58,-12,.45),
+    a_close:artbox(0)+arrow(100,10,100,56),
+    a_fix:`<rect x="26" y="40" width="148" height="130" rx="6" fill="#fff" ${st}/><path d="M100 40l-8 22 10 20-10 22 8 22-10 22 6 22" fill="none" stroke="#8C97A6" stroke-width="3" stroke-dasharray="6 5"/><circle cx="60" cy="80" r="16" fill="#FFC83D" ${s3}/><path d="M40 150q40-30 70-10" stroke="#2EA44F" stroke-width="6" fill="none"/><rect x="78" y="62" width="48" height="20" rx="3" fill="#FFF3B0" opacity=".9" ${s3} transform="rotate(-8 102 72)"/><rect x="76" y="118" width="48" height="20" rx="3" fill="#FFF3B0" opacity=".9" ${s3} transform="rotate(6 100 128)"/>`+spark(176,30,14),
+    a_wipe:table+paper(20,86,-14,'#E53935')+`<g transform="rotate(-20 130 90)"><rect x="96" y="70" width="70" height="40" rx="10" fill="#5FA8E6" ${st}/></g>`+spark(170,46,14)+spark(140,24,9)+`<path d="M60 70q30-16 60 0" stroke="#8C97A6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>`,
+    a_cleanup2:box(100,110,84,64)+paper(14,40,-14,'#E53935')+paper(50,90,12,'#1E6FD9')+crayon(20,150,-20,CC[0],40)+arrow(70,70,120,100),
     sharepencils:pencil(70,90,-10,.8)+pencil(130,110,170,.8)+pencil(100,140,5,.8),
     shelf:`<rect x="20" y="20" width="160" height="170" fill="#C98B4E" ${st}/><path d="M20 76h160M20 132h160" ${st}/>`+['#E53935','#1E6FD9','#2EA44F','#FFC83D','#8E44AD'].map((c,i)=>`<rect x="${32+i*28}" y="${30+(i%2)*6}" width="22" height="${40-(i%2)*6}" fill="${c}" ${s3}/><rect x="${36+i*28}" y="${88+((i+1)%2)*6}" width="22" height="${38-((i+1)%2)*6}" fill="${CC[(i+2)%6]}" ${s3}/>`).join(''),
   };
+  X['water bottle']=X.bottle;X['pencil case']=X.pcase;
   const svg0=B2.svg,has0=B2.has;
   B2.svg=(k,o)=>X[k]?`<svg viewBox="0 0 200 200" aria-hidden="true"${o&&o.style?` style="${o.style}"`:''}>${X[k]}</svg>`:svg0(k,o);
   B2.has=k=>!!X[k]||has0(k);
@@ -825,8 +834,8 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
 `;document.head.appendChild(s);}catch(e){}})();
 // Body parts on the approved full-body art: fraction of the picture's width / height (viewer's left side).
 const FIG_ASP={isla:410/712,alex:556/820,leo:508/820,zoe:370/746};
-const PART={isla:{head:[.5,.22],hand:[.17,.63],arm:[.24,.52],leg:[.42,.76]},alex:{head:[.5,.16],hand:[.37,.48],arm:[.24,.53],leg:[.38,.8]},
-  leo:{head:[.5,.16],hand:[.38,.44],arm:[.27,.5],leg:[.4,.76]},zoe:{head:[.55,.2],hand:[.22,.66],arm:[.27,.53],leg:[.4,.78]}};
+const PART={isla:{head:[.5,.22],hand:[.17,.63],arm:[.24,.52],leg:[.42,.76],tummy:[.5,.56],knee:[.4,.8],elbow:[.21,.56]},alex:{head:[.5,.16],hand:[.37,.48],arm:[.24,.53],leg:[.38,.8],tummy:[.52,.58],knee:[.37,.83],elbow:[.25,.5]},
+  leo:{head:[.5,.16],hand:[.38,.44],arm:[.27,.5],leg:[.4,.76],tummy:[.5,.56],knee:[.4,.78],elbow:[.21,.49]},zoe:{head:[.55,.2],hand:[.22,.66],arm:[.27,.53],leg:[.4,.78],tummy:[.55,.56],knee:[.4,.76],elbow:[.23,.57]}};
 const OUCH_SVG='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#FF3B30" opacity=".35"/><g stroke="#E53935" stroke-width="7" stroke-linecap="round"><path d="M50 4v16M50 80v16M4 50h16M80 50h16M17 17l11 11M72 72l11 11M83 17L72 28M28 72L17 83"/></g><circle cx="50" cy="50" r="22" fill="none" stroke="#FF8C1A" stroke-width="6" stroke-dasharray="8 7"/></svg>';
 function partXY(c,part,x,top,h){const [fx,fy]=PART[c][part],w=h*FIG_ASP[c];return [x+fx*w,top+fy*h];}
 const ouchAt=(cx,cy,s)=>`<div class="ouch" style="left:${cx-s/2}px;top:${cy-s/2}px;width:${s}px;height:${s}px">${OUCH_SVG}</div>`;
@@ -1035,32 +1044,32 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
   return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
 
 /* =================== THIS LESSON =================== */
-// SEARCH: An interactive online English lesson for young children (Book 2, Beginner Plus): body parts head, hand, arm, leg, My ___ hurts. Are you OK?, Leo bumps his leg while playing and friends check on him, a Careful Observer game where a covered card opens only after the child says what hurts, a Check on a Friend conversation, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// SEARCH: An interactive online English lesson for young children (Book 2, Beginner Plus): body parts head, elbow, tummy, knee, My ___ hurts. Are you OK?, Leo bumps his knee while playing and friends check on him, a Careful Observer game where a covered card opens only after the child says what hurts, a Check on a Friend conversation, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b2u2l1',title:"What Happened?",num:1};
 const LINES={
   hi:{t:'Hi!',f:'happy'},hello:{t:'Hello!',f:'happy'},bye:{t:'Goodbye!',f:'happy'},seeyou:{t:'See you next time!',f:'happy'},lookwhat:{t:'Look what you can do!',f:'excited'},
   great:{t:'Great!',f:'happy'},goodidea:{t:'Good idea!',f:'happy'},wow:{t:'Wow!',f:'surprised'},metoo:{t:'Me too!',f:'excited'},
   // Slide 1 (scene)
-  s1_isla:{t:'Leo, are you OK?',q:1,f:'worried'},s1_leo:{t:'Oh! My leg hurts.',f:'worried'},s1_alex:{t:'Are you OK, Leo?',q:1,f:'worried'},
+  s1_isla:{t:'Leo, are you OK?',q:1,f:'worried'},s1_leo:{t:'Oh! My knee hurts.',f:'worried'},s1_alex:{t:'Are you OK, Leo?',q:1,f:'worried'},
   // Slide 3 (dialogue)
-  d1:{t:'Are you OK, Leo?',q:1,f:'worried'},d2:{t:'My leg hurts.',f:'worried'},d3:{t:'Oh, Leo. Are you OK?',q:1,f:'worried'},d4:{t:'Yes. My leg hurts.',f:'worried'},
+  d1:{t:'Are you OK, Leo?',q:1,f:'worried'},d2:{t:'My knee hurts.',f:'worried'},d3:{t:'Oh, Leo. Are you OK?',q:1,f:'worried'},d4:{t:'Yes. My knee hurts.',f:'worried'},
   // characters
-  areyouok:{t:'Are you OK?',q:1,f:'worried'},h_hand:{t:'My hand hurts.',f:'worried'},h_arm:{t:'My arm hurts.',f:'worried'},h_leg:{t:'My leg hurts.',f:'worried'},
+  areyouok:{t:'Are you OK?',q:1,f:'worried'},h_elbow:{t:'My elbow hurts.',f:'worried'},h_tummy:{t:'My tummy hurts.',f:'worried'},h_knee:{t:'My knee hurts.',f:'worried'},
   // narrator (American English)
   n_see:{t:'What can you see?',q:1,who:'narr'},n_who:{t:'Who is sitting down?',q:1,who:'narr'},n_what:{t:'What happened?',q:1,who:'narr'},
   n_what_hurts:{t:'What hurts?',q:1,who:'narr'},n_look:{t:'Look carefully. What hurts?',q:1,who:'narr'},n_onebody:{t:'Can you say one body word?',q:1,who:'narr'},
-  w_head:{t:'Head. Can you say head?',q:1,who:'narr'},w_hand:{t:'Hand. Show me your hand.',who:'narr'},w_arm:{t:'Arm. Can you say arm?',q:1,who:'narr'},w_leg:{t:'Leg. Point to your leg.',who:'narr'},
-  m_hand:{t:'My hand hurts.',who:'narr'},m_arm:{t:'My arm hurts.',who:'narr'},m_leg:{t:'My leg hurts.',who:'narr'},
+  w_head:{t:'Head. Can you say head?',q:1,who:'narr'},w_elbow:{t:'Elbow. Show me your elbow.',who:'narr'},w_tummy:{t:'Tummy. Can you say tummy?',q:1,who:'narr'},w_knee:{t:'Knee. Point to your knee.',who:'narr'},
+  m_elbow:{t:'My elbow hurts.',who:'narr'},m_tummy:{t:'My tummy hurts.',who:'narr'},m_knee:{t:'My knee hurts.',who:'narr'},
 };
-const LINE_ORDER=['hello','areyouok','h_hand','h_arm','h_leg','great','goodidea','wow','lookwhat','bye','seeyou'];
+const LINE_ORDER=['hello','areyouok','h_elbow','h_tummy','h_knee','great','goodidea','wow','lookwhat','bye','seeyou'];
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['leo','isla','alex'],2:['isla'],3:['leo','isla','alex'],4:['alex'],5:['alex'],6:['alex','isla'],7:['leo'],8:['isla','alex','leo','zoe']};
 const FACE0={1:{isla:'worried',alex:'worried'},3:{isla:'worried',alex:'worried'}};
 // Slide 2 cards: who points to which part
-const BODY=[{k:'head',c:'isla'},{k:'hand',c:'alex'},{k:'arm',c:'zoe'},{k:'leg',c:'leo'}];
-// Slide 4 + game rounds (manuscript: Alex hand, Isla arm, Leo leg)
-const HURT=[{c:'alex',k:'hand'},{c:'isla',k:'arm'},{c:'leo',k:'leg'}];
+const BODY=[{k:'head',c:'isla'},{k:'elbow',c:'alex'},{k:'tummy',c:'zoe'},{k:'knee',c:'leo'}];
+// Slide 4 + game rounds. 2026-12-19 Marc: new body words (Book 1 Unit 7 already taught hand, arm, leg)
+const HURT=[{c:'alex',k:'elbow'},{c:'isla',k:'tummy'},{c:'leo',k:'knee'}];
 const G=HURT.map(h=>({name:CH[h.c].name,say:`My ${h.k} hurts.`,c:h.c,k:h.k,
   before:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#2C4A85 0 26px,#24366E 26px 52px);border-radius:20px">${peekPic(h.c,h.k,260)}</div>`,
   after:bodyPic(h.c,h.k,300,380,{ouch:1,e:'worried',s:150}),lab:`My ${h.k} hurts.`}));
@@ -1069,39 +1078,39 @@ const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},cur:null,dr:0,dsa
 const SLIDES=[
  {n:0,title:'Welcome',min:0,slots:4,say:'"Hello! Welcome back!"',does:'Says "Hello!" back.',tips:['The student\'s name carries over from earlier lessons. Check it at the top.']},
  {n:1,title:'Set the scene',stage:'Stage 1 · Set the scene · 2 min',min:2,slots:0,
-  say:'Ask: "What can you see?" "Who is sitting down?" "What happened?" Invite the child to ask Leo "Are you OK?"',does:'Says "Leo", "Leg" or "Are you OK?"',goal:'Are you OK? / My leg hurts.',
-  br:[['Says "Leo." / "Leg."','"Yes! Leo\'s leg hurts."'],['Points or gestures','Model it: "My leg hurts."'],['No answer','Two choices: "Hand or leg?"']],
+  say:'Ask: "What can you see?" "Who is sitting down?" "What happened?" Invite the child to ask Leo "Are you OK?"',does:'Says "Leo", "Knee" or "Are you OK?"',goal:'Are you OK? / My knee hurts.',
+  br:[['Says "Leo." / "Knee."','"Yes! Leo\'s knee hurts."'],['Points or gestures','Model it: "My knee hurts."'],['No answer','Two choices: "Elbow or knee?"']],
   tips:['Accept a gesture or one word. Never ask about a real injury.']},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'Point and say each word: "Head. Can you say head?" "Hand. Show me your hand." "Arm. Can you say arm?" "Leg. Point to your leg." Then: "Which part hurts in Leo\'s picture?"',does:'Says head, hand, arm, leg. One word is enough.',goal:'head, hand, arm, leg',
-  br:[['Says the word','"Yes! Hand!" Next one.'],['Points, no word','"Can you say arm?"'],['No answer','Two choices: "Head or hand?"']],
+  say:'Point and say each word: "Head. Can you say head?" "Elbow. Show me your elbow." "Tummy. Can you say tummy?" "Knee. Point to your knee." Then: "Which part hurts in Leo\'s picture?"',does:'Says head, elbow, tummy, knee. One word is enough.',goal:'head, elbow, tummy, knee',
+  br:[['Says the word','"Yes! Elbow!" Next one.'],['Points, no word','"Can you say tummy?"'],['No answer','Two choices: "Head or elbow?"']],
   tips:['The child does not need to touch their own body.']},
  {n:3,title:'Are you OK?',stage:'Stage 3 · Language in context · 4 min',min:4,slots:0,
-  say:'Read the lines. Pause after "Are you OK, Leo?" so the child asks it. Pause after "My leg hurts." so the child answers as Leo. Swap roles once.',does:'Asks "Are you OK?" and answers as Leo.',goal:'Are you OK? / My leg hurts.',
-  br:[['Says "Leg."','Great first try. "My leg hurts."'],['Says the full line','Celebrate, swap roles.'],['No answer','Point to the line and say it together.']],
+  say:'Read the lines. Pause after "Are you OK, Leo?" so the child asks it. Pause after "My knee hurts." so the child answers as Leo. Swap roles once.',does:'Asks "Are you OK?" and answers as Leo.',goal:'Are you OK? / My knee hurts.',
+  br:[['Says "Knee."','Great first try. "My knee hurts."'],['Says the full line','Celebrate, swap roles.'],['No answer','Point to the line and say it together.']],
   tips:['No medical advice, no grammar talk.']},
  {n:4,title:'What hurts?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
-  say:'Point to each friend: "What hurts?" Model "My hand hurts." "My arm hurts." "My leg hurts." Finish: the child asks one friend "Are you OK?"',does:'Says "My ___ hurts." and "Are you OK?"',goal:'My hand hurts. / My arm hurts. / My leg hurts.',
-  br:[['Says the body word','"Yes! My hand hurts."'],['Full sentence','Celebrate. Next friend.'],['No answer','"Hand or arm?"']],
+  say:'Point to each friend: "What hurts?" Model "My elbow hurts." "My tummy hurts." "My knee hurts." Finish: the child asks one friend "Are you OK?"',does:'Says "My ___ hurts." and "Are you OK?"',goal:'My elbow hurts. / My tummy hurts. / My knee hurts.',
+  br:[['Says the body word','"Yes! My elbow hurts."'],['Full sentence','Celebrate. Next friend.'],['No answer','"Elbow or tummy?"']],
   tips:['Use the sentence at the bottom for the first friend only.']},
  {n:5,title:'Careful Observer',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
-  say:'"Look carefully. What hurts?" The child looks through the hole and says it. Only then the card opens. Then the child asks "Are you OK?"',does:'Says what hurts, then asks "Are you OK?"',goal:'My hand hurts. / Are you OK?',
+  say:'"Look carefully. What hurts?" The child looks through the hole and says it. Only then the card opens. Then the child asks "Are you OK?"',does:'Says what hurts, then asks "Are you OK?"',goal:'My elbow hurts. / Are you OK?',
   rules:'Rule: say what hurts first. A tap alone does nothing.',
-  br:[['Says it','Press "They said it", the child taps the card. Star!'],['Taps first','The card shakes. "What hurts?"'],['Stuck','Two choices: "Hand or arm?"']],
+  br:[['Says it','Press "They said it", the child taps the card. Star!'],['Taps first','The card shakes. "What hurts?"'],['Stuck','Two choices: "Elbow or tummy?"']],
   tips:['Do not reward speed. Wait for the words.']},
  {n:6,title:'Check on a friend',stage:'Stage 6 · Communication challenge · 4 min',min:4,slots:0,
-  say:'The child chooses a friend and asks "Are you OK?" You answer as that friend: Alex "My arm hurts." Isla "My hand hurts."',does:'Asks "Are you OK?" and talks with the friend.',goal:'Are you OK?',
-  br:[['Asks "Are you OK?"','Answer as the friend.'],['Says "Arm."','"Yes! My arm hurts."'],['No answer','Point to "Are you OK?"']],
+  say:'The child chooses a friend and asks "Are you OK?" You answer as that friend: Alex "My tummy hurts." Isla "My elbow hurts."',does:'Asks "Are you OK?" and talks with the friend.',goal:'Are you OK?',
+  br:[['Asks "Are you OK?"','Answer as the friend.'],['Says "Tummy."','"Yes! My tummy hurts."'],['No answer','Point to "Are you OK?"']],
   tips:['Pretend answers only. Do not ask if the child is hurt.']},
  {n:7,title:'Recap',stage:'Stage 7 · Feedback and recap · 2 min',min:2,slots:1,
-  say:'Praise one thing they did well. "Say one body word." Then "My leg hurts." or "Are you OK?"',does:'Says one body word and one sentence.',goal:'My leg hurts. / Are you OK?',
+  say:'Praise one thing they did well. "Say one body word." Then "My knee hurts." or "Are you OK?"',does:'Says one body word and one sentence.',goal:'My knee hurts. / Are you OK?',
   br:[['Does it alone','"You did it all by yourself!"'],['Needs help','Point to a picture.']],tips:['Praise the talking.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
 const SKILLS=['Says at least two body words','Says "My ___ hurts." with support or alone','Asks "Are you OK?"','Answers "Are you OK?" in a role play'];
-const WORD_LIST=['head','hand','arm','leg','My ___ hurts.','Are you OK?'];
-const GUIDE=[['"Leg!"','"Yes! My leg hurts." Accept the word, expand it.'],['"My leg hurt."','"My leg hurts." Recast, smile, move on.'],['Points to a body part','"Yes! Hand!" Say the word.'],['Says it in their language','"Yes! In English: arm."'],['Talks about a real injury','Listen kindly, then back to the friends in the book.'],['Silence or unsure','Offer two spoken choices. Wait.']];
-const RECAP=[{f:['leo','worried'],t:'head, hand, arm, leg'},{k:'talk',t:'My ___ hurts.'},{k:'heart',t:'Are you OK?'}];
+const WORD_LIST=['head','elbow','tummy','knee','My ___ hurts.','Are you OK?'];
+const GUIDE=[['"Knee!"','"Yes! My knee hurts." Accept the word, expand it.'],['"My knee hurt."','"My knee hurts." Recast, smile, move on.'],['Points to a body part','"Yes! Elbow!" Say the word.'],['Says it in their language','"Yes! In English: tummy."'],['Talks about a real injury','Listen kindly, then back to the friends in the book.'],['Silence or unsure','Offer two spoken choices. Wait.']];
+const RECAP=[{f:['leo','worried'],t:'head, elbow, tummy, knee'},{k:'talk',t:'My ___ hurts.'},{k:'heart',t:'Are you OK?'}];
 const RECAP_STEPS=(c,N)=>[{l:'Light a body word as the child says it',btns:BODY.map(b=>({t:b.k,on:S.rk===b.k,f:()=>set({rk:b.k})}))},{l:'"Can you say one body word?"',q:1,f:()=>word('n_onebody')}];
 
 /* ---------- student screen ---------- */
@@ -1115,13 +1124,13 @@ function renderSlide(n,add){
   if(n===1||n===3)playArea(add);else bbRoom(add,WALL2);
   if(n===1){
     add(prop('ball',480,610,110));
-    add(figB('isla',160,420)+hurtFig('leo','leg',640,440)+figB('alex',1150,440));
+    add(figB('isla',160,420)+hurtFig('leo','knee',640,440)+figB('alex',1150,440));
     add(nbub('s1_isla',80,230,1,{tx:200})+nbub('s1_leo',560,190,2,{tx:216})+nbub('s1_alex',1060,230,3,{tx:240}));
   }else if(n===2){
     BODY.forEach((b,i)=>add(pcardB(40+i*390,150,360,560,bodyPic(b.c,b.k,300,440),{t:b.k,on:S.cur===b.k,act:'c:'+b.k,fs:50})));
   }else if(n===3){
     add(prop('ball',60,610,100));
-    add(figB('isla',170,440,{bot:740})+hurtFig('leo','leg',440,460,{bot:740})+figB('alex',720,460,{bot:740}));
+    add(figB('isla',170,440,{bot:740})+hurtFig('leo','knee',440,460,{bot:740})+figB('alex',720,460,{bot:740}));
     add(chips([['isla','d1'],['leo','d2'],['alex','d3'],['leo','d4']],990,160,580,42));
     add(bbSent(`Are you OK? / My ${GAP} hurts.`));
   }else if(n===4){
@@ -1130,9 +1139,9 @@ function renderSlide(n,add){
   }else if(n===5){
     gameCards(add,G,{h:520,fs:40});
   }else if(n===6){
-    add(hurtFig('alex','arm',260,520,{bot:740})+hurtFig('isla','hand',1000,500,{bot:740}));
+    add(hurtFig('alex','tummy',260,520,{bot:740})+hurtFig('isla','elbow',1000,500,{bot:740}));
     add(`<div class="bbz" style="left:600px;top:250px">?</div><div class="bbz" style="left:1360px;top:280px">?</div>`);
-    add(bbSayStrip(['Are you OK?','My arm hurts.','My hand hurts.']));
+    add(bbSayStrip(['Are you OK?','My tummy hurts.','My elbow hurts.']));
   }
 }
 function bbQ(){if(SLIDES[S.slide].n===5)return gameQ(G,{done:'Great looking!',ask:'Look carefully. What hurts?'});return null;}
@@ -1150,12 +1159,12 @@ function stepsFor0(n,c,N){
   if(n===3)return[{l:'Play one line',btns:chipBtns([['isla','d1'],['leo','d2'],['alex','d3'],['leo','d4']])},{l:'▶ Play all',f:()=>playAll([['isla','d1'],['leo','d2'],['alex','d3'],['leo','d4']])}];
   if(n===5)return gameSteps(G,{intro:{l:'"Look carefully. What hurts?"',q:1,f:()=>word('n_look')},
     stuck:g=>({l:'Not yet: model it, they try again',f:()=>word('m_'+g.k)}),after:gOpen});
-  if(n===6)return[{l:'Answer as the friend',btns:[{t:'Alex: My arm hurts.',f:()=>sayL('alex','h_arm')},{t:'Isla: My hand hurts.',f:()=>sayL('isla','h_hand')}]}];
+  if(n===6)return[{l:'Answer as the friend',btns:[{t:'Alex: My tummy hurts.',f:()=>sayL('alex','h_tummy')},{t:'Isla: My elbow hurts.',f:()=>sayL('isla','h_elbow')}]}];
   return[];
 }
 
 /* ---------- Basic style + notes panel ---------- */
-const BB_TYPE={1:['look','Look at Leo. What happened?'],2:['listen','Look, listen and say the word.'],3:['listen','Are you OK? My leg hurts.'],4:['talk','What hurts? Tell me!'],5:['play','Careful Observer! Look, say, then tap.'],6:['talk','Check on a friend. Are you OK?'],7:['review','Look what you can do!']};
+const BB_TYPE={1:['look','Look at Leo. What happened?'],2:['listen','Look, listen and say the word.'],3:['listen','Are you OK? My knee hurts.'],4:['talk','What hurts? Tell me!'],5:['play','Careful Observer! Look, say, then tap.'],6:['talk','Check on a friend. Are you OK?'],7:['review','Look what you can do!']};
 SLIDES.forEach(sl=>{const t=BB_TYPE[sl.n];if(t){sl.type=t[0];sl.line=t[1];}});
 function toolbox(n){return bbToolbox(n,bbRows(stepsAll(n),stageCast()[0]));}
 const BB_INIT={};
