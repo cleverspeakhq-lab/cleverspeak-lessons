@@ -1,6 +1,7 @@
 """Builds the generated lesson pages (Unit 2 and later): b1uUlN/index.html.
 Each page = the approved player (tools/u2/head.html, body.html, engine.js, prelude.js, extra.css)
 + optional unit extras (tools/uU/extra.css, tools/uU/prelude.js) + one lesson file (tools/uU/b1uUlN.js).
+Book 4+ (comic crew): tools/b4/base.js replaces tools/u2/prelude.js and tools/b4_comic.js is added.
 Run: python3 tools/build.py   (edit the lesson files, never the generated index.html)"""
 import os,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));P=os.path.join(R,'tools','u2')
@@ -22,7 +23,7 @@ for book,unit,d in UNITS:
     extra_js=opt(U,'prelude.js') if (book,unit)!=(1,2) else ''
     html=(rep(rd(P,'head.html'))+extra_css+'</style>'+rep(rd(P,'body.html'))+
       '<script src="../shared/objects.js"></script>\n<script src="../shared/pen.js"></script>\n<script src="../shared/steps.js"></script>\n<script src="../shared/translate.js"></script>\n<script src="../shared/rewards.js"></script>\n<script>\n{\n'+
-      rd(P,'prelude.js')+'\n'+extra_js+'\n'+(rd(os.path.join(R,'tools'),'b3_art.js')+'\n'+(rd(os.path.join(R,'tools'),'b3_art2.js')+'\n' if (book,unit)>=(3,5) else '') if book>=3 else '')+(rd(os.path.join(R,'tools'),'b2x_art.js')+'\n'+rd(os.path.join(R,'tools'),'b2x.js')+'\n' if 'b2xMake(' in src else '')+(rd(os.path.join(R,'tools'),'basic.js')+'\n' if 'bbAfter(' in src else '')+'/* =================== THIS LESSON =================== */\n'+src+'\n'+rep(rd(P,'engine.js'))+'}\n</script>\n</body>\n</html>\n')
+      (rd(os.path.join(R,'tools','b4'),'base.js') if book>=4 else rd(P,'prelude.js'))+'\n'+extra_js+'\n'+(rd(os.path.join(R,'tools'),'b3_art.js')+'\n'+(rd(os.path.join(R,'tools'),'b3_art2.js')+'\n' if (book,unit)>=(3,5) else '') if book>=3 else '')+(rd(os.path.join(R,'tools'),'b2x_art.js')+'\n'+rd(os.path.join(R,'tools'),'b2x.js')+'\n' if 'b2xMake(' in src else '')+(rd(os.path.join(R,'tools'),'basic.js')+'\n' if ('bbAfter(' in src or book>=4) else '')+(rd(os.path.join(R,'tools'),'b4_comic.js')+'\n' if book>=4 else '')+'/* =================== THIS LESSON =================== */\n'+src+'\n'+rep(rd(P,'engine.js'))+'}\n</script>\n</body>\n</html>\n')
     os.makedirs(os.path.join(R,lid,'audio'),exist_ok=True)
     open(os.path.join(R,lid,'index.html'),'w',encoding='utf-8').write(html)
     ar=os.path.join(R,lid,'audio','README.md')
