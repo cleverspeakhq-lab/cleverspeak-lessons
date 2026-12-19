@@ -162,3 +162,16 @@ Temporary flat drawings in tools/b3_art.js. Replace with final art when ready:
 - Tableware in each friend's colour; chopsticks, scissors, computer, ruler; use pictures (eat noodles, cut paper, draw a line, type words)
 - Flags (simplified): Japan, South Korea, Vietnam, Mexico, Brazil. Check against official flags before final art.
 - No action poses for the characters (shopping, reading, mailing, cooking): face + picture used instead
+
+## Book 3 Units 5 to 8 (Fun in the Park, Helping Out, Out and About, Things We Use)
+Temporary flat drawings in tools/b3_art2.js. Replace with final art when ready:
+- Full-body park people (not the main characters): tall, short, old, young, strong, weak, man, woman, boy, girl; named people Mark, June, Lucy, Amy, Tom, Ben, Sam, Kim
+- The friends' own things, big: Isla's bow, Zoe's headband, Leo's glasses, Alex's backpack; thumbs up (nice)
+- hard / soft / heavy / light pictures (marble, pillow, sofa, balloon with arrows), big box of books
+- Chores: make my bed, clean my room, do laundry, walk the dog, set the table, wash the dishes, sweep the floor, take out the garbage, water the plants, wash the car, clean up
+- How-often week strips (always / sometimes / never); before school / after school; come over (house); Saturday calendar; don't run / don't jump signs; ready / not yet / no marks
+- Places: beach, aquarium, pool, bookstore, pharmacy, bakery, hair salon, coffee shop, flower shop; clue pictures for each
+- Clocks with half hours (4:30, 12:30, 2:30, 5:00); weather cloudy, windy, stormy; today / yesterday calendars
+- Classroom things: dictionary, calculator, stapler, globe, tablet, folder, bookshelf, wall, posters, paintbrushes, glue sticks, sharpeners, magazines (plural = 3 copies)
+- Spelling: cat, bus, sun + letter tiles
+- No action poses for the characters (doing chores, swimming, spelling): face + picture used instead
