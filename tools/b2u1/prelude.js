@@ -2,7 +2,7 @@
 // All Book 2 Unit 1 drawings live here (not in shared/objects.js) so units built in parallel never edit the same file.
 // Temporary flat art in the house style (logged in FUTURE-ASSETS.md). B2.svg('torn') returns an <svg> (viewBox 200 x 200).
 // New faces (TEMPORARY, tools/expr_b2.py): worried, scared, angry, calm, cold, hot. Thirsty uses the hot face + an empty glass.
-FACES.push('worried','scared','angry','calm','cold','hot');
+FACES.push('worried','scared','angry','calm','cold','hot','sleepy'); // sleepy = copy of the tired face (2026-12-19: tired was a Book 1 word)
 const POSE_DIR='../shared/poses/'; // approved Isla sprites from her sheet: reading (sitting), sitting
 const B2=(function(){
   const O='#1A1A1A',st='stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"',s3='stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';

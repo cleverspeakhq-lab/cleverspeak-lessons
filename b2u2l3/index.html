@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Lost Lunchbox Book 2 Unit 2 Lesson 3</title>
-<meta name="claude:search" content="An interactive online English lesson for young children (Book 2, Beginner Plus): a social story, Zoe finds a lunchbox and politely checks who owns it, lunchbox, water bottle, pencil case, notebook, Excuse me. Is this your ___? Yes, it\'s mine! No, it isn't., a Lost and Found game where the owner answers only after the child asks, a Return the Object role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.">
+<meta name="claude:search" content="An interactive online English lesson for young children (Book 2, Beginner Plus): a social story, Zoe finds a lunchbox and politely checks who owns it, lunchbox, water bottle, pencil case, sticker book, Excuse me. Is this your ___? Yes, it\'s mine! No, it isn't., a Lost and Found game where the owner answers only after the child asks, a Return the Object role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -819,6 +819,8 @@ const pcardB=(x,y,w,h,html,o)=>bbCard('',x,y,w,h,Object.assign({html},o||{}));
     sharepencils:pencil(70,90,-10,.8)+pencil(130,110,170,.8)+pencil(100,140,5,.8),
     shelf:`<rect x="20" y="20" width="160" height="170" fill="#C98B4E" ${st}/><path d="M20 76h160M20 132h160" ${st}/>`+['#E53935','#1E6FD9','#2EA44F','#FFC83D','#8E44AD'].map((c,i)=>`<rect x="${32+i*28}" y="${30+(i%2)*6}" width="22" height="${40-(i%2)*6}" fill="${c}" ${s3}/><rect x="${36+i*28}" y="${88+((i+1)%2)*6}" width="22" height="${38-((i+1)%2)*6}" fill="${CC[(i+2)%6]}" ${s3}/>`).join(''),
   };
+  // 2026-12-19: sticker book replaces notebook in Lesson 3 (notebook was taught in Book 1 Unit 1 Lesson 4).
+  X['sticker book']=`<rect x="40" y="26" width="124" height="154" rx="10" fill="#1E9BA8" ${st}/><rect x="40" y="26" width="18" height="154" fill="#16223F" ${s3}/>`+[[96,64,'#FFC83D'],[136,82,'#FF8FB8'],[100,120,'#E53935'],[138,140,'#FFE07A']].map(([x,y,c])=>`<path d="M${x} ${y-18}l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="${c}" ${s3}/>`).join('')+`<circle cx="74" cy="150" r="12" fill="#fff" ${s3}/>`;
   X['water bottle']=X.bottle;X['pencil case']=X.pcase;
   const svg0=B2.svg,has0=B2.has;
   B2.svg=(k,o)=>X[k]?`<svg viewBox="0 0 200 200" aria-hidden="true"${o&&o.style?` style="${o.style}"`:''}>${X[k]}</svg>`:svg0(k,o);
@@ -1044,7 +1046,7 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
   return b(-1,8,cur>0)+b(1,1496,cur<total-1);}
 
 /* =================== THIS LESSON =================== */
-// SEARCH: An interactive online English lesson for young children (Book 2, Beginner Plus): a social story, Zoe finds a lunchbox and politely checks who owns it, lunchbox, water bottle, pencil case, notebook, Excuse me. Is this your ___? Yes, it\'s mine! No, it isn't., a Lost and Found game where the owner answers only after the child asks, a Return the Object role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// SEARCH: An interactive online English lesson for young children (Book 2, Beginner Plus): a social story, Zoe finds a lunchbox and politely checks who owns it, lunchbox, water bottle, pencil case, sticker book, Excuse me. Is this your ___? Yes, it\'s mine! No, it isn't., a Lost and Found game where the owner answers only after the child asks, a Return the Object role play, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 const LESSON={id:'b2u2l3',title:"The Lost Lunchbox",num:3};
 const LINES={
   hi:{t:'Hi!',f:'happy'},hello:{t:'Hello!',f:'happy'},bye:{t:'Goodbye!',f:'happy'},seeyou:{t:'See you next time!',f:'happy'},lookwhat:{t:'Look what you can do!',f:'excited'},
@@ -1055,20 +1057,20 @@ const LINES={
   yes:{t:"Yes, it's mine!",f:'excited'},no:{t:"No, it isn't.",f:'ok'},foundbook:{t:'I found a water bottle.',f:'surprised'},thankyou:{t:'Thank you!',f:'excited'},
   n_what:{t:'What did Zoe find?',q:1,who:'narr'},n_next:{t:'What can she do next?',q:1,who:'narr'},n_this:{t:'What is this?',q:1,who:'narr'},
   n_first:{t:'What do you say first?',q:1,who:'narr'},n_ask:{t:'Excuse me. Is this your…?',q:1,who:'narr'},
-  'w_lunchbox':{t:'lunchbox',who:'narr'},'w_water bottle':{t:'water bottle',who:'narr'},'w_notebook':{t:'notebook',who:'narr'},'w_pencil case':{t:'pencil case',who:'narr'},
+  'w_lunchbox':{t:'lunchbox',who:'narr'},'w_water bottle':{t:'water bottle',who:'narr'},'w_sticker book':{t:'sticker book',who:'narr'},'w_pencil case':{t:'pencil case',who:'narr'},
 };
 const LINE_ORDER=['hello','yes','no','thankyou','great','goodidea','wow','lookwhat','bye','seeyou'];
 const SHARED_FROM={hi:'b1u1l1',hello:'b1u1l1',bye:'b1u1l1',seeyou:'b1u1l1'};
 const STORY_SLIDE=-1;
 const CAST={0:['isla','alex','leo','zoe'],1:['zoe','alex','isla'],2:['zoe'],3:['zoe','alex','isla'],5:['zoe'],6:['zoe'],7:['alex','zoe','leo'],4:['zoe','isla'],8:['zoe'],9:['isla','alex','leo','zoe']};
 const FACE0={1:{zoe:'surprised'},7:{alex:'surprised'}};
-const OBJ=[{k:'lunchbox',p:'lunchbox'},{k:'water bottle',p:'water bottle'},{k:'pencil case',p:'pencil case'},{k:'notebook',p:'notebook'}];
+const OBJ=[{k:'lunchbox',p:'lunchbox'},{k:'water bottle',p:'water bottle'},{k:'pencil case',p:'pencil case'},{k:'sticker book',p:'sticker book'}];
 // Story moments (slide 3)
 const MOM=[{f:[['zoe','surprised']],p:'lunchbox',l:[['zoe','s1a']]},{f:[['zoe','happy'],['alex','ok']],p:'lunchbox',l:[['zoe','st1'],['zoe','st2'],['alex','st3']]},
   {f:[['zoe','happy'],['isla','excited']],p:'lunchbox',l:[['zoe','st4'],['isla','st5']]},{f:[['zoe','happy'],['isla','excited']],p:'lunchbox',l:[['zoe','st6'],['isla','st7']]}];
 const STORY=MOM.slice(1).flatMap(m=>m.l);
 // Lost and Found rounds (manuscript): finder, object, the two friends to ask (first one says no), owner.
-const RND=[{f:'zoe',o:'lunchbox',ask:['alex','isla'],own:'isla'},{f:'alex',o:'water bottle',ask:['zoe','leo'],own:'zoe'},{f:'isla',o:'notebook',ask:['zoe','alex'],own:'alex'}];
+const RND=[{f:'zoe',o:'lunchbox',ask:['alex','isla'],own:'isla'},{f:'alex',o:'water bottle',ask:['zoe','leo'],own:'zoe'},{f:'isla',o:'sticker book',ask:['zoe','alex'],own:'alex'}];
 const STATE0=()=>({expr:startFaces(),cap:null,lit:null,last:{},cur:null,pg:0,r:0,dsaid:0,asked:[],won:[],rk:null});
 
 const SLIDES=[
@@ -1077,7 +1079,7 @@ const SLIDES=[
   say:'Ask: "What did Zoe find?" "What can she do next?" Let the child guess.',does:'Says "A lunchbox", "Find" or "Ask".',goal:'lunchbox',
   br:[['Says "Lunchbox."','"Yes! A lunchbox!"'],['Guesses an owner','"Maybe! Let\'s see."'],['No answer','Point: "Lunchbox or water bottle?"']],tips:['Do not show who owns it yet.']},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'Point and say each word. The child says it after you. Then point and ask "What is this?"',does:'Says lunchbox, water bottle, pencil case, notebook.',goal:'lunchbox, water bottle, pencil case, notebook',
+  say:'Point and say each word. The child says it after you. Then point and ask "What is this?"',does:'Says lunchbox, water bottle, pencil case, sticker book.',goal:'lunchbox, water bottle, pencil case, sticker book',
   br:[['Says it','"Yes! Ruler!" Next one.'],['Points, no word','"Can you say pencil case?"'],['No answer','Two choices: "Book or pencil case?"']],tips:['No extra classroom words.']},
  {n:3,title:'The story',stage:'Stage 3 · Story model (part 1) · 2 min',min:2,slots:0,
   say:'Read the story picture by picture. Pause so the child is Zoe: "Is this your lunchbox?" Then the child answers as Alex or Isla.',does:'Asks "Is this your lunchbox?" and answers yes or no.',goal:'Excuse me. / Is this your lunchbox? / Yes, it\'s mine! / No, it isn\'t.',
@@ -1086,8 +1088,8 @@ const SLIDES=[
   say:'Read pictures 3 and 4. Pause so the child is Zoe: "Excuse me, Isla. Is this your lunchbox?" Then the child answers as Isla: "Yes, it\'s mine!"',does:'Asks the question and answers "Yes, it\'s mine!"',goal:'Is this your lunchbox? / Yes, it\'s mine!',
   br:[['Says "Yes!"','"Yes, it\'s mine!" Model once.'],['Joins in','Great! Read it together.'],['No answer','Point to the lines and read again.']],tips:['Keep yes and no with the right friend.']},
  {n:5,title:'Is this your…?',stage:'Stage 4 · Rehearse the exchange · 4 min',min:4,slots:0,
-  say:'Point to a thing. The child asks "Excuse me. Is this your water bottle?" You answer "Yes, it\'s mine!" or "No, it isn\'t." Do lunchbox, water bottle, notebook.',does:'Asks "Is this your ___?"',goal:'Excuse me. Is this your ___?',
-  br:[['Asks the question','Answer, then swap roles.'],['Says the thing only','"Is this your notebook?" Model once.'],['No answer','Point to the sentence.']],tips:['One thing at a time. No "these" or plurals.']},
+  say:'Point to a thing. The child asks "Excuse me. Is this your water bottle?" You answer "Yes, it\'s mine!" or "No, it isn\'t." Do lunchbox, water bottle, sticker book.',does:'Asks "Is this your ___?"',goal:'Excuse me. Is this your ___?',
+  br:[['Asks the question','Answer, then swap roles.'],['Says the thing only','"Is this your sticker book?" Model once.'],['No answer','Point to the sentence.']],tips:['One thing at a time. No "these" or plurals.']},
  {n:6,title:'Lost and Found',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
   say:'The child says "Excuse me. Is this your ___?" Then taps a friend. The friend answers. If "No, it isn\'t." ask the other friend. "Yes, it\'s mine!" gives it back.',does:'Asks the question to find each owner.',goal:'Excuse me. Is this your ___?',
   rules:'Rule: ask first. A tap alone does nothing.',
@@ -1101,8 +1103,8 @@ const SLIDES=[
  {n:9,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
 const SKILLS=['Says at least two object words','Says "Excuse me."','Asks "Is this your ___?"','Answers "Yes, it\'s mine!" or "No, it isn\'t."'];
-const WORD_LIST=['lunchbox','water bottle','pencil case','notebook','Excuse me.','Is this your ___?','Yes, it\'s mine!','No, it isn\'t.'];
-const GUIDE=[['"Lunchbox?"','"Is this your lunchbox?" Recast, keep going.'],['"Yes."','"Yes, it\'s mine!" Smile and model.'],['"No."','"No, it isn\'t." Model it.'],['"Is this you lunchbox?"','"Is this your lunchbox?" Recast and go on.'],['Says it in their language','"Yes! In English: notebook."'],['Silence or unsure','"Excuse me…" and wait.']];
+const WORD_LIST=['lunchbox','water bottle','pencil case','sticker book','Excuse me.','Is this your ___?','Yes, it\'s mine!','No, it isn\'t.'];
+const GUIDE=[['"Lunchbox?"','"Is this your lunchbox?" Recast, keep going.'],['"Yes."','"Yes, it\'s mine!" Smile and model.'],['"No."','"No, it isn\'t." Model it.'],['"Is this you lunchbox?"','"Is this your lunchbox?" Recast and go on.'],['Says it in their language','"Yes! In English: sticker book."'],['Silence or unsure','"Excuse me…" and wait.']];
 const RECAP=[{f:['zoe','happy'],t:'My school things'},{k:'talk',t:'Excuse me.'},{k:'heart',t:'Is this your ___?'}];
 const RECAP_STEPS=(c,N)=>[{l:'Light a thing as the child says it',btns:OBJ.map(o=>({t:o.k,on:S.rk===o.k,f:()=>set({rk:o.k})}))}];
 
@@ -1128,7 +1130,7 @@ function renderSlide(n,add){
       add(chips(m.l,x,530,660,40));});
   }else if(n===5){
     add(figB('zoe',60,460,{bot:700}));
-    ['lunchbox','water bottle','notebook'].forEach((k,i)=>add(pcardB(420+i*390,150,350,380,B2.svg(k),{t:k,fs:44})));
+    ['lunchbox','water bottle','sticker book'].forEach((k,i)=>add(pcardB(420+i*390,150,350,380,B2.svg(k),{t:k,fs:44})));
     add(bbPill(`Excuse me. Is this your ${GAP}?`,560,52,420)+bbSent("Yes, it's mine! / No, it isn't."));
   }else if(n===6){
     const R=RND[Math.min(S.r,RND.length-1)],done=S.won.includes(S.r);

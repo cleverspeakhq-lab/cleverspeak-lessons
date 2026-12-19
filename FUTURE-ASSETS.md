@@ -126,3 +126,19 @@ Decided by Marc on 2026-12-13: keep temporary art, don't redesign characters, do
 | All four | sitting at a lunch table, holding spoon / fork / cup | front poses behind a drawn table (`lunchTable()`) | Book 2 Unit 3 |
 | Scene | small cafe with picture menu in the character art style | plain wall, drawn menu board + counter (`cafe()`) | Book 2 Unit 3 Lessons 1 |
 | Objects | sandwich, soup, pasta, salad, burger, milk, lemonade, apples, bananas, grapes, carrots, cheese, fruit bowl, crackers, yogurt, muffin, spoon, fork, cup, plate, tray, thumbs up/down | simple flat drawings in `tools/b2u3/prelude.js` | Book 2 Unit 3 |
+
+## Book 2 Units 4 to 8
+
+All drawn as simple flat temporary art in `tools/b2x_art.js` (shared by Units 4 to 8). Characters stay in their master outfits; clothes are shown as separate pictures with a ring on the matching body part.
+
+| Who / what | Needed | Temporary now | Used in |
+|---|---|---|---|
+| Clothes | T-shirt, hoodie, pants, shorts, skirt, dress, shoes, sneakers, socks, overalls, jacket, raincoat, boots, hat, scarf, gloves, sunglasses | flat drawings | Unit 4 |
+| All four | wearing raincoat/boots, scarf/gloves, costumes; holding up shoes | master front poses + clothes pictures | Unit 4 |
+| Weather | sunny, rainy, snowy (cards + window views) | flat drawings | Unit 4 Lesson 3 |
+| Actions | reading, drawing, singing, dancing, running, writing, clapping, jumping, swimming; hopscotch, tag, hide-and-seek | stick-figure style icons | Unit 5 |
+| Rooms + things | kitchen, bedroom, bathroom, living room, bed, sofa, table, box, lamp, teddy bear, pillow, blanket, basket, books, shelf, door, house; in/on/under/next to diagrams | flat drawings | Unit 6 |
+| Routines | wake up, get dressed, eat breakfast, go to school, go home, watch TV, do homework, eat dinner, take a bath | icons | Unit 7 |
+| Clocks | 1 to 12 o'clock faces | drawn clock | Unit 7 Lesson 3 |
+| School | English, art, math, music subject cards; calendar; Monday to Sunday day cards | flat drawings | Unit 8 |
+| Faces | sleepy (Book 2 Unit 1 Lesson 2) | copy of the tired face (`shared/expressions/*_sleepy.png`) | Book 2 Unit 1 |
