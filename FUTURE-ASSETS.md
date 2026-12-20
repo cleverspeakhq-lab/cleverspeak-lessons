@@ -185,3 +185,17 @@ Crew art in shared/b5/ is CUT from Jaypee's model sheets (2026-12-19), so it is 
 - group.jpg = the group picture from the character upload, name labels cropped off
 - Example place postcards (Tokyo, London, Sydney, New York, "somewhere else") are simple drawings in tools/b5_comic.js
 - Mark's shirt and scarf show the real Arsenal name and crest (trademark): a made-up team crest is safer for a product we sell
+
+## Book 4 Units 1 to 4 (My World, My Adventures)
+Temporary flat drawings in tools/b4_art.js (2026-12-20). Replace with real art when ready:
+- Book 4 cover: shared/books/book4-cover.jpg is a TEMPORARY cover made from the character art (full size /mnt/project-files/brand/book4-cover-temp.png). A real illustrated cover like Books 1-3 is needed.
+- Hobbies: cycling, taking photos (camera), chess, basketball, baking, fishing, camping, gardening; tennis
+- Talents: roller skate, piano, "Hello!" bubble (speak English), juggling, drums, magic hat, guitar; talent star, practice, show, stage, costume
+- How often: 7-day calendar cards (every day, on weekends, once a week, twice a week) + 5-day "usually" strip
+- Past actions: footprints, headphones, visiting a house, plus a small grey "yesterday" calendar; saw/found/heard/met/bought/ate/went/had icons; numbered sequence cards; morning/afternoon/evening skies
+- Story: surprise, problem, suddenly, because, missed the bus
+- Plans: tomorrow calendar, museum, cake, game on TV, test, invitation, picnic, concert, movie night, free/busy calendars, bus stop, train station, meeting-place map, near, in front of, early/late, weekend, plan, schedule, bring, prepare, decide, snacks
+- Animals: parrot, owl, fish, rabbit, eagle, butterfly, dolphin, camel, polar bear, deer (+ Book 1 zoo animals); body parts with yellow circles
+- Habitats and places: forest, ocean, desert, grassland, rainforest, the Arctic, habitat, mountain, waterfall, island, cave, volcano, beautiful, higher/deeper/wider
+- Helping nature: recycle, reuse, save water, plant trees, pick up litter, protect, turn off the lights, litter
+- No action poses for the characters (playing, cooking, climbing): face + picture used instead
