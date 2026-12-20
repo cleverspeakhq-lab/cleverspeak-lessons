@@ -1,6 +1,6 @@
-// SEARCH: An interactive online English lesson for older beginners (Book 4, comic style): How are you? I'm great, thanks. I'm tired. What's wrong? That's great! That's too bad. The crew arrive after a busy day in different moods, comics about good and bad news, a How's the Crew speaking game, a check-in-with-a-friend chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
-// Book 4 Unit 1 Lesson 3 "How Are You Today?" (Jaypee's brief, 2026-12-19). Tired face: no tired expression on the sheets yet (see FUTURE-ASSETS).
-const SP={id:'b4u1l3',title:"How Are You Today?",num:3,
+// SEARCH: An interactive online English lesson for older beginners (Book 5, comic style): How are you? I'm great, thanks. I'm tired. What's wrong? That's great! That's too bad. The crew arrive after a busy day in different moods, comics about good and bad news, a How's the Crew speaking game, a check-in-with-a-friend chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// Book 5 Unit 1 Lesson 3 "How Are You Today?" (Jaypee's brief, 2026-12-19). Tired face: no tired expression on the sheets yet (see FUTURE-ASSETS).
+const SP={id:'b5u1l3',title:"How Are You Today?",num:3,
  goal:"How are you? / I'm great, thanks. / I'm tired. / What's wrong? / That's great! / That's too bad.",frames:['How are you?',"I'm great, thanks.","I'm tired.","What's wrong?","That's great!","That's too bad."],
  words:[{k:'great',t:"I'm great, thanks."},{k:'tired',t:"I'm tired."}],
  s1:{line:'A different kind of day. How are they?',bub:[['lucy','How are you?'],['mark',"I'm great, thanks!",'excited'],['mj',"I'm tired."]]},
@@ -28,7 +28,7 @@ const SP={id:'b4u1l3',title:"How Are You Today?",num:3,
 };
 const _M=b2xMake(SP);
 const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,FACE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=_M;
-const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 4 (comic art is drawn by the slides)
+const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 5 (comic art is drawn by the slides)
 const STATE0=()=>Object.assign(_M.STATE0(),{active:'mj',expr:{}});
 SLIDES.forEach(s=>{if(s.n===3)s.type='story';if(s.n===2)s.line='Listen and say. How are you?';});
 LINES.n4a={t:'We won the game!',f:'excited'};LINES.n4b={t:"That's great!",f:'happy'};LINES.n4c={t:"It's raining. No football today.",f:'worried'};LINES.n4d={t:"That's too bad.",f:'happy'};

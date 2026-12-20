@@ -1,7 +1,7 @@
-// SEARCH: An interactive online English lesson for older beginners (Book 4, comic style): Where are you from? I'm from ___. Are you from ___? Yes, I am. No, I'm not. The crew chat about where they are from with example places (Tokyo, London, Sydney, New York), a comic, a Place Clues speaking game, a get-to-know-someone chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
-// Book 4 Unit 1 Lesson 2 "Where Are You From?" (Jaypee's brief, 2026-12-19). Places are EXAMPLES only (no fixed hometowns for the crew).
+// SEARCH: An interactive online English lesson for older beginners (Book 5, comic style): Where are you from? I'm from ___. Are you from ___? Yes, I am. No, I'm not. The crew chat about where they are from with example places (Tokyo, London, Sydney, New York), a comic, a Place Clues speaking game, a get-to-know-someone chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// Book 5 Unit 1 Lesson 2 "Where Are You From?" (Jaypee's brief, 2026-12-19). Places are EXAMPLES only (no fixed hometowns for the crew).
 const PL=['Tokyo','London','Sydney','New York'];
-const SP={id:'b4u1l2',title:"Where Are You From?",num:2,
+const SP={id:'b5u1l2',title:"Where Are You From?",num:2,
  goal:"Where are you from? / I'm from ___. / Are you from ___? / Yes, I am. / No, I'm not.",frames:['Where are you from?',"I'm from ___.",'Are you from ___?','Yes, I am.',"No, I'm not."],
  words:PL.map(k=>({k})),
  s1:{line:'Where are they from? Listen.',bub:[['june','Where are you from?'],['nell',"I'm from London."]]},
@@ -30,7 +30,7 @@ const SP={id:'b4u1l2',title:"Where Are You From?",num:2,
 };
 const _M=b2xMake(SP);
 const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,FACE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=_M;
-const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 4 (comic art is drawn by the slides)
+const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 5 (comic art is drawn by the slides)
 const STATE0=()=>Object.assign(_M.STATE0(),{active:'mj',expr:{}});
 SLIDES.forEach(s=>{if(s.n===3)s.type='story';if(s.n===2)s.line='Places. Listen and say: "I\'m from ___."';});
 function render1(add){c4bg(add,'paper');

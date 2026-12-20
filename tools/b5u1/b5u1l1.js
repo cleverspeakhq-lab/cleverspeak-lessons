@@ -1,6 +1,6 @@
-// SEARCH: An interactive online English lesson for older beginners (Book 4, comic style): Hi, I'm ___. What's your name? Nice to meet you. This is ___. The crew MJ, Mark, Nell, June and Lucy meet the student after school, a comic about meeting someone new, an Introduce the Crew speaking game, a join-the-crew chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
-// Book 4 Unit 1 Lesson 1 "Hello, I'm..." (Jaypee's brief, 2026-12-19). Comic look (tools/b4_comic.js), Teacher Reads, 9 slides = cover + 7 stages + goodbye.
-const SP={id:'b4u1l1',title:"Hello, I'm...",num:1,
+// SEARCH: An interactive online English lesson for older beginners (Book 5, comic style): Hi, I'm ___. What's your name? Nice to meet you. This is ___. The crew MJ, Mark, Nell, June and Lucy meet the student after school, a comic about meeting someone new, an Introduce the Crew speaking game, a join-the-crew chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// Book 5 Unit 1 Lesson 1 "Hello, I'm..." (Jaypee's brief, 2026-12-19). Comic look (tools/b5_comic.js), Teacher Reads, 9 slides = cover + 7 stages + goodbye.
+const SP={id:'b5u1l1',title:"Hello, I'm...",num:1,
  goal:"Hi. I'm ___. / What's your name? / Nice to meet you. / This is ___.",frames:["Hi. I'm ___.","What's your name?","Nice to meet you.","This is ___."],
  words:ORDER.map(c=>({k:c,t:`I'm ${CH[c].name}.`})),
  s1:{line:'Meet the crew! Say hello.',bub:[['mj','Hi!',230,190]]},
@@ -28,7 +28,7 @@ const SP={id:'b4u1l1',title:"Hello, I'm...",num:1,
 };
 const _M=b2xMake(SP);
 const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,FACE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=_M;
-const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 4 (comic art is drawn by the slides)
+const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 5 (comic art is drawn by the slides)
 const STATE0=()=>Object.assign(_M.STATE0(),{active:'mj',expr:{}});
 SLIDES.forEach(s=>{if(s.n===3)s.type='story';if(s.n===2)s.line='Meet the crew. Say your name!';});
 function render1(add){c4bg(add,'paper');

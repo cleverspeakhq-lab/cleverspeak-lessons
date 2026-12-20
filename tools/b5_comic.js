@@ -1,31 +1,31 @@
-/* =================== BOOK 4 COMIC LOOK (2026-12-19, Marc: "plain and simple slides, but it looks like a comic book") ===================
-   Added by tools/build.py to every Book 4+ lesson. Same basic slide as Books 1-3 (one instruction on top, every word on screen),
-   drawn as a comic: inked panels, halftone dots, comic lettering, cut-out crew art from Jaypee's model sheets (shared/b4/).
+/* =================== BOOK 5 COMIC LOOK (2026-12-19, Marc: "plain and simple slides, but it looks like a comic book") ===================
+   Added by tools/build.py to every Book 5+ lesson. Same basic slide as Books 1-3 (one instruction on top, every word on screen),
+   drawn as a comic: inked panels, halftone dots, comic lettering, cut-out crew art from Jaypee's model sheets (shared/b5/).
    Mix Marc liked: comic panels for stories, clean cut-outs for talk / practice, bold comic headings. */
 (function(){try{
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Nunito:wght@800;900&family=Permanent+Marker&display=swap';document.head.appendChild(l);
   const st=document.createElement('style');st.textContent=`
-.stage.b4 .floor,.stage.b4 .top,.stage.b4 .fig{display:none!important}
-.stage.b4 .bbh{background:#fff;border-bottom:6px solid #111;height:112px}
-.stage.b4 .bbt{font:400 42px/1 Bangers,Impact,sans-serif;letter-spacing:2px;border:4px solid #111;border-radius:4px;transform:skew(-8deg);box-shadow:5px 5px 0 #111;padding:10px 24px 6px}
-.stage.b4 .bbt svg{display:none}
-.stage.b4 .bbi{font:900 46px/1.08 Nunito,system-ui,sans-serif;color:#16223F}
-.stage.b4 .bbq i{background:#16223F}
-.stage.b4 .bbp b{font:400 44px Bangers,Impact,sans-serif;letter-spacing:1px}
-.stage.b4 .bbb{font:700 40px/1.15 'Comic Neue','Comic Sans MS',system-ui,sans-serif;color:#111;border:5px solid #111;border-radius:30px;box-shadow:6px 6px 0 #111;padding:12px 26px;white-space:normal;max-width:470px}
-.stage.b4 .bbb:after{border-color:#111}
-.stage.b4 .bbb.on{border-color:#EF8A68;box-shadow:0 0 0 7px #EF8A68,10px 10px 0 #111}.stage.b4 .bbb.on:after{border-color:#EF8A68}
-.stage.b4 .bbb.you{background:#FFF3B8;border-style:dashed;white-space:nowrap;max-width:none;display:flex;align-items:center;justify-content:center}
-.stage.b4 .bbb .gap{display:inline-block;min-width:90px;height:.9em;border-bottom:5px solid #EF8A68;vertical-align:baseline;margin:0 6px}.stage.b4 .bbb.you:after{background:#FFF3B8}
-.stage.b4 .bbs{font:900 50px Nunito,system-ui,sans-serif;color:#16223F;border:5px solid #111;border-radius:22px;box-shadow:8px 8px 0 #EF8A68;padding:12px 40px}
-.stage.b4 .bbs .gap{border-bottom-color:#EF8A68}
-.stage.b4 .bbc{border:5px solid #111;border-radius:8px;box-shadow:8px 8px 0 #111;padding:10px}
-.stage.b4 .bbc.on{border-color:#111;box-shadow:0 0 0 7px #EF8A68,10px 10px 0 #111}
-.stage.b4 .bbc.ok{box-shadow:0 0 0 7px #29965C,10px 10px 0 #111}
-.stage.b4 .bbc .lab{font:900 34px Nunito,system-ui,sans-serif;white-space:normal;text-align:center;line-height:1.1}
-.stage.b4 .bbsay{border-top:6px solid #111;height:140px;font:800 30px Nunito,system-ui,sans-serif;color:#16223F;gap:16px;padding:0 36px}
-.stage.b4 .bbsay span{font:800 36px Nunito,system-ui,sans-serif;border:4px solid #111;border-radius:30px;padding:8px 22px;background:#FFF3B8}
-.stage.b4 .bbsay span:nth-child(2n){background:#E7DAF7}.stage.b4 .bbsay span:nth-child(3n){background:#D8E5F7}
+.stage.b5 .floor,.stage.b5 .top,.stage.b5 .fig{display:none!important}
+.stage.b5 .bbh{background:#fff;border-bottom:6px solid #111;height:112px}
+.stage.b5 .bbt{font:400 42px/1 Bangers,Impact,sans-serif;letter-spacing:2px;border:4px solid #111;border-radius:4px;transform:skew(-8deg);box-shadow:5px 5px 0 #111;padding:10px 24px 6px}
+.stage.b5 .bbt svg{display:none}
+.stage.b5 .bbi{font:900 46px/1.08 Nunito,system-ui,sans-serif;color:#16223F}
+.stage.b5 .bbq i{background:#16223F}
+.stage.b5 .bbp b{font:400 44px Bangers,Impact,sans-serif;letter-spacing:1px}
+.stage.b5 .bbb{font:700 40px/1.15 'Comic Neue','Comic Sans MS',system-ui,sans-serif;color:#111;border:5px solid #111;border-radius:30px;box-shadow:6px 6px 0 #111;padding:12px 26px;white-space:normal;max-width:470px}
+.stage.b5 .bbb:after{border-color:#111}
+.stage.b5 .bbb.on{border-color:#EF8A68;box-shadow:0 0 0 7px #EF8A68,10px 10px 0 #111}.stage.b5 .bbb.on:after{border-color:#EF8A68}
+.stage.b5 .bbb.you{background:#FFF3B8;border-style:dashed;white-space:nowrap;max-width:none;display:flex;align-items:center;justify-content:center}
+.stage.b5 .bbb .gap{display:inline-block;min-width:90px;height:.9em;border-bottom:5px solid #EF8A68;vertical-align:baseline;margin:0 6px}.stage.b5 .bbb.you:after{background:#FFF3B8}
+.stage.b5 .bbs{font:900 50px Nunito,system-ui,sans-serif;color:#16223F;border:5px solid #111;border-radius:22px;box-shadow:8px 8px 0 #EF8A68;padding:12px 40px}
+.stage.b5 .bbs .gap{border-bottom-color:#EF8A68}
+.stage.b5 .bbc{border:5px solid #111;border-radius:8px;box-shadow:8px 8px 0 #111;padding:10px}
+.stage.b5 .bbc.on{border-color:#111;box-shadow:0 0 0 7px #EF8A68,10px 10px 0 #111}
+.stage.b5 .bbc.ok{box-shadow:0 0 0 7px #29965C,10px 10px 0 #111}
+.stage.b5 .bbc .lab{font:900 34px Nunito,system-ui,sans-serif;white-space:normal;text-align:center;line-height:1.1}
+.stage.b5 .bbsay{border-top:6px solid #111;height:140px;font:800 30px Nunito,system-ui,sans-serif;color:#16223F;gap:16px;padding:0 36px}
+.stage.b5 .bbsay span{font:800 36px Nunito,system-ui,sans-serif;border:4px solid #111;border-radius:30px;padding:8px 22px;background:#FFF3B8}
+.stage.b5 .bbsay span:nth-child(2n){background:#E7DAF7}.stage.b5 .bbsay span:nth-child(3n){background:#D8E5F7}
 .c4bg{position:absolute;inset:0;z-index:0}
 .c4dots{background-image:radial-gradient(rgba(0,0,0,.12) 1.8px,transparent 2px);background-size:13px 13px}
 .c4p{position:absolute;z-index:2;border:6px solid #111;background:#BFE3F5;overflow:hidden;box-shadow:8px 8px 0 rgba(17,17,17,.9)}
@@ -41,8 +41,8 @@
 .c4cover{position:absolute;inset:0;z-index:5;background:#16223F;overflow:hidden}
 .c4rays{position:absolute;inset:-400px;background:repeating-conic-gradient(from 0deg at 50% 50%,#1f3160 0 6deg,#16223F 6deg 12deg)}
 .c4ttl{position:absolute;z-index:6;font:400 108px/1 Bangers,Impact,sans-serif;letter-spacing:4px;color:#111;background:#FFD84D;border:6px solid #111;padding:16px 40px 6px;transform:rotate(-3deg);box-shadow:10px 10px 0 #EF8A68}
-.stage.b4 .cover{display:none}
-.stage.b4 .title{display:none!important}
+.stage.b5 .cover{display:none}
+.stage.b5 .title{display:none!important}
 `;document.head.appendChild(st);}catch(e){}})();
 const C4BU=()=>{const m=/b(\d+)u(\d+)/.exec(LESSON.id)||[0,4,1];return [m[1],m[2]];};
 const C4COL={mj:'#FFD84D',mark:'#FF6B5E',nell:'#7FA6DB',june:'#B58AE6',lucy:'#F7A8C8'};
@@ -77,7 +77,7 @@ const c4tag=(c,x,y)=>`<div class="c4tag" style="left:${x}px;top:${y}px;backgroun
 const c4ex=(t,x,y)=>`<div class="c4ex" style="left:${x}px;top:${y}px">${T(t)}</div>`;
 // The student's own (empty) speech bubble.
 const c4you=(x,y,t,o)=>{o=o||{};return `<div class="bbb you" style="left:${x}px;top:${y}px;font-size:${o.fs||40}px;--tx:${o.tx||60}px${o.w?';width:'+o.w+'px;height:'+o.h+'px;box-sizing:border-box':''}">${t?T(t).replace(/___/g,GAP):'…'}</div>`;};
-// Cover and goodbye slides (the engine draws its own; Book 4 replaces them with a comic cover).
+// Cover and goodbye slides (the engine draws its own; Book 5 replaces them with a comic cover).
 function c4cover(add){add(`<div class="c4cover"><div class="c4rays"></div>
   <div class="c4p" style="left:690px;top:120px;width:860px;height:560px;transform:rotate(2deg)"><div class="in">${c4grp('50% 18%')}</div></div>
   <img src="${A}logo-white.png" alt="Cleverspeak" style="position:absolute;left:70px;top:60px;height:84px;z-index:7">
@@ -90,7 +90,7 @@ function c4bye(add){const nm=(S.name||'').trim();c4bg(add,'navy');
   add(c4sfx('GREAT JOB'+(nm?', '+nm.toUpperCase():'')+'!',60,70,{fs:110,rot:-5}));
   add(`<div class="bbb" style="left:70px;top:330px;font-size:54px;--tx:300px;max-width:520px">See you next time!</div>`);
   add(`<img src="${A}logo-white.png" alt="Cleverspeak" style="position:absolute;left:70px;bottom:50px;height:70px;z-index:7">`);}
-function c4After(n){const st=document.getElementById('stage');if(!st)return;st.classList.add('b4');bbAfter(n);
+function c4After(n){const st=document.getElementById('stage');if(!st)return;st.classList.add('b5');bbAfter(n);
   const ov=st.querySelector('#ov');if(!ov)return;const add=h=>ov.insertAdjacentHTML('beforeend',h);
   if(n===0||n===LAST){const keep=[...ov.children].filter(e=>e.id==='gate'||e.classList.contains('turnb')||e.classList.contains('howdim')||e.classList.contains('howcard'));ov.innerHTML='';(n===0?c4cover:c4bye)(add);keep.forEach(e=>ov.appendChild(e));}}
 // The group picture framed on one friend (or a point): W x H box, centred on the friend's face, zoom >= 1.
@@ -105,7 +105,7 @@ function c4card(heads,capTxt,o){o=o||{};const n=heads.length;return `<div style=
   heads.map(([c,e],i)=>`<img src="${EXPR_DIR}${c}_${c4e(c,e)}.png" alt="" style="position:absolute;top:${n>1?14:6}%;left:${n>1?4+i*48:12}%;width:${n>1?46:76}%;height:${n>1?54:66}%;object-fit:contain">`).join('')+
   (o.sfx?`<div style="position:absolute;right:6px;top:4px;font:400 40px Bangers,Impact,sans-serif;color:#EF8A68;-webkit-text-stroke:1.5px #111">${T(o.sfx)}</div>`:'')+
   (capTxt?`<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:4px solid #111;font:700 ${o.fs||32}px/1.12 'Comic Neue','Comic Sans MS',sans-serif;color:#111;padding:8px 10px;text-align:center">${T(capTxt)}</div>`:'')+`</div>`;}
-// Example places for "Where are you from?" (Book 4 Unit 1 Lesson 2): simple postcard pictures, easy to swap.
+// Example places for "Where are you from?" (Book 5 Unit 1 Lesson 2): simple postcard pictures, easy to swap.
 // No canonical hometowns: places shown with a character are marked "example".
 const C4PLACE=(function(){const o='stroke="#111" stroke-width="5" stroke-linejoin="round"',o3='stroke="#111" stroke-width="3" stroke-linejoin="round"';
   const card=(sky,body)=>`<svg viewBox="0 0 300 220" aria-hidden="true" style="width:100%;height:100%"><rect x="6" y="6" width="288" height="208" rx="10" fill="${sky}" ${o}/>${body}<path d="M246 34c-12 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-8-20-20-20z" fill="#EF8A68" ${o3}/><circle cx="246" cy="54" r="7" fill="#fff" ${o3}/><rect x="6" y="6" width="288" height="208" rx="10" fill="none" ${o}/></svg>`;

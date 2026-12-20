@@ -1,6 +1,6 @@
-/* =================== SHARED DATA (Book 4: the comic crew MJ, Mark, Nell, June, Lucy; copy of tools/u2/prelude.js with the new cast) =================== */
-const A='../shared/b4/'; // Book 4 crew art, cut from Jaypee's model sheets (2026-12-19)
-const EXPR_DIR='../shared/b4/heads/'; // head close-ups cut from the model sheets: <c>_<expression>.png
+/* =================== SHARED DATA (Book 5: the comic crew MJ, Mark, Nell, June, Lucy; copy of tools/u2/prelude.js with the new cast) =================== */
+const A='../shared/b5/'; // Book 5 crew art, cut from Jaypee's model sheets (2026-12-19)
+const EXPR_DIR='../shared/b5/heads/'; // head close-ups cut from the model sheets: <c>_<expression>.png
 const FACES=['happy','sad','tired','excited','surprised','ok'];
 // Character rigs. Units are the source image pixels. fx = feet centre x, bot = feet y, s = scale to match base pose.
 const CH={

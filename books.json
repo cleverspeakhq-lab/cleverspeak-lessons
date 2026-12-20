@@ -2576,8 +2576,8 @@
       ]
     },
     {
-      "code": "B4",
-      "number": 4,
+      "code": "B5",
+      "number": 5,
       "name": "Meet the Crew",
       "level": "Older Beginner",
       "age_range": {
@@ -2585,15 +2585,15 @@
         "max": 14
       },
       "status": "in_progress",
-      "cover": "shared/b4/group.jpg",
+      "cover": "shared/books/book5-cover.jpg",
       "prior_knowledge": [
-        "Little or no English is needed. Book 4 starts again from the basics for older students.",
+        "Little or no English is needed. Book 5 starts again from the basics for older students.",
         "It helps if the student knows the alphabet and can read short, simple words."
       ],
       "placement": [
-        "Use Book 4 instead of Books 1 to 3 for students aged 12 to 14 who are beginners.",
+        "Use Book 5 instead of the earlier books for students aged 12 to 14 who are beginners.",
         "Start here if the student can say only a few words, or can say hello but cannot hold a short conversation.",
-        "If the student already talks easily about their day and about yesterday, Book 4 Unit 1 will feel easy for them."
+        "If the student already talks easily about their day and about yesterday, Book 5 Unit 1 will feel easy for them."
       ],
       "units": [
         {
@@ -2602,12 +2602,12 @@
           "label": "Unit 1 · Meet the Crew",
           "lessons": [
             {
-              "code": "B4U1L1",
-              "book": 4,
+              "code": "B5U1L1",
+              "book": 5,
               "unit": 1,
               "lesson": 1,
               "title": "Hello, I'm...",
-              "folder": "b4u1l1/",
+              "folder": "b5u1l1/",
               "goals": [
                 "Learn to introduce yourself.",
                 "Practice asking someone's name.",
@@ -2627,12 +2627,12 @@
               ]
             },
             {
-              "code": "B4U1L2",
-              "book": 4,
+              "code": "B5U1L2",
+              "book": 5,
               "unit": 1,
               "lesson": 2,
               "title": "Where Are You From?",
-              "folder": "b4u1l2/",
+              "folder": "b5u1l2/",
               "goals": [
                 "Learn to say where you are from.",
                 "Practice asking and answering \"Where are you from?\""
@@ -2652,12 +2652,12 @@
               ]
             },
             {
-              "code": "B4U1L3",
-              "book": 4,
+              "code": "B5U1L3",
+              "book": 5,
               "unit": 1,
               "lesson": 3,
               "title": "How Are You Today?",
-              "folder": "b4u1l3/",
+              "folder": "b5u1l3/",
               "goals": [
                 "Learn to say how you feel today.",
                 "Practice reacting to good and bad news."
@@ -2676,12 +2676,12 @@
               ]
             },
             {
-              "code": "B4U1L4",
-              "book": 4,
+              "code": "B5U1L4",
+              "book": 5,
               "unit": 1,
               "lesson": 4,
               "title": "Our First Conversation",
-              "folder": "b4u1l4/",
+              "folder": "b5u1l4/",
               "goals": [
                 "Practice a short first conversation with a new friend.",
                 "Learn to keep a conversation going with \"What about you?\""
