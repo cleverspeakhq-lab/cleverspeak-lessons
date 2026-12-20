@@ -1,7 +1,8 @@
-/* =================== BOOK 4 ART (Units 1 to 4, 2026-12-20) =================== */
+/* =================== BOOK 4 ART (Units 1 to 8, 2026-12-20) =================== */
 // Temporary flat drawings in the house style (logged in FUTURE-ASSETS.md "Book 4 Units 1 to 4"): hobbies and talents,
 // how-often strips, talent show, past-tense actions, story words, plans and invitations, meeting places, animal body
-// parts, habitats, natural places, helping nature. Book 1 park drawings (tools/u5) and zoo animals (tools/u6) are copied
+// parts, habitats, natural places, helping nature; Units 5-8: problems, feelings and needs, help tasks, solutions,
+// transport, destinations, journeys, trips, celebrations, party jobs, opinions, retelling, adventure kit and scenes. Book 1 park drawings (tools/u5) and zoo animals (tools/u6) are copied
 // in at the top so Book 4 can use them. B2.svg('camera') returns an <svg> (viewBox 200 x 200).
 const B4={};
 (function(){
@@ -415,6 +416,190 @@ const ZOO4=(function(){
     litter:`<path d="M10 170q90-20 180 0v24H10z" fill="#7CC35A" ${s3}/>`+g(30,120,.3,`<rect x="20" y="20" width="60" height="90" rx="10" fill="#E53935" ${st}/>`)+at('bottle',80,120,50)+`<path d="M140 160l30-10 10 20-30 8z" fill="#fff" ${s3}/><path d="M60 176l16-6" stroke="#8B5A2B" stroke-width="6"/>`,
   });
   Z.clean=Z['pick up litter'];
+  /* =================== UNITS 5 TO 8 (2026-12-20) =================== */
+  const qm=(x,y,s,c)=>g(x,y,s||1,`<circle cx="0" cy="0" r="22" fill="${c||'#FFC83D'}" ${s3}/><text x="0" y="11" text-anchor="middle" ${F} font-size="32" fill="#16223F">?</text>`);
+  const xm=(x,y,s)=>g(x,y,s||1,`<circle cx="0" cy="0" r="22" fill="#E53935" ${s3}/><path d="M-9 -9l18 18M9 -9l-18 18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`);
+  const ok=(x,y,s)=>g(x,y,s||1,`<circle cx="0" cy="0" r="22" fill="#2EA44F" ${s3}/><path d="M-10 0l7 7 13-14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
+  const drop=(x,y,s)=>g(x,y,s||1,`<path d="M0 -16q-12 16-12 24a12 12 0 0 0 24 0q0-8-12-24z" fill="#5FA8E6" ${s3}/>`);
+  const arrowR=(x,y,w,c)=>`<path d="M${x} ${y}h${w}M${x+w-14} ${y-14}l14 14-14 14" fill="none" stroke="${c||'#1E6FD9'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const face=(x,y,r,mouth,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c||'#FDB26B'}" ${st}/><circle cx="${x-r*.35}" cy="${y-r*.15}" r="${r*.1}" fill="${O}"/><circle cx="${x+r*.35}" cy="${y-r*.15}" r="${r*.1}" fill="${O}"/>${mouth}`;
+  const steam=(x,y)=>`<path d="M${x} ${y}q-10-12 0-24t0-24M${x+20} ${y}q-10-12 0-24t0-24" fill="none" stroke="#8C97A6" stroke-width="5" stroke-linecap="round"/>`;
+  const conf=(n,seed)=>{let o='';const C=['#E53935','#FFC83D','#1E6FD9','#2EA44F','#FF8FB8','#8E44AD'];for(let i=0;i<n;i++){const x=(i*53+seed*17)%190+5,y=(i*37+seed*29)%190+5;o+=`<rect x="${x}" y="${y}" width="10" height="5" rx="2" fill="${C[i%6]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`;}return o;};
+  const sign=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="${Math.max(44,t.length*18)}" height="34" rx="8" fill="${c||'#fff'}" ${s3}/><text x="${x+Math.max(44,t.length*18)/2}" y="${y+25}" text-anchor="middle" ${F} font-size="22" fill="#16223F">${t}</text>`;
+  /* U5L1 problems */
+  Object.assign(Z,{
+    'broken pencil':`<g transform="rotate(-20 70 100)"><rect x="10" y="84" width="90" height="30" fill="#FFC83D" ${st}/><rect x="10" y="84" width="20" height="30" fill="#FF8FB8" ${st}/><path d="M100 84l-8 10 8 6-6 8 6 6" fill="#FFC83D" ${s3}/></g>`+
+      `<g transform="rotate(24 140 110)"><path d="M112 94l8 8-6 6 8 6-10 10h56v-30z" fill="#FFC83D" ${st}/><path d="M168 94l26 15-26 15z" fill="#F2D9A6" ${st}/><path d="M186 104l8 5-8 5z" fill="${O}"/></g>`+spark(100,60,1),
+    'missing book':`<rect x="10" y="40" width="180" height="140" rx="6" fill="#C98B4E" ${st}/><rect x="22" y="52" width="156" height="116" fill="#8B5A2B" ${s3}/>`+
+      [['#E53935',26,28],['#1E6FD9',56,24],['#2EA44F',82,30]].map(([c,x,w])=>`<rect x="${x}" y="62" width="${w-4}" height="106" fill="${c}" ${s3}/>`).join('')+`<rect x="148" y="62" width="26" height="106" fill="#FFC83D" ${s3}/><rect x="114" y="62" width="32" height="106" fill="#5C3A1E" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>`+qm(130,110,1.1),
+    'wet bag':`<path d="M50 60q0-30 50-30t50 30" fill="none" stroke="${O}" stroke-width="9"/><rect x="34" y="60" width="132" height="120" rx="20" fill="#1E6FD9" ${st}/><rect x="60" y="100" width="80" height="44" rx="8" fill="#5FA8E6" ${s3}/>`+drop(40,52,1)+drop(160,40,1.1)+drop(100,170,1)+drop(178,110,.8)+drop(22,130,.8),
+    'lost key':g(10,30,.75,raw('key'))+qm(150,60,1.4),
+    'torn page':`<path d="M30 20h70l-10 30 14 20-12 24 10 26-12 26 8 34H30z" fill="#fff" ${st}/><path d="M118 30h56v160h-60l-6-30 12-28-10-24 12-26-12-20z" fill="#fff" ${st} transform="rotate(8 150 100)"/><path d="M44 50h40M44 74h34M44 98h40M44 122h30" stroke="#8C97A6" stroke-width="5" stroke-linecap="round"/>`,
+    'flat ball':`<ellipse cx="100" cy="150" rx="84" ry="34" fill="#E53935" ${st}/><path d="M30 146q70-22 140 0" fill="none" stroke="#fff" stroke-width="7"/><path d="M100 50v40M84 62l16 16 16-16" fill="none" stroke="#8C97A6" stroke-width="7" stroke-linecap="round"/><path d="M150 100q10-10 20-4" fill="none" stroke="#8C97A6" stroke-width="5" stroke-dasharray="4 7"/>`,
+    "doesn't work":`<rect x="20" y="60" width="120" height="70" rx="12" fill="#3A3A4A" ${st}/><path d="M140 70l40-20v110l-40-20z" fill="#8C97A6" ${st}/><rect x="40" y="80" width="24" height="12" rx="4" fill="#8C97A6" ${s3}/>`+xm(80,160,1.3),
+  });
+  /* U5L2 feelings + needs */
+  Object.assign(Z,{
+    thirsty:face(76,110,52,`<path d="M58 140q18-12 36 0" fill="none" ${s3} stroke-width="5"/><path d="M72 142q4 16 8 0" fill="#FF6B6B" ${s3}/>`)+`<path d="M146 60h40l-6 100h-28z" fill="#EEF2F9" ${st}/><path d="M152 150h28" stroke="#5FA8E6" stroke-width="5"/>`+sunC(34,34,18),
+    hungry:`<ellipse cx="100" cy="130" rx="86" ry="34" fill="#fff" ${st}/><ellipse cx="100" cy="126" rx="56" ry="18" fill="#EEF2F9" ${s3}/><path d="M16 60v40M8 60v24q8 10 16 0V60M176 56v66" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M176 56q14 10 0 34" fill="#8C97A6" ${s3}/>`+`<text x="100" y="62" text-anchor="middle" ${F} font-size="34" fill="#E53935">grrr...</text>`,
+    freezing:face(100,110,56,`<path d="M74 144h52" stroke="${O}" stroke-width="5"/><path d="M78 138v12M90 138v12M102 138v12M114 138v12" stroke="${O}" stroke-width="3"/>`,'#BFE2FF')+
+      `<path d="M30 90q-10 20 0 40M170 90q10 20 0 40" fill="none" stroke="#5FA8E6" stroke-width="5" stroke-linecap="round"/>`+g(36,40,1,`<path d="M0 -20v40M-17 -10l34 20M-17 10l34 -20" stroke="#5FA8E6" stroke-width="6" stroke-linecap="round"/>`)+g(164,40,.8,`<path d="M0 -20v40M-17 -10l34 20M-17 10l34 -20" stroke="#5FA8E6" stroke-width="6" stroke-linecap="round"/>`),
+    'sore throat':face(100,84,58,`<path d="M80 114q20-12 40 0" fill="none" ${s3} stroke-width="5"/>`)+`<path d="M78 140h44v50H78z" fill="#FDB26B" ${st}/><path d="M80 156q20 14 40 0" fill="none" stroke="#E53935" stroke-width="9" stroke-linecap="round"/>`+g(160,150,1,`<path d="M-14 -14l8 8M14 -14l-8 8M0 -20v10" stroke="#E53935" stroke-width="5" stroke-linecap="round"/>`)+g(40,150,1,`<path d="M-14 -14l8 8M14 -14l-8 8M0 -20v10" stroke="#E53935" stroke-width="5" stroke-linecap="round"/>`),
+    snack:at('apple',10,40,100)+`<rect x="110" y="70" width="70" height="70" rx="6" fill="#F2C46D" ${st}/>${[0,1,2].map(i=>[0,1,2].map(j=>`<circle cx="${126+i*19}" cy="${86+j*19}" r="3.5" fill="#C98B4E"/>`).join('')).join('')}<rect x="120" y="120" width="70" height="60" rx="6" fill="#F2C46D" ${st} transform="rotate(10 155 150)"/>`,
+    nap:`<rect x="10" y="120" width="180" height="50" rx="10" fill="#8EC5F0" ${st}/><rect x="10" y="160" width="14" height="30" fill="#8B5A2B" ${s3}/><rect x="176" y="160" width="14" height="30" fill="#8B5A2B" ${s3}/><ellipse cx="54" cy="116" rx="38" ry="18" fill="#fff" ${st}/>`+
+      `<text x="120" y="64" ${F} font-size="34" fill="#1E6FD9">Z</text><text x="146" y="44" ${F} font-size="26" fill="#1E6FD9">z</text><text x="166" y="28" ${F} font-size="20" fill="#1E6FD9">z</text>`,
+    'warm drink':`<path d="M40 80h100v70q0 30-30 30H70q-30 0-30-30z" fill="#E53935" ${st}/><path d="M140 96q36 0 36 26t-36 26" fill="none" ${st} stroke-width="9"/><path d="M60 110h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`+steam(76,66)+`<path d="M116 66q-10-12 0-24t0-24" fill="none" stroke="#8C97A6" stroke-width="5" stroke-linecap="round"/>`,
+  });
+  /* U5L3 help tasks */
+  const hand=(x,y,s,r)=>g(x,y,s||1,`<path d="M-12 30v-40q0-10 8-10v-12q0-8 8-8t8 8v10q10-2 10 8v44z" fill="#FDB26B" ${st}/>`,r);
+  Object.assign(Z,{
+    'reach the shelf':`<rect x="20" y="70" width="160" height="16" fill="#C98B4E" ${st}/>`+at('box',56,10,70)+`<path d="M24 186h152" stroke="${O}" stroke-width="5"/>`+g(100,140,1,`<circle cx="0" cy="-20" r="16" fill="#FDB26B" ${s3}/><path d="M-16 0q0-14 16-14t16 14v30h-32z" fill="#2EA44F" ${s3}/><path d="M12 -4l20-60" stroke="#FDB26B" stroke-width="9" stroke-linecap="round"/><path d="M-6 30v16M6 30v16" stroke="${O}" stroke-width="6" stroke-linecap="round"/>`)+`<path d="M150 110v40M140 120l10-12 10 12" fill="none" stroke="#E53935" stroke-width="6" stroke-linecap="round"/>`,
+    'look for my glasses':at('glasses',10,70,120)+at('magnifier',90,40,110)+qm(40,40,1),
+    'hold the box':at('box',30,20,140)+hand(30,140,1.1,-20)+hand(170,140,1.1,20),
+    'move the table':at('table',20,40,160)+`<path d="M20 40h-10M40 60h-30" stroke="#8C97A6" stroke-width="6" stroke-linecap="round"/>`+arrowR(120,30,60,'#E53935'),
+    'tie my shoes':at('shoes',10,30,180)+`<path d="M70 100q-20-26 6-30q16 6-6 30q26-20 30 4q-8 14-30-4z" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/><path d="M70 100l-20 30M70 100l14 32" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/>`,
+    'of course':`<circle cx="100" cy="100" r="80" fill="#2EA44F" ${st}/><path d="M60 100l28 28 52-56" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`,
+  });
+  /* U5L4 solutions */
+  Object.assign(Z,{
+    'look again':at('magnifier',20,30,140)+`<path d="M168 70a30 30 0 1 1-24-30" fill="none" stroke="#2EA44F" stroke-width="9" stroke-linecap="round"/><path d="M136 26l16 14-18 10z" fill="#2EA44F" ${s3}/>`,
+    'ask a friend':kid(60,140,2,'#EF8A68')+kid(150,140,2,'#5FA8E6')+`<path d="M30 20h60q12 0 12 12v24q0 12-12 12H56l-14 14 2-14H30q-12 0-12-12V32q0-12 12-12z" fill="#fff" ${s3}/><text x="60" y="56" text-anchor="middle" ${F} font-size="34" fill="#1E6FD9">?</text>`,
+    'use another one':at('broken pencil',0,10,110)+arrowR(84,100,30,'#2EA44F')+`<g transform="rotate(-50 160 110)"><rect x="110" y="96" width="80" height="26" fill="#1E6FD9" ${st}/><path d="M190 96l24 13-24 13z" fill="#F2D9A6" ${st}/></g>`+ok(170,170,.9),
+    'take a break':`<rect x="20" y="110" width="160" height="16" rx="4" fill="#C98B4E" ${st}/><rect x="20" y="80" width="160" height="16" rx="4" fill="#C98B4E" ${st}/><path d="M36 126v50M164 126v50" stroke="${O}" stroke-width="8" stroke-linecap="round"/>`+g(110,30,.5,`<path d="M40 80h100v70q0 30-30 30H70q-30 0-30-30z" fill="#fff" ${st}/>`)+`<path d="M138 50q-6-10 0-20M154 50q-6-10 0-20" fill="none" stroke="#8C97A6" stroke-width="4" stroke-linecap="round"/>`+g(40,30,.9,`<circle cx="20" cy="20" r="18" fill="#FFC83D" ${s3}/>`),
+    'try again':`<path d="M160 100a60 60 0 1 1-20-46" fill="none" stroke="#1E6FD9" stroke-width="16" stroke-linecap="round"/><path d="M126 30l36 16-26 30z" fill="#1E6FD9" ${st}/><text x="100" y="118" text-anchor="middle" ${F} font-size="50" fill="#16223F">2</text>`,
+    'be careful':`<path d="M100 20l86 150H14z" fill="#FFC83D" ${st} stroke-linejoin="round"/><path d="M100 70v50" stroke="${O}" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="146" r="9" fill="${O}"/>`,
+    'that might help':`<path d="M100 20a54 54 0 0 1 30 98v18H70v-18a54 54 0 0 1 30-98z" fill="#FFE07A" ${st}/><rect x="70" y="140" width="60" height="28" rx="6" fill="#8C97A6" ${st}/>`+spark(30,40,1)+spark(170,50,1),
+  });
+  /* U6L1 transport */
+  const wheel=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3A3A4A" ${s3}/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="#C8CED8"/>`;
+  Object.assign(Z,{
+    train:`<rect x="20" y="60" width="160" height="90" rx="18" fill="#E53935" ${st}/><path d="M20 90h160" stroke="${O}" stroke-width="4"/>${[0,1,2].map(i=>`<rect x="${34+i*50}" y="72" width="36" height="34" rx="6" fill="#BFE2FF" ${s3}/>`).join('')}<rect x="20" y="122" width="160" height="10" fill="#FFC83D"/>`+wheel(54,158,14)+wheel(100,158,14)+wheel(146,158,14)+`<path d="M6 176h188" stroke="#8C97A6" stroke-width="6"/>`,
+    plane:`<path d="M20 110q0-20 30-20h110q30 0 30 20t-30 20H50q-30 0-30-20z" fill="#fff" ${st}/><path d="M90 98l-30-60h24l50 60zM90 122l-30 50h24l50-50z" fill="#1E6FD9" ${st}/><path d="M28 100l-10-34h18l20 30z" fill="#1E6FD9" ${st}/>${[0,1,2,3].map(i=>`<circle cx="${120+i*14}" cy="104" r="4" fill="#5FA8E6"/>`).join('')}`,
+    taxi:`<path d="M20 130v-20q0-10 10-12l20-36q4-6 12-6h76q8 0 12 6l20 36q10 2 10 12v20z" fill="#FFC83D" ${st}/><rect x="80" y="38" width="40" height="20" rx="4" fill="#fff" ${s3}/><text x="100" y="54" text-anchor="middle" ${F} font-size="15" fill="#16223F">TAXI</text><path d="M60 98l14-28h50l14 28z" fill="#BFE2FF" ${s3}/><path d="M100 70v28" ${s3}/><path d="M24 116h152" stroke="${O}" stroke-width="3" stroke-dasharray="10 8"/>`+wheel(56,136,18)+wheel(144,136,18),
+    subway:`<rect x="8" y="20" width="184" height="170" rx="16" fill="#3A3A4A" ${st}/><path d="M8 160h184" stroke="#8C97A6" stroke-width="6"/><rect x="40" y="50" width="120" height="104" rx="20" fill="#C8CED8" ${st}/><rect x="56" y="64" width="88" height="40" rx="8" fill="#BFE2FF" ${s3}/><circle cx="66" cy="130" r="8" fill="#FFE07A" ${s3}/><circle cx="134" cy="130" r="8" fill="#FFE07A" ${s3}/><rect x="70" y="38" width="60" height="18" rx="4" fill="#1E6FD9" ${s3}/><text x="100" y="53" text-anchor="middle" ${F} font-size="14" fill="#fff">M</text>`,
+    ferry:wave(150,'#5FA8E6')+`<path d="M20 120h160l-20 40H40z" fill="#fff" ${st}/><rect x="50" y="86" width="100" height="34" rx="6" fill="#E53935" ${st}/>${[0,1,2,3].map(i=>`<circle cx="${66+i*22}" cy="103" r="6" fill="#BFE2FF" ${s3}/>`).join('')}<rect x="80" y="60" width="40" height="26" fill="#FFC83D" ${st}/><path d="M24 136h152" stroke="#1E6FD9" stroke-width="5"/>`,
+    'on foot':at('shoes',0,70,120)+at('footprints',90,0,110),
+    'by bus':raw('bus'),
+  });
+  Object.assign(Z,{'by plane':Z.plane,'by taxi':Z.taxi,'by subway':Z.subway,'by ferry':Z.ferry,'by train':Z.train,travel:Z.plane});
+  /* U6L2 destinations */
+  Object.assign(Z,{
+    'big city':frame('#BFE2FF',`<rect x="10" y="80" width="40" height="110" fill="#5C6B82" ${s3}/><rect x="56" y="40" width="44" height="150" fill="#7A8AA3" ${s3}/><rect x="106" y="70" width="40" height="120" fill="#5C6B82" ${s3}/><rect x="150" y="30" width="44" height="160" fill="#8C97A6" ${s3}/>`+
+      [[18,90],[30,90],[18,110],[30,110],[64,52],[82,52],[64,74],[82,74],[64,96],[82,96],[114,80],[128,80],[114,102],[128,102],[158,42],[176,42],[158,64],[176,64],[158,86],[176,86]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="12" fill="#FFE07A"/>`).join('')),
+    countryside:frame('#D6F0FF',`<path d="M0 120q60-40 120-10t80 0v90H0z" fill="#7CC35A" ${s3}/><path d="M0 150q80-30 200 10v40H0z" fill="#2EA44F" ${s3}/><rect x="120" y="96" width="44" height="34" fill="#E53935" ${s3}/><path d="M116 98l26-22 26 22z" fill="#8B5A2B" ${s3}/>`+pine(40,96,.5)+pine(70,90,.4)+sunC(160,46,18)),
+    castle:frame('#D6F0FF',`<rect x="40" y="80" width="120" height="110" fill="#C8CED8" ${s3}/><rect x="20" y="50" width="40" height="140" fill="#AEB6C4" ${s3}/><rect x="140" y="50" width="40" height="140" fill="#AEB6C4" ${s3}/>`+
+      [20,32,44,140,152,164].map(x=>`<rect x="${x}" y="40" width="10" height="12" fill="#AEB6C4" ${s3}/>`).join('')+`<path d="M80 190v-40q20-24 40 0v40z" fill="#8B5A2B" ${s3}/><path d="M40 50l-20-20M40 50V20" stroke="${O}" stroke-width="3"/><path d="M40 20h24l-6 8 6 8H40z" fill="#E53935" ${s3}/><rect x="32" y="80" width="14" height="20" rx="6" fill="#3A3A4A"/><rect x="154" y="80" width="14" height="20" rx="6" fill="#3A3A4A"/>`),
+    'theme park':frame('#D6F0FF',`<circle cx="70" cy="100" r="56" fill="none" stroke="#8E44AD" stroke-width="6"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180,x=70+56*Math.cos(r),y=100+56*Math.sin(r);return `<path d="M70 100L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#8E44AD" stroke-width="3"/><rect x="${(x-8).toFixed(1)}" y="${(y-4).toFixed(1)}" width="16" height="14" rx="3" fill="${['#E53935','#FFC83D','#1E6FD9','#2EA44F'][a/45%4]}" ${s3}/>`;}).join('')}<path d="M70 100l-24 90M70 100l24 90" stroke="${O}" stroke-width="5"/>`+
+      `<path d="M120 190V120q20-60 40-20q14 30 34-40" fill="none" stroke="#E53935" stroke-width="7"/><path d="M120 190V120M150 190v-80M180 190V90" stroke="#8C97A6" stroke-width="4"/>`),
+    'the beach':raw('beach'),'the mountains':raw('mountain'),'an island':raw('island'),'a museum':raw('museum'),
+  });
+  /* U6L3 journey actions */
+  const tkt=`<path d="M20 60h160v24a16 16 0 0 0 0 32v24H20v-24a16 16 0 0 0 0-32z" fill="#FFC83D" ${st}/><path d="M140 64v72" stroke="${O}" stroke-width="3" stroke-dasharray="6 6"/><path d="M40 86h80M40 110h60" stroke="#16223F" stroke-width="6" stroke-linecap="round"/>`;
+  const mapS=`<path d="M14 40l56-20 60 20 56-20v140l-56 20-60-20-56 20z" fill="#F7EBC8" ${st}/><path d="M70 20v140M130 40v140" stroke="${O}" stroke-width="3"/><path d="M30 130q30-40 60-20t60-50" fill="none" stroke="#E53935" stroke-width="5" stroke-dasharray="8 8"/><path d="M150 52l8 8M158 52l-8 8" stroke="#E53935" stroke-width="5" stroke-linecap="round"/>`;
+  const door=(inner)=>`<rect x="10" y="20" width="110" height="160" rx="10" fill="#E53935" ${st}/><rect x="26" y="40" width="78" height="126" fill="#BFE2FF" ${s3}/><path d="M65 40v126" stroke="${O}" stroke-width="3"/><path d="M4 186h192" stroke="#8C97A6" stroke-width="6"/>`+inner;
+  Object.assign(Z,{
+    ticket:tkt,map:mapS,
+    'buy a ticket':g(0,-10,.8,tkt)+`<rect x="110" y="110" width="80" height="50" rx="8" fill="#2EA44F" ${st}/><circle cx="150" cy="135" r="14" fill="#7CC35A" ${s3}/>`+hand(50,150,1.1,-10),
+    'pack a bag':`<rect x="20" y="80" width="160" height="100" rx="14" fill="#1E6FD9" ${st}/><path d="M80 80V60q0-10 10-10h20q10 0 10 10v20" fill="none" ${st} stroke-width="8"/><path d="M20 112h160" stroke="${O}" stroke-width="4"/>`+g(30,26,.35,raw('T-shirt'))+at('camera',100,20,70)+`<path d="M100 76v24" stroke="#fff" stroke-width="0"/>`,
+    'check a map':mapS+at('magnifier',100,90,100),
+    'get on':door(``)+g(150,120,1.4,`<circle cx="0" cy="-30" r="12" fill="#FDB26B" ${s3}/><path d="M-12 0q0-18 12-18t12 18v20h-24z" fill="#2EA44F" ${s3}/><path d="M-6 20v16M6 20v16" stroke="${O}" stroke-width="6" stroke-linecap="round"/>`)+`<path d="M120 60h-40M94 46l-14 14 14 14" fill="none" stroke="#2EA44F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    'get off':door(``)+g(150,120,1.4,`<circle cx="0" cy="-30" r="12" fill="#FDB26B" ${s3}/><path d="M-12 0q0-18 12-18t12 18v20h-24z" fill="#5FA8E6" ${s3}/><path d="M-6 20v16M6 20v16" stroke="${O}" stroke-width="6" stroke-linecap="round"/>`)+arrowR(84,60,60,'#E53935'),
+    arrive:`<path d="M6 180h188" stroke="${O}" stroke-width="5"/><rect x="100" y="70" width="90" height="110" fill="#FFE0B8" ${st}/><path d="M92 74l53-40 53 40z" fill="#E53935" ${st}/><rect x="130" y="130" width="30" height="50" fill="#8B5A2B" ${s3}/>`+g(10,100,.45,raw('train'))+arrowR(10,60,70,'#2EA44F')+ok(160,30,.7),
+    leave:`<path d="M6 180h188" stroke="${O}" stroke-width="5"/><rect x="10" y="70" width="90" height="110" fill="#FFE0B8" ${st}/><path d="M2 74l53-40 53 40z" fill="#E53935" ${st}/><rect x="40" y="130" width="30" height="50" fill="#8B5A2B" ${s3}/>`+g(100,100,.45,raw('train'))+arrowR(120,60,64,'#E53935')+motion(100,130),
+  });
+  /* U6L4 trip recount (past) */
+  Object.assign(Z,{
+    traveled:at('plane',0,10,150)+`<rect x="120" y="110" width="70" height="80" rx="10" fill="#8E44AD" ${st}/><path d="M140 110V96h30v14" fill="none" ${st}/><path d="M130 130h50M130 150h50" stroke="#fff" stroke-width="4"/>`,
+    'tried new food':`<ellipse cx="100" cy="150" rx="84" ry="26" fill="#fff" ${st}/>${[[60,132],[100,124],[140,132]].map(([x,y])=>`<path d="M${x-24} ${y}q24-30 48 0q-24 14-48 0z" fill="#FFF4D6" ${s3}/><path d="M${x-10} ${y-12}l4 8M${x} ${y-14}v8M${x+10} ${y-12}l-4 8" ${s3}/>`).join('')}<path d="M120 20l-30 100M146 24l-40 96" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round"/>`+spark(30,40,1),
+    enjoyed:face(90,106,64,`<path d="M58 124q32 36 64 0z" fill="#fff" ${st}/>`)+`<path d="M170 40q-12-12-20 0q-8 12 20 30q28-18 20-30q-8-12-20 0z" fill="#FF6B9A" ${s3}/>`,
+    exciting:frame('#D6F0FF',`<path d="M0 180q30-160 70-60t60-60t70 80" fill="none" stroke="#E53935" stroke-width="8"/><path d="M20 190v-60M60 190V110M100 190v-70M140 190V80M180 190v-60" stroke="#8C97A6" stroke-width="4"/>`+g(84,94,1,`<rect x="-26" y="-14" width="52" height="24" rx="6" fill="#FFC83D" ${s3}/><circle cx="-12" cy="-22" r="8" fill="#FDB26B" ${s3}/><circle cx="12" cy="-22" r="8" fill="#FDB26B" ${s3}/><path d="M-20 -30l-8-12M20 -30l8-12" stroke="#FDB26B" stroke-width="5" stroke-linecap="round"/>`,-30)),
+    'bought a souvenir':`<circle cx="90" cy="86" r="62" fill="#D6F0FF" ${st}/><path d="M50 90l20-30 20 30M80 90l20-40 20 40" fill="#fff" ${s3}/>${[[60,50],[110,40],[80,110],[120,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" ${s3}/>`).join('')}<path d="M40 150h100l-10 36H50z" fill="#8B5A2B" ${st}/>`+at('shopbag',130,100,70),
+    'stayed at a hotel':`<rect x="40" y="30" width="120" height="160" fill="#5FA8E6" ${st}/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${56+c*34}" y="${44+r*30}" width="22" height="18" fill="#FFE07A" ${s3}/>`).join('')).join('')}<rect x="84" y="160" width="32" height="30" fill="#8B5A2B" ${s3}/><rect x="60" y="10" width="80" height="28" rx="6" fill="#E53935" ${st}/><text x="100" y="32" text-anchor="middle" ${F} font-size="20" fill="#fff">HOTEL</text>`,
+  });
+  Z['took photos']=Z['taking photos'];Z.saw=Z.saw||raw('eye');
+  /* U7L1 celebrations */
+  const bunting=(y,n)=>`<path d="M0 ${y}q100 30 200 0" fill="none" stroke="${O}" stroke-width="3"/>`+Array.from({length:n},(_,i)=>{const x=10+i*(180/(n-1)),yy=y+Math.sin(i/(n-1)*Math.PI)*14;return `<path d="M${x-10} ${yy}h20l-10 22z" fill="${['#E53935','#FFC83D','#1E6FD9','#2EA44F'][i%4]}" ${s3}/>`;}).join('');
+  const burst=(x,y,s,c)=>g(x,y,s,Array.from({length:10},(_,i)=>`<path d="M0 0L${(Math.cos(i*.628)*40).toFixed(1)} ${(Math.sin(i*.628)*40).toFixed(1)}" stroke="${c}" stroke-width="6" stroke-linecap="round"/><circle cx="${(Math.cos(i*.628)*46).toFixed(1)}" cy="${(Math.sin(i*.628)*46).toFixed(1)}" r="5" fill="${c}"/>`).join(''));
+  Object.assign(Z,{
+    'New Year':`<rect x="10" y="10" width="180" height="180" rx="16" fill="#1E2A5A" ${st}/>`+burst(60,60,.7,'#FFC83D')+burst(150,70,.55,'#FF6B9A')+`<text x="100" y="168" text-anchor="middle" ${F} font-size="46" fill="#fff">1/1</text>`,
+    festival:`<rect x="0" y="0" width="200" height="200" rx="16" fill="#FFF3D6"/>`+bunting(30,7)+`<path d="M20 190v-70l40-24 40 24v70z" fill="#FF8FB8" ${st}/><path d="M100 190v-70l40-24 40 24v70z" fill="#5FA8E6" ${st}/><rect x="36" y="140" width="48" height="30" fill="#fff" ${s3}/><rect x="116" y="140" width="48" height="30" fill="#fff" ${s3}/>`+[[60,96],[140,96]].map(([x,y])=>`<ellipse cx="${x}" cy="${y-30}" rx="14" ry="18" fill="#E53935" ${s3}/>`).join(''),
+    parade:`<path d="M0 186h200" stroke="#8C97A6" stroke-width="6"/>`+g(60,120,1.1,`<path d="M-30 -20v44q0 12 30 12t30-12v-44" fill="#E53935" ${st}/><ellipse cx="0" cy="-20" rx="30" ry="10" fill="#fff" ${st}/><path d="M-30 -6l60 24M30 -6l-60 24" stroke="#FFC83D" stroke-width="4"/>`)+`<path d="M30 70l26 30M90 70l-26 30" stroke="#C98B4E" stroke-width="7" stroke-linecap="round"/>`+
+      `<path d="M140 186V40" stroke="#8B5A2B" stroke-width="6"/><path d="M140 40h50l-10 20 10 20h-50z" fill="#FFC83D" ${st}/>`+note(110,50,.6)+conf(14,3),
+    'sports day':`<path d="M100 20v60" stroke="#1E6FD9" stroke-width="16"/><path d="M60 20l40 60 40-60" fill="none" stroke="#E53935" stroke-width="16" stroke-linejoin="round"/><circle cx="100" cy="120" r="48" fill="#FFC83D" ${st}/><circle cx="100" cy="120" r="32" fill="none" stroke="#E0A800" stroke-width="5"/><text x="100" y="138" text-anchor="middle" ${F} font-size="46" fill="#16223F">1</text>`,
+    'family day':`<rect x="0" y="0" width="200" height="200" rx="16" fill="#FFF3D6"/><path d="M0 160h200v40H0z" fill="#7CC35A"/>`+kid(40,150,1.8,'#2EA44F')+kid(160,150,1.8,'#8E44AD')+kid(84,160,1.2,'#FF8FB8')+kid(118,160,1.2,'#1E6FD9')+`<path d="M100 40q-14-14-24 0q-10 14 24 36q34-22 24-36q-10-14-24 0z" fill="#FF6B9A" ${s3}/>`,
+    fireworks:`<rect x="0" y="0" width="200" height="200" rx="16" fill="#1E2A5A"/>`+burst(60,70,.9,'#FFC83D')+burst(140,60,.7,'#FF6B9A')+burst(120,140,.6,'#5FA8E6')+burst(44,150,.45,'#7CC35A'),
+    celebrate:`<path d="M30 180l40-110 70 70z" fill="#FFC83D" ${st}/><path d="M48 132l38 38M60 100l50 50" stroke="#E53935" stroke-width="7"/>`+conf(26,7)+`<path d="M110 60q20-30 50-20M130 90q30-10 50 10M90 40q0-20 20-30" fill="none" stroke="#8E44AD" stroke-width="5" stroke-linecap="round"/>`,
+    birthday:raw('cake'),
+  });
+  /* U7L2 getting ready */
+  Object.assign(Z,{
+    decorate:`<rect x="0" y="0" width="200" height="200" rx="16" fill="#FFF3D6"/>`+bunting(40,7)+bunting(90,6)+`<path d="M100 120l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#FFC83D" ${st}/>`,
+    'invite friends':raw('invitation')||'',
+    'blow up balloons':at('balloon',20,10,110)+at('balloon',80,0,100)+`<path d="M150 150q20 0 30-20" fill="none" stroke="#8C97A6" stroke-width="5" stroke-dasharray="6 8"/>`+face(150,160,26,`<circle cx="150" cy="170" r="7" fill="${O}"/>`),
+    'wrap presents':`<rect x="30" y="80" width="140" height="100" rx="6" fill="#8E44AD" ${st}/><rect x="90" y="80" width="20" height="100" fill="#FFC83D" ${s3}/><rect x="30" y="118" width="140" height="20" fill="#FFC83D" ${s3}/><path d="M100 80q-40-40-46-8q4 16 46 8q40-40 46-8q-4 16-46 8z" fill="#FFC83D" ${st}/>`,
+    'make a banner':`<path d="M10 40h180v70H10z" fill="#fff" ${st}/><text x="100" y="88" text-anchor="middle" ${F} font-size="36" fill="#E53935">HOORAY!</text><path d="M10 40l-6-14M190 40l6-14" stroke="${O}" stroke-width="3"/>`+g(110,110,1,`<rect x="0" y="0" width="16" height="70" fill="#1E6FD9" ${s3} transform="rotate(-30)"/>`)+at('crayon',20,120,70),
+    'get ready':`<rect x="30" y="20" width="140" height="170" rx="12" fill="#fff" ${st}/><rect x="70" y="10" width="60" height="22" rx="6" fill="#8C97A6" ${st}/>`+[0,1,2,3].map(i=>tick(60,60+i*34,i<2)+`<path d="M82 ${60+i*34}h66" stroke="#8C97A6" stroke-width="6" stroke-linecap="round"/>`).join(''),
+  });
+  /* U7L3 opinions */
+  Object.assign(Z,{
+    'best part':`<path d="M100 14l25 54 59 7-44 40 12 58-52-30-52 30 12-58-44-40 59-7z" fill="#FFC83D" ${st}/><text x="100" y="128" text-anchor="middle" ${F} font-size="54" fill="#16223F">1</text>`+spark(30,30,1)+spark(176,150,.9),
+    funny:face(100,104,72,`<path d="M64 120q36 48 72 0z" fill="#fff" ${st}/><path d="M66 82q12-12 24 0M110 82q12-12 24 0" fill="none" ${s3} stroke-width="5"/>`,'#FFC83D').replace(/<circle cx="[\d.]+" cy="[\d.]+" r="7.2" fill="#1A1A1A"\/>/g,'')+`<text x="150" y="40" ${F} font-size="26" fill="#E53935">ha!</text><text x="6" y="44" ${F} font-size="22" fill="#E53935">ha!</text>`,
+    delicious:`<path d="M30 150l70-100 70 100z" fill="#FFF4D6" ${st}/><path d="M30 150h140v20H30z" fill="#FF8FB8" ${st}/><path d="M64 100h72" stroke="#FF8FB8" stroke-width="10"/><circle cx="100" cy="52" r="12" fill="#E53935" ${s3}/>`+`<text x="100" y="196" text-anchor="middle" ${F} font-size="28" fill="#E53935">yum!</text>`,
+    amazing:`<path d="M100 10l18 50 52-18-32 44 46 28-54 6 6 54-36-40-36 40 6-54-54-6 46-28-32-44 52 18z" fill="#FF8C1A" ${st}/><text x="100" y="118" text-anchor="middle" ${F} font-size="40" fill="#fff">WOW</text>`,
+    colorful:`<path d="M20 160a80 80 0 0 1 160 0" fill="none" stroke="#E53935" stroke-width="14"/><path d="M34 160a66 66 0 0 1 132 0" fill="none" stroke="#FF8C1A" stroke-width="14"/><path d="M48 160a52 52 0 0 1 104 0" fill="none" stroke="#FFC83D" stroke-width="14"/><path d="M62 160a38 38 0 0 1 76 0" fill="none" stroke="#2EA44F" stroke-width="14"/><path d="M76 160a24 24 0 0 1 48 0" fill="none" stroke="#1E6FD9" stroke-width="14"/>`+conf(10,2),
+    loud:`<path d="M30 80h30l40-36v112l-40-36H30z" fill="#3A3A4A" ${st}/><path d="M120 70q20 30 0 60M140 50q36 50 0 100M160 30q50 70 0 140" fill="none" stroke="#E53935" stroke-width="8" stroke-linecap="round"/>`,
+    music:raw('music'),games:raw('ball'),
+  });
+  /* U7L4 retelling */
+  const line3=(on)=>`<path d="M20 100h160" stroke="#8C97A6" stroke-width="10" stroke-linecap="round"/>`+[30,100,170].map((x,i)=>`<circle cx="${x}" cy="100" r="${i===on?24:14}" fill="${i===on?'#FFC83D':'#fff'}" ${st}/>`).join('');
+  Object.assign(Z,{
+    'at the beginning':line3(0)+`<path d="M30 60V20M30 20h30l-8 10 8 10H30" fill="#2EA44F" ${s3}/>`,
+    later:line3(1)+at('clock3',70,120,60),
+    'in the end':line3(2)+`<path d="M170 60V20" stroke="${O}" stroke-width="4"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${170+c*10}" y="${20+r*10}" width="10" height="10" fill="${(r+c)%2?'#fff':'#16223F'}"/>`).join('')).join('')}<rect x="170" y="20" width="30" height="30" fill="none" ${s3}/>`,
+    remember:face(70,130,50,`<path d="M52 150q18 14 36 0" fill="none" ${s3} stroke-width="5"/>`)+`<circle cx="104" cy="80" r="8" fill="#fff" ${s3}/><circle cx="118" cy="62" r="11" fill="#fff" ${s3}/><path d="M120 10h66q10 0 10 10v44q0 10-10 10h-66q-10 0-10-10V20q0-10 10-10z" fill="#fff" ${st}/>`+at('cake',128,14,56),
+    'favorite moment':`<rect x="20" y="30" width="160" height="130" rx="6" fill="#fff" ${st}/><rect x="34" y="44" width="132" height="90" fill="#D6F0FF" ${s3}/>`+g(40,40,.66,raw('fireworks').replace('fill="#1E2A5A"/>','fill="#1E2A5A" opacity="1"/>'))+`<path d="M160 150q-14-14-24 0q-10 14 24 36q34-22 24-36q-10-14-24 0z" fill="#FF6B9A" ${s3}/>`,
+    'photo album':`<rect x="20" y="40" width="160" height="130" rx="10" fill="#1E6FD9" ${st}/><path d="M100 40v130" stroke="${O}" stroke-width="5"/><rect x="34" y="56" width="54" height="40" fill="#fff" ${s3}/><rect x="34" y="110" width="54" height="40" fill="#fff" ${s3}/><rect x="112" y="56" width="54" height="40" fill="#fff" ${s3}/><rect x="112" y="110" width="54" height="40" fill="#fff" ${s3}/>`+sunC(50,72,7)+`<path d="M120 92l14-20 14 20z" fill="#2EA44F"/>`,
+    first:Z.first,next:Z.next,'after that':Z['after that'],finally:Z.finally,
+  });
+  /* U8L1 adventure choices */
+  Object.assign(Z,{
+    adventure:frame('#D6F0FF',mtn(60,200,140,120)+mtn(150,200,130,150,'#9AA6B8')+pine(30,150,.6)+pine(176,160,.5)+`<path d="M90 200q10-40 40-50t30-50" fill="none" stroke="#FFC83D" stroke-width="5" stroke-dasharray="8 8"/><path d="M150 90V60M150 60h26l-6 8 6 8h-26" fill="#E53935" ${s3}/>`),
+    explore:raw('footprints').replace(/<path d="M150[^>]*>/,'')+at('magnifier',90,70,110),
+    destination:mapS.replace(/<path d="M150 52[^>]*>/,'')+g(150,40,1,`<path d="M0 30q-24-26-24-40a24 24 0 0 1 48 0q0 14-24 40z" fill="#E53935" ${st}/><circle cx="0" cy="-10" r="8" fill="#fff" ${s3}/>`),
+    activity:[['camping',0,0],['fishing',100,0],['cycling',0,100],['taking photos',100,100]].map(([k,x,y])=>`<rect x="${x+4}" y="${y+4}" width="92" height="92" rx="12" fill="#fff" ${s3}/>`+at(k,x+10,y+10,80)).join(''),
+    vote:kid(40,150,1.8,'#2EA44F')+kid(100,150,1.8,'#1E6FD9')+kid(160,150,1.8,'#8E44AD')+`<path d="M52 96l10-50M112 96l10-50M172 96l10-50" stroke="#FDB26B" stroke-width="9" stroke-linecap="round"/>`+`<rect x="70" y="10" width="60" height="30" rx="6" fill="#FFC83D" ${s3}/><text x="100" y="32" text-anchor="middle" ${F} font-size="20" fill="#16223F">3</text>`,
+    choose:`<path d="M100 196V40" stroke="#8B5A2B" stroke-width="12"/><path d="M100 50h76l16 16-16 16h-76z" fill="#2EA44F" ${st}/><path d="M100 96H24l-16 16 16 16h76z" fill="#1E6FD9" ${st}/>`+qm(100,26,1),
+    forest:Z.forest||raw('forest'),
+  });
+  /* U8L2 packing */
+  Object.assign(Z,{
+    flashlight:`<g transform="rotate(-20 100 100)"><rect x="20" y="84" width="100" height="40" rx="10" fill="#1E6FD9" ${st}/><path d="M120 76h30v56h-30z" fill="#8C97A6" ${st}/><rect x="56" y="94" width="20" height="20" rx="4" fill="#E53935" ${s3}/><path d="M150 76l46-30v116l-46-30z" fill="#FFF3B0" opacity=".9"/></g>`,
+    sunscreen:`<rect x="50" y="50" width="90" height="134" rx="20" fill="#FFC83D" ${st}/><rect x="74" y="22" width="42" height="30" rx="6" fill="#FF8C1A" ${st}/>`+sunC(95,100,22,'#FF8C1A')+`<text x="95" y="160" text-anchor="middle" ${F} font-size="22" fill="#16223F">SPF</text>`+drop(160,80,1),
+    compass:`<circle cx="100" cy="104" r="76" fill="#C98B4E" ${st}/><circle cx="100" cy="104" r="60" fill="#fff" ${st}/><path d="M100 54l14 50-14 50-14-50z" fill="#E53935" ${s3}/><path d="M100 104l14 0-14 50-14-50z" fill="#3A3A4A"/><text x="100" y="70" text-anchor="middle" ${F} font-size="18" fill="#16223F" dy="-4">N</text><rect x="90" y="18" width="20" height="14" rx="4" fill="#C98B4E" ${s3}/>`,
+    'sleeping bag':`<path d="M40 30h120q20 0 20 20v120q0 20-20 20H40q-20 0-20-20V50q0-20 20-20z" fill="#2EA44F" ${st}/><path d="M30 60h140" stroke="#1A5C34" stroke-width="20"/><path d="M150 60v110" stroke="#FFC83D" stroke-width="6" stroke-dasharray="4 6"/>`+`<ellipse cx="90" cy="60" rx="40" ry="16" fill="#8EC5F0" ${s3}/>`,
+    'first aid kit':`<rect x="20" y="60" width="160" height="116" rx="14" fill="#fff" ${st}/><path d="M74 60V40h52v20" fill="none" ${st}/><path d="M86 90h28v24h24v28h-24v24H86v-24H62v-28h24z" fill="#E53935" ${s3}/>`,
+    binoculars:`<rect x="30" y="60" width="56" height="110" rx="20" fill="#3A3A4A" ${st}/><rect x="114" y="60" width="56" height="110" rx="20" fill="#3A3A4A" ${st}/><rect x="80" y="80" width="40" height="40" fill="#55556A" ${st}/><circle cx="58" cy="150" r="20" fill="#BFE2FF" ${s3}/><circle cx="142" cy="150" r="20" fill="#BFE2FF" ${s3}/>`,
+    "don't forget":`<rect x="30" y="20" width="140" height="160" rx="10" fill="#FFE07A" ${st}/><path d="M60 60h80M60 90h80M60 120h50" stroke="#8C97A6" stroke-width="6" stroke-linecap="round"/><text x="100" y="168" text-anchor="middle" ${F} font-size="44" fill="#E53935">!</text><circle cx="100" cy="20" r="10" fill="#E53935" ${s3}/>`,
+  });
+  /* U8L3 adventure scene */
+  Object.assign(Z,{
+    bridge:frame('#D6F0FF',wave(150,'#5FA8E6')+`<path d="M0 130q100-50 200 0" fill="none" stroke="#8B5A2B" stroke-width="12"/><path d="M0 100q100-50 200 0" fill="none" stroke="#C98B4E" stroke-width="5"/>${[20,50,80,110,140,170].map(x=>`<path d="M${x} ${100-Math.sin(x/200*Math.PI)*36}v30" stroke="#C98B4E" stroke-width="4"/>`).join('')}`),
+    path:frame('#D6F0FF',`<rect x="0" y="80" width="200" height="120" fill="#7CC35A"/><path d="M80 200q10-60 30-80t10-40h14q4 20-10 40t-14 80z" fill="#F2C46D" ${s3}/>`+pine(30,90,.6)+pine(170,100,.6)+pine(60,60,.4)+pine(150,60,.4)),
+    shelter:frame('#BFC8D6',`<path d="M10 190l90-110 90 110z" fill="#E53935" ${st}/><path d="M100 80v110" stroke="${O}" stroke-width="4"/><path d="M100 120l-26 70h52z" fill="#8B1F23" ${s3}/>`+[20,60,140,180,40,160].map((x,i)=>`<path d="M${x} ${20+i*12}l-6 14" stroke="#1E6FD9" stroke-width="4" stroke-linecap="round"/>`).join('')),
+    slippery:`<path d="M10 170q90-30 180 0v20H10z" fill="#5FA8E6" ${st}/>`+g(100,110,1.4,`<circle cx="0" cy="-30" r="12" fill="#FDB26B" ${s3}/><path d="M-12 0q0-18 12-18t12 18v10h-24z" fill="#2EA44F" ${s3}/><path d="M-6 10l-20 18M6 10l24 10M-12 -6l-20-10M12 -6l20-14" stroke="${O}" stroke-width="6" stroke-linecap="round"/>`,-18)+`<path d="M40 150q10-10 20 0M140 156q10-10 20 0" fill="none" stroke="#fff" stroke-width="4"/>`+spark(160,60,.8),
+    'cross the bridge':'',
+    'follow the path':'',
+    rain:frame('#BFC8D6',[20,50,80,110,140,170,35,95,155].map((x,i)=>`<path d="M${x} ${30+(i%3)*40}l-8 18" stroke="#1E6FD9" stroke-width="5" stroke-linecap="round"/>`).join('')),
+    'starts to rain':raw('rainy'),
+  });
+  Z['cross the bridge']=Z.bridge+g(100,96,1,`<circle cx="0" cy="-30" r="12" fill="#FDB26B" ${s3}/><path d="M-12 0q0-18 12-18t12 18v10h-24z" fill="#FFC83D" ${s3}/><path d="M-6 10v12M6 10v12" stroke="${O}" stroke-width="6" stroke-linecap="round"/>`)+arrowR(130,60,50,'#E53935');
+  Z['follow the path']=Z.path+arrowR(110,40,50,'#E53935').replace('M110 40h50','M110 40h50');
+  /* U8L4 final story */
+  Object.assign(Z,{
+    'planned a trip':at('map',0,20,130)+at('calendar',110,70,90),
+    'by train':Z.train,'saw a waterfall':raw('waterfall'),'it started to rain':raw('rainy'),'found a cave':raw('cave'),
+    'in the end':Z['in the end'],
+  });
   const svg0=B2.svg,has0=B2.has;
   B2.svg=(k,o)=>Z[k]?`<svg viewBox="0 0 200 200" aria-hidden="true"${o&&o.style?` style="${o.style}"`:''}>${Z[k]}</svg>`:svg0(k,o);
   B2.has=k=>!!Z[k]||has0(k);

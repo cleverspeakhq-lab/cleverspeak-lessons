@@ -188,7 +188,7 @@ Crew art in shared/b5/ is CUT from Jaypee's model sheets (2026-12-19), so it is 
 
 ## Book 4 Units 1 to 4 (My World, My Adventures)
 Temporary flat drawings in tools/b4_art.js (2026-12-20). Replace with real art when ready:
-- Book 4 cover: shared/books/book4-cover.jpg is a TEMPORARY cover made from the character art (full size /mnt/project-files/brand/book4-cover-temp.png). A real illustrated cover like Books 1-3 is needed.
+- Book 4 cover: DONE 2026-12-20, Marc's real cover (shared/books/book4-cover.jpg, full size /mnt/project-files/brand/book4-cover.png).
 - Hobbies: cycling, taking photos (camera), chess, basketball, baking, fishing, camping, gardening; tennis
 - Talents: roller skate, piano, "Hello!" bubble (speak English), juggling, drums, magic hat, guitar; talent star, practice, show, stage, costume
 - How often: 7-day calendar cards (every day, on weekends, once a week, twice a week) + 5-day "usually" strip
@@ -199,3 +199,19 @@ Temporary flat drawings in tools/b4_art.js (2026-12-20). Replace with real art w
 - Habitats and places: forest, ocean, desert, grassland, rainforest, the Arctic, habitat, mountain, waterfall, island, cave, volcano, beautiful, higher/deeper/wider
 - Helping nature: recycle, reuse, save water, plant trees, pick up litter, protect, turn off the lights, litter
 - No action poses for the characters (playing, cooking, climbing): face + picture used instead
+
+## Book 4 Units 5 to 8 (My World, My Adventures)
+Temporary flat drawings added to tools/b4_art.js (2026-12-20). Replace with real art when ready:
+- Problems: broken pencil, missing book, wet bag, lost key, torn page, flat ball, flashlight that doesn't work
+- Feelings and needs: thirsty, hungry, freezing, sore throat faces; snack, nap, warm drink
+- Help tasks: reach the shelf, look for my glasses, hold the box, move the table, tie my shoes, of course (green tick)
+- Solutions: look again, ask a friend, use another one, take a break, try again, be careful, lightbulb
+- Transport: train, plane, taxi, subway, ferry, on foot
+- Places: big city, countryside, castle, theme park
+- Journey: ticket, map, buy a ticket, pack a bag, check a map, get on, get off, arrive, leave
+- Trip: traveled, tried new food, enjoyed, exciting (roller coaster), souvenir, hotel
+- Celebrations: New Year, festival, parade, sports day medal, family day, fireworks, celebrate, decorate, invite friends, balloons, presents, banner, checklist
+- Opinions: best part star, funny, delicious, amazing, colorful, loud
+- Retelling: beginning/later/end timelines, remember, favorite moment, photo album
+- Adventure: adventure, explore, destination, activity grid, vote, choose signpost, flashlight, sunscreen, compass, sleeping bag, first aid kit, binoculars, don't forget note, bridge, path, shelter, slippery, cross the bridge, follow the path, planned a trip
+- Still no action poses for the characters: face + picture used instead

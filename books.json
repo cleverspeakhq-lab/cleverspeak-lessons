@@ -2584,7 +2584,7 @@
         "min": 8,
         "max": 11
       },
-      "status": "in_progress",
+      "status": "complete",
       "cover": "shared/books/book4-cover.jpg",
       "prior_knowledge": [
         "Everything in Books 1, 2 and 3.",
@@ -3070,6 +3070,461 @@
                 "We should recycle paper.",
                 "Let's pick up the litter.",
                 "We can save water."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "name": "What's the Matter?",
+          "label": "Unit 5 · What's the Matter?",
+          "lessons": [
+            {
+              "code": "B4U5L1",
+              "book": 4,
+              "unit": 5,
+              "lesson": 1,
+              "title": "What's the Problem?",
+              "folder": "b4u5l1/",
+              "goals": [
+                "Learn to name everyday problems.",
+                "Practice asking \"What's the matter?\"",
+                "Learn to explain a problem with \"My ___ is ___.\""
+              ],
+              "key_words": [
+                "a broken pencil",
+                "a missing book",
+                "a wet bag",
+                "a lost key",
+                "a torn page",
+                "a flat ball"
+              ],
+              "key_sentences": [
+                "What's the matter?",
+                "My pencil is broken.",
+                "I can't find my key.",
+                "It doesn't work."
+              ]
+            },
+            {
+              "code": "B4U5L2",
+              "book": 4,
+              "unit": 5,
+              "lesson": 2,
+              "title": "I Don't Feel Well",
+              "folder": "b4u5l2/",
+              "goals": [
+                "Learn to say how you feel: thirsty, hungry, freezing.",
+                "Practice saying what you need: \"I need a snack.\"",
+                "Practice checking on a friend: \"Are you OK?\""
+              ],
+              "key_words": [
+                "thirsty",
+                "hungry",
+                "freezing",
+                "a sore throat",
+                "a snack",
+                "a nap",
+                "a warm drink"
+              ],
+              "key_sentences": [
+                "Are you OK?",
+                "I feel thirsty.",
+                "I have a sore throat.",
+                "I need a warm drink."
+              ]
+            },
+            {
+              "code": "B4U5L3",
+              "book": 4,
+              "unit": 5,
+              "lesson": 3,
+              "title": "Can You Help Me?",
+              "folder": "b4u5l3/",
+              "goals": [
+                "Learn to ask for help politely.",
+                "Practice saying \"I need help with ___.\"",
+                "Practice answering \"Sure.\" / \"Of course.\" and saying thank you."
+              ],
+              "key_words": [
+                "reach the shelf",
+                "look for my glasses",
+                "hold the box",
+                "move the table",
+                "tie my shoes",
+                "of course"
+              ],
+              "key_sentences": [
+                "Can you help me, please?",
+                "I need help with the box.",
+                "Of course. Here you are.",
+                "Thank you!"
+              ]
+            },
+            {
+              "code": "B4U5L4",
+              "book": 4,
+              "unit": 5,
+              "lesson": 4,
+              "title": "Let's Find a Solution",
+              "folder": "b4u5l4/",
+              "goals": [
+                "Learn to suggest simple solutions.",
+                "Practice \"Why don't you ___?\" and \"You can ___.\"",
+                "Practice answering \"That might help.\" / \"Good idea!\""
+              ],
+              "key_words": [
+                "look again",
+                "ask a friend",
+                "use another one",
+                "take a break",
+                "try again",
+                "be careful"
+              ],
+              "key_sentences": [
+                "Let's look again.",
+                "You can ask a friend.",
+                "Why don't you try again?",
+                "That might help."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "name": "Around the World",
+          "label": "Unit 6 · Around the World",
+          "lessons": [
+            {
+              "code": "B4U6L1",
+              "book": 4,
+              "unit": 6,
+              "lesson": 1,
+              "title": "How Do We Get There?",
+              "folder": "b4u6l1/",
+              "goals": [
+                "Learn to say how people travel.",
+                "Practice asking \"How do you get there?\"",
+                "Practice saying \"I go by ___.\" and \"on foot\"."
+              ],
+              "key_words": [
+                "by plane",
+                "by taxi",
+                "by subway",
+                "by ferry",
+                "on foot"
+              ],
+              "key_sentences": [
+                "How do you get there?",
+                "I go by train.",
+                "We can travel by plane."
+              ]
+            },
+            {
+              "code": "B4U6L2",
+              "book": 4,
+              "unit": 6,
+              "lesson": 2,
+              "title": "Where Would You Like to Go?",
+              "folder": "b4u6l2/",
+              "goals": [
+                "Learn to name places to visit.",
+                "Practice asking \"Where would you like to go?\"",
+                "Practice saying \"I'd like to visit ___.\" and \"I want to see ___.\""
+              ],
+              "key_words": [
+                "a big city",
+                "the countryside",
+                "a castle",
+                "a theme park"
+              ],
+              "key_sentences": [
+                "Where would you like to go?",
+                "I'd like to visit a castle.",
+                "I want to see the rides."
+              ]
+            },
+            {
+              "code": "B4U6L3",
+              "book": 4,
+              "unit": 6,
+              "lesson": 3,
+              "title": "Getting Around",
+              "folder": "b4u6l3/",
+              "goals": [
+                "Learn to say the steps of a journey.",
+                "Practice telling a journey with \"First\" and \"Then\".",
+                "Practice saying \"We get on / get off ___.\""
+              ],
+              "key_words": [
+                "buy a ticket",
+                "pack a bag",
+                "check a map",
+                "get on",
+                "get off",
+                "arrive",
+                "leave"
+              ],
+              "key_sentences": [
+                "First, we buy a ticket.",
+                "Then, we get on the train.",
+                "We get off at the station."
+              ]
+            },
+            {
+              "code": "B4U6L4",
+              "book": 4,
+              "unit": 6,
+              "lesson": 4,
+              "title": "A Trip to Remember",
+              "folder": "b4u6l4/",
+              "goals": [
+                "Learn to tell about a trip.",
+                "Practice \"We went to ___. We saw ___.\"",
+                "Practice saying how it was: \"It was exciting.\""
+              ],
+              "key_words": [
+                "traveled",
+                "tried new food",
+                "enjoyed",
+                "exciting",
+                "bought a souvenir",
+                "stayed at a hotel"
+              ],
+              "key_sentences": [
+                "We went to the beach.",
+                "We saw the sea.",
+                "We took photos there.",
+                "It was exciting."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "name": "A Special Day",
+          "label": "Unit 7 · A Special Day",
+          "lessons": [
+            {
+              "code": "B4U7L1",
+              "book": 4,
+              "unit": 7,
+              "lesson": 1,
+              "title": "A Day to Celebrate",
+              "folder": "b4u7l1/",
+              "goals": [
+                "Learn to name special days.",
+                "Practice saying \"We're celebrating ___.\"",
+                "Practice saying \"There is a ___.\""
+              ],
+              "key_words": [
+                "New Year",
+                "festival",
+                "parade",
+                "sports day",
+                "family day",
+                "fireworks",
+                "celebrate"
+              ],
+              "key_sentences": [
+                "It's a special day.",
+                "We're celebrating New Year.",
+                "There is a parade."
+              ]
+            },
+            {
+              "code": "B4U7L2",
+              "book": 4,
+              "unit": 7,
+              "lesson": 2,
+              "title": "Getting Ready",
+              "folder": "b4u7l2/",
+              "goals": [
+                "Learn to name party jobs.",
+                "Practice saying \"We need to ___.\"",
+                "Practice \"I can ___.\" and \"Please bring ___.\""
+              ],
+              "key_words": [
+                "decorate",
+                "invite friends",
+                "blow up balloons",
+                "wrap presents",
+                "make a banner"
+              ],
+              "key_sentences": [
+                "We need to decorate.",
+                "I can make the banner.",
+                "Please bring the balloons.",
+                "Let's get ready."
+              ]
+            },
+            {
+              "code": "B4U7L3",
+              "book": 4,
+              "unit": 7,
+              "lesson": 3,
+              "title": "What Was the Best Part?",
+              "folder": "b4u7l3/",
+              "goals": [
+                "Learn to say how something was.",
+                "Practice saying \"The best part was ___.\"",
+                "Practice asking a friend about their favorite moment."
+              ],
+              "key_words": [
+                "the best part",
+                "funny",
+                "delicious",
+                "amazing",
+                "colorful",
+                "loud"
+              ],
+              "key_sentences": [
+                "The best part was the music.",
+                "I enjoyed the games.",
+                "It was amazing.",
+                "My favorite moment was the fireworks."
+              ]
+            },
+            {
+              "code": "B4U7L4",
+              "book": 4,
+              "unit": 7,
+              "lesson": 4,
+              "title": "Let's Share Our Memories",
+              "folder": "b4u7l4/",
+              "goals": [
+                "Learn to retell a day in order.",
+                "Practice \"At the beginning\", \"Later\" and \"In the end\".",
+                "Practice ending with \"The best part was ___.\""
+              ],
+              "key_words": [
+                "at the beginning",
+                "later",
+                "in the end",
+                "remember",
+                "favorite moment",
+                "photo album"
+              ],
+              "key_sentences": [
+                "At the beginning, we decorated.",
+                "Later, we watched the parade.",
+                "In the end, we saw the fireworks.",
+                "The best part was the music."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "name": "Our Big Adventure",
+          "label": "Unit 8 · Our Big Adventure",
+          "lessons": [
+            {
+              "code": "B4U8L1",
+              "book": 4,
+              "unit": 8,
+              "lesson": 1,
+              "title": "Choose Our Adventure",
+              "folder": "b4u8l1/",
+              "goals": [
+                "Learn to talk about choosing an adventure.",
+                "Practice saying \"I think we should ___.\"",
+                "Practice giving a reason with \"because\"."
+              ],
+              "key_words": [
+                "adventure",
+                "explore",
+                "destination",
+                "activity",
+                "vote",
+                "choose"
+              ],
+              "key_sentences": [
+                "Let's go to the forest.",
+                "We can explore.",
+                "I think we should go to the beach.",
+                "Because it's exciting."
+              ]
+            },
+            {
+              "code": "B4U8L2",
+              "book": 4,
+              "unit": 8,
+              "lesson": 2,
+              "title": "Prepare for the Journey",
+              "folder": "b4u8l2/",
+              "goals": [
+                "Learn to name things to bring on a trip.",
+                "Practice saying \"We need to bring ___.\" and \"Don't forget ___.\"",
+                "Practice planning with \"First, we will ___.\""
+              ],
+              "key_words": [
+                "a flashlight",
+                "sunscreen",
+                "a compass",
+                "a sleeping bag",
+                "a first aid kit",
+                "binoculars"
+              ],
+              "key_sentences": [
+                "We need to bring a flashlight.",
+                "Don't forget the map.",
+                "First, we will take the bus.",
+                "Then, we will walk."
+              ]
+            },
+            {
+              "code": "B4U8L3",
+              "book": 4,
+              "unit": 8,
+              "lesson": 3,
+              "title": "The Adventure Begins",
+              "folder": "b4u8l3/",
+              "goals": [
+                "Learn to describe an adventure scene.",
+                "Practice describing what is happening: \"We can see ___.\"",
+                "Practice suggesting a next step with \"Let's ___.\""
+              ],
+              "key_words": [
+                "a bridge",
+                "a path",
+                "a shelter",
+                "slippery",
+                "cross the bridge",
+                "follow the path"
+              ],
+              "key_sentences": [
+                "We are walking.",
+                "We can see a bridge.",
+                "Suddenly, it starts to rain.",
+                "Let's find shelter."
+              ]
+            },
+            {
+              "code": "B4U8L4",
+              "book": 4,
+              "unit": 8,
+              "lesson": 4,
+              "title": "Our Big Adventure Story",
+              "folder": "b4u8l4/",
+              "goals": [
+                "Practice telling a whole story from pictures.",
+                "Practice \"First\", \"Then\", \"Suddenly\" and \"In the end\".",
+                "Practice answering a question and asking one back."
+              ],
+              "key_words": [
+                "planned a trip",
+                "traveled by train",
+                "saw a waterfall",
+                "it started to rain",
+                "found a cave",
+                "in the end"
+              ],
+              "key_sentences": [
+                "First, we planned a trip.",
+                "Then, we traveled by train.",
+                "Suddenly, it started to rain.",
+                "In the end, we found a cave."
               ]
             }
           ]
