@@ -15,3 +15,5 @@ Unit 3 voice file list: `node tools/audio_u3.js` (already added to AUDIO.md).
 Unit 4 (Home) drawings: family portraits, foods, plates, lids, like/don't-like thumbs and the home backdrop (`CSObj.home()`) are in `shared/objects.js`. Unit 4 voice file list: `node tools/audio_u4.js` (already added to AUDIO.md).
 
 Basic style trial (2026-12-18): `b1u8l3-basic/` is Unit 8 Lesson 3 as clean book pages (type label, one English instruction, one big picture, fixed speech bubbles, the words the child needs), with the same teacher panel. Source: `tools/u8/b1u8l3-basic.js` (its look lives in that file). `tools/build.py` also builds lesson files with a suffix, like `b1u8l3-basic.js`. Not linked from the lessons page yet.
+
+Book and lesson list for the Cleverspeak app: `books.json` (books, units, lessons, parent-friendly goals, key words and sentences, placement notes). Update it whenever a book, unit or lesson is added or renamed, then run `python3 tools/check_books.py` (checks titles and folders against the lessons page, goal wording and American spelling).
