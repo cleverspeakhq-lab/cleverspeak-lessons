@@ -1,6 +1,6 @@
-// SEARCH: An interactive online English lesson for older beginners (Book 4, comic style): What's your name? How are you? Where are you from? What about you? The crew get together and the student joins a real first conversation, a comic about asking back, a Keep the Conversation Going speaking game, a meet-the-crew challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
-// Book 4 Unit 1 Lesson 4 "Our First Conversation" (Jaypee's brief, 2026-12-19). Unit review: no new words except "What about you?"
-const SP={id:'b4u1l4',title:"Our First Conversation",num:4,
+// SEARCH: An interactive online English lesson for older beginners (Book 5, comic style): What's your name? How are you? Where are you from? What about you? The crew get together and the student joins a real first conversation, a comic about asking back, a Keep the Conversation Going speaking game, a meet-the-crew challenge, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// Book 5 Unit 1 Lesson 4 "Our First Conversation" (Jaypee's brief, 2026-12-19). Unit review: no new words except "What about you?"
+const SP={id:'b5u1l4',title:"Our First Conversation",num:4,
  goal:"What's your name? / How are you? / Where are you from? / What about you?",frames:["What's your name?",'How are you?','Where are you from?','What about you?'],
  words:[{k:'name',t:"What's your name?"},{k:'how',t:'How are you?'},{k:'from',t:'Where are you from?'}],
  s1:{line:'The crew gets together! Say hi.',bub:[['lucy','Hi!'],['june',"What's your name?"],['mark','How are you?']]},
@@ -28,7 +28,7 @@ const SP={id:'b4u1l4',title:"Our First Conversation",num:4,
 };
 const _M=b2xMake(SP);
 const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,FACE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=_M;
-const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 4 (comic art is drawn by the slides)
+const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 5 (comic art is drawn by the slides)
 const STATE0=()=>Object.assign(_M.STATE0(),{active:'mj',expr:{}});
 SLIDES.forEach(s=>{if(s.n===3)s.type='story';if(s.n===2)s.line='Three questions. Answer them!';});
 LINES.p4a={t:"Hi! What's your name?",f:'happy'};LINES.p4b={t:'Where are you from?',f:'happy'};LINES.p4c={t:"I'm from Sydney.",f:'happy'};

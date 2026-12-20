@@ -176,12 +176,12 @@ Temporary flat drawings in tools/b3_art2.js. Replace with final art when ready:
 - Spelling: cat, bus, sun + letter tiles
 - No action poses for the characters (doing chores, swimming, spelling): face + picture used instead
 
-## Book 4 Unit 1 (Meet the Crew, comic series)
-Crew art in shared/b4/ is CUT from Jaypee's model sheets (2026-12-19), so it is small (about 330 px wide, upscaled 3x). Replace with the full-size transparent PNGs when ready (same file names):
+## Book 5 Unit 1 (Meet the Crew, comic series)
+Crew art in shared/b5/ is CUT from Jaypee's model sheets (2026-12-19), so it is small (about 330 px wide, upscaled 3x). Replace with the full-size transparent PNGs when ready (same file names):
 - Poses per character: <name>_stand / talk / think / cheer / point / wave / books / listen / ball / thumbs / arms (only the ones on each sheet)
-- Head close-ups: shared/b4/heads/<name>_<expression>.png (the 10 expressions on each sheet)
+- Head close-ups: shared/b5/heads/<name>_<expression>.png (the 10 expressions on each sheet)
 - NEEDED: a "tired" face for every character (MJ uses her "sad" face, the others "worried")
 - NEEDED: a waving pose for MJ, Mark, Nell and June (only Lucy has one), and a full-crew comic scene without the name labels
 - group.jpg = the group picture from the character upload, name labels cropped off
-- Example place postcards (Tokyo, London, Sydney, New York, "somewhere else") are simple drawings in tools/b4_comic.js
+- Example place postcards (Tokyo, London, Sydney, New York, "somewhere else") are simple drawings in tools/b5_comic.js
 - Mark's shirt and scarf show the real Arsenal name and crest (trademark): a made-up team crest is safer for a product we sell
