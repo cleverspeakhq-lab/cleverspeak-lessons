@@ -56,7 +56,7 @@ function recapStage(add){c4bg(add,'paper');add(c4pan(30,140,600,420,BOOKART(588,
 function renderSlide(n,add){({1:render1,2:render2,3:render3,4:render4,5:render5,6:render6})[n](add);}
 function BOOKART(w,h){return SP.book===5?c4grpOn('all',w,h,1.05):`<img src="../shared/crew/book${SP.book}-crew.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0">`;}
 c4cover=function(add){const L=LESSON.title.length,fs=L>26?72:L>18?84:104;add(`<div class="c4cover"><div class="c4rays"></div>
-  <div class="c4p" style="left:800px;top:90px;width:760px;height:640px;transform:rotate(2deg)"><div class="in">${BOOKART(748,628)}</div></div>
+  ${SP.book===5?`<div class="c4p" style="left:800px;top:150px;width:760px;height:500px;transform:rotate(2deg)"><div class="in">${c4grp('50% 0')}</div></div>`:`<div class="c4p" style="left:800px;top:90px;width:760px;height:640px;transform:rotate(2deg)"><div class="in">${BOOKART(748,628)}</div></div>`}
   <img src="${A}logo-white.png" alt="Cleverspeak" style="position:absolute;left:70px;top:60px;height:84px;z-index:7">
   <div style="position:absolute;left:70px;top:190px;z-index:7;font:400 44px Bangers,Impact,sans-serif;letter-spacing:3px;color:#FFD84D">BOOK ${SP.book} · ${T(SP.bookName.toUpperCase())}</div>
   <div style="position:absolute;left:60px;top:270px;width:700px;height:330px;z-index:7;display:flex;flex-direction:column;gap:34px;align-items:flex-start"><div class="c4ttl" style="position:relative;max-width:690px;font-size:${fs}px">${T(LESSON.title)}</div>

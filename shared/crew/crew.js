@@ -268,7 +268,7 @@ const c4you=(x,y,t,o)=>{o=o||{};return `<div class="bbb you" style="left:${x}px;
 var c4cover=function(add){add(`<div class="c4cover"><div class="c4rays"></div>
   <div class="c4p" style="left:690px;top:120px;width:860px;height:560px;transform:rotate(2deg)"><div class="in">${c4grp('50% 18%')}</div></div>
   <img src="${A}logo-white.png" alt="Cleverspeak" style="position:absolute;left:70px;top:60px;height:84px;z-index:7">
-  <div style="position:absolute;left:70px;top:200px;z-index:7;font:400 44px Bangers,Impact,sans-serif;letter-spacing:3px;color:#FFD84D">BOOK ${C4BU()[0]} · LIFE WITH THE CREW</div>
+  <div style="position:absolute;left:70px;top:200px;z-index:7;font:400 44px Bangers,Impact,sans-serif;letter-spacing:3px;color:#FFD84D">BOOK ${C4BU()[0]} · MEET THE CREW</div>
   <div class="c4ttl" style="left:60px;top:280px;max-width:640px;font-size:${LESSON.title.length>16?84:104}px">${T(LESSON.title)}</div>
   <div style="position:absolute;left:70px;top:${LESSON.title.length>16?520:470}px;z-index:7;font:900 40px Nunito,system-ui,sans-serif;color:#fff">Unit ${C4BU()[1]} · Lesson ${LESSON.num}</div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:#FFD84D;border-top:6px solid #111;z-index:6;display:flex;align-items:center;gap:26px;padding-left:70px">${ORDER.map(c=>`<span style="font:400 40px Permanent Marker,'Comic Neue',sans-serif;background:${C4COL[c]};border:3px solid #111;padding:0 18px;transform:rotate(${c.length%2?-3:3}deg)">${CH[c].name}</span>`).join('')}</div></div>`);}
@@ -686,7 +686,7 @@ function recapStage(add){c4bg(add,'paper');add(c4pan(30,140,600,420,BOOKART(588,
 function renderSlide(n,add){({1:render1,2:render2,3:render3,4:render4,5:render5,6:render6})[n](add);}
 function BOOKART(w,h){return SP.book===5?c4grpOn('all',w,h,1.05):`<img src="../shared/crew/book${SP.book}-crew.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0">`;}
 c4cover=function(add){const L=LESSON.title.length,fs=L>26?72:L>18?84:104;add(`<div class="c4cover"><div class="c4rays"></div>
-  <div class="c4p" style="left:800px;top:90px;width:760px;height:640px;transform:rotate(2deg)"><div class="in">${BOOKART(748,628)}</div></div>
+  ${SP.book===5?`<div class="c4p" style="left:800px;top:150px;width:760px;height:500px;transform:rotate(2deg)"><div class="in">${c4grp('50% 0')}</div></div>`:`<div class="c4p" style="left:800px;top:90px;width:760px;height:640px;transform:rotate(2deg)"><div class="in">${BOOKART(748,628)}</div></div>`}
   <img src="${A}logo-white.png" alt="Cleverspeak" style="position:absolute;left:70px;top:60px;height:84px;z-index:7">
   <div style="position:absolute;left:70px;top:190px;z-index:7;font:400 44px Bangers,Impact,sans-serif;letter-spacing:3px;color:#FFD84D">BOOK ${SP.book} · ${T(SP.bookName.toUpperCase())}</div>
   <div style="position:absolute;left:60px;top:270px;width:700px;height:330px;z-index:7;display:flex;flex-direction:column;gap:34px;align-items:flex-start"><div class="c4ttl" style="position:relative;max-width:690px;font-size:${fs}px">${T(LESSON.title)}</div>

@@ -176,7 +176,7 @@ Temporary flat drawings in tools/b3_art2.js. Replace with final art when ready:
 - Spelling: cat, bus, sun + letter tiles
 - No action poses for the characters (doing chores, swimming, spelling): face + picture used instead
 
-## Book 5 Unit 1 (comic series; the book is now called Life with the Crew)
+## Book 5 Unit 1 (Meet the Crew, comic series)
 Crew art in shared/b5/ is CUT from Jaypee's model sheets (2026-12-19), so it is small (about 330 px wide, upscaled 3x). Replace with the full-size transparent PNGs when ready (same file names):
 - Poses per character: <name>_stand / talk / think / cheer / point / wave / books / listen / ball / thumbs / arms (only the ones on each sheet)
 - Head close-ups: shared/b5/heads/<name>_<expression>.png (the 10 expressions on each sheet)
@@ -217,7 +217,6 @@ Temporary flat drawings added to tools/b4_art.js (2026-12-20). Replace with real
 - Still no action poses for the characters: face + picture used instead
 
 ## Books 5 to 8 (comic series, 2026-12-23)
-- Book 5 cover: TEMPORARY. The old cover with the new title "Life with the Crew" painted over it. Replace shared/books/book5-cover.jpg (800x1200) when the real one arrives.
 - Word pictures are free Microsoft Fluent Emoji (MIT) in shared/crew/icons.js. Replace with Cleverspeak drawings if wanted.
 - Comic panels reuse the crew faces and poses in shared/b5/ on simple drawn backgrounds. NEEDED: action poses (cooking, cycling, carrying, painting, presenting) and full comic scenes per unit.
 - Mark's shirt in shared/b5/ still shows the real Arsenal badge. The new covers use a made-up badge; redraw the poses to match before selling the books.
