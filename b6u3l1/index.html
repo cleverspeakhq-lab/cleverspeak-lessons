@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's Near Here? Book 6 Unit 3 Lesson 1</title>
+<meta name="claude:search" content="An interactive online English lesson for older beginners (Book 6, comic style): Name common places and describe location. Is there a ___ near here? Yes, it's next to the ___. The ___ is opposite the ___.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/crew/crew.css?v=c9530d3b">
+</head>
+<body>
+<script>window.addEventListener('error',function(){if(document.getElementById('oops'))return;var d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#16223F;font:16px sans-serif;padding:12px 16px;text-align:center';d.textContent='Something did not load in this browser. Please open the lesson in Google Chrome or Microsoft Edge on a computer.';document.body.appendChild(d);});</script>
+
+<section id="pick" hidden>
+  <div class="box">
+    <h1>What's Near Here?</h1>
+    <p>Book 6 · Unit 3 · Lesson 1 · 25 minutes</p>
+    <div class="roles">
+      <button class="role main" data-role="pip" id="pipBtn" hidden style="grid-column:1/-1"><b>Start lesson with a floating teacher panel</b><span>A small panel floats on top of everything. Move it anywhere. It is not shown when you share this window.</span></button>
+      <a class="role" id="tabLink" href="https://cleverspeakhq-lab.github.io/cleverspeak-lessons/b6u3l1/#teacher" target="_blank" rel="noopener"><b>1. Open teacher panel ↗</b><span>Opens in a new tab. Drag that tab out into its own window and keep it on your side.</span></a>
+      <button class="role main" data-role="student"><b>2. Start student screen</b><span>This window becomes the screen you share with the student.</span></button>
+    </div>
+    <p class="small">Share only the student window, with its sound. The teacher panel never appears on it. If step 1 opens nothing, open this lesson's link in a new window and add <b>#teacher</b> to the end of the address.</p>
+  </div>
+</section>
+
+<section id="studentView" hidden>
+  <div class="stageWrap" id="stageWrap">
+    <div class="stage" id="stage"></div>
+  </div>
+  <button id="reopen" hidden title="Bring back the teacher panel (or press T)" aria-label="Bring back the teacher panel">T</button>
+</section>
+
+<section id="teacherView" hidden></section>
+
+<script src="../shared/objects.js"></script>
+<script src="../shared/pen.js"></script>
+<script src="../shared/steps.js"></script>
+<script src="../shared/translate.js"></script>
+<script src="../shared/rewards.js"></script>
+<script src="../shared/crew/icons.js?v=c9530d3b"></script>
+<script src="../shared/crew/crew.js?v=c9530d3b"></script>
+<script>
+CSCrew({"t": "What's Near Here?", "o": "Name common places and describe location.", "core": ["Is there a ___ near here?", "Yes, it's next to the ___.", "The ___ is opposite the ___."], "w": "📚 library | 🥐 bakery | 💊 pharmacy | 🚉 station | %across opposite | %nextto next to", "s": "Nell has a map of a new part of town. What can the crew find?", "s1": {"bg": "street", "cap": "A new part of town", "l": "mark.happy: Is there a bakery near here? ^🥐 | nell.happy: Yes, it's next to the park. ^🗺️ | lucy.happy: The library is opposite the station! ^📚", "you": "What is near your home?"}, "s3": {"l": "mark.happy: Is there a bakery near here? | nell.happy: Yes, it's next to the park. ^🥐 | june.confused: Where's the pharmacy? ^💊 | nell.happy: It's opposite the station. ^🚉"}, "p": {"l": "Ask about a place. Then say where it is.", "m": "nell.happy: The bakery is next to the park.", "f": "The ___ is ___ the park.", "a": "📚 library | 🥐 bakery | 💊 pharmacy | 🚉 station", "b": "%nextto next to | %across opposite | %near near"}, "g": {"k": "place", "n": "Map Finder", "l": "Tap a place on the map. Say where it is!", "q": "Is there a ___ near here?", "h": "mark", "say": ["It's next to the ___.", "It's opposite the ___."], "m": "🌳 park @0,0 | 🥐 bakery @1,0 | 🚉 station @3,0 | 📚 library @3,1 | 💊 pharmacy @1,1 | 🏦 bank @0,2 | ☕ café @2,2", "r": "bakery > Yes, it's next to the park. | library > Yes, it's opposite the station. | pharmacy > Yes, it's opposite the bakery. | café > Yes, it's near the pharmacy."}, "y": {"l": "Tell Nell about a place near your home or school.", "b": "nell.happy: Is there a park near here?", "r": ["Is it next to the school?", "I want to go there!", "What's opposite it?"], "a": "🌳 park | 🥐 bakery | 📚 library | 🚉 station", "say": ["Is there a ___ near here?", "It's next to ___.", "It's opposite ___."]}, "x": "What can you do there?", "tip": "Talk about places, not home addresses.", "bd": ["Asked “Is there a …?”", "Said “next to”", "Said “opposite”"], "go": ["Learn to ask where places are.", "Practice “It's next to the park.”"], "id": "b6u3l1", "num": 1, "book": 6, "unit": 3, "bookName": "My World, My Voice", "unitName": "Around Our Town"});
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is It Far? Book 7 Unit 4 Lesson 2</title>
+<meta name="claude:search" content="An interactive online English lesson for older beginners (Book 7, comic style): Ask whether a destination is near and respond using a map prompt. Is it near here? It's close. It's a little far. It's about ten minutes away.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/crew/crew.css?v=c9530d3b">
+</head>
+<body>
+<script>window.addEventListener('error',function(){if(document.getElementById('oops'))return;var d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#16223F;font:16px sans-serif;padding:12px 16px;text-align:center';d.textContent='Something did not load in this browser. Please open the lesson in Google Chrome or Microsoft Edge on a computer.';document.body.appendChild(d);});</script>
+
+<section id="pick" hidden>
+  <div class="box">
+    <h1>Is It Far?</h1>
+    <p>Book 7 · Unit 4 · Lesson 2 · 25 minutes</p>
+    <div class="roles">
+      <button class="role main" data-role="pip" id="pipBtn" hidden style="grid-column:1/-1"><b>Start lesson with a floating teacher panel</b><span>A small panel floats on top of everything. Move it anywhere. It is not shown when you share this window.</span></button>
+      <a class="role" id="tabLink" href="https://cleverspeakhq-lab.github.io/cleverspeak-lessons/b7u4l2/#teacher" target="_blank" rel="noopener"><b>1. Open teacher panel ↗</b><span>Opens in a new tab. Drag that tab out into its own window and keep it on your side.</span></a>
+      <button class="role main" data-role="student"><b>2. Start student screen</b><span>This window becomes the screen you share with the student.</span></button>
+    </div>
+    <p class="small">Share only the student window, with its sound. The teacher panel never appears on it. If step 1 opens nothing, open this lesson's link in a new window and add <b>#teacher</b> to the end of the address.</p>
+  </div>
+</section>
+
+<section id="studentView" hidden>
+  <div class="stageWrap" id="stageWrap">
+    <div class="stage" id="stage"></div>
+  </div>
+  <button id="reopen" hidden title="Bring back the teacher panel (or press T)" aria-label="Bring back the teacher panel">T</button>
+</section>
+
+<section id="teacherView" hidden></section>
+
+<script src="../shared/objects.js"></script>
+<script src="../shared/pen.js"></script>
+<script src="../shared/steps.js"></script>
+<script src="../shared/translate.js"></script>
+<script src="../shared/rewards.js"></script>
+<script src="../shared/crew/icons.js?v=c9530d3b"></script>
+<script src="../shared/crew/crew.js?v=c9530d3b"></script>
+<script>
+CSCrew({"t": "Is It Far?", "o": "Ask whether a destination is near and respond using a map prompt.", "core": ["Is it near here?", "It's close.", "It's a little far.", "It's about ten minutes away."], "w": "%near close | %far far | ⏱️ minutes | 🚶 walk | 📍 here", "s": "Lucy's feet hurt. Is the park far? Can they walk there?", "s1": {"bg": "street", "cap": "Tired feet", "l": "lucy.worried: Is the park near here? ^🌳 | mark.happy: It's close! About ten minutes away. | june.surprised: Ten minutes? That's a little far!", "you": "Is your school near your home?"}, "s3": {"l": "lucy.worried: Is the park near here? ^🌳 | mark.happy: Yes, it's close. | lucy.thinking: How far is it? | mark.excited: It's about ten minutes away. ^⏱️"}, "p": {"l": "Is it near or far? Say how many minutes!", "m": "mark.happy: The park is close. It's about five minutes away.", "f": "The ___ is about ___ away.", "a": "🌳 park | 🏫 school | 🏖️ beach | ✈️ airport", "b": "=5 five minutes | =20 twenty minutes | =1h an hour"}, "g": {"k": "ask", "n": "Near or Far", "l": "Pick a place. Ask if it's near!", "say": ["Is the ___ near here?", "How far is it?"], "bg": "street", "h": "mark", "r": "🌳 Is the park near here? > mark.happy: Yes, it's close. Five minutes! ^🚶 | 🏖️ Is the beach near here? > nell.surprised: No, it's far. An hour by bus! ^🚌 | 📚 Is the library near here? > lucy.happy: Yes! It's about ten minutes away. ^🚶 | 🦁 Is the zoo near here? > mj.happy: It's a little far. Let's take the train. ^🚆 | 🍜 Is the noodle shop near here? > june.laughing: Yes! I can smell it! ^👃"}, "y": {"l": "Talk with Lucy about places near your home.", "b": "lucy.happy: Is there a nice park near your home?", "r": ["How many minutes is it?", "Can you walk there?", "That's not far!"], "a": "🌳 park | 🏫 school | 🏪 store | 🚉 station", "say": ["It's close.", "It's a little far.", "It's about ___ away."]}, "x": "What's the farthest place you go every week?", "bd": ["Asked “Is it near here?”", "Said “close” or “far”", "Said how many minutes"], "go": ["Learn to say how far a place is.", "Practice “It's about ten minutes away.”"], "id": "b7u4l2", "num": 2, "book": 7, "unit": 4, "bookName": "The World Around Us", "unitName": "Getting Around"});
+</script>
+</body>
+</html>

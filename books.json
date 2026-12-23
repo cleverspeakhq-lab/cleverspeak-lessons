@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "base_url": "https://cleverspeakhq-lab.github.io/cleverspeak-lessons/",
   "notes": [
     "Paths (cover, folder) are relative to base_url.",
@@ -3540,16 +3540,18 @@
         "min": 12,
         "max": 14
       },
-      "status": "in_progress",
+      "status": "complete",
       "cover": "shared/books/book5-cover.jpg",
       "prior_knowledge": [
-        "Little or no English is needed. Book 5 starts again from the basics for older students.",
-        "It helps if the student knows the alphabet and can read short, simple words."
+        "Everyday words for school, food, family and free time.",
+        "Simple sentences like \"I like music.\" and \"I play soccer.\"",
+        "It helps if the student can read short, simple sentences."
       ],
       "placement": [
         "Use Book 5 instead of the earlier books for students aged 12 to 14 who are beginners.",
-        "Start here if the student can say only a few words, or can say hello but cannot hold a short conversation.",
-        "If the student already talks easily about their day and about yesterday, Book 5 Unit 1 will feel easy for them."
+        "Unit 1 is about names, places and feelings. Start there if the student cannot introduce themselves yet.",
+        "Unit 2 goes straight to \"Yesterday, I played ...\", so start there if the student can already say what they like and do.",
+        "If the student knows only a few words, plan extra practice of everyday words between Unit 1 and Unit 2."
       ],
       "units": [
         {
@@ -3659,45 +3661,3376 @@
         },
         {
           "number": 2,
-          "name": "School Days",
-          "label": "Unit 2 · School Days",
-          "lessons": []
+          "name": "Experiences and Memories",
+          "label": "Unit 2 · Experiences and Memories",
+          "lessons": [
+            {
+              "code": "B5U2L1",
+              "book": 5,
+              "unit": 2,
+              "lesson": 1,
+              "title": "Yesterday",
+              "folder": "b5u2l1/",
+              "goals": [
+                "Learn to say what you did yesterday.",
+                "Practice using “played,” “watched” and “drew.”"
+              ],
+              "key_words": [
+                "played",
+                "watched",
+                "drew",
+                "stayed home",
+                "yesterday"
+              ],
+              "key_sentences": [
+                "Yesterday, I played soccer.",
+                "I watched a movie.",
+                "I stayed home."
+              ]
+            },
+            {
+              "code": "B5U2L2",
+              "book": 5,
+              "unit": 2,
+              "lesson": 2,
+              "title": "A Fun Day",
+              "folder": "b5u2l2/",
+              "goals": [
+                "Learn to say how a day was.",
+                "Practice saying who you were with."
+              ],
+              "key_words": [
+                "fun",
+                "great",
+                "exciting",
+                "with my friend",
+                "with my family"
+              ],
+              "key_sentences": [
+                "It was fun.",
+                "It was great.",
+                "I was with my cousin.",
+                "We played soccer."
+              ]
+            },
+            {
+              "code": "B5U2L3",
+              "book": 5,
+              "unit": 2,
+              "lesson": 3,
+              "title": "Where Did You Go?",
+              "folder": "b5u2l3/",
+              "goals": [
+                "Learn to say where you went.",
+                "Practice asking “Did you go to the zoo?”"
+              ],
+              "key_words": [
+                "park",
+                "zoo",
+                "mall",
+                "beach",
+                "with my family"
+              ],
+              "key_sentences": [
+                "I went to the beach.",
+                "I went with my family.",
+                "Did you go to the zoo?"
+              ]
+            },
+            {
+              "code": "B5U2L4",
+              "book": 5,
+              "unit": 2,
+              "lesson": 4,
+              "title": "Tell Me About It",
+              "folder": "b5u2l4/",
+              "goals": [
+                "Learn to tell a short story in order.",
+                "Practice using “first” and “then.”"
+              ],
+              "key_words": [
+                "first",
+                "then",
+                "played",
+                "ate",
+                "fun"
+              ],
+              "key_sentences": [
+                "First, we went to the park.",
+                "Then, we played soccer.",
+                "It was fun.",
+                "What about you?"
+              ]
+            }
+          ]
         },
         {
           "number": 3,
-          "name": "After School",
-          "label": "Unit 3 · After School",
-          "lessons": []
+          "name": "Making Plans",
+          "label": "Unit 3 · Making Plans",
+          "lessons": [
+            {
+              "code": "B5U3L1",
+              "book": 5,
+              "unit": 3,
+              "lesson": 1,
+              "title": "What Shall We Do?",
+              "folder": "b5u3l1/",
+              "goals": [
+                "Learn to suggest something to do.",
+                "Practice saying “Let's…” and “Good idea!”"
+              ],
+              "key_words": [
+                "play a game",
+                "draw",
+                "watch a movie",
+                "go outside"
+              ],
+              "key_sentences": [
+                "Let's play a game!",
+                "We can play soccer outside.",
+                "Good idea!"
+              ]
+            },
+            {
+              "code": "B5U3L2",
+              "book": 5,
+              "unit": 3,
+              "lesson": 2,
+              "title": "Are You Free?",
+              "folder": "b5u3l2/",
+              "goals": [
+                "Learn to ask if a friend is free.",
+                "Practice saying you are free or busy."
+              ],
+              "key_words": [
+                "Monday",
+                "Tuesday",
+                "Saturday",
+                "free",
+                "busy"
+              ],
+              "key_sentences": [
+                "Are you free on Saturday?",
+                "Yes, I am.",
+                "Sorry, I'm busy."
+              ]
+            },
+            {
+              "code": "B5U3L3",
+              "book": 5,
+              "unit": 3,
+              "lesson": 3,
+              "title": "Let's Meet Up",
+              "folder": "b5u3l3/",
+              "goals": [
+                "Learn to say where and when to meet.",
+                "Practice asking “What time?”"
+              ],
+              "key_words": [
+                "park",
+                "café",
+                "school gate",
+                "at three",
+                "at four",
+                "see you"
+              ],
+              "key_sentences": [
+                "Let's meet at the park at three.",
+                "What time?",
+                "At three.",
+                "See you!"
+              ]
+            },
+            {
+              "code": "B5U3L4",
+              "book": 5,
+              "unit": 3,
+              "lesson": 4,
+              "title": "Our Weekend Plan",
+              "folder": "b5u3l4/",
+              "goals": [
+                "Learn to talk about your weekend plan.",
+                "Practice asking “What are you going to do?”"
+              ],
+              "key_words": [
+                "see friends",
+                "watch a movie",
+                "visit Grandma",
+                "play soccer",
+                "the weekend"
+              ],
+              "key_sentences": [
+                "I'm going to visit my cousin.",
+                "We're going to watch a movie.",
+                "What are you going to do?"
+              ]
+            }
+          ]
         },
         {
           "number": 4,
-          "name": "Food and Friends",
-          "label": "Unit 4 · Food and Friends",
-          "lessons": []
+          "name": "Talking Together",
+          "label": "Unit 4 · Talking Together",
+          "lessons": [
+            {
+              "code": "B5U4L1",
+              "book": 5,
+              "unit": 4,
+              "lesson": 1,
+              "title": "Ask Me a Question",
+              "folder": "b5u4l1/",
+              "goals": [
+                "Learn to ask a friend simple questions.",
+                "Practice answering “What do you like?”"
+              ],
+              "key_words": [
+                "what",
+                "where",
+                "live",
+                "like",
+                "after school"
+              ],
+              "key_sentences": [
+                "What do you like?",
+                "Where do you live?",
+                "What do you do after school?"
+              ]
+            },
+            {
+              "code": "B5U4L2",
+              "book": 5,
+              "unit": 4,
+              "lesson": 2,
+              "title": "Tell Me More",
+              "folder": "b5u4l2/",
+              "goals": [
+                "Learn to add more to your answer.",
+                "Practice saying who you do things with and when."
+              ],
+              "key_words": [
+                "with my friend",
+                "with my family",
+                "on Saturday",
+                "after school"
+              ],
+              "key_sentences": [
+                "I like soccer.",
+                "I do it with my friends.",
+                "I do it on ..."
+              ]
+            },
+            {
+              "code": "B5U4L3",
+              "book": 5,
+              "unit": 4,
+              "lesson": 3,
+              "title": "Me Too!",
+              "folder": "b5u4l3/",
+              "goals": [
+                "Learn to react when a friend tells you something.",
+                "Practice saying “Me too!” and “Really?”"
+              ],
+              "key_words": [
+                "Me too!",
+                "Really?",
+                "That's great!",
+                "I like that, too."
+              ],
+              "key_sentences": [
+                "Me too!",
+                "Really?",
+                "That's great!",
+                "I like that, too."
+              ]
+            },
+            {
+              "code": "B5U4L4",
+              "book": 5,
+              "unit": 4,
+              "lesson": 4,
+              "title": "A Chat with a Friend",
+              "folder": "b5u4l4/",
+              "goals": [
+                "Learn to keep a chat going.",
+                "Practice asking “What about you?”"
+              ],
+              "key_words": [
+                "What about you?",
+                "And you?",
+                "That's fun.",
+                "Tell me more."
+              ],
+              "key_sentences": [
+                "What about you?",
+                "And you?",
+                "That's fun.",
+                "Tell me more."
+              ]
+            }
+          ]
         },
         {
           "number": 5,
-          "name": "Around Town",
-          "label": "Unit 5 · Around Town",
-          "lessons": []
+          "name": "Everyday Problems",
+          "label": "Unit 5 · Everyday Problems",
+          "lessons": [
+            {
+              "code": "B5U5L1",
+              "book": 5,
+              "unit": 5,
+              "lesson": 1,
+              "title": "What's Wrong?",
+              "folder": "b5u5l1/",
+              "goals": [
+                "Learn to say what is wrong.",
+                "Practice “I can't find my book” and “It doesn't work.”"
+              ],
+              "key_words": [
+                "can't find",
+                "doesn't work",
+                "stuck",
+                "pencil",
+                "book",
+                "bag"
+              ],
+              "key_sentences": [
+                "I can't find my pencil!",
+                "It doesn't work.",
+                "I'm stuck."
+              ]
+            },
+            {
+              "code": "B5U5L2",
+              "book": 5,
+              "unit": 5,
+              "lesson": 2,
+              "title": "Can You Help Me?",
+              "folder": "b5u5l2/",
+              "goals": [
+                "Learn to ask for help politely.",
+                "Practice saying “I need help with my bag.”"
+              ],
+              "key_words": [
+                "help",
+                "open",
+                "carry",
+                "find",
+                "show me"
+              ],
+              "key_sentences": [
+                "Can you help me?",
+                "I need help with my books.",
+                "Sure!"
+              ]
+            },
+            {
+              "code": "B5U5L3",
+              "book": 5,
+              "unit": 5,
+              "lesson": 3,
+              "title": "Let's Try This",
+              "folder": "b5u5l3/",
+              "goals": [
+                "Learn to give a friend a simple idea.",
+                "Practice “Let's try …” and “Good idea.”"
+              ],
+              "key_words": [
+                "look in the bag",
+                "check the desk",
+                "ask a friend",
+                "let's try"
+              ],
+              "key_sentences": [
+                "Let's try the bag!",
+                "We can look under the desk.",
+                "Good idea.",
+                "Thank you!"
+              ]
+            },
+            {
+              "code": "B5U5L4",
+              "book": 5,
+              "unit": 5,
+              "lesson": 4,
+              "title": "We Can Fix It",
+              "folder": "b5u5l4/",
+              "goals": [
+                "Learn to explain a problem and fix it together.",
+                "Practice “Can you help me?” and “Let's try tape.”"
+              ],
+              "key_words": [
+                "problem",
+                "help",
+                "tape",
+                "paper",
+                "let's try"
+              ],
+              "key_sentences": [
+                "I have a problem.",
+                "Can you help me?",
+                "Let's try tape."
+              ]
+            }
+          ]
         },
         {
           "number": 6,
-          "name": "Plans and Invitations",
-          "label": "Unit 6 · Plans and Invitations",
-          "lessons": []
+          "name": "Let's Make Something",
+          "label": "Unit 6 · Let's Make Something",
+          "lessons": [
+            {
+              "code": "B5U6L1",
+              "book": 5,
+              "unit": 6,
+              "lesson": 1,
+              "title": "What Do We Need?",
+              "folder": "b5u6l1/",
+              "goals": [
+                "Learn to say what you need to make something.",
+                "Practice “We need paper” and “Do we have tape?”"
+              ],
+              "key_words": [
+                "paper",
+                "string",
+                "tape",
+                "markers",
+                "scissors",
+                "glue"
+              ],
+              "key_sentences": [
+                "We need paper and string.",
+                "Do we have tape?",
+                "Here you are."
+              ]
+            },
+            {
+              "code": "B5U6L2",
+              "book": 5,
+              "unit": 6,
+              "lesson": 2,
+              "title": "First, Then, Next",
+              "folder": "b5u6l2/",
+              "goals": [
+                "Learn to put steps in order.",
+                "Practice “First, fold the paper. Then, fold it again.”"
+              ],
+              "key_words": [
+                "first",
+                "then",
+                "next",
+                "fold",
+                "throw",
+                "draw"
+              ],
+              "key_sentences": [
+                "First, fold the paper.",
+                "Then, fold it again.",
+                "Next, draw a star.",
+                "That's it!"
+              ]
+            },
+            {
+              "code": "B5U6L3",
+              "book": 5,
+              "unit": 6,
+              "lesson": 3,
+              "title": "Let's Make It",
+              "folder": "b5u6l3/",
+              "goals": [
+                "Learn to tell someone what to do, step by step.",
+                "Practice “Cut the paper” and “Fold it.”"
+              ],
+              "key_words": [
+                "take",
+                "put",
+                "cut",
+                "fold",
+                "draw",
+                "color"
+              ],
+              "key_sentences": [
+                "Take the paper.",
+                "Put it here.",
+                "Cut the paper.",
+                "Fold it."
+              ]
+            },
+            {
+              "code": "B5U6L4",
+              "book": 5,
+              "unit": 6,
+              "lesson": 4,
+              "title": "Show Me How",
+              "folder": "b5u6l4/",
+              "goals": [
+                "Learn to show a friend how to do something.",
+                "Practice “First, … Then, … Now you try!”"
+              ],
+              "key_words": [
+                "fold",
+                "open",
+                "paper boat",
+                "now you try"
+              ],
+              "key_sentences": [
+                "First, fold it.",
+                "Then, open it.",
+                "Now you try!"
+              ]
+            }
+          ]
         },
         {
           "number": 7,
-          "name": "Stories and Experiences",
-          "label": "Unit 7 · Stories and Experiences",
-          "lessons": []
+          "name": "Comparing Choices",
+          "label": "Unit 7 · Comparing Choices",
+          "lessons": [
+            {
+              "code": "B5U7L1",
+              "book": 5,
+              "unit": 7,
+              "lesson": 1,
+              "title": "Which One Do You Like?",
+              "folder": "b5u7l1/",
+              "goals": [
+                "Learn to choose between two things.",
+                "Practice “I like this one” and “Which one do you like?”"
+              ],
+              "key_words": [
+                "this one",
+                "that one",
+                "poster",
+                "shirt",
+                "game"
+              ],
+              "key_sentences": [
+                "I like this one.",
+                "I like that one.",
+                "Which one do you like?"
+              ]
+            },
+            {
+              "code": "B5U7L2",
+              "book": 5,
+              "unit": 7,
+              "lesson": 2,
+              "title": "Big or Small?",
+              "folder": "b5u7l2/",
+              "goals": [
+                "Learn to compare two things.",
+                "Practice “bigger,” “smaller” and “faster.”"
+              ],
+              "key_words": [
+                "bigger",
+                "smaller",
+                "faster",
+                "slower"
+              ],
+              "key_sentences": [
+                "This one is bigger.",
+                "That one is smaller.",
+                "It's faster."
+              ]
+            },
+            {
+              "code": "B5U7L3",
+              "book": 5,
+              "unit": 7,
+              "lesson": 3,
+              "title": "Which Is Better?",
+              "folder": "b5u7l3/",
+              "goals": [
+                "Learn to say why you like something.",
+                "Practice “I like it because it's fun.”"
+              ],
+              "key_words": [
+                "better",
+                "fun",
+                "easy",
+                "interesting",
+                "indoors",
+                "outside"
+              ],
+              "key_sentences": [
+                "This one is better.",
+                "I like it because it's fun!"
+              ]
+            },
+            {
+              "code": "B5U7L4",
+              "book": 5,
+              "unit": 7,
+              "lesson": 4,
+              "title": "Let's Choose Together",
+              "folder": "b5u7l4/",
+              "goals": [
+                "Learn to choose something together.",
+                "Practice “What do you think?” and “Okay, let's choose that.”"
+              ],
+              "key_words": [
+                "choose",
+                "park",
+                "café",
+                "movie",
+                "okay",
+                "let's"
+              ],
+              "key_sentences": [
+                "I choose the café.",
+                "What do you think?",
+                "Okay, let's choose that!"
+              ]
+            }
+          ]
         },
         {
           "number": 8,
-          "name": "Speak Your Mind",
-          "label": "Unit 8 · Speak Your Mind",
-          "lessons": []
+          "name": "Our Special Day",
+          "label": "Unit 8 · Our Special Day",
+          "lessons": [
+            {
+              "code": "B5U8L1",
+              "book": 5,
+              "unit": 8,
+              "lesson": 1,
+              "title": "Let's Have a Party!",
+              "folder": "b5u8l1/",
+              "goals": [
+                "Learn to suggest something fun to do.",
+                "Practice “Let's have a party” and “Great idea!”"
+              ],
+              "key_words": [
+                "party",
+                "picnic",
+                "games",
+                "music",
+                "celebrate"
+              ],
+              "key_sentences": [
+                "Let's have a party.",
+                "We can play games!",
+                "Great idea!"
+              ]
+            },
+            {
+              "code": "B5U8L2",
+              "book": 5,
+              "unit": 8,
+              "lesson": 2,
+              "title": "Food, Games, and Fun",
+              "folder": "b5u8l2/",
+              "goals": [
+                "Learn to make a party list with friends.",
+                "Practice “We need juice” and “I can bring snacks.”"
+              ],
+              "key_words": [
+                "snacks",
+                "juice",
+                "plates",
+                "balloons",
+                "cards",
+                "bring"
+              ],
+              "key_sentences": [
+                "We need plates.",
+                "I can bring snacks.",
+                "Do you want balloons?"
+              ]
+            },
+            {
+              "code": "B5U8L3",
+              "book": 5,
+              "unit": 8,
+              "lesson": 3,
+              "title": "Getting Ready",
+              "folder": "b5u8l3/",
+              "goals": [
+                "Learn to say what job you will do.",
+                "Practice “I'll set the table” and “You can choose a game.”"
+              ],
+              "key_words": [
+                "put up balloons",
+                "prepare snacks",
+                "set the table",
+                "choose a game",
+                "decorate"
+              ],
+              "key_sentences": [
+                "I'll put up balloons.",
+                "You can set the table.",
+                "First, set the table.",
+                "Then, choose a game."
+              ]
+            },
+            {
+              "code": "B5U8L4",
+              "book": 5,
+              "unit": 8,
+              "lesson": 4,
+              "title": "The Best Day!",
+              "folder": "b5u8l4/",
+              "goals": [
+                "Learn to talk about the best part of a day.",
+                "Practice “My favorite part was the music.”"
+              ],
+              "key_words": [
+                "favorite part",
+                "the games",
+                "the food",
+                "the music",
+                "What about you?"
+              ],
+              "key_sentences": [
+                "It was fun.",
+                "I liked the cake.",
+                "My favorite part was the music!",
+                "What about you?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B6",
+      "number": 6,
+      "name": "My World, My Voice",
+      "level": "Confident Beginner",
+      "age_range": {
+        "min": 12,
+        "max": 14
+      },
+      "status": "complete",
+      "cover": "shared/books/book6-cover.jpg",
+      "prior_knowledge": [
+        "Everything in Book 5.",
+        "Talking about yesterday and weekend plans in short sentences.",
+        "Asking for help, giving simple steps and comparing two things."
+      ],
+      "placement": [
+        "Start here if the student can keep a short chat going and can say what they did yesterday.",
+        "The student can say \"I'm going to ...\" and \"Let's ...\" but still needs help to add reasons or tell a longer story."
+      ],
+      "units": [
+        {
+          "number": 1,
+          "name": "People Around Me",
+          "label": "Unit 1 · People Around Me",
+          "lessons": [
+            {
+              "code": "B6U1L1",
+              "book": 6,
+              "unit": 1,
+              "lesson": 1,
+              "title": "What Are They Like?",
+              "folder": "b6u1l1/",
+              "goals": [
+                "Learn to say what a person is like.",
+                "Practice “He's friendly and funny.”"
+              ],
+              "key_words": [
+                "friendly",
+                "funny",
+                "quiet",
+                "helpful",
+                "kind",
+                "outgoing"
+              ],
+              "key_sentences": [
+                "What is he like?",
+                "He's friendly and funny.",
+                "What is she like?",
+                "She's quiet but kind."
+              ]
+            },
+            {
+              "code": "B6U1L2",
+              "book": 6,
+              "unit": 1,
+              "lesson": 2,
+              "title": "Tell Me About Your Friend",
+              "folder": "b6u1l2/",
+              "goals": [
+                "Learn to say what someone looks like.",
+                "Practice “He has curly hair” and “She wears glasses.”"
+              ],
+              "key_words": [
+                "tall",
+                "long hair",
+                "short hair",
+                "curly hair",
+                "glasses",
+                "a cap"
+              ],
+              "key_sentences": [
+                "What does he look like?",
+                "He has short, curly hair.",
+                "What does she look like?",
+                "She wears glasses."
+              ]
+            },
+            {
+              "code": "B6U1L3",
+              "book": 6,
+              "unit": 1,
+              "lesson": 3,
+              "title": "We Have a Lot in Common",
+              "folder": "b6u1l3/",
+              "goals": [
+                "Learn to talk about what you and a friend both like.",
+                "Practice “We both like music.”"
+              ],
+              "key_words": [
+                "both",
+                "too",
+                "same",
+                "different",
+                "favorite"
+              ],
+              "key_sentences": [
+                "We both like music, but our favorite songs are different.",
+                "I like puzzle games, too!",
+                "Our favorite ... are different."
+              ]
+            },
+            {
+              "code": "B6U1L4",
+              "book": 6,
+              "unit": 1,
+              "lesson": 4,
+              "title": "Meet My Friends",
+              "folder": "b6u1l4/",
+              "goals": [
+                "Learn to introduce a friend.",
+                "Practice “This is my friend Nell. We both enjoy music.”"
+              ],
+              "key_words": [
+                "introduce",
+                "classmate",
+                "neighbor",
+                "team",
+                "together"
+              ],
+              "key_sentences": [
+                "This is my friend Nell.",
+                "She's confident and helpful.",
+                "We both enjoy music."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Connected!",
+          "label": "Unit 2 · Connected!",
+          "lessons": [
+            {
+              "code": "B6U2L1",
+              "book": 6,
+              "unit": 2,
+              "lesson": 1,
+              "title": "Always Online?",
+              "folder": "b6u2l1/",
+              "goals": [
+                "Learn to talk about the devices you use.",
+                "Practice “I usually use my phone to listen to music.”"
+              ],
+              "key_words": [
+                "smartphone",
+                "tablet",
+                "laptop",
+                "online",
+                "usually",
+                "sometimes"
+              ],
+              "key_sentences": [
+                "How often do you use a laptop?",
+                "I sometimes use one for homework.",
+                "I usually use my phone to listen to music."
+              ]
+            },
+            {
+              "code": "B6U2L2",
+              "book": 6,
+              "unit": 2,
+              "lesson": 2,
+              "title": "Send Me a Message",
+              "folder": "b6u2l2/",
+              "goals": [
+                "Learn to ask for something in a message.",
+                "Practice “Can you send me the photo?”"
+              ],
+              "key_words": [
+                "message",
+                "reply",
+                "send",
+                "share",
+                "photo",
+                "later"
+              ],
+              "key_sentences": [
+                "Can you send me the photo, please?",
+                "Sure. I'll send it later.",
+                "Please reply when you can."
+              ]
+            },
+            {
+              "code": "B6U2L3",
+              "book": 6,
+              "unit": 2,
+              "lesson": 3,
+              "title": "What's Happening?",
+              "folder": "b6u2l3/",
+              "goals": [
+                "Learn to say what is happening now.",
+                "Practice “I'm chatting” and “They're sharing photos.”"
+              ],
+              "key_words": [
+                "chatting",
+                "watching",
+                "downloading",
+                "playing",
+                "sharing",
+                "typing"
+              ],
+              "key_sentences": [
+                "What are you doing?",
+                "I'm ...ing.",
+                "They're ...ing."
+              ]
+            },
+            {
+              "code": "B6U2L4",
+              "book": 6,
+              "unit": 2,
+              "lesson": 4,
+              "title": "Let's Stay Connected",
+              "folder": "b6u2l4/",
+              "goals": [
+                "Learn to find a good time to call a friend.",
+                "Practice “Are you available now?” and “Can we call later?”"
+              ],
+              "key_words": [
+                "available",
+                "busy",
+                "message",
+                "call",
+                "online",
+                "offline"
+              ],
+              "key_sentences": [
+                "Are you available now?",
+                "I'm busy at the moment.",
+                "Can we call later?"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Around Our Town",
+          "label": "Unit 3 · Around Our Town",
+          "lessons": [
+            {
+              "code": "B6U3L1",
+              "book": 6,
+              "unit": 3,
+              "lesson": 1,
+              "title": "What's Near Here?",
+              "folder": "b6u3l1/",
+              "goals": [
+                "Learn to ask where places are.",
+                "Practice “It's next to the park.”"
+              ],
+              "key_words": [
+                "library",
+                "bakery",
+                "pharmacy",
+                "station",
+                "opposite",
+                "next to"
+              ],
+              "key_sentences": [
+                "Is there a bakery near here?",
+                "Yes, it's next to the park.",
+                "The library is opposite the station!"
+              ]
+            },
+            {
+              "code": "B6U3L2",
+              "book": 6,
+              "unit": 3,
+              "lesson": 2,
+              "title": "How Do I Get There?",
+              "folder": "b6u3l2/",
+              "goals": [
+                "Learn to tell someone the way.",
+                "Practice “Go straight” and “Turn left at the corner.”"
+              ],
+              "key_words": [
+                "go straight",
+                "turn left",
+                "turn right",
+                "corner",
+                "cross",
+                "traffic light"
+              ],
+              "key_sentences": [
+                "Go straight ahead.",
+                "Turn left at the corner.",
+                "It's on your right."
+              ]
+            },
+            {
+              "code": "B6U3L3",
+              "book": 6,
+              "unit": 3,
+              "lesson": 3,
+              "title": "How Do You Get Around?",
+              "folder": "b6u3l3/",
+              "goals": [
+                "Learn to say how you get to places.",
+                "Practice “I usually walk” and “We take the bus.”"
+              ],
+              "key_words": [
+                "walk",
+                "ride a bike",
+                "take the bus",
+                "take the train",
+                "go by car"
+              ],
+              "key_sentences": [
+                "How do you get to the park?",
+                "I usually walk.",
+                "We sometimes take the bus."
+              ]
+            },
+            {
+              "code": "B6U3L4",
+              "book": 6,
+              "unit": 3,
+              "lesson": 4,
+              "title": "Let's Explore!",
+              "folder": "b6u3l4/",
+              "goals": [
+                "Learn to ask a person for directions.",
+                "Practice “Excuse me, how do I get to the library?”"
+              ],
+              "key_words": [
+                "excuse me",
+                "nearby",
+                "far",
+                "map",
+                "entrance",
+                "across from"
+              ],
+              "key_sentences": [
+                "Excuse me, how do I get to the library?",
+                "Go straight and turn right.",
+                "Thank you for your help."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Let's Eat!",
+          "label": "Unit 4 · Let's Eat!",
+          "lessons": [
+            {
+              "code": "B6U4L1",
+              "book": 6,
+              "unit": 4,
+              "lesson": 1,
+              "title": "What's on the Menu?",
+              "folder": "b6u4l1/",
+              "goals": [
+                "Learn to order food at a café.",
+                "Practice “I'd like a sandwich, please.”"
+              ],
+              "key_words": [
+                "menu",
+                "appetizer",
+                "main dish",
+                "dessert",
+                "sandwich",
+                "noodles"
+              ],
+              "key_sentences": [
+                "What would you like?",
+                "I'd like a sandwich and some fruit, please.",
+                "Can I see the menu?"
+              ]
+            },
+            {
+              "code": "B6U4L2",
+              "book": 6,
+              "unit": 4,
+              "lesson": 2,
+              "title": "How Much Do We Need?",
+              "folder": "b6u4l2/",
+              "goals": [
+                "Learn to say how much food you want.",
+                "Practice “Can I have a bottle of water?”"
+              ],
+              "key_words": [
+                "a bottle of",
+                "a cup of",
+                "a bowl of",
+                "some rice",
+                "a little honey",
+                "a few strawberries"
+              ],
+              "key_sentences": [
+                "Can I have a bottle of water?",
+                "We need some rice.",
+                "I'd like a bowl of soup."
+              ]
+            },
+            {
+              "code": "B6U4L3",
+              "book": 6,
+              "unit": 4,
+              "lesson": 3,
+              "title": "What Do You Recommend?",
+              "folder": "b6u4l3/",
+              "goals": [
+                "Learn to recommend food to a friend.",
+                "Practice “I'd recommend the soup. It's delicious.”"
+              ],
+              "key_words": [
+                "recommend",
+                "popular",
+                "delicious",
+                "spicy",
+                "sweet",
+                "fresh"
+              ],
+              "key_sentences": [
+                "What do you recommend?",
+                "The noodles are popular.",
+                "I'd recommend the soup."
+              ]
+            },
+            {
+              "code": "B6U4L4",
+              "book": 6,
+              "unit": 4,
+              "lesson": 4,
+              "title": "Our Café Visit",
+              "folder": "b6u4l4/",
+              "goals": [
+                "Learn to have a full chat at a café.",
+                "Practice “Can I have …?” and “That's all, thank you.”"
+              ],
+              "key_words": [
+                "anything else",
+                "for here",
+                "to go",
+                "check",
+                "thank you"
+              ],
+              "key_sentences": [
+                "Can I have a burger, please?",
+                "Anything else?",
+                "That's all, thank you."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "name": "Stories to Remember",
+          "label": "Unit 5 · Stories to Remember",
+          "lessons": [
+            {
+              "code": "B6U5L1",
+              "book": 6,
+              "unit": 5,
+              "lesson": 1,
+              "title": "It Was Amazing!",
+              "folder": "b6u5l1/",
+              "goals": [
+                "Learn to say how something was.",
+                "Practice “It was amazing” and “We were tired but happy.”"
+              ],
+              "key_words": [
+                "amazing",
+                "exciting",
+                "boring",
+                "surprising",
+                "tiring",
+                "fun"
+              ],
+              "key_sentences": [
+                "How was the roller coaster?",
+                "It was amazing.",
+                "We were tired but happy."
+              ]
+            },
+            {
+              "code": "B6U5L2",
+              "book": 6,
+              "unit": 5,
+              "lesson": 2,
+              "title": "What Happened First?",
+              "folder": "b6u5l2/",
+              "goals": [
+                "Learn to tell a story in the right order.",
+                "Practice “First, we arrived. Finally, we went home.”"
+              ],
+              "key_words": [
+                "first",
+                "then",
+                "after that",
+                "finally",
+                "before",
+                "later"
+              ],
+              "key_sentences": [
+                "First, we arrived.",
+                "Then, we visited the museum.",
+                "After that, we ate lunch.",
+                "Finally, we went home."
+              ]
+            },
+            {
+              "code": "B6U5L3",
+              "book": 6,
+              "unit": 5,
+              "lesson": 3,
+              "title": "Something Unexpected",
+              "folder": "b6u5l3/",
+              "goals": [
+                "Learn to tell a surprising story.",
+                "Practice “Suddenly, it started to rain.”"
+              ],
+              "key_words": [
+                "suddenly",
+                "fortunately",
+                "unfortunately",
+                "lost",
+                "missed",
+                "found"
+              ],
+              "key_sentences": [
+                "Suddenly, it rained.",
+                "Fortunately, we found a café.",
+                "Unfortunately, our food got wet.",
+                "I felt so surprised!"
+              ]
+            },
+            {
+              "code": "B6U5L4",
+              "book": 6,
+              "unit": 5,
+              "lesson": 4,
+              "title": "Tell Us Your Story",
+              "folder": "b6u5l4/",
+              "goals": [
+                "Learn to tell a short story from start to finish.",
+                "Practice “We went there because it was sunny.”"
+              ],
+              "key_words": [
+                "because",
+                "so",
+                "after",
+                "while",
+                "memory"
+              ],
+              "key_sentences": [
+                "We went there because it was sunny.",
+                "While we were walking, it started to rain.",
+                "It was a great day."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "name": "What's the Plan?",
+          "label": "Unit 6 · What's the Plan?",
+          "lessons": [
+            {
+              "code": "B6U6L1",
+              "book": 6,
+              "unit": 6,
+              "lesson": 1,
+              "title": "What Are You Going to Do?",
+              "folder": "b6u6l1/",
+              "goals": [
+                "Learn to talk about your weekend plans.",
+                "Practice “I'm going to visit my cousin.”"
+              ],
+              "key_words": [
+                "visit",
+                "practice",
+                "watch",
+                "meet",
+                "prepare",
+                "weekend"
+              ],
+              "key_sentences": [
+                "What are you going to do on Sunday?",
+                "I'm going to watch a show.",
+                "We're going to visit my cousin."
+              ]
+            },
+            {
+              "code": "B6U6L2",
+              "book": 6,
+              "unit": 6,
+              "lesson": 2,
+              "title": "Maybe We Can...",
+              "folder": "b6u6l2/",
+              "goals": [
+                "Learn to share ideas politely.",
+                "Practice “Maybe we can go biking” and “That sounds good.”"
+              ],
+              "key_words": [
+                "maybe",
+                "perhaps",
+                "idea",
+                "available",
+                "together"
+              ],
+              "key_sentences": [
+                "Maybe we can fly kites.",
+                "That sounds good.",
+                "We could meet at the park."
+              ]
+            },
+            {
+              "code": "B6U6L3",
+              "book": 6,
+              "unit": 6,
+              "lesson": 3,
+              "title": "Plans Have Changed!",
+              "folder": "b6u6l3/",
+              "goals": [
+                "Learn to change a plan politely.",
+                "Practice “I can't come today. Can we meet tomorrow?”"
+              ],
+              "key_words": [
+                "cancel",
+                "change",
+                "delay",
+                "available",
+                "another time",
+                "tomorrow"
+              ],
+              "key_sentences": [
+                "I can't come today.",
+                "Can we meet tomorrow?",
+                "That works for me."
+              ]
+            },
+            {
+              "code": "B6U6L4",
+              "book": 6,
+              "unit": 6,
+              "lesson": 4,
+              "title": "The Perfect Weekend",
+              "folder": "b6u6l4/",
+              "goals": [
+                "Learn to plan a whole day with a friend.",
+                "Practice “First, we're going to … After that, we could …”"
+              ],
+              "key_words": [
+                "schedule",
+                "early",
+                "later",
+                "instead",
+                "confirm"
+              ],
+              "key_sentences": [
+                "First, we're going to ride bikes.",
+                "After that, we could eat noodles.",
+                "Let's meet at ten!"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "name": "Lend a Hand",
+          "label": "Unit 7 · Lend a Hand",
+          "lessons": [
+            {
+              "code": "B6U7L1",
+              "book": 6,
+              "unit": 7,
+              "lesson": 1,
+              "title": "Need a Hand?",
+              "folder": "b6u7l1/",
+              "goals": [
+                "Learn to offer help and answer politely.",
+                "Practice “Do you need a hand?”"
+              ],
+              "key_words": [
+                "carry",
+                "clean",
+                "organize",
+                "prepare",
+                "helpful",
+                "heavy"
+              ],
+              "key_sentences": [
+                "Do you need a hand?",
+                "Yes, please. Could you carry this?",
+                "No, thanks. I've got it."
+              ]
+            },
+            {
+              "code": "B6U7L2",
+              "book": 6,
+              "unit": 7,
+              "lesson": 2,
+              "title": "What Should We Do?",
+              "folder": "b6u7l2/",
+              "goals": [
+                "Learn to give a friend good advice.",
+                "Practice “You should take a break.”"
+              ],
+              "key_words": [
+                "should",
+                "shouldn't",
+                "rest",
+                "check",
+                "ask",
+                "careful"
+              ],
+              "key_sentences": [
+                "You should take a break.",
+                "You shouldn't run here!",
+                "Maybe you should take a break."
+              ]
+            },
+            {
+              "code": "B6U7L3",
+              "book": 6,
+              "unit": 7,
+              "lesson": 3,
+              "title": "Let's Work Together",
+              "folder": "b6u7l3/",
+              "goals": [
+                "Learn to share jobs in a team.",
+                "Practice “Why don't we make a list?”"
+              ],
+              "key_words": [
+                "why don't we",
+                "teamwork",
+                "take turns",
+                "make a list",
+                "finish"
+              ],
+              "key_sentences": [
+                "Why don't we make a list?",
+                "Let's work together.",
+                "I can write it!"
+              ]
+            },
+            {
+              "code": "B6U7L4",
+              "book": 6,
+              "unit": 7,
+              "lesson": 4,
+              "title": "We Can Make It Better",
+              "folder": "b6u7l4/",
+              "goals": [
+                "Learn to solve a problem with your team.",
+                "Practice “I think we should go inside.”"
+              ],
+              "key_words": [
+                "problem",
+                "solution",
+                "because",
+                "better",
+                "agree"
+              ],
+              "key_sentences": [
+                "The problem is the rain.",
+                "I think we should go inside.",
+                "That's a good idea because it's fun!"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "name": "The Next Big Adventure",
+          "label": "Unit 8 · The Next Big Adventure",
+          "lessons": [
+            {
+              "code": "B6U8L1",
+              "book": 6,
+              "unit": 8,
+              "lesson": 1,
+              "title": "Where Should We Go?",
+              "folder": "b6u8l1/",
+              "goals": [
+                "Learn to choose a place and say why.",
+                "Practice “I think the park is better because it's fun.”"
+              ],
+              "key_words": [
+                "destination",
+                "outdoors",
+                "indoors",
+                "nearby",
+                "interesting",
+                "prefer"
+              ],
+              "key_sentences": [
+                "Where should we go?",
+                "I think the lake is better because we can swim.",
+                "I agree."
+              ]
+            },
+            {
+              "code": "B6U8L2",
+              "book": 6,
+              "unit": 8,
+              "lesson": 2,
+              "title": "Let's Get Ready",
+              "folder": "b6u8l2/",
+              "goals": [
+                "Learn to share jobs before a trip.",
+                "Practice “I'll bring the snacks” and “Don't forget the tickets.”"
+              ],
+              "key_words": [
+                "pack",
+                "bring",
+                "check",
+                "ticket",
+                "snack",
+                "responsibility"
+              ],
+              "key_sentences": [
+                "I'll bring the water.",
+                "Can you check the map?",
+                "Don't forget the map!"
+              ]
+            },
+            {
+              "code": "B6U8L3",
+              "book": 6,
+              "unit": 8,
+              "lesson": 3,
+              "title": "The Big Adventure",
+              "folder": "b6u8l3/",
+              "goals": [
+                "Learn to talk and decide with a team.",
+                "Practice “Let's check the map” and “What should we do next?”"
+              ],
+              "key_words": [
+                "route",
+                "meeting point",
+                "ready",
+                "lost",
+                "decide",
+                "continue"
+              ],
+              "key_sentences": [
+                "Are we all ready?",
+                "Let's check the map.",
+                "What should we do next?"
+              ]
+            },
+            {
+              "code": "B6U8L4",
+              "book": 6,
+              "unit": 8,
+              "lesson": 4,
+              "title": "Looking Back, Moving Forward",
+              "folder": "b6u8l4/",
+              "goals": [
+                "Learn to talk about what you learned and want next.",
+                "Practice “I learned how to …” and “Next time, I want to …”"
+              ],
+              "key_words": [
+                "proud",
+                "improve",
+                "favorite",
+                "learn",
+                "next time",
+                "goal"
+              ],
+              "key_sentences": [
+                "My favorite part was the lake.",
+                "I learned how to order food.",
+                "Next time, I want to cook it!"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B7",
+      "number": 7,
+      "name": "The World Around Us",
+      "level": "Elementary",
+      "age_range": {
+        "min": 12,
+        "max": 14
+      },
+      "status": "complete",
+      "cover": "shared/books/book7-cover.jpg",
+      "prior_knowledge": [
+        "Everything in Book 6.",
+        "Describing people, giving directions, ordering food and telling a short story in order.",
+        "Giving a reason with \"because\"."
+      ],
+      "placement": [
+        "Start here if the student can tell a short story and make a plan with a friend.",
+        "The student is ready to ask follow-up questions, share opinions and work through small problems in conversation."
+      ],
+      "units": [
+        {
+          "number": 1,
+          "name": "Getting to Know People Better",
+          "label": "Unit 1 · Getting to Know People Better",
+          "lessons": [
+            {
+              "code": "B7U1L1",
+              "book": 7,
+              "unit": 1,
+              "lesson": 1,
+              "title": "Tell Me More",
+              "folder": "b7u1l1/",
+              "goals": [
+                "Learn to ask one more question in a chat.",
+                "Practice “Tell me more” and “Why do you like it?”"
+              ],
+              "key_words": [
+                "friendly",
+                "hobby",
+                "club",
+                "ask",
+                "listen",
+                "tell me more"
+              ],
+              "key_sentences": [
+                "What do you like doing?",
+                "Tell me more.",
+                "Why do you like it?"
+              ]
+            },
+            {
+              "code": "B7U1L2",
+              "book": 7,
+              "unit": 1,
+              "lesson": 2,
+              "title": "What Are You Into?",
+              "folder": "b7u1l2/",
+              "goals": [
+                "Learn to talk about what you enjoy.",
+                "Practice “I'm into music” and “What are you into?”"
+              ],
+              "key_words": [
+                "skateboarding",
+                "photography",
+                "baking",
+                "music",
+                "camping",
+                "robots"
+              ],
+              "key_sentences": [
+                "I'm into skateboarding.",
+                "I enjoy music, too!",
+                "What are you into?"
+              ]
+            },
+            {
+              "code": "B7U1L3",
+              "book": 7,
+              "unit": 1,
+              "lesson": 3,
+              "title": "Really? That's Interesting!",
+              "folder": "b7u1l3/",
+              "goals": [
+                "Learn to react to a friend's news.",
+                "Practice “Really? What happened next?”"
+              ],
+              "key_words": [
+                "Really?",
+                "That's interesting.",
+                "Me too.",
+                "What happened next?",
+                "That's so funny!"
+              ],
+              "key_sentences": [
+                "Really?",
+                "That's interesting.",
+                "Me too.",
+                "What happened next?"
+              ]
+            },
+            {
+              "code": "B7U1L4",
+              "book": 7,
+              "unit": 1,
+              "lesson": 4,
+              "title": "Let's Get to Know Each Other",
+              "folder": "b7u1l4/",
+              "goals": [
+                "Learn to have a real chat with someone new.",
+                "Practice “What do you enjoy?” and “What about you?”"
+              ],
+              "key_words": [
+                "meet",
+                "friendly",
+                "interested",
+                "enjoy",
+                "club",
+                "What about you?"
+              ],
+              "key_sentences": [
+                "What's your name?",
+                "What do you enjoy?",
+                "Tell me about your family!",
+                "What about you?"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "School Life and Teamwork",
+          "label": "Unit 2 · School Life and Teamwork",
+          "lessons": [
+            {
+              "code": "B7U2L1",
+              "book": 7,
+              "unit": 2,
+              "lesson": 1,
+              "title": "What's Our Task?",
+              "folder": "b7u2l1/",
+              "goals": [
+                "Learn to explain a school task.",
+                "Practice “What do we need to do?”"
+              ],
+              "key_words": [
+                "task",
+                "project",
+                "read",
+                "find",
+                "write",
+                "due date"
+              ],
+              "key_sentences": [
+                "What do we need to do?",
+                "We need to make a video.",
+                "First, let's write a plan."
+              ]
+            },
+            {
+              "code": "B7U2L2",
+              "book": 7,
+              "unit": 2,
+              "lesson": 2,
+              "title": "Can You Explain That?",
+              "folder": "b7u2l2/",
+              "goals": [
+                "Learn to ask when something isn't clear.",
+                "Practice “What does that mean?”"
+              ],
+              "key_words": [
+                "explain",
+                "mean",
+                "not sure",
+                "instruction",
+                "understand"
+              ],
+              "key_sentences": [
+                "Can you explain that?",
+                "What does “model” mean?",
+                "Do you mean a mini town?"
+              ]
+            },
+            {
+              "code": "B7U2L3",
+              "book": 7,
+              "unit": 2,
+              "lesson": 3,
+              "title": "Let's Share Ideas",
+              "folder": "b7u2l3/",
+              "goals": [
+                "Learn to share an idea for a project.",
+                "Practice “I think we should …” and “Maybe we can …”"
+              ],
+              "key_words": [
+                "idea",
+                "oceans",
+                "space",
+                "cultures",
+                "recycling",
+                "share"
+              ],
+              "key_sentences": [
+                "I think we should do oceans because they're beautiful.",
+                "Maybe we can do oceans.",
+                "That's a good idea."
+              ]
+            },
+            {
+              "code": "B7U2L4",
+              "book": 7,
+              "unit": 2,
+              "lesson": 4,
+              "title": "Working as a Team",
+              "folder": "b7u2l4/",
+              "goals": [
+                "Learn to share roles in a team.",
+                "Practice “I'll do the photos. You can write.”"
+              ],
+              "key_words": [
+                "artist",
+                "writer",
+                "photographer",
+                "speaker",
+                "teammate"
+              ],
+              "key_sentences": [
+                "I'll do the photos.",
+                "You can write the story.",
+                "Let's work together.",
+                "Are we ready?"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Shopping and Everyday Choices",
+          "label": "Unit 3 · Shopping and Everyday Choices",
+          "lessons": [
+            {
+              "code": "B7U3L1",
+              "book": 7,
+              "unit": 3,
+              "lesson": 1,
+              "title": "I'm Looking for Something",
+              "folder": "b7u3l1/",
+              "goals": [
+                "Learn to ask for something in a store.",
+                "Practice “I'm looking for a notebook.”"
+              ],
+              "key_words": [
+                "store",
+                "notebook",
+                "ribbon",
+                "ruler",
+                "paintbrush",
+                "paper clip"
+              ],
+              "key_sentences": [
+                "I'm looking for a ruler.",
+                "Do you have one?",
+                "Here it is."
+              ]
+            },
+            {
+              "code": "B7U3L2",
+              "book": 7,
+              "unit": 3,
+              "lesson": 2,
+              "title": "How Much Is It?",
+              "folder": "b7u3l2/",
+              "goals": [
+                "Learn to ask about prices.",
+                "Practice “How much is this? It's six dollars.”"
+              ],
+              "key_words": [
+                "price",
+                "dollar",
+                "cents",
+                "cheap",
+                "expensive",
+                "how many"
+              ],
+              "key_sentences": [
+                "How much is this?",
+                "It's two dollars.",
+                "How many do we need?"
+              ]
+            },
+            {
+              "code": "B7U3L3",
+              "book": 7,
+              "unit": 3,
+              "lesson": 3,
+              "title": "Which One Should I Get?",
+              "folder": "b7u3l3/",
+              "goals": [
+                "Learn to compare things before you buy.",
+                "Practice “This one is cheaper” and “I prefer this one.”"
+              ],
+              "key_words": [
+                "cheaper",
+                "bigger",
+                "stronger",
+                "lighter",
+                "nicer",
+                "prefer"
+              ],
+              "key_sentences": [
+                "Which one is cheaper?",
+                "This one is bigger.",
+                "I prefer this one."
+              ]
+            },
+            {
+              "code": "B7U3L4",
+              "book": 7,
+              "unit": 3,
+              "lesson": 4,
+              "title": "At the Store",
+              "folder": "b7u3l4/",
+              "goals": [
+                "Learn to buy something in a store.",
+                "Practice “Can I have the paint, please? I'll take it.”"
+              ],
+              "key_words": [
+                "customer",
+                "clerk",
+                "pay",
+                "receipt",
+                "bag"
+              ],
+              "key_sentences": [
+                "Can I have the blue paper, please?",
+                "How much is it?",
+                "I'll take it.",
+                "Thank you."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Getting Around",
+          "label": "Unit 4 · Getting Around",
+          "lessons": [
+            {
+              "code": "B7U4L1",
+              "book": 7,
+              "unit": 4,
+              "lesson": 1,
+              "title": "Where Can I Find...?",
+              "folder": "b7u4l1/",
+              "goals": [
+                "Learn to ask where to find a place.",
+                "Practice “It's across from the bank.”"
+              ],
+              "key_words": [
+                "post office",
+                "bank",
+                "store",
+                "hospital",
+                "next to",
+                "across from"
+              ],
+              "key_sentences": [
+                "Where can I find a bank?",
+                "It's next to the store.",
+                "It's across from the bank."
+              ]
+            },
+            {
+              "code": "B7U4L2",
+              "book": 7,
+              "unit": 4,
+              "lesson": 2,
+              "title": "Is It Far?",
+              "folder": "b7u4l2/",
+              "goals": [
+                "Learn to say how far a place is.",
+                "Practice “It's about ten minutes away.”"
+              ],
+              "key_words": [
+                "close",
+                "far",
+                "minutes",
+                "walk",
+                "here"
+              ],
+              "key_sentences": [
+                "Is it near here?",
+                "It's close.",
+                "It's a little far.",
+                "It's about ten minutes away."
+              ]
+            },
+            {
+              "code": "B7U4L3",
+              "book": 7,
+              "unit": 4,
+              "lesson": 3,
+              "title": "How Do We Get There?",
+              "folder": "b7u4l3/",
+              "goals": [
+                "Learn to choose the best way to go.",
+                "Practice “Let's take the bus” and “It's faster by train.”"
+              ],
+              "key_words": [
+                "on foot",
+                "by bus",
+                "by subway",
+                "by taxi",
+                "by bike",
+                "faster"
+              ],
+              "key_sentences": [
+                "We can walk.",
+                "Let's take the bus.",
+                "It's faster by subway!"
+              ]
+            },
+            {
+              "code": "B7U4L4",
+              "book": 7,
+              "unit": 4,
+              "lesson": 4,
+              "title": "Finding Our Way",
+              "folder": "b7u4l4/",
+              "goals": [
+                "Learn to guide a friend with a map.",
+                "Practice “Turn right. It's on your left.”"
+              ],
+              "key_words": [
+                "map",
+                "way",
+                "straight",
+                "on your left",
+                "on your right",
+                "here"
+              ],
+              "key_sentences": [
+                "Go straight.",
+                "Turn left.",
+                "Turn right.",
+                "It's on your left."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "name": "Experiences Worth Sharing",
+          "label": "Unit 5 · Experiences Worth Sharing",
+          "lessons": [
+            {
+              "code": "B7U5L1",
+              "book": 7,
+              "unit": 5,
+              "lesson": 1,
+              "title": "Have You Tried It?",
+              "folder": "b7u5l1/",
+              "goals": [
+                "Learn to ask friends what they have tried.",
+                "Practice “Have you tried sushi? Did you like it?”"
+              ],
+              "key_words": [
+                "skating",
+                "sushi",
+                "camping",
+                "climbing",
+                "surfing",
+                "tried"
+              ],
+              "key_sentences": [
+                "Have you tried surfing?",
+                "Yes, I have.",
+                "Not yet.",
+                "Did you like it?"
+              ]
+            },
+            {
+              "code": "B7U5L2",
+              "book": 7,
+              "unit": 5,
+              "lesson": 2,
+              "title": "It Was Really Fun!",
+              "folder": "b7u5l2/",
+              "goals": [
+                "Learn to tell a friend about an event.",
+                "Practice “I went to a concert. We danced there.”"
+              ],
+              "key_words": [
+                "sports event",
+                "art fair",
+                "circus",
+                "concert",
+                "saw",
+                "liked"
+              ],
+              "key_sentences": [
+                "I went to a big game.",
+                "It was fun.",
+                "We ate popcorn there!",
+                "I liked ..."
+              ]
+            },
+            {
+              "code": "B7U5L3",
+              "book": 7,
+              "unit": 5,
+              "lesson": 3,
+              "title": "You Should Try It!",
+              "folder": "b7u5l3/",
+              "goals": [
+                "Learn to recommend an activity.",
+                "Practice “You should try it. It's exciting!”"
+              ],
+              "key_words": [
+                "bowling",
+                "archery",
+                "pottery",
+                "exciting",
+                "relaxing",
+                "easy"
+              ],
+              "key_sentences": [
+                "You should try archery.",
+                "It's exciting.",
+                "I think you'll like it."
+              ]
+            },
+            {
+              "code": "B7U5L4",
+              "book": 7,
+              "unit": 5,
+              "lesson": 4,
+              "title": "Let Me Tell You About It",
+              "folder": "b7u5l4/",
+              "goals": [
+                "Learn to tell a story in three parts.",
+                "Practice “First, … Then, … After that, …”"
+              ],
+              "key_words": [
+                "newsletter",
+                "won",
+                "ran",
+                "shared",
+                "took",
+                "event"
+              ],
+              "key_sentences": [
+                "First, we played games.",
+                "Then, we ate hot dogs!",
+                "After that, we saw fireworks.",
+                "It was an amazing day!"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "name": "When Plans Change",
+          "label": "Unit 6 · When Plans Change",
+          "lessons": [
+            {
+              "code": "B7U6L1",
+              "book": 7,
+              "unit": 6,
+              "lesson": 1,
+              "title": "There's a Problem",
+              "folder": "b7u6l1/",
+              "goals": [
+                "Learn to explain a problem with a plan.",
+                "Practice “The bus is late. We can't go now.”"
+              ],
+              "key_words": [
+                "problem",
+                "raining",
+                "late",
+                "closed",
+                "blocked",
+                "sold out"
+              ],
+              "key_sentences": [
+                "There's a problem.",
+                "It is raining.",
+                "The bus is late.",
+                "We can't go now."
+              ]
+            },
+            {
+              "code": "B7U6L2",
+              "book": 7,
+              "unit": 6,
+              "lesson": 2,
+              "title": "What Happened?",
+              "folder": "b7u6l2/",
+              "goals": [
+                "Learn to ask and say what went wrong.",
+                "Practice “What happened? The bus was late.”"
+              ],
+              "key_words": [
+                "What happened?",
+                "late",
+                "traffic",
+                "no battery",
+                "hurry",
+                "I see"
+              ],
+              "key_sentences": [
+                "What happened?",
+                "Why can't we go?",
+                "The bus was late.",
+                "I see."
+              ]
+            },
+            {
+              "code": "B7U6L3",
+              "book": 7,
+              "unit": 6,
+              "lesson": 3,
+              "title": "What Can We Do Instead?",
+              "folder": "b7u6l3/",
+              "goals": [
+                "Learn to give a new idea when plans change.",
+                "Practice “We could go bowling instead.”"
+              ],
+              "key_words": [
+                "instead",
+                "bowling",
+                "museum",
+                "movie",
+                "board games",
+                "Plan B"
+              ],
+              "key_sentences": [
+                "We could go bowling instead.",
+                "Why don't we go bowling instead?",
+                "Let's try ..."
+              ]
+            },
+            {
+              "code": "B7U6L4",
+              "book": 7,
+              "unit": 6,
+              "lesson": 4,
+              "title": "Let's Find a Solution",
+              "folder": "b7u6l4/",
+              "goals": [
+                "Learn to fix a plan with friends.",
+                "Practice “We can meet at my house. I'll bring snacks.”"
+              ],
+              "key_words": [
+                "solution",
+                "agree",
+                "update",
+                "my house",
+                "bring",
+                "done"
+              ],
+              "key_sentences": [
+                "That's a good idea.",
+                "Let's do that.",
+                "We can meet at Lucy's house.",
+                "I'll bring snacks!"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "name": "Sharing What We Think",
+          "label": "Unit 7 · Sharing What We Think",
+          "lessons": [
+            {
+              "code": "B7U7L1",
+              "book": 7,
+              "unit": 7,
+              "lesson": 1,
+              "title": "Here's What I Think",
+              "folder": "b7u7l1/",
+              "goals": [
+                "Learn to say what you think and why.",
+                "Practice “I like it because it's beautiful.”"
+              ],
+              "key_words": [
+                "think",
+                "because",
+                "favorite",
+                "nature",
+                "culture",
+                "sports"
+              ],
+              "key_sentences": [
+                "I think sports is the best!",
+                "I like it because it's beautiful.",
+                "My favorite is nature."
+              ]
+            },
+            {
+              "code": "B7U7L2",
+              "book": 7,
+              "unit": 7,
+              "lesson": 2,
+              "title": "Do You Agree?",
+              "folder": "b7u7l2/",
+              "goals": [
+                "Learn to disagree in a friendly way.",
+                "Practice “I see your point, but …”"
+              ],
+              "key_words": [
+                "I agree",
+                "I think so, too",
+                "I'm not sure",
+                "I see your point",
+                "colorful"
+              ],
+              "key_sentences": [
+                "I agree.",
+                "I think so, too.",
+                "I'm not sure.",
+                "I see your point."
+              ]
+            },
+            {
+              "code": "B7U7L3",
+              "book": 7,
+              "unit": 7,
+              "lesson": 3,
+              "title": "What's the Best Idea?",
+              "folder": "b7u7l3/",
+              "goals": [
+                "Learn to compare two ideas.",
+                "Practice “This one is easier. That one is more colorful.”"
+              ],
+              "key_words": [
+                "easier",
+                "more colorful",
+                "quicker",
+                "more interesting",
+                "more expensive"
+              ],
+              "key_sentences": [
+                "This idea is easier.",
+                "That one is more colorful.",
+                "I prefer the poster wall because it's easier."
+              ]
+            },
+            {
+              "code": "B7U7L4",
+              "book": 7,
+              "unit": 7,
+              "lesson": 4,
+              "title": "Let's Make a Decision",
+              "folder": "b7u7l4/",
+              "goals": [
+                "Learn to decide something as a group.",
+                "Practice “Let's choose this one. That's our plan.”"
+              ],
+              "key_words": [
+                "vote",
+                "decide",
+                "we all agree",
+                "our plan",
+                "winner"
+              ],
+              "key_sentences": [
+                "What do you think?",
+                "Let's choose the poster wall.",
+                "We all agree.",
+                "That's our plan."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "name": "Our Community Project",
+          "label": "Unit 8 · Our Community Project",
+          "lessons": [
+            {
+              "code": "B7U8L1",
+              "book": 7,
+              "unit": 8,
+              "lesson": 1,
+              "title": "What's Our Big Idea?",
+              "folder": "b7u8l1/",
+              "goals": [
+                "Learn to share an idea that helps people.",
+                "Practice “Our idea is a garden. Let's help our neighbors.”"
+              ],
+              "key_words": [
+                "community",
+                "garden",
+                "book swap",
+                "clean-up",
+                "food drive",
+                "help"
+              ],
+              "key_sentences": [
+                "We could have a book swap.",
+                "Our idea is a garden.",
+                "Let's help our neighbors!"
+              ]
+            },
+            {
+              "code": "B7U8L2",
+              "book": 7,
+              "unit": 8,
+              "lesson": 2,
+              "title": "Let's Organize It",
+              "folder": "b7u8l2/",
+              "goals": [
+                "Learn to plan who brings what.",
+                "Practice “We need seeds” and “Who can help?”"
+              ],
+              "key_words": [
+                "seeds",
+                "bucket",
+                "gloves",
+                "watering can",
+                "wood",
+                "list"
+              ],
+              "key_sentences": [
+                "We need seeds.",
+                "I'll bring a bucket.",
+                "You can water the plants.",
+                "Who can help?"
+              ]
+            },
+            {
+              "code": "B7U8L3",
+              "book": 7,
+              "unit": 8,
+              "lesson": 3,
+              "title": "Putting It Together",
+              "folder": "b7u8l3/",
+              "goals": [
+                "Learn to give an update on a project.",
+                "Practice “First, we planted the seeds. Now we need water.”"
+              ],
+              "key_words": [
+                "finished",
+                "not yet",
+                "planted",
+                "painted",
+                "built",
+                "missing"
+              ],
+              "key_sentences": [
+                "First, we planted the seeds.",
+                "Now we need water.",
+                "Can you help with the sign?"
+              ]
+            },
+            {
+              "code": "B7U8L4",
+              "book": 7,
+              "unit": 8,
+              "lesson": 4,
+              "title": "Look What We Did!",
+              "folder": "b7u8l4/",
+              "goals": [
+                "Learn to show people what you made.",
+                "Practice “We made a garden. My favorite part was the teamwork.”"
+              ],
+              "key_words": [
+                "opening day",
+                "garden",
+                "proud",
+                "before and after",
+                "thank you"
+              ],
+              "key_sentences": [
+                "We made a garden.",
+                "We chose sunflowers because they're bright.",
+                "My favorite part was the planting!"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B8",
+      "number": 8,
+      "name": "Speak Up!",
+      "level": "Elementary",
+      "age_range": {
+        "min": 12,
+        "max": 14
+      },
+      "status": "complete",
+      "cover": "shared/books/book8-cover.jpg",
+      "prior_knowledge": [
+        "Everything in Book 7.",
+        "Giving opinions with reasons and agreeing on a plan.",
+        "Asking and answering follow-up questions."
+      ],
+      "placement": [
+        "Start here if the student talks well with one person and is ready to speak to a group.",
+        "The language is familiar on purpose. The new skill is speaking up: opening a short talk, giving details and answering questions."
+      ],
+      "units": [
+        {
+          "number": 1,
+          "name": "My Ideas, My Choices",
+          "label": "Unit 1 · My Ideas, My Choices",
+          "lessons": [
+            {
+              "code": "B8U1L1",
+              "book": 8,
+              "unit": 1,
+              "lesson": 1,
+              "title": "What Do You Think?",
+              "folder": "b8u1l1/",
+              "goals": [
+                "Learn to say what you think about an idea.",
+                "Practice “I like this idea. What do you think?”"
+              ],
+              "key_words": [
+                "art",
+                "music",
+                "science",
+                "food",
+                "travel",
+                "idea"
+              ],
+              "key_sentences": [
+                "I think food is fun.",
+                "I like this idea.",
+                "What do you think?"
+              ]
+            },
+            {
+              "code": "B8U1L2",
+              "book": 8,
+              "unit": 1,
+              "lesson": 2,
+              "title": "Because I Like It",
+              "folder": "b8u1l2/",
+              "goals": [
+                "Learn to give a reason.",
+                "Practice “I like it because it's fun.”"
+              ],
+              "key_words": [
+                "because",
+                "fun",
+                "useful",
+                "interesting",
+                "sports table",
+                "reading corner"
+              ],
+              "key_sentences": [
+                "I like sports because it's fun!",
+                "It's fun.",
+                "It's useful.",
+                "It's interesting."
+              ]
+            },
+            {
+              "code": "B8U1L3",
+              "book": 8,
+              "unit": 1,
+              "lesson": 3,
+              "title": "I Agree!",
+              "folder": "b8u1l3/",
+              "goals": [
+                "Learn to answer someone's opinion nicely.",
+                "Practice “Maybe, but I like the red one.”"
+              ],
+              "key_words": [
+                "I agree",
+                "Me too",
+                "I see",
+                "Maybe, but …",
+                "poster",
+                "star poster"
+              ],
+              "key_sentences": [
+                "I agree.",
+                "Me too.",
+                "I see.",
+                "Maybe, but I like the red one."
+              ]
+            },
+            {
+              "code": "B8U1L4",
+              "book": 8,
+              "unit": 1,
+              "lesson": 4,
+              "title": "Let's Choose Together",
+              "folder": "b8u1l4/",
+              "goals": [
+                "Learn to choose one idea as a group.",
+                "Practice “How about our hobbies?”"
+              ],
+              "key_words": [
+                "choose",
+                "group",
+                "our town",
+                "our hobbies",
+                "the future"
+              ],
+              "key_sentences": [
+                "Let's choose our hobbies.",
+                "That's a good idea.",
+                "How about our hobbies?"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Small Problems, Smart Ideas",
+          "label": "Unit 2 · Small Problems, Smart Ideas",
+          "lessons": [
+            {
+              "code": "B8U2L1",
+              "book": 8,
+              "unit": 2,
+              "lesson": 1,
+              "title": "What's the Problem?",
+              "folder": "b8u2l1/",
+              "goals": [
+                "Learn to tell someone about a problem.",
+                "Practice “The speaker doesn't work.”"
+              ],
+              "key_words": [
+                "problem",
+                "speaker",
+                "cards",
+                "light",
+                "plug",
+                "can't find"
+              ],
+              "key_sentences": [
+                "There's a problem.",
+                "I can't find the display cards.",
+                "It doesn't work."
+              ]
+            },
+            {
+              "code": "B8U2L2",
+              "book": 8,
+              "unit": 2,
+              "lesson": 2,
+              "title": "Can You Help Me?",
+              "folder": "b8u2l2/",
+              "goals": [
+                "Learn to ask for help and give help.",
+                "Practice “Sure. What do you need?”"
+              ],
+              "key_words": [
+                "help me",
+                "carry",
+                "heavy",
+                "ladder",
+                "cart",
+                "thank you"
+              ],
+              "key_sentences": [
+                "Can you help me?",
+                "Sure.",
+                "What do you need?",
+                "I need a ladder."
+              ]
+            },
+            {
+              "code": "B8U2L3",
+              "book": 8,
+              "unit": 2,
+              "lesson": 3,
+              "title": "What Can We Do?",
+              "folder": "b8u2l3/",
+              "goals": [
+                "Learn to give an idea to fix a problem.",
+                "Practice “Maybe we can make it bigger.”"
+              ],
+              "key_words": [
+                "too small",
+                "bigger",
+                "thick markers",
+                "bright colors",
+                "try again"
+              ],
+              "key_sentences": [
+                "We can make them bigger.",
+                "Let's try thick markers.",
+                "Maybe we can make it bigger."
+              ]
+            },
+            {
+              "code": "B8U2L4",
+              "book": 8,
+              "unit": 2,
+              "lesson": 4,
+              "title": "Let's Fix It Together",
+              "folder": "b8u2l4/",
+              "goals": [
+                "Learn to share small jobs.",
+                "Practice “I'll paint. You can clean.”"
+              ],
+              "key_words": [
+                "fix",
+                "paint",
+                "clean",
+                "tape",
+                "measure",
+                "together"
+              ],
+              "key_sentences": [
+                "Let's fix the display!",
+                "Good idea.",
+                "I'll paint the sign.",
+                "You can measure the wall."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Tell It in Order",
+          "label": "Unit 3 · Tell It in Order",
+          "lessons": [
+            {
+              "code": "B8U3L1",
+              "book": 8,
+              "unit": 3,
+              "lesson": 1,
+              "title": "First, Then, Finally",
+              "folder": "b8u3l1/",
+              "goals": [
+                "Learn to tell a story in three steps.",
+                "Practice “First, … Then, … Finally, …”"
+              ],
+              "key_words": [
+                "first",
+                "then",
+                "finally",
+                "photo",
+                "unpacked",
+                "painted"
+              ],
+              "key_sentences": [
+                "First, we worked hard.",
+                "Then, we painted the sign.",
+                "Finally, we ate pizza!"
+              ]
+            },
+            {
+              "code": "B8U3L2",
+              "book": 8,
+              "unit": 3,
+              "lesson": 2,
+              "title": "What Happened Next?",
+              "folder": "b8u3l2/",
+              "goals": [
+                "Learn to continue a story.",
+                "Practice “Then we opened the box!”"
+              ],
+              "key_words": [
+                "What happened next?",
+                "opened",
+                "ran",
+                "heard",
+                "saw",
+                "after that"
+              ],
+              "key_sentences": [
+                "What happened next?",
+                "Then we opened the box.",
+                "After that, a cat jumped out!"
+              ]
+            },
+            {
+              "code": "B8U3L3",
+              "book": 8,
+              "unit": 3,
+              "lesson": 3,
+              "title": "It Was Fun!",
+              "folder": "b8u3l3/",
+              "goals": [
+                "Learn to say how something was.",
+                "Practice “It was exciting. I was happy.”"
+              ],
+              "key_words": [
+                "fun",
+                "happy",
+                "exciting",
+                "scary",
+                "funny",
+                "tired"
+              ],
+              "key_sentences": [
+                "It was fun.",
+                "I was happy.",
+                "It was exciting.",
+                "I liked the pizza, too!"
+              ]
+            },
+            {
+              "code": "B8U3L4",
+              "book": 8,
+              "unit": 3,
+              "lesson": 4,
+              "title": "Our Little Story",
+              "folder": "b8u3l4/",
+              "goals": [
+                "Learn to tell a short story.",
+                "Practice “First, … Then, … It was …”"
+              ],
+              "key_words": [
+                "beginning",
+                "middle",
+                "ending",
+                "story",
+                "characters",
+                "place"
+              ],
+              "key_sentences": [
+                "First, a dog found a ball.",
+                "Then, it wanted to play!",
+                "It was a great day."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Plans and Possibilities",
+          "label": "Unit 4 · Plans and Possibilities",
+          "lessons": [
+            {
+              "code": "B8U4L1",
+              "book": 8,
+              "unit": 4,
+              "lesson": 1,
+              "title": "What Shall We Do?",
+              "folder": "b8u4l1/",
+              "goals": [
+                "Learn to suggest fun things to do.",
+                "Practice “How about a photo corner?”"
+              ],
+              "key_words": [
+                "welcome",
+                "give prizes",
+                "play music",
+                "balloons",
+                "photo corner",
+                "free cookies"
+              ],
+              "key_sentences": [
+                "Let's play music.",
+                "How about a photo corner?",
+                "We can give cookies, too!"
+              ]
+            },
+            {
+              "code": "B8U4L2",
+              "book": 8,
+              "unit": 4,
+              "lesson": 2,
+              "title": "What Do We Need?",
+              "folder": "b8u4l2/",
+              "goals": [
+                "Learn to make a list of what you need.",
+                "Practice “We need chairs. I can bring drinks.”"
+              ],
+              "key_words": [
+                "chairs",
+                "plug",
+                "mic",
+                "name tags",
+                "drinks",
+                "napkins"
+              ],
+              "key_sentences": [
+                "We need chairs.",
+                "Do we have name tags?",
+                "I can bring the drinks."
+              ]
+            },
+            {
+              "code": "B8U4L3",
+              "book": 8,
+              "unit": 4,
+              "lesson": 3,
+              "title": "When Can We Meet?",
+              "folder": "b8u4l3/",
+              "goals": [
+                "Learn to set a day and a time.",
+                "Practice “Let's meet at five. That works for me.”"
+              ],
+              "key_words": [
+                "day",
+                "time",
+                "free",
+                "busy",
+                "practice",
+                "That works."
+              ],
+              "key_sentences": [
+                "Are you free on Friday?",
+                "Let's meet at five.",
+                "That works for me."
+              ]
+            },
+            {
+              "code": "B8U4L4",
+              "book": 8,
+              "unit": 4,
+              "lesson": 4,
+              "title": "The Plan Changes",
+              "folder": "b8u4l4/",
+              "goals": [
+                "Learn to stay calm and change a plan.",
+                "Practice “No problem. Let's do it later.”"
+              ],
+              "key_words": [
+                "rain",
+                "inside",
+                "later",
+                "another day",
+                "That's OK",
+                "no problem"
+              ],
+              "key_sentences": [
+                "That's OK.",
+                "We can meet inside.",
+                "Let's do it later.",
+                "No problem."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "name": "Describe and Explain",
+          "label": "Unit 5 · Describe and Explain",
+          "lessons": [
+            {
+              "code": "B8U5L1",
+              "book": 8,
+              "unit": 5,
+              "lesson": 1,
+              "title": "What Does It Look Like?",
+              "folder": "b8u5l1/",
+              "goals": [
+                "Learn to describe a thing.",
+                "Practice “It's small. It has four wheels.”"
+              ],
+              "key_words": [
+                "big",
+                "small",
+                "round",
+                "colorful",
+                "old",
+                "new"
+              ],
+              "key_sentences": [
+                "It's big.",
+                "It's small.",
+                "It has four wheels.",
+                "It looks new."
+              ]
+            },
+            {
+              "code": "B8U5L2",
+              "book": 8,
+              "unit": 5,
+              "lesson": 2,
+              "title": "What Is It For?",
+              "folder": "b8u5l2/",
+              "goals": [
+                "Learn to explain what a thing is for.",
+                "Practice “You use it to take photos.”"
+              ],
+              "key_words": [
+                "goal",
+                "gloves",
+                "running shoes",
+                "helmet",
+                "water bottle",
+                "safe"
+              ],
+              "key_sentences": [
+                "You use it to stop the game.",
+                "It helps you stay safe.",
+                "It's for ..."
+              ]
+            },
+            {
+              "code": "B8U5L3",
+              "book": 8,
+              "unit": 5,
+              "lesson": 3,
+              "title": "My Favorite Thing",
+              "folder": "b8u5l3/",
+              "goals": [
+                "Learn to talk about your favorite thing.",
+                "Practice “I like it because it's special.”"
+              ],
+              "key_words": [
+                "favorite",
+                "toy",
+                "book",
+                "T-shirt",
+                "gift",
+                "special"
+              ],
+              "key_sentences": [
+                "My favorite thing is my guitar.",
+                "I like it because it's special."
+              ]
+            },
+            {
+              "code": "B8U5L4",
+              "book": 8,
+              "unit": 5,
+              "lesson": 4,
+              "title": "Explain Your Idea",
+              "folder": "b8u5l4/",
+              "goals": [
+                "Learn to explain an idea clearly.",
+                "Practice “My idea is a robot. It can say hello.”"
+              ],
+              "key_words": [
+                "my idea",
+                "sign",
+                "cozy corner",
+                "robot helper",
+                "welcome",
+                "smile"
+              ],
+              "key_sentences": [
+                "My idea is a robot.",
+                "It can say hello!",
+                "I think it will make people smile!"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "name": "Working as a Team",
+          "label": "Unit 6 · Working as a Team",
+          "lessons": [
+            {
+              "code": "B8U6L1",
+              "book": 8,
+              "unit": 6,
+              "lesson": 1,
+              "title": "Whose Turn Is It?",
+              "folder": "b8u6l1/",
+              "goals": [
+                "Learn to take turns when you talk.",
+                "Practice “It's your turn. Go ahead!”"
+              ],
+              "key_words": [
+                "your turn",
+                "my turn",
+                "go ahead",
+                "wait",
+                "take turns",
+                "speak"
+              ],
+              "key_sentences": [
+                "It's your turn.",
+                "My turn?",
+                "Go ahead.",
+                "Thanks."
+              ]
+            },
+            {
+              "code": "B8U6L2",
+              "book": 8,
+              "unit": 6,
+              "lesson": 2,
+              "title": "Can You Repeat That?",
+              "folder": "b8u6l2/",
+              "goals": [
+                "Learn to ask someone to repeat.",
+                "Practice “Can you say that again? Slowly, please.”"
+              ],
+              "key_words": [
+                "say it again",
+                "slowly",
+                "listen",
+                "louder",
+                "Do you mean …?"
+              ],
+              "key_sentences": [
+                "Can you say that again?",
+                "Slowly, please.",
+                "Do you mean the hat?"
+              ]
+            },
+            {
+              "code": "B8U6L3",
+              "book": 8,
+              "unit": 6,
+              "lesson": 3,
+              "title": "I Can Do This Part",
+              "folder": "b8u6l3/",
+              "goals": [
+                "Learn to choose your part in a team.",
+                "Practice “I'll do this part. Can you do that one?”"
+              ],
+              "key_words": [
+                "part",
+                "greet visitors",
+                "give the talk",
+                "show the video",
+                "check tickets",
+                "serve cookies"
+              ],
+              "key_sentences": [
+                "I can give the talk.",
+                "I'll do this part.",
+                "Can you show the video?"
+              ]
+            },
+            {
+              "code": "B8U6L4",
+              "book": 8,
+              "unit": 6,
+              "lesson": 4,
+              "title": "We Did It Together",
+              "folder": "b8u6l4/",
+              "goals": [
+                "Learn to tell people what your team did.",
+                "Practice “We finished the display. I helped with the signs.”"
+              ],
+              "key_words": [
+                "finished",
+                "helped",
+                "together",
+                "signs",
+                "display",
+                "teamwork"
+              ],
+              "key_sentences": [
+                "We finished the display.",
+                "I helped with the signs.",
+                "We worked together."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "name": "Ready to Share",
+          "label": "Unit 7 · Ready to Share",
+          "lessons": [
+            {
+              "code": "B8U7L1",
+              "book": 8,
+              "unit": 7,
+              "lesson": 1,
+              "title": "Hello, Everyone!",
+              "folder": "b8u7l1/",
+              "goals": [
+                "Learn to start a short talk.",
+                "Practice “Hello, everyone. Today, we're sharing our hobbies.”"
+              ],
+              "key_words": [
+                "Hello, everyone",
+                "today",
+                "sharing",
+                "smile",
+                "look up",
+                "loud and clear"
+              ],
+              "key_sentences": [
+                "Hello, everyone.",
+                "Today, we're sharing our hobbies."
+              ]
+            },
+            {
+              "code": "B8U7L2",
+              "book": 8,
+              "unit": 7,
+              "lesson": 2,
+              "title": "Let Me Tell You About It",
+              "folder": "b8u7l2/",
+              "goals": [
+                "Learn to tell people about something you made.",
+                "Practice “This is my book. It has a dragon.”"
+              ],
+              "key_words": [
+                "picture book",
+                "dragon",
+                "pictures",
+                "pages",
+                "colors",
+                "wrote"
+              ],
+              "key_sentences": [
+                "This is my book.",
+                "It has a dragon!",
+                "I like it because it's funny!"
+              ]
+            },
+            {
+              "code": "B8U7L3",
+              "book": 8,
+              "unit": 7,
+              "lesson": 3,
+              "title": "Any Questions?",
+              "folder": "b8u7l3/",
+              "goals": [
+                "Learn to answer questions about your topic.",
+                "Practice “I chose it because it's fun.”"
+              ],
+              "key_words": [
+                "question",
+                "answer",
+                "why",
+                "how long",
+                "who",
+                "let me think"
+              ],
+              "key_sentences": [
+                "Yes.",
+                "No.",
+                "It's a skateboard.",
+                "I chose it because it's fun!"
+              ]
+            },
+            {
+              "code": "B8U7L4",
+              "book": 8,
+              "unit": 7,
+              "lesson": 4,
+              "title": "My Short Presentation",
+              "folder": "b8u7l4/",
+              "goals": [
+                "Learn to give a short talk.",
+                "Practice “Hello. Today, … I chose it because … Thank you.”"
+              ],
+              "key_words": [
+                "opening",
+                "details",
+                "reason",
+                "closing",
+                "clap",
+                "calm"
+              ],
+              "key_sentences": [
+                "Hello. Today, ...",
+                "I chose it because I love it.",
+                "Thank you."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "name": "The Big Cleverspeak Celebration",
+          "label": "Unit 8 · The Big Cleverspeak Celebration",
+          "lessons": [
+            {
+              "code": "B8U8L1",
+              "book": 8,
+              "unit": 8,
+              "lesson": 1,
+              "title": "Choose Our Topic",
+              "folder": "b8u8l1/",
+              "goals": [
+                "Learn to choose a topic for a talk.",
+                "Practice “Let's choose friends because we're a team.”"
+              ],
+              "key_words": [
+                "topic",
+                "friends",
+                "adventures",
+                "our town",
+                "the world",
+                "the best"
+              ],
+              "key_sentences": [
+                "Let's choose friends because we're a team!",
+                "I think friends is good because we're a team."
+              ]
+            },
+            {
+              "code": "B8U8L2",
+              "book": 8,
+              "unit": 8,
+              "lesson": 2,
+              "title": "Let's Get Ready",
+              "folder": "b8u8l2/",
+              "goals": [
+                "Learn to make a last plan before a big day.",
+                "Practice “We need a mic. I'll bring it.”"
+              ],
+              "key_words": [
+                "ready",
+                "mic",
+                "lights",
+                "team shirts",
+                "slides",
+                "basket"
+              ],
+              "key_sentences": [
+                "We need a mic.",
+                "I'll get them!",
+                "Can you help with the lights?"
+              ]
+            },
+            {
+              "code": "B8U8L3",
+              "book": 8,
+              "unit": 8,
+              "lesson": 3,
+              "title": "Showtime!",
+              "folder": "b8u8l3/",
+              "goals": [
+                "Learn to welcome people and show your work.",
+                "Practice “Welcome! This is our photo wall.”"
+              ],
+              "key_words": [
+                "Welcome!",
+                "booth",
+                "visitors",
+                "on stage",
+                "clap",
+                "star"
+              ],
+              "key_sentences": [
+                "Welcome!",
+                "This is our photo wall.",
+                "What do you think?",
+                "Thank you."
+              ]
+            },
+            {
+              "code": "B8U8L4",
+              "book": 8,
+              "unit": 8,
+              "lesson": 4,
+              "title": "Look How Far We've Come!",
+              "folder": "b8u8l4/",
+              "goals": [
+                "Learn to say how much you have learned.",
+                "Practice “I can tell a story. I learned new words.”"
+              ],
+              "key_words": [
+                "I can",
+                "I learned",
+                "favorite part",
+                "proud",
+                "four books",
+                "finish"
+              ],
+              "key_sentences": [
+                "I can tell a story.",
+                "I learned new words!",
+                "My favorite part was the music."
+              ]
+            }
+          ]
         }
       ]
     }

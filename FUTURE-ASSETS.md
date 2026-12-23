@@ -215,3 +215,8 @@ Temporary flat drawings added to tools/b4_art.js (2026-12-20). Replace with real
 - Retelling: beginning/later/end timelines, remember, favorite moment, photo album
 - Adventure: adventure, explore, destination, activity grid, vote, choose signpost, flashlight, sunscreen, compass, sleeping bag, first aid kit, binoculars, don't forget note, bridge, path, shelter, slippery, cross the bridge, follow the path, planned a trip
 - Still no action poses for the characters: face + picture used instead
+
+## Books 5 to 8 (comic series, 2026-12-23)
+- Word pictures are free Microsoft Fluent Emoji (MIT) in shared/crew/icons.js. Replace with Cleverspeak drawings if wanted.
+- Comic panels reuse the crew faces and poses in shared/b5/ on simple drawn backgrounds. NEEDED: action poses (cooking, cycling, carrying, painting, presenting) and full comic scenes per unit.
+- Mark's shirt in shared/b5/ still shows the real Arsenal badge. The new covers use a made-up badge; redraw the poses to match before selling the books.
