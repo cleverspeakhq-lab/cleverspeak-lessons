@@ -220,3 +220,7 @@ Temporary flat drawings added to tools/b4_art.js (2026-12-20). Replace with real
 - Word pictures are free Microsoft Fluent Emoji (MIT) in shared/crew/icons.js. Replace with Cleverspeak drawings if wanted.
 - Comic panels reuse the crew faces and poses in shared/b5/ on simple drawn backgrounds. NEEDED: action poses (cooking, cycling, carrying, painting, presenting) and full comic scenes per unit.
 - Mark's shirt in shared/b5/ still shows the real Arsenal badge. The new covers use a made-up badge; redraw the poses to match before selling the books.
+
+## Demo classes (demo-5-7, demo-8-11, demo-12-13)
+- Isla painting, plus Leo "reading" and Zoe "singing" shown as the happy pose next to a picture: real reading and singing poses would be clearer (level-check slides).
+- MJ's dog, the pizza box, pizza slice and soccer goal in "Who Took the Pizza?" are simple drawings (tools/demo/demo-12-13.js), not in the comic art style.

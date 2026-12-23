@@ -1,0 +1,17 @@
+/* Demo classes: teacher panel with the level check */
+.dm{font-family:Fredoka,system-ui,sans-serif;color:#16223F}
+.dmc{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.dmk{font:800 14px Nunito,system-ui,sans-serif;letter-spacing:.3px;color:#5b6785;margin:0 0 7px}
+.dmq{font:600 22px/1.25 Fredoka,system-ui,sans-serif}.dms{font:700 17px/1.4 Nunito,system-ui,sans-serif;color:#4a5670}
+.dmx{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:3px solid #cfd7e6;border-radius:13px;padding:11px 13px;margin:0 0 9px;font:600 19px/1.2 Fredoka,system-ui,sans-serif;color:#16223F;cursor:pointer}
+.dmx i{flex:none;width:31px;height:31px;box-sizing:border-box;border:3px solid #7f8ba5;border-radius:9px;display:grid;place-items:center;font:700 21px/1 Fredoka,system-ui,sans-serif;color:#fff}
+.dmx.on{border-color:#29965C;background:#ECF8F1}.dmx.on i{background:#29965C;border-color:#29965C}
+.dmb,.dmb2,.dmh{display:block;width:100%;border-radius:13px;padding:13px;font:600 20px Fredoka,system-ui,sans-serif;color:#16223F;cursor:pointer;margin:0 0 9px}
+.dmb{background:#EF8A68;border:3px solid #EF8A68}.dmb2{background:#fff;border:3px solid #cfd7e6;font-size:18px;padding:10px}.dmb2.on{border-color:#29965C;background:#ECF8F1}
+.dmh{background:#fff;border:3px dashed #E0A100;font-size:18px;padding:11px}
+.dmt{border-radius:11px;padding:10px 13px;font:700 17px/1.35 Nunito,system-ui,sans-serif;margin:2px 0 11px;background:#E1E7F2;color:#3f4b66}.dmt.ok{background:#DDF3E6;color:#17633a}.dmt.no{background:#FFF0C2;color:#6f4f00}
+.dmr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid #EEF2F9;font:700 17px Nunito,system-ui,sans-serif}.dmr:last-child{border:0;padding-bottom:0}
+.dmr b{font:600 16px Fredoka,system-ui,sans-serif;border-radius:99px;padding:4px 13px;white-space:nowrap}.dmr .g{background:#DDF3E6;color:#17633a}.dmr .y{background:#FFF0C2;color:#6f4f00}.dmr .n{background:#E6EBF4;color:#4a5670}
+.dmbk{display:flex;gap:16px;align-items:center}.dmbk img{width:92px;border-radius:7px}
+.dmg{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
+.dm button:focus-visible{outline:4px solid #1E6FD9;outline-offset:2px}
