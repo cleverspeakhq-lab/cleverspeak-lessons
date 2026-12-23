@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's Make It Book 5 Unit 6 Lesson 3</title>
+<meta name="claude:search" content="An interactive online English lesson for older beginners (Book 5, comic style): Give and follow short instructions using familiar action verbs. Take ___. Put it here. Cut the paper. Fold it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/crew/crew.css?v=3a4b6820">
+</head>
+<body>
+<script>window.addEventListener('error',function(){if(document.getElementById('oops'))return;var d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#16223F;font:16px sans-serif;padding:12px 16px;text-align:center';d.textContent='Something did not load in this browser. Please open the lesson in Google Chrome or Microsoft Edge on a computer.';document.body.appendChild(d);});</script>
+
+<section id="pick" hidden>
+  <div class="box">
+    <h1>Let's Make It</h1>
+    <p>Book 5 · Unit 6 · Lesson 3 · 25 minutes</p>
+    <div class="roles">
+      <button class="role main" data-role="pip" id="pipBtn" hidden style="grid-column:1/-1"><b>Start lesson with a floating teacher panel</b><span>A small panel floats on top of everything. Move it anywhere. It is not shown when you share this window.</span></button>
+      <a class="role" id="tabLink" href="https://cleverspeakhq-lab.github.io/cleverspeak-lessons/b5u6l3/#teacher" target="_blank" rel="noopener"><b>1. Open teacher panel ↗</b><span>Opens in a new tab. Drag that tab out into its own window and keep it on your side.</span></a>
+      <button class="role main" data-role="student"><b>2. Start student screen</b><span>This window becomes the screen you share with the student.</span></button>
+    </div>
+    <p class="small">Share only the student window, with its sound. The teacher panel never appears on it. If step 1 opens nothing, open this lesson's link in a new window and add <b>#teacher</b> to the end of the address.</p>
+  </div>
+</section>
+
+<section id="studentView" hidden>
+  <div class="stageWrap" id="stageWrap">
+    <div class="stage" id="stage"></div>
+  </div>
+  <button id="reopen" hidden title="Bring back the teacher panel (or press T)" aria-label="Bring back the teacher panel">T</button>
+</section>
+
+<section id="teacherView" hidden></section>
+
+<script src="../shared/objects.js"></script>
+<script src="../shared/pen.js"></script>
+<script src="../shared/steps.js"></script>
+<script src="../shared/translate.js"></script>
+<script src="../shared/rewards.js"></script>
+<script src="../shared/crew/icons.js?v=3a4b6820"></script>
+<script src="../shared/crew/crew.js?v=3a4b6820"></script>
+<script>
+CSCrew({"t": "Let's Make It", "o": "Give and follow short instructions using familiar action verbs.", "core": ["Take ___.", "Put it here.", "Cut the paper.", "Fold it."], "w": "✋ take | 👇 put | ✂️ cut | %fold fold | ✏️ draw | 🖍️ color", "s": "The crew makes a paper badge for their club. Each friend says one step.", "s1": {"bg": "club", "cap": "A badge for the club", "l": "lucy.happy: Take the paper. ^%paper | mark.happy: Fold it here. ^%fold | mj.happy: Draw a star. ^%badge", "you": "What do you want on your badge?"}, "s3": {"l": "lucy.happy: Take the paper. ^%paper | mark.happy: Fold it here. ^%fold | mj.happy: Draw a star. ^%star | june.excited: Color it blue! ^%colorstar"}, "p": {"l": "Tell your teacher what to do. Then swap!", "m": "mj.happy: Draw a star!", "f": "___", "a": "%paper Take the paper. | %fold Fold it. | ✂️ Cut the paper. | %star Draw a star. | 🖍️ Color it blue. | 👇 Put it here."}, "g": {"k": "flip", "n": "Action Coach", "l": "Flip a card. Tell the crew what to do!", "say": ["Take ___.", "Cut the paper.", "Fold it."], "r": "✂️ cut the paper > Cut the paper! | %colorstar color the star > Color the star! | ✋ take a marker > Take a marker! | %openup open it > Open it! | 📌 put it here > Put it here! | 😊 draw a face > Draw a face!"}, "y": {"l": "Tell Lucy how to make a badge. Say two steps.", "b": "lucy.excited: I'm ready! What do I do?", "r": ["Okay! Like this?", "What color?", "Look! It's a badge!"], "a": "✂️ cut | %star draw | 🖍️ color | 👇 put", "say": ["Take ___.", "Put it here.", "Cut the paper.", "Fold it."]}, "x": "What color do you want?", "bd": ["Said one instruction", "Said two instructions", "Followed an instruction"], "go": ["Learn to tell someone what to do, step by step.", "Practice “Cut the paper” and “Fold it.”"], "id": "b5u6l3", "num": 3, "book": 5, "unit": 6, "bookName": "Life with the Crew", "unitName": "Let's Make Something"});
+</script>
+</body>
+</html>

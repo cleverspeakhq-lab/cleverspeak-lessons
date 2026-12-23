@@ -81,7 +81,7 @@ const c4you=(x,y,t,o)=>{o=o||{};return `<div class="bbb you" style="left:${x}px;
 function c4cover(add){add(`<div class="c4cover"><div class="c4rays"></div>
   <div class="c4p" style="left:690px;top:120px;width:860px;height:560px;transform:rotate(2deg)"><div class="in">${c4grp('50% 18%')}</div></div>
   <img src="${A}logo-white.png" alt="Cleverspeak" style="position:absolute;left:70px;top:60px;height:84px;z-index:7">
-  <div style="position:absolute;left:70px;top:200px;z-index:7;font:400 44px Bangers,Impact,sans-serif;letter-spacing:3px;color:#FFD84D">BOOK ${C4BU()[0]} · MEET THE CREW</div>
+  <div style="position:absolute;left:70px;top:200px;z-index:7;font:400 44px Bangers,Impact,sans-serif;letter-spacing:3px;color:#FFD84D">BOOK ${C4BU()[0]} · LIFE WITH THE CREW</div>
   <div class="c4ttl" style="left:60px;top:280px;max-width:640px;font-size:${LESSON.title.length>16?84:104}px">${T(LESSON.title)}</div>
   <div style="position:absolute;left:70px;top:${LESSON.title.length>16?520:470}px;z-index:7;font:900 40px Nunito,system-ui,sans-serif;color:#fff">Unit ${C4BU()[1]} · Lesson ${LESSON.num}</div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:#FFD84D;border-top:6px solid #111;z-index:6;display:flex;align-items:center;gap:26px;padding-left:70px">${ORDER.map(c=>`<span style="font:400 40px Permanent Marker,'Comic Neue',sans-serif;background:${C4COL[c]};border:3px solid #111;padding:0 18px;transform:rotate(${c.length%2?-3:3}deg)">${CH[c].name}</span>`).join('')}</div></div>`);}
