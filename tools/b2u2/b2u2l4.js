@@ -37,7 +37,7 @@ const SLIDES=[
   say:'Read the lines. Pause after "Let\'s clean up together!" so the child says it. At the end the child says "We did it!" with Leo.',does:'Says "Let\'s clean up together!" and "We did it!"',goal:"Let's clean up together! / OK! / We did it!",
   br:[['Says "Clean up."','"Let\'s clean up!" Model once.'],['Says "We did it!"','High five!'],['No answer','Point to the line and say it together.']],tips:['No grammar talk about "Let\'s". It is a useful chunk.']},
  {n:4,title:'What can we do?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
-  say:'Point to each picture: "What can we do?" The child says "Let\'s put away." "Let\'s carry." "Let\'s wipe." You say "OK!" and act it. After the last one: "We did it!"',does:'Makes a "Let\'s…" suggestion, says "We did it!"',goal:"Let's put away. / Let's carry. / Let's wipe.",
+  say:'Point to each picture: "What can we do?" The child says "Let\'s put away the crayons." "Let\'s carry the box." "Let\'s wipe the table." You say "OK!" and act it. After the last one: "We did it!"',does:'Makes a "Let\'s…" suggestion, says "We did it!"',goal:"Let's put away the crayons. / Let's carry the box. / Let's wipe the table.",
   br:[['Says the action','"Yes! Let\'s carry!"'],['Says the full line','Celebrate. Next picture.'],['No answer','"Let\'s…" and wait.']],tips:['"Let\'s" is a starter only if needed. A short action phrase is fine.']},
  {n:5,title:'Team Tidy',stage:'Stage 5 · Speaking game · 5 min',min:5,slots:0,
   say:'"What should we do?" The child makes a "Let\'s…" suggestion, then taps the job. After the last job: "We did it!"',does:'Says a "Let\'s…" suggestion to do each job.',goal:"Let's put away the crayons.",
@@ -53,7 +53,7 @@ const SLIDES=[
 ];
 const SKILLS=['Says at least two action phrases','Makes a suggestion: "Let\'s ___."','Answers "OK!"','Says "We did it!"'];
 const WORD_LIST=['clean up','put away','carry','wipe',"Let's ___ together!",'OK!','We did it!'];
-const GUIDE=[['"Clean up!"','"Let\'s clean up!" Accept, then expand.'],['"Let\'s carry."','Perfect! No need for more.'],['"OK!"','Perfect! Act it together.'],['"Did it!"','"We did it!" High five.'],['Says it in their language','"Yes! In English: share."'],['Silence or unsure','"Let\'s…" and wait.']];
+const GUIDE=[['"Clean up!"','"Let\'s clean up!" Accept, then expand.'],['"Let\'s carry."','Perfect! No need for more.'],['"OK!"','Perfect! Act it together.'],['"Did it!"','"We did it!" High five.'],['Says it in their language','"Yes! In English: carry."'],['Silence or unsure','"Let\'s…" and wait.']];
 const RECAP=[{f:['alex','happy'],t:'clean up, put away, carry, wipe'},{k:'talk',t:"Let's ___ together!"},{k:'heart',t:'We did it!'}];
 const RECAP_STEPS=(c,N)=>[{l:'Light an action as the child says it',btns:ACT.map(a=>({t:a.t,on:S.rk===a.k,f:()=>set({rk:a.k})}))},{l:'"What do you say when you help together?"',q:1,f:()=>word('n_together')}];
 

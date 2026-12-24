@@ -2582,7 +2582,7 @@ const c4say=a=>{const L=a.join('').length,fs=L>80?26:L>62?30:36;return `<div cla
 // Book 8 is never a demo result: it is about giving short talks, and its English is easier than Books 6 and 7.
 const DM={id:"demo-12-13",title:"Who Took the Pizza?",ages:"Ages 12 to 13",books:['B5','B6','B7'],
  slides:[{title:'Welcome'},
-  {title:'Say hi',type:'talk',line:'Meet the crew! Tell us about you.',step:'hi',min:3,hint:["I'm ___.","I'm from ___.",'I like ___.'],note:{ask:['"What\'s your name?"','"Where are you from?"','"What do you like?"'],stuck:'Say it about yourself first: "I like music. What do you like?"'}},
+  {title:'Say hi',type:'talk',line:'Meet the crew! Tell us about yourself.',step:'hi',min:3,hint:["I'm ___.","I'm from ___.",'I like ___.'],note:{ask:['"What\'s your name?"','"Where are you from?"','"What do you like?"'],stuck:'Say it about yourself first: "I like music. What do you like?"'}},
   {title:'Oh no!',type:'look',line:'Oh no! What happened?',look:1,min:2,note:{ask:['"What can you see? What happened?"'],sub:'Any idea is a good start. Then read what MJ says.',stuck:'Give two choices: "Is the box full or empty?"'}},
   {title:'Clue 1',type:'talk',line:'Clue 1: What did they do at five o\'clock?',step:'c1',min:3,hint:['He played ___.','She went to ___.','She watched ___.'],note:{ask:['"What did Mark do at five o\'clock?"'],sub:'Then ask about Nell and Lucy. Say "yesterday" if it helps.'}},
   {title:'Clue 2',type:'talk',line:'Clue 2: Tell the story. What happened?',step:'c2',min:4,hint:['First, MJ bought ___.','Then, they went ___ because ___.'],note:{ask:['"What happened first? And then?"','"Why did they go outside?"'],sub:'Let them talk. Do not correct every mistake.'}},

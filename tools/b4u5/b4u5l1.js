@@ -20,7 +20,7 @@ const SP={id:'b4u5l1',title:"What's the Problem?",num:1,
   3:{say:'Read panel 1, then panel 2. Then the child is Leo or Isla.'},
   4:{say:'Point to each friend: "What\'s the matter?" The child answers for them.'},
   5:{say:'Describe it first: "Leo wants to write, but…" The child says the problem, then taps.'},
-  6:{say:'The child picks one thing and tells you two sentences ("My bag is wet. I can\'t find my book."). Ask one follow up question.',tips:['Pretend problems are best.']}},
+  6:{say:'The child picks one thing and tells you two sentences ("My bag is wet. I can\'t find my book."). Ask one follow-up question.',tips:['Pretend problems are best.']}},
 };
 const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,CAST,FACE0,STATE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=b2xMake(SP);
 function recapStage(add){b2xRecap(SP,add);}

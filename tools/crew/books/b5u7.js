@@ -22,7 +22,7 @@
  p:{l:"Pick something you like. Say why!",m:"nell.happy: I like chess because it's fun.",f:"I like ___ because it's ___.",a:"♟️ chess | 🎨 art | 🏸 badminton | 🎮 this game",b:"😄 fun | 👌 easy | 🤩 interesting"},
  g:{k:"mix",n:"Better Choice",l:"Pick a game and a reason. Which is better?",f:"I think ___ is better because it's ___.",a:"🎲 the board game | 🎮 the video game | 🧩 the puzzle | 🃏 the card game",b:"😄 fun | 👌 easy | 🤩 interesting",cnt:3},
  y:{l:"Which is better today? Tell Mark and say why.",b:"mark.thinking: It's raining. What can we do?",r:["Why is it better?","Me too! It's fun.","Good idea! Let's do it."],a:"♟️ play chess | 🎬 watch a movie | 🍪 bake cookies | 🎤 sing songs",say:["This one is better.","I like it because it's ___."]},
- x:"What game is boring for you?",bd:["Said which one is better","Said “because”","Gave a reason"],go:["Learn to say why you like something.","Practice “I like it because it's fun.”"]},
+ x:"Which game is boring?",bd:["Said which one is better","Said “because”","Gave a reason"],go:["Learn to say why you like something.","Practice “I like it because it's fun.”"]},
 {t:"Let's Choose Together",o:"Share a choice, listen to another view, and agree on a simple decision.",core:["I choose ___.","What do you think?","Okay, let's choose ___."],
  w:"👆 choose | 🌳 park | ☕ café | 🎬 movie | 👌 okay | 🤝 let's",s:"The crew has a free afternoon. They need one place for everyone.",
  s1:{bg:"street",cap:"One free afternoon",l:"mj.happy: I choose the park. ^🌳 | mark.happy: What do you think? | nell.happy: Okay, let's choose that.",you:"Park, café, or movie?"},

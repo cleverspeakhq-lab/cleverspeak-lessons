@@ -4,7 +4,7 @@ const FW=(k,m)=>({comp:[[k,0,20,150],[m,120,110,80]]});
 const SP={id:'b3u1l2',title:"What Do You Want?",num:2,
  goal:"I want some noodles. / I don't want any beans.",frames:['What do you want?','I want a ___.','I want some ___.',"I don't want any ___.",'Here you are.','Thank you.'],
  words:[{k:'noodles'},{k:'dumplings'},{k:'beans'},{k:'corn'}],review:[{k:'sandwich'},{k:'soup'}],
- s1:{line:'Lunch time! What do you want?',bub:[['leo','What do you want?',200,200,120],['zoe','Hmm…',1300,240]],
+ s1:{line:'Lunchtime! What do you want?',bub:[['leo','What do you want?',200,200,120],['zoe','Hmm…',1300,240]],
   draw:add=>{cafe(add,{nomenu:1});add(figB('leo',180,430,{bot:760})+figB('zoe',1280,430,{bot:760}));counter(add,450,560,700);
    add(prop('noodles',500,440,150)+prop('dumplings',660,450,140)+prop('beans',810,450,140)+prop('corn',960,430,160));}},
  dia:{line:'What do you want? I want some noodles.',ph:300,panels:[

@@ -21,7 +21,7 @@ const LINES={
   clue3:{t:'Brrr! It is very cold.',f:'cold'},clue4:{t:'I hear a loud announcement. I feel scared.',f:'scared'},
   // narrator (American English): teacher prompts
   n_see:{t:'Hello! Look at Isla. What can you see?',q:1,who:'narr'},n_lookfor:{t:'What is Isla looking for?',q:1,who:'narr'},
-  n_how_isla:{t:'How do you think she feels?',q:1,who:'narr'},n_wore:{t:'Isla feels worried or surprised?',q:1,who:'narr'},
+  n_how_isla:{t:'How do you think she feels?',q:1,who:'narr'},n_wore:{t:'Is Isla worried or surprised?',q:1,who:'narr'},
   n_welcome:{t:'Welcome to Feeling Detective!',who:'narr'},n_listen:{t:'Listen to my clue. What feeling is it?',q:1,who:'narr'},
   n_help:{t:"Let's help Isla. You start!",q:1,who:'narr'},n_how_alex:{t:'How does Alex feel?',q:1,who:'narr'},n_how_zoe:{t:'How does Zoe feel?',q:1,who:'narr'},
   n_learned:{t:'Today we learned different feelings!',who:'narr'},n_onemore:{t:'Can you tell me one more feeling?',q:1,who:'narr'},

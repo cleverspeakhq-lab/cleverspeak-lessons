@@ -7,7 +7,7 @@
  g:{k:"spot",n:"Problem Spotter",l:"Tap a panel. Say the problem!",say:["There's a problem.","I can't find ___.","It doesn't work."],bg:"stage",r:"🎤 The mic doesn't work. > There's a problem. The mic doesn't work. | 📇 June can't find the cards. > June can't find the cards. | 💡 The light doesn't work. > The light doesn't work. It's dark! | %fallen The poster fell down. > There's a problem. The poster fell down."},
  y:{l:"Call Nell and tell her the problem!",b:"nell.worried: I'm not there. What's the problem?",r:["Oh no! Which one?","Did you check the plug?","Okay, I'm coming!"],a:"🔇 speaker | 📇 cards | 💡 light | 🎤 mic",say:["There's a problem.","I can't find ___.","The ___ doesn't work."]},
  x:"When did it start?",bd:["Said “There's a problem”","Said what doesn't work","Said what's missing"],go:["Learn to tell someone about a problem.","Practice “The speaker doesn't work.”"]},
-{t:"Can You Help Me?",o:"Role play asking for help and responding politely.",core:["Can you help me?","Sure.","What do you need?","I need ___."],
+{t:"Can You Help Me?",o:"Role-play asking for help and responding politely.",core:["Can you help me?","Sure.","What do you need?","I need ___."],
  w:"🆘 help me | %carry carry | %heavy heavy | 🪜 ladder | 🛒 cart | 🙏 thank you",s:"Lucy has boxes, paper, and paint. It's too much for one person!",
  s1:{bg:"hall",cap:"Too much to carry",l:"lucy.worried: Can you help me? ^📦 | nell.happy: Sure. What do you need? | lucy.happy: I need a cart! ^🛒",you:"When do you need help?"},
  s3:{l:"lucy.worried: Can you help me? | nell.happy: Sure. What do you need? | lucy.thinking: I need two more hands! ^🙌 | nell.laughing: Here they are!"},
