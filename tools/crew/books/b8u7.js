@@ -1,9 +1,9 @@
 {name:"Ready to Share",lessons:[
-{t:"Hello, Everyone!",o:"Give a two sentence opening for a familiar topic.",core:["Hello, everyone.","Today, we're sharing ___."],
+{t:"Hello, Everyone!",o:"Give a two-sentence opening for a familiar topic.",core:["Hello, everyone.","Today, we're sharing ___."],
  w:"👋 Hello, everyone | 📅 today | 🤝 sharing | 😊 smile | 👀 look up | 🔊 loud and clear",s:"The doors open soon. MJ practices the first two sentences.",
  s1:{bg:"stage",cap:"MJ's first words",l:"mj.excited: Hello, everyone! | lucy.happy: Good! Now smile! ^😊 | mj.happy: Today, we're sharing our hobbies! ^🎨",you:"Say hello to a big room!"},
  s3:{l:"mj.worried: Umm … hi … | nell.happy: Loud and clear! ^🔊 | mj.excited: Hello, everyone! | mj.happy: Today, we're sharing our hobbies! ^🎨"},
- p:{l:"Say hello. Then say your topic!",m:"mj.excited: Hello, everyone! Today, we're sharing our hobbies.",f:"Hello, everyone! Today, we're sharing ___.",a:"🎨 our hobbies | 🌮 our favorite foods | 🐾 our pets | 🌍 our town"},
+ p:{l:"Say hello. Then say your topic!",m:"mj.excited: Hello, everyone! Today, we're sharing our hobbies.",f:"Hello, everyone! Today, we're sharing ___.",a:"🎨 our hobbies | 🌮 our favorite foods | 🐾 photos of our pets | 🌍 facts about our town"},
  g:{k:"flip",n:"Opening Practice",l:"Flip a card. Open the show with this topic!",f:"Hello, everyone. Today, we're sharing ___.",say:["Hello, everyone.","Today, we're sharing ___."],r:"🚀 space facts | 🎵 our music | 🏆 our favorite sports | 🧁 a cake recipe | 🦖 dinosaur stories | ✈️ travel photos"},
  y:{l:"Open the show for Lucy! Say hello and your topic.",b:"lucy.happy: The people are here! Go, go, go!",r:["Louder! And smile!","What are you sharing?","Perfect! What a start!"],a:"👋 hello | 😊 smile | 🎨 hobbies | 🐾 pets",say:["Hello, everyone.","Today, we're sharing ___."]},
  x:"How do you feel before you speak?",bd:["Said “Hello, everyone”","Said the topic","Spoke loud and clear"],go:["Learn to start a short talk.","Practice “Hello, everyone. Today, we're sharing our hobbies.”"]},
@@ -27,8 +27,8 @@
  w:"👋 opening | 📝 details | ❓ reason | 🙏 closing | 👏 clap | 😌 calm",s:"One last practice! Each friend gives a short talk on the empty stage.",
  s1:{bg:"stage",cap:"The last practice",l:"nell.happy: Hello. Today, I'm sharing my music. ^🎸 | mark.excited: I chose it because I love it! | nell.laughing: Thank you! ^👏",you:"What do you want to talk about?"},
  s3:{l:"nell.happy: Hello! Today, I'm sharing my music. ^🎸 | nell.excited: I chose it because it makes me happy. | nell.happy: Thank you! | june.excited: Bravo! ^👏"},
- p:{l:"Practice the start: your topic and your reason.",m:"nell.happy: Today, I'm sharing music. I chose it because I love it.",f:"Today, I'm sharing ___. I chose it because ___.",a:"🎸 music | ⚽ sports | 🐾 animals | 🍜 food",b:"❤️ I love it | 😄 it's fun | 🤩 it's interesting"},
- g:{k:"stage",n:"Practice Stage",l:"Pick a topic. Give your talk, then take a bow!",c:"🎸 music | ⚽ sports | 🐾 animals | 🍜 food",r:"👋 Hello, everyone. Today, I'm sharing {0}. | ❓ I chose it because ___. | 📝 My favorite is ___. | 🙋 Any questions? | 🙏 Thank you!"},
+ p:{l:"Practice the start: your topic and your reason.",m:"nell.happy: Today, I'm talking about music. I chose it because I love it.",f:"Today, I'm talking about ___. I chose it because ___.",a:"🎸 music | ⚽ soccer | 🚀 space | 🍳 cooking",b:"❤️ I love it | 😄 it's fun | 🤩 it's interesting"},
+ g:{k:"stage",n:"Practice Stage",l:"Pick a topic. Give your talk, then take a bow!",c:"🎸 music | ⚽ soccer | 🚀 space | 🍳 cooking",r:"👋 Hello! Today, I'm talking about {0}. | ❓ I chose it because ___. | 📝 My favorite is ___. | 🙋 Any questions? | 🙏 Thank you!"},
  y:{l:"Give your short talk to the crew. They have one question!",b:"mj.happy: The stage is yours!",r:["What's your favorite part?","Why did you choose it?","Bravo! You're ready!"],a:"👋 opening | ❓ reason | 📝 detail | 🙏 thank you",say:["Hello. Today, ___.","I chose it because ___.","Thank you."]},
  x:"How did it feel?",bd:["Opened the talk","Gave a reason","Said thank you and took a question"],go:["Learn to give a short talk.","Practice “Hello. Today, … I chose it because … Thank you.”"]}
 ]}

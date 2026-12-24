@@ -1,5 +1,5 @@
 {name:"Shopping and Everyday Choices",lessons:[
-{t:"I'm Looking for Something",o:"Role play asking for one item and responding to a store clerk.",core:["I'm looking for ___.","Do you have ___?","Here it is."],
+{t:"I'm Looking for Something",o:"Role-play asking for one item and responding to a store clerk.",core:["I'm looking for ___.","Do you have ___?","Here it is."],
  w:"🏪 store | 📓 notebook | 🎀 ribbon | 📐 ruler | 🖌️ paintbrush | 📎 paper clip",s:"Lucy needs supplies for the project. She asks the clerk for help.",
  s1:{bg:"store",cap:"The supply store",l:"lucy.happy: Excuse me, I'm looking for a ruler. ^📐 | mark.happy: Here it is! | nell.happy: Do you have blue ribbon? ^🎀",you:"What do you buy for school?"},
  s3:{l:"lucy.happy: I'm looking for a paintbrush. ^🖌️ | mark.happy: Big or small? | lucy.thinking: Small, please. | mark.excited: Here it is! ^🖌️"},
@@ -27,7 +27,7 @@
  w:"🧍 customer | 💁 clerk | 💳 pay | 🧾 receipt | 🛍️ bag",s:"One last trip! The crew buys the final things for the display.",
  s1:{bg:"store",cap:"The last things",l:"mj.happy: Can I have the blue paper, please? ^📘 | lucy.happy: Sure! It's three dollars. | mj.excited: Great. I'll take it!",you:"Do you say thank you to the clerk?"},
  s3:{l:"you: Can I have ___, please? | lucy.happy: Sure! Here you are. | you: How much is it? | lucy.happy: It's three dollars. ^🧾 | you: I'll take it. ___"},
- p:{l:"Buy something! Say yes or no nicely.",m:"mj.happy: Can I have the paint? Great, I'll take it!",f:"Can I have the ___, please? … ___!",a:"🎨 paint | 📘 blue paper | 🎈 balloons | ⭐ stickers",b:"👍 I'll take it | 🙅 No, thank you"},
+ p:{l:"Buy something! Say yes or no nicely.",m:"mj.happy: Can I have the paint? Great, I'll take it!",f:"Can I have the ___, please? … ___!",a:"🎨 paint | 📘 blue paper | 🧴 glue | 📓 notebook",b:"👍 I'll take it | 🙅 No, thank you"},
  g:{k:"bubble",n:"Counter Challenge",l:"You're the customer. Finish the talk with the clerk!",say:["Can I have ___, please?","How much is it?","I'll take it."],r:"nell.happy: Hello! Can I help you? > Can I have the stickers, please? > nell.happy: Sure! | nell.happy: These ones? ^⭐ > Yes. How much are they? > nell.happy: Two dollars. | nell.happy: Would you like them? ^🛍️ > Yes, I'll take them. > nell.excited: Great! | nell.happy: Here's your receipt. ^🧾 > Thank you. Goodbye! > nell.laughing: Have a nice day!"},
  y:{l:"You're the customer. Then swap: you're the clerk!",b:"lucy.happy: Welcome! What can I get you?",r:["That's four dollars, please.","Would you like a bag?","Thank you! Come again!"],a:"🎨 paint | 🎈 balloons | 📘 paper | ⭐ stickers",say:["Can I have ___, please?","How much is it?","I'll take it."]},
  x:"Would you like anything else?",bd:["Asked for something politely","Asked the price","Finished with “thank you”"],go:["Learn to buy something in a store.","Practice “Can I have the paint, please? I'll take it.”"]}

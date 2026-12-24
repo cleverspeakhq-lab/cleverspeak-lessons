@@ -1384,15 +1384,15 @@ const SP={id:'b2u7l4',title:"A Day Together",num:4,
  dia:{line:'First, I go home. Then, I watch TV.',panels:[
   {pic:{f:[['alex','happy']],p:SEQ('go home','watch TV'),pr:.62},lines:[['alex','First, I go home.'],['alex','Then, I watch TV.','excited']]},
   {pic:{f:[['isla','tired']],p:SEQ('wake up','get dressed'),pr:.62},lines:[['isla','First, I wake up.','tired'],['isla','Then, I get dressed.']]}]},
- prac:{line:'What comes first? What comes then?',items:[{p:SEQ('eat breakfast','go to school')},{p:SEQ('do homework','eat dinner')},{p:SEQ('eat dinner','take a bath')}],pills:['First, I ___.','Then, I ___.']},
- game:{name:'Build the Day',line:'Build the Day! Say it, then tap.',ask:'What comes first? What comes then?',done:'What a great day!',
+ prac:{line:'What comes first? What comes next?',items:[{p:SEQ('eat breakfast','go to school')},{p:SEQ('do homework','eat dinner')},{p:SEQ('eat dinner','take a bath')}],pills:['First, I ___.','Then, I ___.']},
+ game:{name:'Build the Day',line:'Build the Day! Say it, then tap.',ask:'What comes first? What comes next?',done:'What a great day!',
   rounds:[['wake up','eat breakfast'],['go to school','go home'],['go home','do homework'],['eat dinner','take a bath']].map(([a,b],i)=>({name:String(i+1),before:{comp:[[a,0,50,96],[b,104,50,96]]},after:SEQ(a,b),say:`First, I ${a}. Then, I ${b}.`,lab:'First… Then…'}))},
  talk:{line:'Plan a pretend day for a friend. Tap in order!',figs:['zoe','alex'],max:3,ch:200,strip:['First, I ___.','Then, I ___.'],items:ALL.map(k=>({k})),replies:[['zoe','Good idea!'],['alex','Me too!']]},
  recap:{ask:'Tell me two things in order: First… Then…',items:['first','then','go home','watch TV','wake up','get dressed'],pills:['First, I ___.','Then, I ___.'],badges:['First, I ___.','Then, I ___.']},
  skills:['Says "First, I ___."','Says "Then, I ___."','Describes a two or three step routine in a sensible order'],
  notes:{1:{say:'Ask: "What can you see? What comes first?" Point to the pictures. Any sensible order is fine.'},
   2:{say:'Show 1 and 2 with your fingers: "first" and "then". Then point to the small pictures: "What is this?" (Lessons 1 and 2).',goal:'first, then (+ review)'},
-  5:{say:'"What comes first? What comes then?" The child says "First, I wake up. Then, I eat breakfast." and only then taps. One line at a time is fine.'},
+  5:{say:'"What comes first? What comes next?" The child says "First, I wake up. Then, I eat breakfast." and only then taps. One line at a time is fine.'},
   6:{say:'The child taps two or three pictures in order for a pretend friend and tells you with First and Then. The picks show in order in the box.'}},
 };
 const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,CAST,FACE0,STATE0,SLIDES,SKILLS,WORD_LIST,GUIDE,RECAP,RECAP_STEPS,BB_TYPE,BB_INIT,G}=b2xMake(SP);

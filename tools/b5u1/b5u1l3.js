@@ -33,7 +33,7 @@ const {LESSON,LINES,LINE_ORDER,SHARED_FROM,STORY_SLIDE,FACE0,SLIDES,SKILLS,WORD_
 const CAST={};for(let i=0;i<9;i++)CAST[i]=['mj']; // engine needs one speaker; its figures are hidden in Book 5 (comic art is drawn by the slides)
 const STATE0=()=>Object.assign(_M.STATE0(),{active:'mj',expr:{}});
 SLIDES.forEach(s=>{if(s.n===3)s.type='story';if(s.n===2)s.line='Listen and say. How are you?';});
-LINES.n4a={t:'We won the game!',f:'excited'};LINES.n4b={t:"That's great!",f:'happy'};LINES.n4c={t:"It's raining. No football today.",f:'worried'};LINES.n4d={t:"That's too bad.",f:'happy'};
+LINES.n4a={t:'We won the game!',f:'excited'};LINES.n4b={t:"That's great!",f:'happy'};LINES.n4c={t:"It's raining. No soccer today.",f:'worried'};LINES.n4d={t:"That's too bad.",f:'happy'};
 const ZZZ=(x,y)=>c4sfx('Z z z',x,y,{fs:54,rot:-12,col:'#B58AE6'});
 function render1(add){c4bg(add,'paper');
   add(c4pan(40,140,740,730,c4fig('lucy','talk',20,720,500)+c4fig('mark','cheer',330,720,560),{bg:'#FFE7C2',dots:1,num:1,rot:-1}));

@@ -1,4 +1,4 @@
-// SEARCH: An interactive online English lesson for young children (Book 2, Beginner Plus): gloves, sunglasses and review shoes, socks, sneakers, boots, Are these your ___? Yes, they are. No, they aren't., two bags are mixed up after class and the friends check before taking anything, a Mix Up game where each thing goes back only after the child asks, a lost property chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
+// SEARCH: An interactive online English lesson for young children (Book 2, Beginner Plus): gloves, sunglasses and review shoes, socks, sneakers, boots, Are these your ___? Yes, they are. No, they aren't., two bags are mixed up after class and the friends check before taking anything, a Mix-Up game where each thing goes back only after the child asks, a lost property chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 // Book 2 Unit 4 Lesson 4 "Whose Shoes?" (Jaypee's manuscript, 2026-12-19). Sunglasses added so there is more than one new word (shoes and socks are review).
 const SP={id:'b2u4l4',title:"Whose Shoes?",num:4,
  goal:"Are these your ___? / Yes, they are. / No, they aren't.",frames:['Are these your ___?','Yes, they are.',"No, they aren't."],
@@ -10,7 +10,7 @@ const SP={id:'b2u4l4',title:"Whose Shoes?",num:4,
   {pic:{f:[['alex','happy'],['isla','happy']],p:'shoes'},lines:[['alex','Are these your shoes?'],['isla','Yes, they are. Thank you!']]},
   {pic:{f:[['zoe','happy'],['leo','happy']],p:'gloves'},lines:[['zoe','Are these your gloves?'],['leo',"No, they aren't."]]}]},
  prac:{line:'Ask your friend first!',items:[{p:{comp:[['sunglasses',20,40,160]]},t:''},{p:'socks'},{p:'boots'}],pills:['Are these your ___?',"Yes, they are. / No, they aren't."]},
- game:{name:'The Mix Up',line:'The Mix Up! Ask, then tap.',ask:'Ask your friend first!',done:'Everything is back!',
+ game:{name:'The Mix-Up',line:'The Mix-Up! Ask, then tap.',ask:'Ask your friend first!',done:'Everything is back!',
   rounds:[{c:'zoe',name:'Zoe',rc:'zoe',reply:'Yes, they are!',before:{f:[['zoe','worried']],p:'gloves'},after:{f:[['zoe','excited']],p:'gloves'},say:'Are these your gloves?',lab:'Yes, they are!'},
    {c:'alex',name:'Alex',rc:'alex',reply:'Yes, they are!',before:{f:[['alex','worried']],p:'sunglasses'},after:{f:[['alex','excited']],p:'sunglasses'},say:'Are these your sunglasses?',lab:'Yes, they are!'},
    {c:'isla',name:'Isla',rc:'isla',reply:'Yes, they are!',before:{f:[['isla','worried']],p:'socks'},after:{f:[['isla','excited']],p:'socks'},say:'Are these your socks?',lab:'Yes, they are!'},

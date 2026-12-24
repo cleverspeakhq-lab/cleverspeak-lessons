@@ -4,7 +4,7 @@ const RV=(k)=>({comp:[['recipe',0,10,110],[k,96,60,104]]});
 const SP={id:'b3u1l3',title:"What Do We Need?",num:3,
  goal:"Do we need any onions? / Yes, we do. / No, we don't.",frames:['What do we need?','Do we need any ___?','Yes, we do.',"No, we don't.",'We need some ___.'],
  words:[{k:'onion'},{k:'pepper'},{k:'cabbage'},{k:'potato'},{k:'tomato'},{k:'mushroom'}],review:[{k:'carrot'}],
- s1:{line:"Let's cook vegetable soup! What do we need?",bub:[['isla',"Let's cook!",150,220],['alex','What do we need?',1180,200,120]],
+ s1:{line:"Let's make vegetable soup! What do we need?",bub:[['isla',"Let's cook!",150,220],['alex','What do we need?',1180,200,120]],
   draw:add=>{add(prop('recipe',640,130,300,{h:320}));add(figB('isla',120,440,{bot:760})+figB('alex',1290,440,{bot:760}));lunchTable(add,640);
    add(prop('pot',420,470,180)+['onion','pepper','cabbage','potato','tomato','mushroom','carrot'].map((k,i)=>prop(k,600+i*100,540,110)).join(''));}},
  dia:{line:'Do we need any carrots? Yes, we do.',panels:[
