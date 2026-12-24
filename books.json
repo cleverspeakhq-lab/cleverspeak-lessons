@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "base_url": "https://cleverspeakhq-lab.github.io/cleverspeak-lessons/",
   "notes": [
     "Paths (cover, folder) are relative to base_url.",
@@ -6192,12 +6192,12 @@
                 "art",
                 "music",
                 "science",
-                "food",
+                "cooking",
                 "travel",
                 "idea"
               ],
               "key_sentences": [
-                "I think food is fun.",
+                "I think cooking is fun.",
                 "I like this idea.",
                 "What do you think?"
               ]
