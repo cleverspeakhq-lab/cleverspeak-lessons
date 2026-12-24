@@ -1,9 +1,9 @@
 {name:"My Ideas, My Choices",lessons:[
 {t:"What Do You Think?",o:"Ask a partner which idea they prefer and respond.",core:["I think ___.","I like this idea.","What do you think?"],
- w:"🎨 art | 🎵 music | 🔬 science | 🌮 food | ✈️ travel | 💡 idea",s:"The crew has a big day soon: the student showcase! What should they share?",
- s1:{bg:"stage",cap:"Showcase: 4 weeks to go!",l:"mj.excited: I like this idea: art! ^🎨 | june.happy: I think food is fun! ^🌮 | nell.happy: What do you think?",you:"What do you want to show people?"},
- s3:{l:"mj.excited: Let's do art! I like this idea. ^🎨 | june.laughing: I think food is fun! ^🌮 | nell.happy: What do you think? | you: I think ___ is ___."},
- p:{l:"Pick an idea. Say what you think!",m:"june.happy: I think food is fun. What do you think?",f:"I think ___ is ___. What do you think?",a:"🎨 art | 🎵 music | 🔬 science | 🌮 food",b:"😄 fun | 🆒 cool | 🤩 interesting"},
+ w:"🎨 art | 🎵 music | 🔬 science | 🍳 cooking | ✈️ travel | 💡 idea",s:"The crew has a big day soon: the student showcase! What should they share?",
+ s1:{bg:"stage",cap:"Showcase: 4 weeks to go!",l:"mj.excited: I like this idea: art! ^🎨 | june.happy: I think cooking is fun! ^🍳 | nell.happy: What do you think?",you:"What do you want to show people?"},
+ s3:{l:"mj.excited: Let's do art! I like this idea. ^🎨 | june.laughing: I think cooking is fun! ^🍳 | nell.happy: What do you think? | you: I think ___ is ___."},
+ p:{l:"Pick an idea. Say what you think!",m:"june.happy: I think cooking is fun. What do you think?",f:"I think ___ is ___. What do you think?",a:"🎨 art | 🎵 music | 🔬 science | 🍳 cooking",b:"😄 fun | 🆒 cool | 🤩 interesting"},
  g:{k:"spin",n:"Opinion Corners",l:"Spin! What do you think about it?",say:["I think ___ is ___.","I like this idea."],r:"🤖 robots > I think robots are cool! | 🎭 a play > I think a play is fun. | 🐾 pets > I like this idea! I think pets are cute. | 🧪 experiments > I think experiments are interesting. | 🎤 karaoke > I think karaoke is great! | 🧩 puzzles > I think puzzles are hard."},
  y:{l:"Tell June which idea you prefer. Ask him, too!",b:"june.happy: Art, music, or science? What do you think?",r:["I like that, too!","Hmm, I prefer science.","Good idea!"],a:"🎨 art | 🎵 music | 🔬 science | ✈️ travel",say:["I think ___.","I like this idea.","What do you think?"]},
  x:"What can people see there?",bd:["Said “I think …”","Asked “What do you think?”","Answered a friend"],go:["Learn to say what you think about an idea.","Practice “I like this idea. What do you think?”"]},
