@@ -50,34 +50,50 @@
   function langOf(k){for(var i=0;i<LANGS.length;i++)if(LANGS[i].k===k)return LANGS[i];return LANGS[0];}
 
   /* ---------- translating ---------- */
-  var chromeTr={},chromeBad={},memo={};
+  /* The built-in translator is made ready in the background (warm), as soon as the teacher opens Translate or picks a
+     language. A translation gives it CHROME_WAIT to answer; after that the online service is asked too, and the first
+     answer wins. While it is still getting ready (downloading) after that, nobody waits for it again. */
+  var CHROME_WAIT=1000,chromeTr={},chromeBad={},chromeLate={},memo={};
   function timeout(ms){return new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},ms);});}
-  async function viaChrome(text,L,win){
+  function warm(L,win){
+    if(chromeTr[L.k])return chromeTr[L.k];
     var TR=(win&&win.Translator)||window.Translator;
     if(!TR||chromeBad[L.k]>Date.now())return null;
-    try{
-      if(!chromeTr[L.k]){
-        var a=await Promise.race([TR.availability({sourceLanguage:'en',targetLanguage:L.chrome}),timeout(2500)]);
-        if(a==='unavailable'){chromeBad[L.k]=Date.now()+864e5;return null;}
-        chromeTr[L.k]=TR.create({sourceLanguage:'en',targetLanguage:L.chrome});
-        chromeTr[L.k].catch(function(){chromeTr[L.k]=null;chromeBad[L.k]=Date.now()+15000;});
-      }
-      var t=await Promise.race([chromeTr[L.k],timeout(5000)]);
-      return await t.translate(text);
-    }catch(e){chromeBad[L.k]=Date.now()+60000;return null;}
+    var pair={sourceLanguage:'en',targetLanguage:L.chrome};
+    var p=chromeTr[L.k]=(async function(){
+      var a=await Promise.race([TR.availability(pair),timeout(2500)]);
+      if(a==='unavailable'){chromeBad[L.k]=Date.now()+864e5;throw new Error(a);}
+      return TR.create(pair);   /* the first time for a language this includes Chrome's download */
+    })();
+    p.then(function(){chromeLate[L.k]=false;},function(){chromeLate[L.k]=false;if(chromeTr[L.k]===p)chromeTr[L.k]=null;chromeBad[L.k]=Math.max(chromeBad[L.k]||0,Date.now()+15000);});
+    return p;
+  }
+  function viaChrome(text,L,win){
+    var p=warm(L,win);if(!p)return null;
+    return p.then(function(t){
+      return t.translate(text).catch(function(e){if(chromeTr[L.k]===p)chromeTr[L.k]=null;throw e;}); /* e.g. its window was closed: make a new one next time */
+    }).then(function(t){return {text:t,via:'Chrome'};});
   }
   async function viaWeb(text,L){
     var r=await fetch('https://api.mymemory.translated.net/get?langpair=en%7C'+L.mm+'&q='+encodeURIComponent(text));
     var j=await r.json();var out=j&&j.responseData&&j.responseData.translatedText;
     if(String(j.responseStatus)!=='200'||!out||/MYMEMORY WARNING/i.test(out))throw new Error(out||'failed');
-    var d=document.createElement('textarea');d.innerHTML=out;return d.value;
+    var d=document.createElement('textarea');d.innerHTML=out;return {text:d.value,via:'MyMemory (online)'};
   }
-  async function translate(text,k,win){
-    var L=langOf(k),key=k+'\u0001'+text;
-    if(memo[key])return memo[key];
-    var t=await viaChrome(text,L,win),via='Chrome';
-    if(t==null){t=await viaWeb(text,L);via='MyMemory (online)';}
-    return (memo[key]={text:t,via:via});
+  /* the first one that works; fails only when both fail */
+  function firstOf(a,b){return new Promise(function(res,rej){var bad=0;function no(e){if(++bad===2)rej(e);}a.then(res,no);b.then(res,no);});}
+  async function find(text,L,win){
+    var c=viaChrome(text,L,win);
+    if(!c)return viaWeb(text,L);
+    try{if(!chromeLate[L.k])return await Promise.race([c,timeout(CHROME_WAIT)]);}
+    catch(e){if(chromeTr[L.k]&&e.message==='timeout'){chromeLate[L.k]=true;chromeTr[L.k].then(function(){chromeLate[L.k]=false;},function(){});}}
+    return firstOf(viaWeb(text,L),Promise.race([c,timeout(8000)]));
+  }
+  /* The same text is only asked for once, also while its answer is still on the way */
+  function translate(text,k,win){
+    var key=k+'\u0001'+text;
+    if(!memo[key]){memo[key]=find(text,langOf(k),win);memo[key].catch(function(){delete memo[key];});}
+    return memo[key];
   }
 
   /* ---------- teacher side ---------- */
@@ -135,6 +151,7 @@
       var b=e.target.closest&&e.target.closest('button');if(!b)return;var doc=b.ownerDocument;
       if(b.id==='tTrans'){T.open=!T.open;b.classList.toggle('on',T.open);
         var box=doc.querySelector('.cstr');
+        if(T.open)warm(langOf(T.lang),getWin&&getWin());
         if(T.open&&!box){var tmp=doc.createElement('div');tmp.innerHTML=panel();var anchor=doc.getElementById('trAnchor');if(anchor)anchor.appendChild(tmp.firstChild);var i=doc.getElementById('trEn');if(i)i.focus();}
         if(!T.open&&box){box.remove();sendFn&&sendFn({k:'trans',cmd:'hide'});} /* closing Translate also clears the caption */
         return;}
@@ -148,7 +165,7 @@
       clearTimeout(deb);deb=setTimeout(function(){run(doc);},450);paintOut(doc);
     });
     host.addEventListener('change',function(e){
-      if(e.target.id!=='trLang')return;T.lang=e.target.value;store('cs-trans-lang',T.lang);T.out='';T.via='';run(e.target.ownerDocument);
+      if(e.target.id!=='trLang')return;T.lang=e.target.value;store('cs-trans-lang',T.lang);warm(langOf(T.lang),getWin&&getWin());T.out='';T.via='';run(e.target.ownerDocument);
     });
     host.addEventListener('keydown',function(e){
       if(e.target.id==='trEn'&&e.key==='Enter'){e.preventDefault();showNow(e.target.ownerDocument);}
