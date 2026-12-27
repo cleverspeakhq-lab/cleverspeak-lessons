@@ -59,7 +59,7 @@ const RECAP_STEPS=(c,N)=>[{l:'Light an action as the child says it',btns:ACT.map
 function recapStage(add){
   bbRoom(add,WALL2);
   ACT.forEach((a,i)=>add(pcardB(40+i*270,150,250,330,B2.svg(a.p),{t:a.t,on:S.rk===a.k,act:'rk:'+a.k,fs:40})));
-  add(bbPill('Do you need help?',530,56,60)+bbPill('Yes, please. / No, thank you.',640,52,60));
+  add(bbPill('Do you need help?',560,52,60)+bbPill('Yes, please. / No, thank you.',560,52,624));
   recapBadgesB(add,1150,160,400);
 }
 function renderSlide(n,add){

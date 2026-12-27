@@ -1109,7 +1109,7 @@ const RECAP_STEPS=(c,N)=>[{l:'Light an action as the child says it',btns:ACT.map
 function recapStage(add){
   bbRoom(add,WALL2);
   ACT.forEach((a,i)=>add(pcardB(40+i*270,150,250,330,B2.svg(a.p),{t:a.t,on:S.rk===a.k,act:'rk:'+a.k,fs:38})));
-  add(bbPill(`Let's ${GAP} together!`,530,56,60)+bbPill('OK! / We did it!',640,52,60));
+  add(bbPill(`Let's ${GAP} together!`,560,52,60)+bbPill('OK! / We did it!',560,52,685));
   recapBadgesB(add,1150,160,400);
 }
 function renderSlide(n,add){

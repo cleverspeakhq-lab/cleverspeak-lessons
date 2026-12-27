@@ -62,7 +62,7 @@ const RECAP_STEPS=(c,N)=>[{l:'Light a picture as the child says it',btns:ITEMS.m
 function recapStage(add){
   bbRoom(add,WALL2);
   ITEMS.forEach((a,i)=>add(pcardB(30+(i%4)*270,130+Math.floor(i/4)*230,250,210,B2.svg(a),{t:a,on:S.rk===a,act:'rk:'+a,fs:32})));
-  add(bbPill('We need a ___. / How about ___?',610,46,40)+bbPill("Let's choose ___!",710,46,40));
+  add(bbPill('We need a ___. / How about ___?',590,46,40)+bbPill("Let's choose ___!",590,46,921));
   recapBadgesB(add,1150,160,400);
 }
 function renderSlide(n,add){

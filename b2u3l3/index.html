@@ -1182,7 +1182,7 @@ const RECAP_STEPS=(c,N)=>[{l:'Light a snack as the child offers it',btns:SN.map(
 function recapStage(add){
   bbRoom(add,WALL2);
   SN.forEach((a,i)=>add(pcardB(40+i*270,150,250,330,B2.svg(a.k),{t:a.k,on:S.rk===a.k,act:'rk:'+a.k,fs:38})));
-  add(bbPill('Would you like ___?',530,56,60)+bbPill('Yes, please. / No, thank you.',640,52,60));
+  add(bbPill('Would you like ___?',560,52,60)+bbPill('Yes, please. / No, thank you.',560,52,697));
   recapBadgesB(add,1150,160,400);
 }
 function renderSlide(n,add){
