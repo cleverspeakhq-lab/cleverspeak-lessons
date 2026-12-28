@@ -158,6 +158,8 @@
 
   /* =================== TEACHER PANEL =================== */
   var css='.gr *{box-sizing:border-box}'+
+   /* room for one more button, so the top bar stays on one line on a computer */
+   '@media(min-width:601px) and (max-width:960px){.tbar{gap:8px}.tbar img{display:none}}'+
    '.gr{gap:12px!important;align-content:start}'+
    '.gr .gr-back{justify-self:start;background:#e3ebf9;color:#16223F;font:700 16px Fredoka,system-ui,sans-serif}'+
    '.gr-card{background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px;min-width:0}'+
@@ -168,7 +170,7 @@
    '.gr .gr-go{width:100%;min-height:46px;background:#EF8A68;color:#fff;font:700 17px Fredoka,system-ui,sans-serif}'+
    '.gr-out{border-top:2px solid #EEF2F9;padding-top:10px;display:grid;gap:8px}.gr-out:empty{display:none}'+
    '.gr-ok{background:#F0FAF4;border-radius:12px;padding:10px 12px;font:700 18px/1.35 Fredoka,system-ui,sans-serif;color:#16223F;overflow-wrap:anywhere}.gr-ok b{color:#1F7A48}'+
-   '.gr-row{display:grid;grid-template-columns:minmax(0,2fr) 28px minmax(0,3fr);align-items:baseline;font:600 16px/1.35 Nunito,system-ui,sans-serif;color:#16223F;overflow-wrap:anywhere}'+
+   '.gr-row{display:grid;grid-template-columns:min(38%,200px) 28px minmax(0,1fr);align-items:baseline;font:600 16px/1.35 Nunito,system-ui,sans-serif;color:#16223F;overflow-wrap:anywhere}'+
    '.gr-row s{color:#B3261E}.gr-row b{color:#1F7A48;font-weight:800}.gr-row small{display:block;font-size:14px;color:#5b6785}'+
    '.gr-n{margin:0;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:#5b6785}.gr-p{margin:0;font:600 16px/1.4 Nunito,system-ui,sans-serif;color:#16223F}'+
    '.gr-list{background:#fff;border-radius:14px;overflow:hidden}'+
