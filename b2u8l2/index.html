@@ -626,6 +626,7 @@ textarea{width:100%;min-height:80px;font:16px Nunito;border:2px solid #cdd8ee;bo
 <script src="../shared/steps.js"></script>
 <script src="../shared/translate.js"></script>
 <script src="../shared/rewards.js"></script>
+<script src="../shared/grammar.js"></script>
 <script>
 {
 /* =================== SHARED DATA (Unit 2) =================== */
@@ -1767,14 +1768,15 @@ function drawTeacher(){
     <span class="sp"></span>
     <input id="tName" value="${T(S.name)}" placeholder="Student name" aria-label="Student name" autocomplete="off">
     <button class="tb${penOn?' on':''}" id="tPen" title="Draw or type on the student screen (P)">✎ Pen</button>${penOn?'<button class="tb" id="tPenClear">Clear</button>':''}${window.CSTrans?CSTrans.button():''}
-    <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>
+    <button class="tb${showAssess?' on':''}" id="tAssess">Assessment</button>${window.CSGrammar?CSGrammar.button(S.slide):''}
     <div class="conn" id="tConn"><i></i><span>Waiting</span></div>
   </div>
   <div class="dots">${SLIDES.map((s,i)=>`<button class="${i===S.slide?'on':visited.has(i)?'done':''}" data-slide="${i}" title="${T(s.title)}">${i===LAST?'★':i===0?'▶':s.n}</button>`).join('')}</div>
   <div class="snav"><button class="prev" data-nav="-1"${S.slide===0?' disabled':''} aria-label="Back">←</button><span>${n>0&&n<LAST?n+'. ':''}${T(sl.title)}</span>${S.slide<LAST?`<button class="next" data-nav="1">Next: ${T(SLIDES[S.slide+1].title)} →</button>`:''}</div>
   <div id="trAnchor">${window.CSTrans?CSTrans.panel():''}</div>
   </div>
-  <div class="tmain">
+  ${window.CSGrammar?CSGrammar.panel(S.slide):''}
+  <div class="tmain"${window.CSGrammar&&CSGrammar.isOpen(S.slide)?' style="display:none"':''}>
     ${showAssess&&n<RECAP_SLIDE?assessHtml:''}
     ${TB?tbHtml(sl):CSSteps.render({steps:STEPS,slide:S.slide,stepHtml:i=>stepOne(STEPS[i],i),thumb:c=>A+CH[c].thumb+'.png',
       read:S.sound==='off'&&lastLine?{who:CH[lastLine.c]&&lastLine.c!=='narr'?nm(lastLine.c):null,text:lineText(lastLine.c,lastLine.k)}:null,
@@ -1884,6 +1886,7 @@ function copySummary(){
 }
 function bindTeacher(host){
   if(window.CSTrans)CSTrans.bind(host,send,()=>TW);
+  if(window.CSGrammar)CSGrammar.bind(host);
   host.addEventListener('click',teacherClick);
   host.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.more)openMore[d.dataset.more]=d.open;},true);
   host.addEventListener('input',e=>{
