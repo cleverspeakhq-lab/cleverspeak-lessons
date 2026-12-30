@@ -5,7 +5,7 @@ const ONH=(l,o,x,y,w)=>`<div style="position:absolute;left:${x}px;top:${y}px;wid
 const SP={id:'b3u8l1',title:"Where Was It?",num:1,
  goal:"Where was the globe? / It was on the table.",frames:["Where was the ___?","It was on the ___."],
  words:[{k:'folder'},{k:'globe'},{k:'tablet'},{k:'dictionary'},{k:'calculator'},{k:'stapler'}],review:[{k:'table'},{k:'bookshelf'},{k:'desk'},{k:'chair'}],
- s1:{line:"Yesterday's classroom photo! Where was the globe?",bub:[['isla','Where was the globe?',300,170],['alex','It was on the table.',1200,170]],
+ s1:{line:"Yesterday's classroom photo! Where was the globe?",bub:[['isla','Where was the globe?',300,170],['alex','It was on the table.',1130,170,300]],
   draw:add=>{add(`<div style="position:absolute;left:290px;top:230px;width:1020px;height:450px;background:#FFF4E6;border:6px solid #1A1A1A;border-radius:18px"></div>`);
    add(ONH('bookshelf','folder',310,250,420)+ONH('table','globe',600,250,420)+ONH('desk','tablet',880,250,420));add(figB('isla',40,420,{bot:780}));add(figB('alex',1360,420,{bot:780}));}},
  dia:{line:'Where was the globe? It was on the table.',panels:[

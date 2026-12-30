@@ -7,7 +7,7 @@ const CLASS=(x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:1
 const SP={id:'b3u8l3',title:"Were There Any?",num:3,
  goal:"Were there any pens? / Yes, there were.",frames:["Were there any ___?","Yes, there were.","No, there weren't."],
  words:[{k:'Yes, there were.',p:'ready'},{k:"No, there weren't.",p:'no'}],review:[{k:'rulers'},{k:'pens'},{k:'books'},{k:'markers'},{k:'computer'},{k:'wall'},{k:'chair'}],
- s1:{line:"Yesterday's classroom! Were there any pens?",bub:[['isla','Were there any rulers?',300,170],['alex',"No, there weren't.",1220,170]],
+ s1:{line:"Yesterday's classroom! Were there any pens?",bub:[['isla','Were there any rulers?',300,170],['alex',"No, there weren't.",1150,170,280]],
   draw:add=>{add(CLASS(290,230));add(figB('isla',40,420,{bot:780}));add(figB('alex',1360,420,{bot:780}));}},
  dia:{line:"Were there any pens? Yes, there were.",panels:[
   {pic:{f:[['isla','happy'],['alex','happy']],p:ON('desk','rulers',1)},lines:[['isla','Were there any rulers on the desk?'],['alex',"No, there weren't."]]},
