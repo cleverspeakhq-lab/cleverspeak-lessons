@@ -1188,9 +1188,9 @@ const B3={};
 // Town map (U2L1): a street across the middle, three places on top and three below. hl = a place to ring.
 // Top row (left to right): library, post office, supermarket. Bottom row: park, movie theater, department store.
 const MAP_TOP=['library','post office','supermarket'],MAP_BOT=['park','movie theater','department store'];
-function townMap(W,H,o){o=o||{};const bw=Math.min(W/3.4,H*.42),gx=(W-3*bw)/4;let h=`<div style="position:relative;width:${W}px;height:${H}px;background:#E3F6E8;border-radius:16px;border:5px solid #1A1A1A;overflow:hidden">`+
+function townMap(W,H,o){o=o||{};const bw=Math.min(W/3.7,H*.42-24),gx=(W-10-3*bw)/4;let h=`<div style="position:relative;flex:none;box-sizing:border-box;width:${W}px;height:${H}px;background:#E3F6E8;border-radius:16px;border:5px solid #1A1A1A;overflow:hidden">`+
   `<div style="position:absolute;left:0;right:0;top:${H/2-H*.08}px;height:${H*.16}px;background:#B9C3D1;border-top:4px solid #1A1A1A;border-bottom:4px solid #1A1A1A"><div style="position:absolute;left:0;right:0;top:50%;border-top:4px dashed #fff"></div></div>`;
-  const place=(k,i,top)=>{const x=gx+i*(bw+gx),y=top?H/2-H*.08-bw-4:H/2+H*.08+4,on=(o.hl||[]).includes(k),q=(o.q||[]).includes(k);
+  const place=(k,i,top)=>{const x=gx+i*(bw+gx),y=top?H/2-H*.08-bw-12:H/2+H*.08+8,on=(o.hl||[]).includes(k),q=(o.q||[]).includes(k);
     return `<div style="position:absolute;left:${x}px;top:${y}px;width:${bw}px;height:${bw}px;${on?'box-shadow:0 0 0 7px #EF8A68;border-radius:16px;background:#FFF3C4;':''}">${q?`<div style="position:absolute;inset:0;background:#fff;border:5px dashed #8C97A6;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 ${bw*.5}px Fredoka,system-ui;color:#2C4A85">?</div>`:B2.svg(k)}</div>`;};
   MAP_TOP.forEach((k,i)=>h+=place(k,i,1));MAP_BOT.forEach((k,i)=>h+=place(k,i,0));
   return h+'</div>';}
@@ -1857,7 +1857,7 @@ const CLASS=(x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:1
 const SP={id:'b3u8l3',title:"Were There Any?",num:3,
  goal:"Were there any pens? / Yes, there were.",frames:["Were there any ___?","Yes, there were.","No, there weren't."],
  words:[{k:'Yes, there were.',p:'ready'},{k:"No, there weren't.",p:'no'}],review:[{k:'rulers'},{k:'pens'},{k:'books'},{k:'markers'},{k:'computer'},{k:'wall'},{k:'chair'}],
- s1:{line:"Yesterday's classroom! Were there any pens?",bub:[['isla','Were there any rulers?',300,170],['alex',"No, there weren't.",1220,170]],
+ s1:{line:"Yesterday's classroom! Were there any pens?",bub:[['isla','Were there any rulers?',300,170],['alex',"No, there weren't.",1150,170,280]],
   draw:add=>{add(CLASS(290,230));add(figB('isla',40,420,{bot:780}));add(figB('alex',1360,420,{bot:780}));}},
  dia:{line:"Were there any pens? Yes, there were.",panels:[
   {pic:{f:[['isla','happy'],['alex','happy']],p:ON('desk','rulers',1)},lines:[['isla','Were there any rulers on the desk?'],['alex',"No, there weren't."]]},
