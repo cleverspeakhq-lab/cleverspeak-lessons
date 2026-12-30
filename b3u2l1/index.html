@@ -1629,8 +1629,8 @@ const MP=(o)=>({html:(W,H)=>townMap(W,H,o)});
 const SP={id:'b3u2l1',title:"Where Is It?",num:1,
  goal:"Where's the library? / It's across from the park.",frames:["Where's the ___?","It's across from the ___.","It's between the ___ and the ___."],
  words:[{k:'movie theater'},{k:'supermarket'},{k:'post office'},{k:'department store'},{k:'library'}],review:[{k:'park'}],
- s1:{line:'Around town! Where is the library?',bub:[['isla',"Where's the library?",60,200,120],['alex','Look!',1340,230]],
-  draw:add=>{add(`<div style="position:absolute;left:330px;top:130px">${townMap(940,560)}</div>`);add(figB('isla',40,440,{bot:780})+figB('alex',1300,440,{bot:780}));}},
+ s1:{line:'Around town! Where is the library?',bub:[['isla',"Where's the library?",30,200,150],['alex','Look!',1370,230]],
+  draw:add=>{add(`<div style="position:absolute;left:480px;top:130px">${townMap(820,560)}</div>`);add(figB('isla',40,440,{bot:780})+figB('alex',1300,440,{bot:780}));}},
  dia:{line:"Where's the library? It's across from the park.",fs:31,panels:[
   {pic:MP({hl:['library','park']}),lines:[['isla',"Where's the library?"],['alex',"It's across from the park.",'excited']]},
   {pic:MP({hl:['post office','library','supermarket']}),lines:[['leo',"Where's the post office?"],['zoe',"It's between the library and the supermarket.",'excited']]}]},
