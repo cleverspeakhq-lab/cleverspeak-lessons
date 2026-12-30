@@ -1424,7 +1424,7 @@ function b2xRender(SP,n,add){
   }else if(n===4){const P=SP.prac,m=P.items.length,gap=30,w=(1540-(m-1)*gap)/m,h=P.h||450;
     P.items.forEach((it,i)=>add(pcardB(30+i*(w+gap),130,w,h,pbox(it.p,w-30,h-(it.t?90:40)),{t:it.t||'',on:S.cur==='p'+i,act:'c:p'+i,fs:34})));
     if(P.pills.length===1)add(bbSent(P.pills[0].replace(/___/g,GAP)));
-    else P.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),610+i*90,46)));
+    else P.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),Math.max(604,154+h)+i*114,46)));
   }else if(n===5){const w=SP.game.w||350,ml=Math.max(...G.map(g=>String(g.lab).length));gameCards(add,G,{w,h:SP.game.h||460,fs:SP.game.fs||Math.min(32,Math.floor((w-40)/(ml*.5)))});
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
@@ -1444,7 +1444,7 @@ function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.w
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
   const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
   RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
-  SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
+  SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?574+i*108:470+i*110,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
 function b2xAct(SP,a){const n=SLIDES[S.slide].n,p=String(a.v).split(':'),t=p[0],k=p.slice(1).join(':');
