@@ -23,12 +23,12 @@
  g:{k:"stage",n:"Idea Pitch",l:"Pick a theme. Tell the class your idea!",c:"🌊 oceans | 🚀 space | ♻️ recycling | 🦖 dinosaurs",r:"👋 Hi, everyone! I have an idea. | 💡 I think we should do {0}. | ❓ It's a good idea because ___. | %poster Maybe we can make ___. | 🙋 What do you think?"},
  y:{l:"Plan a class project with MJ. Listen to her idea, too!",b:"mj.excited: Maybe we can do animals. What do you think?",r:["Why do you like that idea?","That's a good idea!","Maybe we can do both!"],a:"🌊 oceans | 🚀 space | 🐾 animals | 🌍 world foods",say:["I think we should ___.","Maybe we can ___.","That's a good idea."]},
  x:"What can we make for it?",bd:["Shared an idea","Gave a reason","Answered someone's idea"],go:["Learn to share an idea for a project.","Practice “I think we should …” and “Maybe we can …”"]},
-{t:"Working as a Team",o:"Agree on two simple roles and explain who will do each task.",core:["I'll do ___.","You can ___.","Let's work together.","Are we ready?"],
+{t:"Working as a Team",o:"Agree on two simple roles and explain who will do each task.",core:["I'll be the ___.","You can ___.","Let's work together.","Are we ready?"],
  w:"👩‍🎨 artist | ✍️ writer | 📸 photographer | 🎤 speaker | 🤝 teammate",s:"The theme is oceans! Now everyone needs a role.",
  s1:{bg:"class",cap:"Who does what?",l:"mj.happy: I'll do the photos. ^📸 | nell.happy: Lucy, you can write. ^✍️ | mark.excited: Let's work together!",you:"What role do you like in a team?"},
  s3:{l:"mj.happy: I'll do the photos. ^📸 | nell.happy: Lucy, you can write the story. ^✍️ | june.laughing: I'll do the talking! ^🎤 | you: Are we ___? Let's go!"},
  p:{l:"Pick your job. Then give your teacher a job!",m:"mj.happy: I'll do the photos. You can write the story.",f:"I'll do the ___. You can ___.",a:"📸 photos | 🎨 pictures | 🎤 talking",b:"✍️ write the story | 🔍 find the facts | %poster make the poster"},
  g:{k:"mix",n:"Team Job Shuffle",l:"Make three teams! Who does which job?",f:"___ and ___ can ___.",a:"@mj.happy MJ | @mark.happy Mark | @lucy.happy Lucy",b:"@nell.happy Nell | @june.happy June | 🫵 you",c:"✍️ write the story | 📸 take the photos | 🎤 give the talk"},
- y:{l:"You're the team leader! Share the jobs with June.",b:"june.happy: Okay, boss! What do I do?",r:["Okay! And what will you do?","I'm not good at drawing. Can I talk?","Are we ready?"],a:"👩‍🎨 artist | ✍️ writer | 📸 photographer | 🎤 speaker",say:["I'll do ___.","You can ___.","Are we ready?"]},
+ y:{l:"You're the team leader! Share the jobs with June.",b:"june.happy: Okay, boss! What do I do?",r:["Okay! And what will you do?","I'm not good at drawing. Can I talk?","Are we ready?"],a:"👩‍🎨 artist | ✍️ writer | 📸 photographer | 🎤 speaker",say:["I'll be the ___.","You can be the ___.","Are we ready?"]},
  x:"Why is that a good job for you?",bd:["Said “I'll do …”","Gave a teammate a job","Agreed on the plan"],go:["Learn to share roles in a team.","Practice “I'll do the photos. You can write.”"]}
 ]}

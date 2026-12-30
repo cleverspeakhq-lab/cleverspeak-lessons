@@ -1183,17 +1183,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -1394,7 +1398,7 @@ const SP={id:'b2u6l2',title:"Where Is It?",num:2,
    {name:'2',before:{comp:[['lamp',0,10,150],['teddy bear',150,150,40],['q',150,0,50]]},after:TDY.lamp,say:"It's next to the lamp."},
    {name:'3',before:{comp:[['table',0,0,200],['teddy bear',90,150,40],['q',150,0,50]]},after:TDY.under,say:"It's under the table."},
    {name:'4',before:{comp:[['box',10,30,180],['teddy bear',80,60,40],['boxF',10,30,180],['q',150,0,50]]},after:TDY.in,say:"It's in the box."}]},
- talk:{line:'Hide the teddy! Where is it?',figs:['zoe','alex'],max:1,ch:240,strip:['Where is the ___?',"It's next to the ___."],
+ talk:{line:'Hide the teddy! Where is it?',figs:['zoe','alex'],max:1,ch:240,strip:['Where is the ___?',"It's ___."],
   items:[{k:'in',t:'in the box',p:TDY.in},{k:'on',t:'on the bed',p:TDY.on},{k:'under',t:'under the table',p:TDY.under},{k:'next',t:'next to the sofa',p:TDY.next},{k:'lamp',t:'next to the lamp',p:TDY.lamp}],replies:[['zoe','Where is the teddy bear?'],['alex','Here it is!']]},
  recap:{ask:'Where is the teddy bear?',items:['bed','table','box','sofa','lamp','next to'],pills:['Where is the ___?',"It's next to the ___."],badges:['bed, table, box, sofa, lamp','next to']},
  skills:['Says bed, table, box, sofa, lamp','Says "next to"',"Says \"It's in / on / under / next to the ___.\"",'Uses two position words'],

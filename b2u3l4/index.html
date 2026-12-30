@@ -1121,7 +1121,7 @@ const LINES={
   okay:{t:'OK!',f:'happy'},letschoose:{t:"Let's choose it!",f:'excited'},howabout:{t:'How about salad?',q:1,f:'happy'},weneed:{t:'We need a cup.',f:'happy'},
   n_need:{t:'What do the friends need for lunch?',q:1,who:'narr'},n_what:{t:'What do we need?',q:1,who:'narr'},n_add:{t:'What shall we add? Say it before we add it.',q:1,who:'narr'},
   n_tell:{t:'Tell me one thing we need. What food shall we choose?',q:1,who:'narr'},
-  w_spoon:{t:'spoon',who:'narr'},w_fork:{t:'fork',who:'narr'},w_cup:{t:'cup',who:'narr'},
+  w_spoon:{t:'a spoon',who:'narr'},w_fork:{t:'a fork',who:'narr'},w_cup:{t:'a cup',who:'narr'},
   m_salad:{t:'How about salad?',who:'narr'},m_fork:{t:'We need a fork.',who:'narr'},m_sandwich:{t:'How about a sandwich?',who:'narr'},m_cup:{t:'We need a cup.',who:'narr'},
 };
 const LINE_ORDER=['hello','okay','letschoose','great','goodidea','wow','lookwhat','bye','seeyou'];
@@ -1131,6 +1131,7 @@ const CAST={0:['isla','alex','leo','zoe'],1:['isla','leo','alex','zoe'],2:['isla
 const FACE0={1:{isla:'excited'}};
 // 2026-12-19 Marc: no repeats (plate + bowl were taught in Book 1; "I like ___" is Book 1 Unit 4), so fork, cup and "How about ___?" instead.
 const UTN=[{k:'spoon'},{k:'fork'},{k:'cup'}];
+const ART={sandwich:'a sandwich',spoon:'a spoon',fork:'a fork',cup:'a cup'},A_=k=>ART[k]||k;
 const REV=['soup','pasta','salad','sandwich','milk'];
 const ITEMS=['soup','pasta','salad','sandwich','milk','spoon','fork','cup'];
 const G=[{name:'salad',k:'salad',say:'How about salad?',lab:"Let's choose salad!"},{name:'fork',k:'fork',say:'We need a fork.',lab:'We need a fork.'},
@@ -1147,7 +1148,7 @@ const SLIDES=[
   say:'Point and say spoon, fork, cup. The child says them after you. Then the food from Lesson 1: "What is this?"',does:'Says spoon, fork, cup and some food words.',goal:'spoon, fork, cup',
   br:[['Says it','"Yes! Fork!" Next one.'],['Points, no word','Great! "And the word?"'],['No answer','Two choices: "Spoon or fork?"']],tips:['No extra words (plate, napkin).']},
  {n:3,title:'Plan a lunch',stage:'Stage 3 · Language in context · 4 min',min:4,slots:0,
-  say:'Read the lines. "What food do they choose?" "What do they need?" Then the child takes one role.',does:'Says "How about ___?", "Let\'s choose ___!" or "We need a ___."',goal:"How about ___? / Let's choose ___! / We need a ___.",
+  say:'Read the lines. "What food do they choose?" "What do they need?" Then the child takes one role.',does:'Says "How about ___?", "Let\'s choose ___!" or "We need ___."',goal:"How about ___? / Let's choose ___! / We need ___.",
   br:[['Says "Spoon."','"We need a spoon." Model once.'],['Says a full line','Celebrate. Next line.'],['No answer','Point to the line and say it together.']],tips:['Pause after each line.']},
  {n:4,title:'What do we need?',stage:'Stage 4 · Guided practice · 4 min',min:4,slots:0,
   say:'Left: "What do we need?" ("We need a spoon.") Right: "What food?" ("How about pasta?") Then: "OK! Let\'s choose pasta!"',does:'Says what we need and suggests a food.',goal:'We need a spoon. / How about pasta?',
@@ -1164,17 +1165,17 @@ const SLIDES=[
   br:[['Does it alone','"You did it all by yourself!"'],['Needs help','"We need a…" then celebrate.']],tips:['Praise sharing ideas.']},
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
-const SKILLS=['Says spoon, fork, cup','Says "We need a ___."','Suggests: "How about ___?"',"Agrees: \"Let's choose ___!\""];
-const WORD_LIST=UTN.map(f=>f.k).concat(['We need a ___.','How about ___?',"Let's choose ___!"]);
+const SKILLS=['Says spoon, fork, cup','Says "We need ___."','Suggests: "How about ___?"',"Agrees: \"Let's choose ___!\""];
+const WORD_LIST=UTN.map(f=>A_(f.k)).concat(['We need ___.','How about ___?',"Let's choose ___!"]);
 const GUIDE=[['"Spoon."','"We need a spoon." Accept, then expand.'],['"Soup!"','"How about soup?" Recast kindly.'],['"I want pasta."','"How about pasta?" Model once.'],['"OK!"','Perfect! "Let\'s choose it!"'],['Says it in their language','"Yes! In English: fork."'],['Silence or unsure','"We need a…" and wait.']];
-const RECAP=[{f:['isla','happy'],t:'spoon, fork, cup'},{k:'talk',t:'We need a ___.'},{k:'heart',t:'How about ___?'}];
-const RECAP_STEPS=(c,N)=>[{l:'Light a picture as the child says it',btns:ITEMS.map(a=>({t:a,on:S.rk===a,f:()=>set({rk:a})}))},{l:'"Tell me one thing we need."',q:1,f:()=>word('n_tell')}];
+const RECAP=[{f:['isla','happy'],t:'spoon, fork, cup'},{k:'talk',t:'We need ___.'},{k:'heart',t:'How about ___?'}];
+const RECAP_STEPS=(c,N)=>[{l:'Light a picture as the child says it',btns:ITEMS.map(a=>({t:A_(a),on:S.rk===a,f:()=>set({rk:a})}))},{l:'"Tell me one thing we need."',q:1,f:()=>word('n_tell')}];
 
 /* ---------- student screen ---------- */
 function recapStage(add){
   bbRoom(add,WALL2);
-  ITEMS.forEach((a,i)=>add(pcardB(30+(i%4)*270,130+Math.floor(i/4)*230,250,210,B2.svg(a),{t:a,on:S.rk===a,act:'rk:'+a,fs:32})));
-  add(bbPill('We need a ___. / How about ___?',590,46,40)+bbPill("Let's choose ___!",590,46,921));
+  ITEMS.forEach((a,i)=>add(pcardB(30+(i%4)*270,130+Math.floor(i/4)*230,250,210,B2.svg(a),{t:A_(a),on:S.rk===a,act:'rk:'+a,fs:32})));
+  add(bbPill('We need ___. / How about ___?',590,46,40)+bbPill("Let's choose ___!",590,46,921));
   recapBadgesB(add,1150,160,400);
 }
 function renderSlide(n,add){
@@ -1186,8 +1187,8 @@ function renderSlide(n,add){
     add(nbub('s1_i',40,180,1,{tx:120})+nbub('s1_l',360,290,2,{tx:90}));
     add(`<div class="bbz" style="left:760px;top:330px">?</div>`);
   }else if(n===2){
-    UTN.forEach((o,i)=>add(pcardB(140+i*450,130,420,400,B2.svg(o.k),{t:o.k,on:S.cur===o.k,act:'c:'+o.k,fs:56})));
-    REV.forEach((k,i)=>add(pcardB(250+i*225,560,200,190,B2.svg(k),{t:k,on:S.cur===k,act:'c:'+k,fs:28})));
+    UTN.forEach((o,i)=>add(pcardB(140+i*450,130,420,400,B2.svg(o.k),{t:A_(o.k),on:S.cur===o.k,act:'c:'+o.k,fs:56})));
+    REV.forEach((k,i)=>add(pcardB(250+i*225,560,200,190,B2.svg(k),{t:A_(k),on:S.cur===k,act:'c:'+k,fs:28})));
   }else if(n===3){
     add(panel(1,40,140,740,330,duo([['isla','happy'],['zoe','excited'],['alex','happy']],'soup',700,300),false));
     add(panel(2,820,140,740,330,duo([['leo','happy'],['isla','excited'],['zoe','happy']],'pasta',700,300),false));
@@ -1196,14 +1197,14 @@ function renderSlide(n,add){
   }else if(n===4){
     add(panel(1,40,140,740,410,`<div style="display:flex;gap:30px;align-items:center"><div style="width:300px;height:300px">${B2.svg('soup')}</div><div class="bbz" style="position:relative;left:0;top:0">?</div></div>`,false));
     add(panel(2,820,140,740,410,`<div style="display:flex;gap:40px;align-items:center"><div style="width:280px;height:280px">${B2.svg('pasta')}</div><div style="font:700 60px Fredoka,system-ui,sans-serif;color:#16223F">or</div><div style="width:280px;height:280px">${B2.svg('salad')}</div></div>`,false));
-    add(bbPill(`We need a ${GAP}.`,640,52,150)+bbPill(`How about ${GAP}?`,640,52,960));
+    add(bbPill(`We need ${GAP}.`,640,52,150)+bbPill(`How about ${GAP}?`,640,52,960));
   }else if(n===5){
     gameCards(add,G,{w:350,h:460,fs:36});
   }else if(n===6){
-    ITEMS.forEach((a,i)=>add(pcardB(30+i*194,130,176,200,B2.svg(a),{t:a,on:S.sel.includes(a),act:'s:'+a,fs:28})));
+    ITEMS.forEach((a,i)=>add(pcardB(30+i*194,130,176,200,B2.svg(a),{t:A_(a),on:S.sel.includes(a),act:'s:'+a,fs:28})));
     add(figB('isla',40,380,{bot:700})+figB('alex',1300,390,{bot:700}));
     add(`<div class="tray" style="left:400px;top:400px;width:800px;height:280px;display:flex;align-items:center;justify-content:center;gap:10px">${S.sel.length?S.sel.map(k=>`<div style="width:150px;height:150px">${B2.svg(k)}</div>`).join(''):''}</div>`);
-    add(bbSayStrip(['We need a ___.','How about ___?',"Let's choose ___!"]));
+    add(bbSayStrip(['We need ___.','How about ___?',"Let's choose ___!"]));
   }
 }
 function bbQ(){if(SLIDES[S.slide].n===5)return gameQ(G,{done:'Lunch is ready!',ask:'What shall we add?'});return null;}

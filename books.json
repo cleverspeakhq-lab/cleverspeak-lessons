@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "base_url": "https://cleverspeakhq-lab.github.io/cleverspeak-lessons/",
   "notes": [
     "Paths (cover, folder) are relative to base_url.",
@@ -3703,8 +3703,8 @@
                 "fun",
                 "great",
                 "exciting",
-                "with my friend",
-                "with my family"
+                "my friend",
+                "my family"
               ],
               "key_sentences": [
                 "It was fun.",
@@ -3725,11 +3725,11 @@
                 "Practice asking “Did you go to the zoo?”"
               ],
               "key_words": [
-                "park",
-                "zoo",
-                "mall",
-                "beach",
-                "with my family"
+                "the park",
+                "the zoo",
+                "the mall",
+                "the beach",
+                "my family"
               ],
               "key_sentences": [
                 "I went to the beach.",
@@ -3828,11 +3828,11 @@
                 "Practice asking “What time?”"
               ],
               "key_words": [
-                "park",
-                "café",
-                "school gate",
-                "at three",
-                "at four",
+                "the park",
+                "the café",
+                "the school gate",
+                "three o'clock",
+                "four o'clock",
                 "see you"
               ],
               "key_sentences": [
@@ -3916,8 +3916,7 @@
               ],
               "key_sentences": [
                 "I like biking.",
-                "I do it with my friends.",
-                "I do it on ..."
+                "I do it with my friends."
               ]
             },
             {
@@ -4019,7 +4018,7 @@
                 "show me"
               ],
               "key_sentences": [
-                "Can you help me?",
+                "Can you help me ...?",
                 "I need help with my books.",
                 "Sure!"
               ]
@@ -4270,9 +4269,9 @@
               ],
               "key_words": [
                 "choose",
-                "park",
-                "café",
-                "movie",
+                "the park",
+                "the café",
+                "the movies",
                 "okay",
                 "let's"
               ],
@@ -4546,7 +4545,7 @@
               ],
               "key_sentences": [
                 "How often do you use a laptop?",
-                "I sometimes use one for homework.",
+                "I sometimes use a ...",
                 "I usually use my phone to listen to music."
               ]
             },
@@ -4562,11 +4561,11 @@
                 "Practice “Can you send me the photo?”"
               ],
               "key_words": [
-                "message",
-                "reply",
+                "a message",
+                "a reply",
                 "send",
                 "share",
-                "photo",
+                "a photo",
                 "later"
               ],
               "key_sentences": [
@@ -4750,11 +4749,11 @@
                 "Practice “I'd like a sandwich, please.”"
               ],
               "key_words": [
-                "menu",
-                "appetizer",
-                "main dish",
-                "dessert",
-                "sandwich",
+                "the menu",
+                "an appetizer",
+                "a main dish",
+                "a dessert",
+                "a sandwich",
                 "noodles"
               ],
               "key_sentences": [
@@ -4828,7 +4827,7 @@
                 "anything else",
                 "for here",
                 "to go",
-                "check",
+                "the check",
                 "thank you"
               ],
               "key_sentences": [
@@ -5493,7 +5492,7 @@
                 "teammate"
               ],
               "key_sentences": [
-                "I'll do the photos.",
+                "I'll be the ...",
                 "You can write the story.",
                 "Let's work together.",
                 "Are we ready?"
@@ -5518,12 +5517,12 @@
                 "Practice “I'm looking for a notebook.”"
               ],
               "key_words": [
-                "store",
-                "notebook",
-                "ribbon",
-                "ruler",
-                "paintbrush",
-                "paper clip"
+                "a store",
+                "a notebook",
+                "some ribbon",
+                "a ruler",
+                "a paintbrush",
+                "a paper clip"
               ],
               "key_sentences": [
                 "I'm looking for a ruler.",
@@ -5593,11 +5592,11 @@
                 "Practice “Can I have the paint, please? I'll take it.”"
               ],
               "key_words": [
-                "customer",
-                "clerk",
+                "a customer",
+                "a clerk",
                 "pay",
-                "receipt",
-                "bag"
+                "a receipt",
+                "a bag"
               ],
               "key_sentences": [
                 "Can I have the blue paper, please?",
@@ -5625,10 +5624,10 @@
                 "Practice “It's across from the bank.”"
               ],
               "key_words": [
-                "post office",
-                "bank",
-                "store",
-                "hospital",
+                "the post office",
+                "the bank",
+                "the store",
+                "the hospital",
                 "next to",
                 "across from"
               ],
@@ -5759,10 +5758,10 @@
                 "Practice “I went to a concert. We danced there.”"
               ],
               "key_words": [
-                "sports event",
-                "art fair",
-                "circus",
-                "concert",
+                "a sports event",
+                "an art fair",
+                "the circus",
+                "a concert",
                 "saw",
                 "liked"
               ],
@@ -5896,16 +5895,16 @@
               ],
               "key_words": [
                 "instead",
-                "bowling",
-                "museum",
-                "movie",
-                "board games",
+                "go bowling",
+                "visit a museum",
+                "watch a movie",
+                "play board games",
                 "Plan B"
               ],
               "key_sentences": [
                 "We could go bowling instead.",
                 "Why don't we go bowling instead?",
-                "Let's try ..."
+                "Let's ... instead."
               ]
             },
             {
@@ -6059,11 +6058,11 @@
                 "Practice “Our idea is a garden. Let's help our neighbors.”"
               ],
               "key_words": [
-                "community",
-                "garden",
-                "book swap",
-                "clean-up",
-                "food drive",
+                "our community",
+                "a garden",
+                "a book swap",
+                "a clean-up day",
+                "a food drive",
                 "help"
               ],
               "key_sentences": [
@@ -6085,11 +6084,11 @@
               ],
               "key_words": [
                 "seeds",
-                "bucket",
+                "a bucket",
                 "gloves",
-                "watering can",
+                "a watering can",
                 "wood",
-                "list"
+                "a list"
               ],
               "key_sentences": [
                 "We need seeds.",
@@ -6136,7 +6135,7 @@
               ],
               "key_words": [
                 "opening day",
-                "garden",
+                "a garden",
                 "proud",
                 "before and after",
                 "thank you"
@@ -6218,8 +6217,8 @@
                 "fun",
                 "useful",
                 "interesting",
-                "sports table",
-                "reading corner"
+                "the sports table",
+                "the reading corner"
               ],
               "key_sentences": [
                 "I like soccer because it's fun!",
@@ -6244,8 +6243,8 @@
                 "Me too",
                 "I see",
                 "Maybe, but …",
-                "poster",
-                "star poster"
+                "the poster",
+                "the star poster"
               ],
               "key_sentences": [
                 "I agree.",
@@ -6325,8 +6324,8 @@
                 "help me",
                 "carry",
                 "heavy",
-                "ladder",
-                "cart",
+                "a ladder",
+                "a cart",
                 "thank you"
               ],
               "key_sentences": [
@@ -6517,7 +6516,7 @@
                 "give prizes",
                 "play music",
                 "balloons",
-                "photo corner",
+                "a photo corner",
                 "free cookies"
               ],
               "key_sentences": [
@@ -6539,8 +6538,8 @@
               ],
               "key_words": [
                 "chairs",
-                "plug",
-                "mic",
+                "a plug",
+                "a mic",
                 "name tags",
                 "drinks",
                 "napkins"
@@ -6697,9 +6696,9 @@
               ],
               "key_words": [
                 "my idea",
-                "sign",
-                "cozy corner",
-                "robot helper",
+                "a sign",
+                "a cozy corner",
+                "a robot helper",
                 "welcome",
                 "smile"
               ],
@@ -6806,8 +6805,8 @@
                 "finished",
                 "helped",
                 "together",
-                "signs",
-                "display",
+                "the signs",
+                "the display",
                 "teamwork"
               ],
               "key_sentences": [
@@ -6859,8 +6858,8 @@
                 "Practice “This is my book. It has a dragon.”"
               ],
               "key_words": [
-                "picture book",
-                "dragon",
+                "a picture book",
+                "a dragon",
                 "pictures",
                 "pages",
                 "colors",
@@ -6967,11 +6966,11 @@
               ],
               "key_words": [
                 "ready",
-                "mic",
+                "a mic",
                 "lights",
                 "team shirts",
                 "slides",
-                "basket"
+                "a basket"
               ],
               "key_sentences": [
                 "We need a mic.",
@@ -6992,11 +6991,11 @@
               ],
               "key_words": [
                 "Welcome!",
-                "booth",
-                "visitors",
+                "our booth",
+                "our visitors",
                 "on stage",
                 "clap",
-                "star"
+                "a star"
               ],
               "key_sentences": [
                 "Welcome!",

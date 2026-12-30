@@ -1183,17 +1183,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -1377,7 +1381,7 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
 // Book 2 Unit 4 Lesson 2 "What Is He Wearing?" (Jaypee's manuscript, 2026-12-19).
 const SP={id:'b2u4l2',title:"What Is He Wearing?",num:2,
  goal:"He's wearing ___. / She's wearing ___.",frames:["He's wearing ___.","She's wearing ___."],
- words:[{k:'jacket'},{k:'socks'},{k:'sneakers'}],review:[{k:'T-shirt'},{k:'hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt'},{k:'overalls'}],
+ words:[{k:'jacket',t:'a jacket'},{k:'socks'},{k:'sneakers'}],review:[{k:'T-shirt',t:'a T-shirt'},{k:'hoodie',t:'a hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt',t:'a skirt'},{k:'overalls'}],
  s1:{line:'Costume day! What can you see?',bub:[['zoe','Look at the pictures!',40,200,150],['isla','Wow!',1380,250]],
   draw:add=>{[[{f:[['leo','excited']],p:'jacket'}],[{f:[['zoe','happy']],p:'dress'}],[{f:[['alex','happy']],p:'hat'}]].forEach(([s],i)=>add(pcardB(390+i*280,170,260,300,pbox(s,230,260),{t:''})));
    add(figB('zoe',90,450,{bot:740})+figB('isla',1250,450,{bot:740}));}},
@@ -1392,10 +1396,10 @@ const SP={id:'b2u4l2',title:"What Is He Wearing?",num:2,
    {c:'alex',name:'Alex',before:{f:[['alex','happy']],p:'shorts'},after:{figs:[{c:'alex',ring:'shorts',s:.2,e:'excited'}]},say:"He's wearing shorts."}]},
  talk:{line:'Choose a friend. Tell me what they are wearing!',max:1,strip:["He's wearing ___.","She's wearing ___."],
   items:[{k:'Isla',p:{figs:[{c:'isla'}]}},{k:'Alex',p:{figs:[{c:'alex'}]}},{k:'Leo',p:{figs:[{c:'leo'}]}},{k:'Zoe',p:{figs:[{c:'zoe'}]}},{k:'costume',t:'Leo (costume)',p:{f:[['leo','excited']],p:'jacket'}}],replies:[['zoe','Yes!'],['alex','Cool!']]},
- recap:{ask:'Look at a friend. What is he wearing? What is she wearing?',items:['jacket','socks','sneakers','hoodie','skirt','overalls'],pills:["He's wearing ___.","She's wearing ___."],badges:['jacket, socks, sneakers',"He's / She's wearing"]},
- skills:['Says jacket, socks, sneakers',"Says \"He's wearing ___.\"","Says \"She's wearing ___.\"",'Describes one friend in the picture'],
+ recap:{ask:'Look at a friend. What is he wearing? What is she wearing?',items:['jacket','socks','sneakers','hoodie','skirt','overalls'],pills:["He's wearing ___.","She's wearing ___."],badges:['a jacket, socks, sneakers',"He's / She's wearing"]},
+ skills:['Says a jacket, socks, sneakers',"Says \"He's wearing ___.\"","Says \"She's wearing ___.\"",'Describes one friend in the picture'],
  notes:{1:{say:'Ask: "What can you see? What is Leo wearing?" Point to the costume pictures. Any clothes word is great.'},
-  2:{say:'Point and say jacket, socks, sneakers. The child says them after you. Then point to the small pictures: "What is this?"'},
+  2:{say:'Point and say a jacket, socks, sneakers. The child says them after you. Then point to the small pictures: "What is this?"'},
   4:{say:'Point to each friend: "What is he wearing?" "What is she wearing?" Wait, then give the starter.',tips:['Mixing he and she is OK. Point and say it once, then move on.']},
   5:{say:'"Look at the friend. What can you say?" The child says "She\'s wearing socks." and only then taps. The friend appears with the clothes circled.'},
   6:{say:'The child taps one friend and describes them: "She\'s wearing a skirt." You say "Yes!" Then you describe one and the child finds them.'}},

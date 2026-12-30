@@ -1654,17 +1654,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -2456,7 +2460,7 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
 // SEARCH: An interactive online English lesson for children (Book 4): celebrations New Year, festival, parade, sports day, family day, fireworks, celebrate, It's a special day. We're celebrating New Year. There is a parade., an Event Reporter game where each card opens only after the child says the sentence, a choose-an-event chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 // Book 4 Unit 7 Lesson 1 "A Day to Celebrate" (Jaypee's Book 4 Units 5-8 manuscript, 2026-12-20). birthday (Book 1 Unit 3) is review; school show -> sports day (show is Book 4 Unit 1) and party -> fireworks (Book 1 Unit 3 Birthday Party).
 const SP={id:'b4u7l1',title:"A Day to Celebrate",num:1,
- goal:"We're celebrating New Year. / There is a parade.",frames:["It's a special day.","We're celebrating ___.","There is a ___.","There are ___."],
+ goal:"We're celebrating New Year. / There is a parade.",frames:["It's a special day.","We're celebrating ___.","There is ___.","There are ___."],
  words:[{k:'New Year'},{k:'festival',t:'a festival'},{k:'parade',t:'a parade'},{k:'sports day'},{k:'family day'},{k:'fireworks'},{k:'celebrate'}],review:[{k:'birthday',t:'a birthday'}],
  s1:{line:'Look at the calendar! So many special days!',bub:[['zoe',"It's a special day!",300,170],['alex','There is a parade!',1040,170]],
   draw:add=>{add(prop('New Year',330,270,300)+prop('parade',650,270,300)+prop('sports day',970,270,300));add(figB('zoe',40,420,{bot:780}));add(figB('alex',1340,420,{bot:780}));}},
@@ -2466,9 +2470,9 @@ const SP={id:'b4u7l1',title:"A Day to Celebrate",num:1,
  prac:{line:'What is happening? Say it!',h:450,items:[{p:'sports day'},{p:'family day'},{p:'parade'}],pills:["We're celebrating ___.","There is a ___."]},
  game:{name:'Event Reporter',line:'Report the event, then tap.',ask:'What are we celebrating?',done:'Great reporting!',w:270,h:460,fs:18,
   rounds:[['alex','New Year',"We're celebrating New Year."],['zoe','festival','There is a festival.'],['leo','parade','There is a parade.'],['isla','sports day',"We're celebrating sports day."],['alex','fireworks','There are fireworks!']].map(([c,k,say])=>({name:k,before:{comp:[[k,10,10,170],['q',140,140,56]]},after:{f:[[c,'excited']],p:k},say,lab:say}))},
- talk:{line:'Pick a special day for a friend!',max:2,strip:["It's a special day.","We're celebrating ___.","There is a ___."],replies:[['leo','What are we celebrating?'],['zoe','Wow! What can we see there?']],
-  items:[{k:'New Year'},{k:'festival'},{k:'sports day'},{k:'family day'},{k:'birthday'},{k:'parade'},{k:'fireworks'},{k:'music'}]},
- recap:{ask:'What are we celebrating today?',items:['New Year','festival','parade','sports day','family day','fireworks','celebrate'],pills:["We're celebrating ___. There is a ___."],badges:['New Year, festival, sports day','parade, fireworks, celebrate']},
+ talk:{line:'Pick a special day for a friend!',max:2,strip:["It's a special day.","We're celebrating ___.","There is ___.","There are ___."],replies:[['leo','What are we celebrating?'],['zoe','Wow! What can we see there?']],
+  items:[{k:'New Year'},{k:'festival',t:'a festival'},{k:'sports day'},{k:'family day'},{k:'birthday',t:'a birthday'},{k:'parade',t:'a parade'},{k:'fireworks'},{k:'music'}]},
+ recap:{ask:'What are we celebrating today?',items:['New Year','festival','parade','sports day','family day','fireworks','celebrate'],pills:["We're celebrating ___.","There is ___. / There are ___."],badges:['New Year, festival, sports day','parade, fireworks, celebrate']},
  skills:['Says the 7 celebration words','Says "It\'s a special day."','Says "We\'re celebrating ___."','Says "There is / There are ___."'],
  notes:{1:{say:'Ask: "What special days can you see?" Point to each picture.',does:'Says "fireworks" or "New Year".'},
   2:{say:'Say each word. "Celebrate" = cheer and clap! The small card is an old word: a birthday.',goal:'New Year, festival, parade, sports day, family day, fireworks, celebrate'},

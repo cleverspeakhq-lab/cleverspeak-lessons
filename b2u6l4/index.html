@@ -1183,17 +1183,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -1377,7 +1381,7 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
 // Book 2 Unit 6 Lesson 4 "Where's My Bag?" (Jaypee's manuscript, 2026-12-19). Leo -> Isla: Leo wears his backpack in all his approved art, so Isla (no bag in her art) looks for hers.
 const PL={table:{comp:[['table',0,0,200]]},sofa:{comp:[['sofa',0,40,160]]},bed:{comp:[['bed',0,50,200]]},kitchen:{comp:[['kitchen',0,0,200]]}};
 const SP={id:'b2u6l4',title:"Where's My Bag?",num:4,
- goal:"Is it next to the sofa? / Yes, it is. / Here it is!",frames:['Is it ___?','Yes, it is.',"No, it isn't.",'Here it is!'],
+ goal:"Is it next to the sofa? / Yes, it is. / Here it is!",frames:['Is it ___ the ___?','Yes, it is.',"No, it isn't.",'Here it is!'],
  words:[{k:'kitchen'},{k:'bedroom'},{k:'living room'},{k:'bathroom'}],review:[{k:'bed'},{k:'table'},{k:'sofa'},{k:'lamp'},{k:'in'},{k:'on'},{k:'under'},{k:'next to'}],
  s1:{line:"Isla can't find her bag! What can the friends do?",bub:[['isla','Oh no! Where is my bag?',40,190,150],['zoe','Hmm…',1360,230]],
   draw:add=>{add(prop('living room',430,150,360,{h:340})+prop('kitchen',820,150,360,{h:340}));add(figB('isla',120,450,{bot:740},'worried')+figB('zoe',1240,450,{bot:740}));add(`<div class="bbz" style="left:770px;top:540px">?</div>`);},},
@@ -1391,10 +1395,10 @@ const SP={id:'b2u6l4',title:"Where's My Bag?",num:4,
    {name:'2',before:{comp:[['kitchen',0,0,200],['q',150,0,50]]},after:{comp:[['kitchen',0,0,200]]},say:'Is it in the kitchen?',lab:"No, it isn't."},
    {name:'3',before:{comp:[['table',0,0,200],['q',150,0,50]]},after:{comp:[['table',0,0,200]]},say:'Is it under the table?',lab:"No, it isn't."},
    {name:'4',before:{comp:[['lamp',0,10,150],['q',150,0,50]]},after:{comp:[['lamp',0,10,150],['bag',130,100,70]]},say:'Is it next to the lamp?',lab:'Yes, it is! Here it is!',rc:'isla',reply:'Yes, it is! Here it is!'}]},
- talk:{line:'Hide the bag! Ask: Is it…?',figs:['isla','leo'],max:1,ch:230,strip:['Is it ___?','Yes, it is.',"No, it isn't.",'Here it is!'],
+ talk:{line:'Hide the bag! Ask: Is it…?',figs:['isla','leo'],max:1,ch:230,strip:['Is it ___ the ___?','Yes, it is.',"No, it isn't.",'Here it is!'],
   items:[{k:'bed'},{k:'table'},{k:'sofa'},{k:'lamp'},{k:'kitchen'},{k:'bathroom'}],replies:[['isla','Yes, it is!'],['leo',"No, it isn't."],['isla','Here it is!']]},
- recap:{ask:'Ask me a question: Is it…?',items:['bed','table','sofa','lamp','kitchen','bathroom'],pills:['Is it ___?',"Yes, it is. / No, it isn't. / Here it is!"],badges:['Is it ___?','Here it is!']},
- skills:['Asks "Is it ___?" with a place','Answers "Yes, it is." / "No, it isn\'t."','Says "Here it is!"'],
+ recap:{ask:'Ask me a question: Is it…?',items:['bed','table','sofa','lamp','kitchen','bathroom'],pills:['Is it ___ the ___?',"Yes, it is. / No, it isn't. / Here it is!"],badges:['Is it ___ the ___?','Here it is!']},
+ skills:['Asks "Is it ___ the ___?" with a place','Answers "Yes, it is." / "No, it isn\'t."','Says "Here it is!"'],
  notes:{1:{say:'Ask: "What can you see? What is the problem?" Point to Isla.'},
   2:{say:'Point to each picture: "What is it?" Everything is review from Lessons 1 and 2.',goal:'rooms, bed, table, sofa, lamp, in, on, under, next to'},
   4:{say:'Point to a place. The child asks first: "Is it on the bed?" You answer "No, it isn\'t." or "Yes, it is!"'},

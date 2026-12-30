@@ -1183,17 +1183,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -1377,7 +1381,7 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
 // Book 2 Unit 4 Lesson 1 "Getting Dressed" (Jaypee's manuscript, 2026-12-19). Overalls added so Zoe's locked outfit can be described (Revision 1).
 const SP={id:'b2u4l1',title:"Getting Dressed",num:1,
  goal:"I'm wearing ___.",frames:["I'm wearing ___."],
- words:[{k:'T-shirt'},{k:'hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt'},{k:'dress'},{k:'shoes'},{k:'overalls'}],
+ words:[{k:'T-shirt',t:'a T-shirt'},{k:'hoodie',t:'a hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt',t:'a skirt'},{k:'dress',t:'a dress'},{k:'shoes'},{k:'overalls'}],
  s1:{line:'The friends get dressed. What can you see?',bub:[['isla','Look at me!',150,250],['alex','Cool!',640,240]],
   draw:add=>{add(figB('isla',120,470,{bot:720})+figB('alex',520,470,{bot:720})+figB('leo',880,470,{bot:720})+figB('zoe',1230,460,{bot:720}));
    add(`<div style="position:absolute;left:1430px;top:250px;width:150px;height:440px;background:#C98B4E;border:6px solid #1A1A1A;border-radius:10px"></div>`);
@@ -1392,7 +1396,7 @@ const SP={id:'b2u4l1',title:"Getting Dressed",num:1,
    {c:'leo',before:'pants',after:{figs:[{c:'leo',ring:'pants',s:.2,e:'excited'}]},say:"I'm wearing pants."},
    {c:'zoe',before:'overalls',after:{figs:[{c:'zoe',ring:'overalls',s:.24,e:'excited'}]},say:"I'm wearing overalls."}]},
  talk:{line:'Pick a pretend outfit. Tell me!',figs:['zoe','leo'],max:4,strip:["I'm wearing ___."],
-  items:[{k:'T-shirt'},{k:'hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt'},{k:'dress'},{k:'shoes'},{k:'overalls'}],replies:[['zoe','Cool!'],['leo','Me too!']]},
+  items:[{k:'T-shirt',t:'a T-shirt'},{k:'hoodie',t:'a hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt',t:'a skirt'},{k:'dress',t:'a dress'},{k:'shoes'},{k:'overalls'}],replies:[['zoe','Cool!'],['leo','Me too!']]},
  recap:{ask:"Tell me one thing you're wearing. A pretend outfit is fine.",pills:["I'm wearing ___."],badges:['8 clothes words',"I'm wearing ___."]},
  skills:['Says at least five clothes words',"Says \"I'm wearing ___.\"",'Describes one outfit (pretend is fine)'],
  notes:{1:{say:'Ask: "What can you see? What are the friends doing?" Point to the clothes on the rack.',does:'Names a friend or a piece of clothing.'},

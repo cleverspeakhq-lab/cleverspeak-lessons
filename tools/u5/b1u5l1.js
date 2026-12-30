@@ -81,7 +81,7 @@ function recapStage(add,makeFig,cast,nm){
   add(bbFig(face(cast[0],'excited'),30,860,520));
   add(bbLit('whatsee',30,160,{tx:80}));
   NATURE.forEach((k,i)=>add(pcard(k,520+(i%3)*300,160+Math.floor(i/3)*235,270,215,{on:S.rk===k,act:'rk:'+k,fs:40})));
-  add(bbSent(S.rk?`I can see ${T(anA(S.rk))}.`:`I can see ${GAP}.`));
+  add(bbSent(S.rk?`I can see ${T(anA(S.rk))}.`:`I can see a ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   if(n===1||n===4)parkBg(add,{sun:false});else bbRoom(add,SKY,GRASS);
@@ -99,13 +99,13 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbFig(face(a,'happy'),760,860,480)+bbFig(face(b,'happy'),1170,860,520));
     add(bbLit('whatsee',700,270,{tx:110}));
     add(bbLitR('see_'+S.bin,160,{fs:40}));
-    add(bbPill(`I can see ${GAP}.`,670,46,50));
+    add(bbPill(`I can see a ${GAP}.`,670,46,50));
   }else if(n===4){
     scene(add,{hl:S.hl,ok:S.seen});
     add(bbFig(face(cast[0],'happy'),1250,860,540));
     add(bbStars(S.seen.length,6,700,128));
     add(bbLitR('whatelse',215,{fs:36}));
-    add(bbSent(S.hl?`I can see ${T(anA(S.hl))}.`:`I can see ${GAP}.`));
+    add(bbSent(S.hl?`I can see ${T(anA(S.hl))}.`:`I can see a ${GAP}.`));
   }else if(n===5){
     add(`<div class="box5" style="left:330px;top:150px;width:620px;height:520px"></div>`);
     if(S.dk){const sil=S.dstate===1;add(`<div class="pp${sil?' sil':''}" style="left:390px;top:190px;width:500px;height:440px;z-index:4">${PK(S.dk,'preserveAspectRatio="xMidYMid meet"')}</div>`);}
@@ -161,7 +161,7 @@ function stepsFor0(n,c,N){
     {l:'Move the binoculars (or the child taps a thing)',btns:[{t:'Random',hot:1,f:()=>set({bin:pick(NATURE.filter(x=>x!==S.bin)),fr:0})}].concat(NATURE.map(k=>({t:k,on:S.bin===k,f:()=>set({bin:k,fr:0})})))},
     {l:`Model 1: ${nm(A)} "What can you see?" → ${nm(B)} "I can see ${anA(S.bin)}."`,f:()=>seqLines2([[A,'whatsee'],[B,'see_'+S.bin]])},
     {l:`Model 2 (other answer): ${nm(B)} "I can see a flower. What can you see?"`,f:()=>{set({bin:'flower',fr:0});seqLines2([[A,'whatsee'],[B,'see2']]);}},
-    {l:`Child's turn: ${nm(A)} asks + frame "I can see ___."`,q:1,f:()=>{set({fr:1});sayL(A,'whatsee');}},
+    {l:`Child's turn: ${nm(A)} asks + frame "I can see a ___."`,q:1,f:()=>{set({fr:1});sayL(A,'whatsee');}},
     {l:'They said it ✓ show the full sentence',f:()=>{set({fr:2});fire({t:'celebrate'});},m:`"I can see ${anA(S.bin)}."`},
     {l:'Not yet: model once, they try again',f:()=>{set({fr:1});word('m_'+S.bin);}},
     {l:'Hide the frame',f:()=>set({fr:0})}];}

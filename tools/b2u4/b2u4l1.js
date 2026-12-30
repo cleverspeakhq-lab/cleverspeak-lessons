@@ -2,7 +2,7 @@
 // Book 2 Unit 4 Lesson 1 "Getting Dressed" (Jaypee's manuscript, 2026-12-19). Overalls added so Zoe's locked outfit can be described (Revision 1).
 const SP={id:'b2u4l1',title:"Getting Dressed",num:1,
  goal:"I'm wearing ___.",frames:["I'm wearing ___."],
- words:[{k:'T-shirt'},{k:'hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt'},{k:'dress'},{k:'shoes'},{k:'overalls'}],
+ words:[{k:'T-shirt',t:'a T-shirt'},{k:'hoodie',t:'a hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt',t:'a skirt'},{k:'dress',t:'a dress'},{k:'shoes'},{k:'overalls'}],
  s1:{line:'The friends get dressed. What can you see?',bub:[['isla','Look at me!',150,250],['alex','Cool!',640,240]],
   draw:add=>{add(figB('isla',120,470,{bot:720})+figB('alex',520,470,{bot:720})+figB('leo',880,470,{bot:720})+figB('zoe',1230,460,{bot:720}));
    add(`<div style="position:absolute;left:1430px;top:250px;width:150px;height:440px;background:#C98B4E;border:6px solid #1A1A1A;border-radius:10px"></div>`);
@@ -17,7 +17,7 @@ const SP={id:'b2u4l1',title:"Getting Dressed",num:1,
    {c:'leo',before:'pants',after:{figs:[{c:'leo',ring:'pants',s:.2,e:'excited'}]},say:"I'm wearing pants."},
    {c:'zoe',before:'overalls',after:{figs:[{c:'zoe',ring:'overalls',s:.24,e:'excited'}]},say:"I'm wearing overalls."}]},
  talk:{line:'Pick a pretend outfit. Tell me!',figs:['zoe','leo'],max:4,strip:["I'm wearing ___."],
-  items:[{k:'T-shirt'},{k:'hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt'},{k:'dress'},{k:'shoes'},{k:'overalls'}],replies:[['zoe','Cool!'],['leo','Me too!']]},
+  items:[{k:'T-shirt',t:'a T-shirt'},{k:'hoodie',t:'a hoodie'},{k:'pants'},{k:'shorts'},{k:'skirt',t:'a skirt'},{k:'dress',t:'a dress'},{k:'shoes'},{k:'overalls'}],replies:[['zoe','Cool!'],['leo','Me too!']]},
  recap:{ask:"Tell me one thing you're wearing. A pretend outfit is fine.",pills:["I'm wearing ___."],badges:['8 clothes words',"I'm wearing ___."]},
  skills:['Says at least five clothes words',"Says \"I'm wearing ___.\"",'Describes one outfit (pretend is fine)'],
  notes:{1:{say:'Ask: "What can you see? What are the friends doing?" Point to the clothes on the rack.',does:'Names a friend or a piece of clothing.'},

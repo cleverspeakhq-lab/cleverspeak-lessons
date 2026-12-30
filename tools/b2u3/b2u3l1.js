@@ -9,7 +9,7 @@ const LINES={
   whatlike:{t:'What would you like?',q:1,f:'happy'},hereyou:{t:'Here you are.',f:'happy'},thankyou:{t:'Thank you!',f:'excited'},
   n_see:{t:'What can you see?',q:1,who:'narr'},n_choose:{t:'What could the friends choose?',q:1,who:'narr'},n_order:{t:'What would you like?',q:1,who:'narr'},
   n_say:{t:'Here you are. What do you say?',q:1,who:'narr'},n_tell:{t:'Tell me one thing you can order.',q:1,who:'narr'},
-  w_sandwich:{t:'sandwich',who:'narr'},w_soup:{t:'soup',who:'narr'},w_pasta:{t:'pasta',who:'narr'},w_salad:{t:'salad',who:'narr'},w_burger:{t:'burger',who:'narr'},w_milk:{t:'milk',who:'narr'},w_lemonade:{t:'lemonade',who:'narr'},
+  w_sandwich:{t:'a sandwich',who:'narr'},w_soup:{t:'soup',who:'narr'},w_pasta:{t:'pasta',who:'narr'},w_salad:{t:'salad',who:'narr'},w_burger:{t:'a burger',who:'narr'},w_milk:{t:'milk',who:'narr'},w_lemonade:{t:'lemonade',who:'narr'},
   m_soup:{t:"I'd like soup, please.",who:'narr'},m_pasta:{t:"I'd like pasta, please.",who:'narr'},m_burger:{t:"I'd like a burger, please.",who:'narr'},m_lemonade:{t:"I'd like lemonade, please.",who:'narr'},
 };
 const LINE_ORDER=['hello','whatlike','hereyou','thankyou','great','goodidea','wow','lookwhat','bye','seeyou'];
@@ -32,7 +32,7 @@ const SLIDES=[
   say:'Ask: "What can you see?" "What could the friends choose?" Point to the menu pictures.',does:'Names a food or drink, or points.',goal:'What can you see?',
   br:[['Says a food word','"Yes! Soup!" Point to it.'],['Points only','"Soup or pasta?"'],['No answer','Two choices: "Milk or lemonade?"']],tips:['Any food word is a good start.']},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'Point and say each word. The child says it after you. Then a quick mix: "Where is the salad?"',does:'Says sandwich, soup, pasta, salad, burger, milk, lemonade.',goal:'sandwich, soup, pasta, salad, burger, milk, lemonade',
+  say:'Point and say each word. The child says it after you. Then a quick mix: "Where is the salad?"',does:'Says a sandwich, soup, pasta, salad, a burger, milk, lemonade.',goal:'a sandwich, soup, pasta, salad, a burger, milk, lemonade',
   br:[['Says it','"Yes! Pasta!" Next one.'],['Points, no word','Great! "And the word?"'],['No answer','Two choices: "Soup or salad?"']],tips:['No extra menu words.']},
  {n:3,title:'At the cafe',stage:'Stage 3 · Language in context · 4 min',min:4,slots:0,
   say:'Read the lines. Pause before "I\'d like soup, please." so the child tries it. Then the child orders as Zoe. Then swap: you are Isla, the child orders.',does:'Says "I\'d like ___, please." and "Thank you!"',goal:"What would you like? / I'd like soup, please.",
@@ -53,14 +53,14 @@ const SLIDES=[
  {n:8,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
 const SKILLS=['Says at least four food words','Orders: "I\'d like ___, please."','Says "Thank you!" when served','Asks "What would you like?" (bonus)'];
-const WORD_LIST=FOOD.map(f=>f.k).concat(['What would you like?',"I'd like ___, please.",'Here you are.','Thank you.']);
+const WORD_LIST=FOOD.map(f=>A_(f.k)).concat(['What would you like?',"I'd like ___, please.",'Here you are.','Thank you.']);
 const GUIDE=[['"Soup."','"I\'d like soup, please." Accept, then model.'],['"Soup, please."','Great! "I\'d like soup, please."'],['"I want soup."','"I\'d like soup, please." Model it kindly.'],['"Thanks!"','Perfect natural answer!'],['Says it in their language','"Yes! In English: milk."'],['Silence or unsure','"I\'d like…" and wait.']];
 const RECAP=[{f:['isla','happy'],t:'7 food words'},{k:'talk',t:"I'd like ___, please."},{k:'heart',t:'Thank you!'}];
-const RECAP_STEPS=(c,N)=>[{l:'Light a picture as the child orders it',btns:FOOD.map(a=>({t:a.k,on:S.rk===a.k,f:()=>set({rk:a.k})}))},{l:'"Tell me one thing you can order."',q:1,f:()=>word('n_tell')}];
+const RECAP_STEPS=(c,N)=>[{l:'Light a picture as the child orders it',btns:FOOD.map(a=>({t:A_(a.k),on:S.rk===a.k,f:()=>set({rk:a.k})}))},{l:'"Tell me one thing you can order."',q:1,f:()=>word('n_tell')}];
 
 /* ---------- student screen ---------- */
 function foodGrid(add,x0,w,cw,ch,y,gap,o){o=o||{};const r1=FOOD.slice(0,4),r2=FOOD.slice(4);
-  [r1,r2].forEach((row,j)=>{const rx=x0+(w-(row.length*cw+(row.length-1)*gap))/2;row.forEach((f,i)=>add(pcardB(rx+i*(cw+gap),y+j*(ch+gap),cw,ch,B2.svg(f.k),{t:f.k,on:(o.on||S.cur)===f.k,act:(o.act||'c')+':'+f.k,fs:o.fs||44})));});}
+  [r1,r2].forEach((row,j)=>{const rx=x0+(w-(row.length*cw+(row.length-1)*gap))/2;row.forEach((f,i)=>add(pcardB(rx+i*(cw+gap),y+j*(ch+gap),cw,ch,B2.svg(f.k),{t:A_(f.k),on:(o.on||S.cur)===f.k,act:(o.act||'c')+':'+f.k,fs:o.fs||44})));});}
 function recapStage(add){
   bbRoom(add,WALL2);
   foodGrid(add,30,1100,250,200,140,20,{on:S.rk,act:'rk',fs:34});
@@ -85,14 +85,14 @@ function renderSlide(n,add){
   }else if(n===4){
     bbRoom(add,WALL2);
     CH4.forEach((s,i)=>{const x=30+i*530;add(figB(s.c,x,400,{bot:690}));
-      s.o.forEach((k,j)=>add(pcardB(x+250,140+j*270,230,250,B2.svg(k),{t:k,on:S.pick[s.c]===k,act:'p:'+s.c+':'+k,fs:36})));});
+      s.o.forEach((k,j)=>add(pcardB(x+250,140+j*270,230,250,B2.svg(k),{t:A_(k),on:S.pick[s.c]===k,act:'p:'+s.c+':'+k,fs:36})));});
     add(bbSent("I'd like ___, please."));
   }else if(n===5){
     bbRoom(add,WALL2);
     gameCards(add,G,{w:350,h:460,fs:40});
   }else if(n===6){
     cafe(add,{nomenu:1});
-    FOOD.forEach((f,i)=>add(pcardB(30+i*222,130,200,210,B2.svg(f.k),{t:f.k,on:S.cur===f.k,act:'c:'+f.k,fs:30})));
+    FOOD.forEach((f,i)=>add(pcardB(30+i*222,130,200,210,B2.svg(f.k),{t:A_(f.k),on:S.cur===f.k,act:'c:'+f.k,fs:30})));
     add(figB('isla',1180,420,{bot:720}));counter(add,1040,620,520);
     add(bbLit('whatlike',700,380,{t:LINES.whatlike.t,tx:430}));
     add(bbSayStrip(["I'd like ___, please.",'Thank you!','Here you are.']));
@@ -112,7 +112,7 @@ function gOpen(r){setTimeout(()=>sayL('isla','hereyou'),700);}
 const DIA=[['isla','d1'],['alex','d2'],['isla','d3'],['alex','d4'],['isla','d5'],['zoe','d6'],['isla','d7'],['zoe','d8']];
 function stepsFor0(n,c,N){
   if(n===1)return[{l:'Play the lines',btns:chipBtns([['isla','s1_i'],['leo','s1_l']])}];
-  if(n===2)return[{l:'Say the word',btns:FOOD.map(a=>({t:a.k,on:S.cur===a.k,f:()=>{set({cur:a.k});word('w_'+a.k);}}))}];
+  if(n===2)return[{l:'Say the word',btns:FOOD.map(a=>({t:A_(a.k),on:S.cur===a.k,f:()=>{set({cur:a.k});word('w_'+a.k);}}))}];
   if(n===3)return[{l:'Play one line',btns:chipBtns(DIA)},{l:'▶ Play all',f:()=>playAll(DIA)}];
   if(n===5)return gameSteps(G,{intro:{l:'"What would you like?"',q:1,f:()=>word('n_order')},stuck:g=>({l:'Not yet: model the order, they try again',f:()=>word('m_'+g.k)}),after:gOpen});
   if(n===6)return[{l:'Isla at the counter',btns:[{t:'What would you like?',f:()=>sayL('isla','whatlike')},{t:'Here you are.',f:()=>sayL('isla','hereyou')}]}];

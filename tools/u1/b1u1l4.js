@@ -84,7 +84,7 @@ function recapStage(add,makeFig,cast,nm){
   add(bbFig(face(c,fx(c)),40,860,560));
   add(litC(c,40,160,{fs:30}));
   OBJ_ALL.forEach((k,i)=>{const [x,y]=GPOS[i];add(bbCard(k,x,y-40,240,200,{t:W(k),on:S.hl===k,act:'o:'+k}));});
-  add(bbSent(`It's a ${GAP}. / It isn't a ${GAP}.`));
+  add(bbSent(`It's a / an ${GAP}. / It isn't a / an ${GAP}.`));
 }
 function renderSlide(n,add,makeFig,cast,nm){
   bbRoom(add,WALLC);const c=cast[0];

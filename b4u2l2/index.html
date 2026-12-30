@@ -1654,17 +1654,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -2467,7 +2471,7 @@ const SP={id:'b4u2l2',title:"A Day to Remember",num:2,
  game:{name:'Story Order',line:'Say the sentence, then tap.',ask:'What did you do?',done:'What a great day!',w:270,h:460,fs:19,
   rounds:[['first','visit','First, we visited Grandma.'],['next','footprints','Next, we walked to the park.'],['then','ball','Then, we played soccer.'],['after that','make food','After that, we cooked dinner.'],['finally','watch TV','Finally, we watched a movie.']].map(([q,k,say],i)=>({name:q,before:{comp:[[q,0,0,90],[k,60,60,140]]},after:{f:[[['leo','isla','alex','zoe','leo'][i],'excited']],p:k},say,lab:say}))},
  talk:{line:'Tell me about a fun day! Pick three things.',max:3,strip:["First, we ___.","Then, we ___.","Finally, we ___."],replies:[['alex','What did you do next?'],['zoe','Wow, fun!']],
-  items:[{k:'park',t:'the park'},{k:'ball',t:'a game'},{k:'lunch',t:'lunch'},{k:'go home',t:'went home'},{k:'museum',t:'a museum'},{k:'watch TV',t:'a movie'}]},
+  items:[{k:'park',t:'went to the park'},{k:'ball',t:'played a game'},{k:'lunch',t:'ate lunch'},{k:'go home',t:'went home'},{k:'museum',t:'visited a museum'},{k:'watch TV',t:'watched a movie'}]},
  recap:{ask:'Tell me your day: First…',items:['first','next','then','after that','finally','afternoon','evening'],pills:["First, we ___. Then, we ___. Finally, we ___."],badges:['next, after that, finally','afternoon, evening']},
  skills:['Says first, next, then, after that, finally','Says morning, afternoon, evening','Tells three events in order','Asks "What did you do next?"'],
  notes:{1:{say:'Ask: "What did they do first?" Point to the park.',does:'Says "park" or "First, park".'},
