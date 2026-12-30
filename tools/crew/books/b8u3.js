@@ -21,7 +21,7 @@
  s3:{l:"mj.laughing: June sat on the paint! ^🎨 | june.laughing: It was cold and wet! | mark.happy: It was fun. I liked the pizza, too! ^🍕 | you: It was ___. I was ___."},
  p:{l:"What did you do? How was it?",m:"mark.happy: We made a sign. It was fun!",f:"We ___. It was ___!",a:"🎨 painted a sign | 🎤 sang a song | 🏃 ran in the rain | 🎬 watched a movie",b:"😄 fun | 🎢 exciting | 😨 scary | 😂 funny"},
  g:{k:"spin",n:"Reaction Cards",l:"Spin! How was it? How did you feel?",say:["It was ___.","I was ___.","I liked ___."],r:"🎢 a roller coaster > It was exciting! I was scared! | 🎂 a birthday cake > It was sweet. I was happy. | 🏃 a long race > It was hard. I was tired. | 👻 a ghost story > It was scary! | 🤡 a funny show > It was funny. I liked the clown. | 🎁 a surprise gift > It was fun. I was so happy!"},
- y:{l:"Tell MJ about one thing you did. How was it?",b:"mj.happy: What did you do last week?",r:["How was it?","Were you happy?","What did you like?"],a:"😄 fun | 🎢 exciting | 😨 scary | 😂 funny",say:["I ___.","It was ___.","I liked ___."]},
+ y:{l:"Tell MJ about one thing you did. How was it?",b:"mj.happy: What did you do last week?",r:["How was it?","Were you happy?","What did you like?"],a:"😄 fun | 🎢 exciting | 😨 scary | 😴 tired",say:["I ___.","It was ___.","I was ___.","I liked ___."]},
  x:"Would you do it again?",bd:["Told one event","Said “It was …”","Said “I was …” or “I liked …”"],go:["Learn to say how something was.","Practice “It was exciting. I was happy.”"]},
 {t:"Our Little Story",o:"Tell a short connected story with a beginning, middle, and ending.",core:["First, ___.","Then, ___.","It was ___."],
  w:"🌅 beginning | ➡️ middle | 🏁 ending | 📖 story | 👥 characters | 📍 place",s:"Four pictures, five friends, one story. Who can tell it best?",
