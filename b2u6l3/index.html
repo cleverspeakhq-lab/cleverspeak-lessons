@@ -1183,17 +1183,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -1387,7 +1391,7 @@ const SP={id:'b2u6l3',title:"Please Put It Away",num:3,
  dia:{line:'Put the pillow on the bed. OK!',panels:[
   {pic:{f:[['zoe','happy'],['alex','happy']],p:{comp:[['bed',0,60,200],['pillow',20,30,80]]}},lines:[['zoe','Put the pillow on the bed.'],['alex','OK!']]},
   {pic:{f:[['leo','happy'],['isla','happy']],p:{comp:[['basket',10,40,180],['teddy bear',60,10,80]]}},lines:[['leo','Put the teddy bear in the basket.'],['isla','OK!']]}]},
- prac:{line:'Tell your friend where to put it.',items:[{p:MV('books','shelfE').before},{p:MV('blanket','sofa').before},{p:MV('pillow','box').before}],pills:['Put the ___ ___ the ___.','OK!']},
+ prac:{line:'Tell your friend where to put it.',items:[{p:MV('books','shelfE').before},{p:MV('blanket','sofa').before},{p:MV('pillow','box').before}],pills:['Put the ___ in / on the ___.','OK!']},
  game:{name:'Tidy Up Mission',line:'Tidy Up Mission! Say it, then tap.',ask:'Where does it go? Tell me!',done:'The room is tidy!',
   rounds:[Object.assign({name:'1',say:'Put the books on the shelf.',lab:'OK!'},MV('books','shelfE',[['shelf',0,0,200]])),
    Object.assign({name:'2',say:'Put the blanket on the sofa.',lab:'OK!'},MV('blanket','sofa',[['sofa',0,30,200],['blanket',50,30,100,70]])),
@@ -1395,8 +1399,8 @@ const SP={id:'b2u6l3',title:"Please Put It Away",num:3,
    Object.assign({name:'4',say:'Put the pillow on the bed.',lab:'OK!'},MV('pillow','bed',[['bed',0,60,200],['pillow',20,30,80]]))]},
  talk:{line:'Tidy up together! Give an instruction.',figs:['zoe','leo'],max:2,ch:230,strip:['Put the ___ on the ___.','Put the ___ in the ___.','OK!'],
   items:[{k:'pillow'},{k:'blanket'},{k:'books'},{k:'teddy bear'},{k:'bed'},{k:'sofa'},{k:'basket'},{k:'shelf',p:'shelfE'}],replies:[['zoe','OK!'],['leo','Thank you!']]},
- recap:{ask:'Tell me: put the… on the…',items:['pillow','blanket','basket','shelf','books','teddy bear'],pills:['Put the ___ on the ___.','OK!'],badges:['pillow, blanket, basket, shelf','Put the ___ on the ___.']},
- skills:['Says pillow, blanket, basket, shelf','Gives one instruction: "Put the ___ on the ___."','Follows an instruction and says "OK!"'],
+ recap:{ask:'Tell me: put the… in the… or on the…',items:['pillow','blanket','basket','shelf','books','teddy bear'],pills:['Put the ___ in / on the ___.','OK!'],badges:['pillow, blanket, basket, shelf','Put the ___ in / on the ___.']},
+ skills:['Says pillow, blanket, basket, shelf','Gives one instruction: "Put the ___ in / on the ___."','Follows an instruction and says "OK!"'],
  notes:{1:{say:'Ask: "What can you see? What is happening?" Point to the things on the floor.'},
   2:{say:'Point and say pillow, blanket, basket, shelf. Then the small pictures (review): "What is this?"',goal:'pillow, blanket, basket, shelf'},
   4:{say:'Point to a picture. The child tells you: "Put the books on the shelf." You say "OK!" and pretend to do it. Then swap.'},

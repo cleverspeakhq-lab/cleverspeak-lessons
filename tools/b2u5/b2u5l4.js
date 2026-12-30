@@ -2,7 +2,7 @@
 // Book 2 Unit 5 Lesson 4 (Jaypee's manuscript "Let's Play Together", 2026-12-19). Renamed "Choose Our Game" (Revision 1): "Let's Play Together" is the
 // title of Book 1 Unit 3 Lesson 3. "Let's ___ together. / OK. / Your turn." -> "Let's ___! / OK! / You go first!" (the old frames are Book 2 Unit 2 Lesson 4 and Book 1 Unit 3 Lesson 3).
 const W4=(a,b,k,e)=>({f:[[a,e||'happy'],[b,e||'happy']],p:k});
-const ACT=[{k:'play hopscotch',p:'hopscotch'},{k:'play tag',p:'tag'},{k:'play hide-and-seek',t:'hide-and-seek',p:'hide-and-seek'},{k:'dance',p:'a_dancing'},{k:'sing',p:'a_singing'},{k:'draw',p:'a_drawing'}];
+const ACT=[{k:'play hopscotch',p:'hopscotch'},{k:'play tag',p:'tag'},{k:'play hide-and-seek',p:'hide-and-seek'},{k:'dance',p:'a_dancing'},{k:'sing',p:'a_singing'},{k:'draw',p:'a_drawing'}];
 const SP={id:'b2u5l4',title:"Choose Our Game",num:4,
  goal:"Let's play tag! / OK! / You go first!",frames:["Let's ___!",'OK!','You go first!'],
  words:ACT,

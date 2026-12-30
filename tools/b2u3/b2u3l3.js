@@ -10,7 +10,7 @@ const LINES={
   offer:{t:'Would you like a muffin?',q:1,f:'happy'},
   n_look:{t:'Look at Alex. What might Zoe say?',q:1,who:'narr'},n_what:{t:'What can Zoe offer?',q:1,who:'narr'},n_offer:{t:'Offer this. What do you ask?',q:1,who:'narr'},
   n_polite:{t:'What can you say if you do not want it?',q:1,who:'narr'},
-  w_fruit:{t:'fruit',who:'narr'},w_crackers:{t:'crackers',who:'narr'},w_yogurt:{t:'yogurt',who:'narr'},w_muffin:{t:'muffin',who:'narr'},
+  w_fruit:{t:'some fruit',who:'narr'},w_crackers:{t:'some crackers',who:'narr'},w_yogurt:{t:'some yogurt',who:'narr'},w_muffin:{t:'a muffin',who:'narr'},
   m_muffin:{t:'Would you like a muffin?',who:'narr'},m_fruit:{t:'Would you like some fruit?',who:'narr'},m_crackers:{t:'Would you like some crackers?',who:'narr'},m_yogurt:{t:'Would you like some yogurt?',who:'narr'},
 };
 const LINE_ORDER=['hello','yes','no','full','thankyou','great','goodidea','wow','lookwhat','bye','seeyou'];
@@ -38,7 +38,7 @@ const SLIDES=[
   say:'"Look at Alex. What might Zoe say?" Let the child guess.',does:'Guesses, or says "Would you like…?"',goal:'Would you like ___?',
   br:[['Says "Snack."','"Yes! Alex has no snack."'],['Guesses','"Maybe! Let\'s see."'],['No answer','Two ideas: "Help? Share?"']],tips:['Nobody has to take food. Saying no is fine.']},
  {n:2,title:'Discover the words',stage:'Stage 2 · Discover the words · 4 min',min:4,slots:1,
-  say:'Point and say each word. The child says it after you. Then: "What can Zoe offer?"',does:'Says fruit, crackers, yogurt, muffin.',goal:'fruit, crackers, yogurt, muffin',
+  say:'Point and say each word. The child says it after you. Then: "What can Zoe offer?"',does:'Says some fruit, some crackers, some yogurt, a muffin.',goal:'some fruit, some crackers, some yogurt, a muffin',
   br:[['Says it','"Yes! Yogurt!" Next one.'],['Says "apple" for fruit','"Yes! Fruit!" Both are right.'],['No answer','Two choices: "Muffin or crackers?"']],tips:['No long list.']},
  {n:3,title:'The story',stage:'Stage 3 · Story (part 1) · 2 min',min:2,slots:0,
   say:'Read pictures 1 and 2. Pause so the child is Zoe: "Would you like some fruit?" Then the child answers as Alex.',does:'Says "Would you like…?" and "Yes, please!"',goal:'Would you like some fruit? / Yes, please!',
@@ -62,15 +62,15 @@ const SLIDES=[
  {n:9,title:'See you next time!',min:0,slots:4,say:'"Great job! Goodbye! See you next time!"',does:'Waves and says "Goodbye!"',tips:['Finish the assessment if you didn\'t on the last slide.']},
 ];
 const SKILLS=['Says at least two snack words','Offers: "Would you like ___?"','Answers "Yes, please." or "No, thank you."'];
-const WORD_LIST=SN.map(f=>f.k).concat(['Would you like ___?','Yes, please.','No, thank you.',"I'm full."]);
+const WORD_LIST=SN.map(f=>SOME[f.k]).concat(['Would you like ___?','Yes, please.','No, thank you.',"I'm full."]);
 const GUIDE=[['"Fruit?"','"Would you like some fruit?" Recast, keep going.'],['"Yes."','"Yes, please!" Smile and model.'],['"No."','"No, thank you." Model it kindly.'],['"Want yogurt?"','"Would you like some yogurt?" Model once.'],['Says it in their language','"Yes! In English: muffin."'],['Silence or unsure','"Would you like…" and wait.']];
 const RECAP=[{f:['zoe','happy'],t:'Zoe shared a snack'},{k:'talk',t:'Would you like…?'},{k:'heart',t:'Yes, please. / No, thank you.'}];
-const RECAP_STEPS=(c,N)=>[{l:'Light a snack as the child offers it',btns:SN.map(a=>({t:a.k,on:S.rk===a.k,f:()=>set({rk:a.k})}))},{l:'"What can you say if you do not want it?"',q:1,f:()=>word('n_polite')}];
+const RECAP_STEPS=(c,N)=>[{l:'Light a snack as the child offers it',btns:SN.map(a=>({t:SOME[a.k],on:S.rk===a.k,f:()=>set({rk:a.k})}))},{l:'"What can you say if you do not want it?"',q:1,f:()=>word('n_polite')}];
 
 /* ---------- student screen ---------- */
 function recapStage(add){
   bbRoom(add,WALL2);
-  SN.forEach((a,i)=>add(pcardB(40+i*270,150,250,330,B2.svg(a.k),{t:a.k,on:S.rk===a.k,act:'rk:'+a.k,fs:38})));
+  SN.forEach((a,i)=>add(pcardB(40+i*270,150,250,330,B2.svg(a.k),{t:SOME[a.k],on:S.rk===a.k,act:'rk:'+a.k,fs:32})));
   add(bbPill('Would you like ___?',560,52,60)+bbPill('Yes, please. / No, thank you.',560,52,697));
   recapBadgesB(add,1150,160,400);
 }
@@ -83,7 +83,7 @@ function renderSlide(n,add){
     add(bbLit('s1a',1180,200,{t:LINES.s1a.t,tx:60})+bbLit('s1b',220,220,{t:LINES.s1b.t,tx:120}));
     add(`<div class="bbz" style="left:520px;top:300px">?</div>`);
   }else if(n===2){
-    SN.forEach((o,i)=>add(pcardB(40+i*390,150,360,540,B2.svg(o.k),{t:o.k,on:S.cur===o.k,act:'c:'+o.k,fs:52})));
+    SN.forEach((o,i)=>add(pcardB(40+i*390,150,360,540,B2.svg(o.k),{t:SOME[o.k],on:S.cur===o.k,act:'c:'+o.k,fs:48})));
   }else if(n===3||n===4){
     [0,1].forEach(j=>{const i=(n===4?2:0)+j,m=MOM[i],x=120+j*700;
       add(panel(i+1,x,140,660,370,duo(m.f,m.p,620,330),false));
@@ -95,7 +95,7 @@ function renderSlide(n,add){
   }else if(n===6){
     gameCards(add,G,{w:350,h:460,fs:40});
   }else if(n===7){
-    SN.forEach((a,i)=>add(pcardB(430+i*190,140,170,200,B2.svg(a.k),{t:a.k,on:S.cur===a.k,act:'c:'+a.k,fs:30})));
+    SN.forEach((a,i)=>add(pcardB(320+i*245,140,225,215,B2.svg(a.k),{t:SOME[a.k],on:S.cur===a.k,act:'c:'+a.k,fs:30})));
     add(figB('isla',60,440,{bot:700})+figB('leo',1290,450,{bot:700}));
     add(bbLit('offer',380,400,{t:LINES.offer.t,tx:40}));
     add(bbSayStrip(['Would you like ___?','Yes, please.','No, thank you.']));
@@ -113,7 +113,7 @@ function onDone(m){}
 function gOpen(r){const g=G[r];setTimeout(()=>sayL(g.c,g.y?'yes':'no'),700);}
 function stepsFor0(n,c,N){
   if(n===1)return[{l:'Play the lines',btns:chipBtns([['alex','s1a'],['zoe','s1b']])}];
-  if(n===2)return[{l:'Say the word',btns:SN.map(a=>({t:a.k,on:S.cur===a.k,f:()=>{set({cur:a.k});word('w_'+a.k);}}))}];
+  if(n===2)return[{l:'Say the word',btns:SN.map(a=>({t:SOME[a.k],on:S.cur===a.k,f:()=>{set({cur:a.k});word('w_'+a.k);}}))}];
   if(n===3||n===4)return[{l:'Play one line',btns:chipBtns(n===3?MOM[0].l.concat(MOM[1].l):MOM[2].l.concat(MOM[3].l))},{l:'▶ Play the whole story',f:()=>playAll(STORY)}];
   if(n===5)return[{l:'Answer as the friend',btns:[{t:'Alex: Yes, please!',f:()=>sayL('alex','yes')},{t:'Isla: No, thank you.',f:()=>sayL('isla','no')},{t:'Leo: Yes, please!',f:()=>sayL('leo','yes')}]}];
   if(n===6)return gameSteps(G,{intro:{l:'"Offer this. What do you ask?"',q:1,f:()=>word('n_offer')},stuck:g=>({l:'Not yet: model the offer, they try again',f:()=>word('m_'+g.k)}),after:gOpen});

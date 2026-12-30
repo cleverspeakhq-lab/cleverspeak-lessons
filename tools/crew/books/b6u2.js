@@ -1,5 +1,5 @@
 {name:"Connected!",lessons:[
-{t:"Always Online?",o:"Talk about common technology and frequency.",core:["How often do you use a ___?","I sometimes use ___.","I usually use my ___ to ___."],
+{t:"Always Online?",o:"Talk about common technology and frequency.",core:["How often do you use a ___?","I sometimes use a ___.","I usually use my ___ to ___."],
  w:"📱 smartphone | 📲 tablet | 💻 laptop | 🌐 online | 📅 usually | 🗓️ sometimes",s:"Everyone is looking at a screen! June asks what they are all doing.",
  s1:{bg:"cafe",cap:"Everyone is online",l:"june.confused: How often do you use your phone? ^📱 | mj.happy: I usually use it to take photos. | mark.laughing: I sometimes use it to watch soccer!",you:"How often do you use a tablet?"},
  s3:{l:"june.thinking: How often do you use a laptop? ^💻 | lucy.happy: I sometimes use one for homework. | nell.happy: I usually use my phone to listen to music. ^🎧 | you: I usually use my ___ to ___."},
@@ -8,7 +8,7 @@
  y:{l:"Tell June about your screen time.",b:"june.happy: How often do you go online?",r:["Me too! What do you do online?","What device do you use?","Let's take a break!"],a:"📱 phone | 💻 laptop | 📅 usually | 🗓️ sometimes",say:["I usually ___.","I sometimes ___.","I use my ___ to ___."]},
  x:"What do you do when you're offline?",bd:["Named a device","Said “usually” or “sometimes”","Said what it's for"],go:["Learn to talk about the devices you use.","Practice “I usually use my phone to listen to music.”"]},
 {t:"Send Me a Message",o:"Make simple requests and respond politely.",core:["Can you send me ___?","Sure. I'll send it later.","Please reply when you can."],
- w:"💬 message | ↩️ reply | 📤 send | 🤝 share | 🖼️ photo | 🕒 later",s:"Lucy needs a photo of the meeting. June sends a photo of … his lunch!",
+ w:"💬 a message | ↩️ a reply | 📤 send | 🤝 share | 🖼️ a photo | 🕒 later",s:"Lucy needs a photo of the meeting. June sends a photo of … his lunch!",
  s1:{bg:"online",cap:"The wrong photo",l:"lucy.happy: Can you send me the photo? ^📷 | june.laughing: Sure! Here you are! ^🍔 | lucy.surprised: That's your lunch!",you:"Who do you send messages to?"},
  s3:{bg:"home",l:"lucy.happy: Can you send me the photo? | june.happy: Sure. I'll send it later. ^🕒 | lucy.happy: Thanks! Please reply when you can. | june.laughing: Here it is. No lunch this time! ^🖼️"},
  p:{l:"Ask for something politely.",m:"lucy.happy: Can you send me the photo, please?",f:"Can you send me ___, please?",a:"🖼️ the photo | 📝 the homework | 🎵 the song | 📍 the address"},

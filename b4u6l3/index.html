@@ -1654,17 +1654,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -2456,7 +2460,7 @@ function bbPager(cur,total,y){y=y||470;const b=(d,x,on)=>`<div style="position:a
 // SEARCH: An interactive online English lesson for children (Book 4): journey actions buy a ticket, pack a bag, check a map, get on, get off, arrive, leave, First, we buy a ticket. Then, we get on the train. We get off at the station., a Journey Guide game where each card opens only after the child says the sentence, a guide-a-friend chat, a recap and a goodbye slide, with a student screen and a floating teacher panel.
 // Book 4 Unit 6 Lesson 3 "Getting Around" (Jaypee's Book 4 Units 5-8 manuscript, 2026-12-20). All seven journey words are new; first and then (Book 2, Book 4 Unit 2) are review.
 const SP={id:'b4u6l3',title:"Getting Around",num:3,
- goal:"First, we buy a ticket. Then, we get on the train.",frames:["First, we ___.","Then, we ___.","We get on the ___.","We get off at ___."],
+ goal:"First, we buy a ticket. Then, we get on the train.",frames:["First, we ___.","Then, we ___.","We get on the ___.","We get off at the ___."],
  words:[{k:'buy a ticket'},{k:'pack a bag'},{k:'check a map'},{k:'get on'},{k:'get off'},{k:'arrive'},{k:'leave'}],
  s1:{line:'A journey begins! What do they do first?',bub:[['zoe','What do we do first?',300,170],['leo','First, we buy a ticket!',980,170]],
   draw:add=>{add(prop('pack a bag',330,270,300)+prop('buy a ticket',650,270,300)+prop('train',970,270,300));add(figB('zoe',40,420,{bot:780}));add(figB('leo',1340,420,{bot:780}));}},
@@ -2466,7 +2470,7 @@ const SP={id:'b4u6l3',title:"Getting Around",num:3,
  prac:{line:'Say the journey in order!',h:450,items:[{p:'pack a bag',t:'1 First'},{p:'buy a ticket',t:'2 Then'},{p:'get on',t:'3 Then'}],pills:["First, we ___.","Then, we ___."]},
  game:{name:'Journey Guide',line:'Say the next step, then tap.',ask:'What do we do next?',done:'We arrived!',w:270,h:460,fs:18,
   rounds:[['isla','check a map','First, we check a map.'],['alex','buy a ticket','Then, we buy a ticket.'],['zoe','get on','We get on the bus.'],['leo','get off','We get off at the park.'],['isla','arrive','We arrive at the park!']].map(([c,k,say],i)=>({name:k,before:{comp:[[k,10,10,170],['q',140,140,56]]},after:{f:[[c,'happy']],p:k},say,lab:say}))},
- talk:{line:'Guide a friend! Pick three steps.',max:3,strip:["First, we ___.","Then, we ___.","We get off at ___."],replies:[['alex','What do we do next?'],['zoe','Thanks! We arrived!']],
+ talk:{line:'Guide a friend! Pick three steps.',max:3,strip:["First, we ___.","Then, we ___.","We get off at the ___."],replies:[['alex','What do we do next?'],['zoe','Thanks! We arrived!']],
   items:[{k:'pack a bag',t:'pack a bag'},{k:'check a map',t:'check a map'},{k:'buy a ticket',t:'buy a ticket'},{k:'get on'},{k:'get off'},{k:'arrive'},{k:'leave'}]},
  recap:{ask:'Tell me a journey: First…',items:['buy a ticket','pack a bag','check a map','get on','get off','arrive','leave'],pills:["First, we ___. Then, we ___."],badges:['buy a ticket, pack a bag, check a map','get on, get off, arrive, leave']},
  skills:['Says the 7 journey words','Says "First, we ___. Then, we ___."','Says "We get on / get off ___."','Guides a journey with three steps'],

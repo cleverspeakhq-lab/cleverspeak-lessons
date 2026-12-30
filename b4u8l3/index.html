@@ -1654,17 +1654,21 @@ function b2xRender(SP,n,add){
   }else if(n===6){const T6=SP.talk;
     if(T6.draw){T6.draw(add);}else{
       const it=T6.items,m=it.length,cw=Math.min(190,(1540-(m-1)*14)/m);
-      const ch=T6.ch||210,ty=130+ch+50;
-      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:24})));
+      const ch=T6.ch||210,ty=130+ch+50,F=rowLab(it,cw,24);
+      it.forEach((w,i)=>add(pcardB(30+i*(cw+14)+(1540-(m*cw+(m-1)*14))/2,130,cw,ch,pbox(w.p||w.k,cw-24,ch-80-F.less),{t:w.t||w.k,on:S.sel.includes(w.k),act:'s:'+w.k,fs:F.fs})));
       (T6.figs||[]).forEach((c,i)=>add(figB(c,i?1310:40,Math.min(380,640-ty+250),{bot:700})));
       add(`<div class="tray" style="left:390px;top:${ty}px;width:820px;height:${680-ty}px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">${S.sel.map(k=>{const w=it.find(x=>x.k===k);const z=(SP.talk.max||4)===1?270:170;return `<div style="width:${z}px;height:${z}px">${pic(w.p||w.k,z,z)}</div>`;}).join('')}</div>`);}
     if(T6.bub)add(bbLit('r_0',T6.bub[0],T6.bub[1],{t:LINES.r_0.t,tx:T6.bub[2]||80}));
     add(bbSayStrip(T6.strip));
   }
 }
+/* card labels: when the longest one is too wide for its card, the whole row gets a two-line label area so the pictures stay level */
+function rowLab(ws,cw,fs){const long=Math.max(...ws.map(w=>String(w.t||w.k).length))*fs*.47>cw-20;
+  return long?{less:Math.round(fs*1.2),fs:`${fs}px;white-space:normal;text-align:center;line-height:1.1;height:2.2em;display:flex;align-items:center;justify-content:center;--lines:2`}:{less:0,fs};}
 function b2xRecap(SP,add){const RI=SP.recap.items||SP.words.map(w=>w.k),all=SP.words.concat(SP.review||[]),m=RI.length,per=m>6?Math.ceil(m/2):(m===4?4:Math.min(m,3)),rows=Math.ceil(m/per),cw=Math.min(250,(1080-(per-1)*18)/per),ch=rows>1?200:300;
   (SP.bg||(a=>bbRoom(a,WALL2)))(add);
-  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:28}));});
+  const F=rowLab(RI.map(k=>all.find(x=>x.k===k)||{k}),cw,28);
+  RI.forEach((k,i)=>{const w=all.find(x=>x.k===k)||{k};add(pcardB(30+(i%per)*(cw+18),130+Math.floor(i/per)*(ch+18),cw,ch,pbox(w.p||w.k,cw-24,ch-70-F.less),{t:w.t||w.k,on:S.rk===k,act:'rk:'+k,fs:F.fs}));});
   SP.recap.pills.forEach((t,i)=>add(bbPill(t.replace(/___/g,GAP),rows>1?590+i*86:470+i*90,42,40)));
   recapBadgesB(add,1150,160,420);}
 function b2xQ(SP){if(SLIDES[S.slide].n===5)return gameQ(G,{done:SP.game.done,ask:SP.game.ask});return null;}
@@ -2466,10 +2470,10 @@ const SP={id:'b4u8l3',title:"The Adventure Begins",num:3,
  prac:{line:'What is happening? What can they do?',h:450,items:[{p:'path',t:'We are…'},{p:'slippery',t:'Suddenly…'},{p:'shelter',t:"Let's…"}],pills:["We are ___. We can see ___.","Suddenly, ___. Let's ___."]},
  game:{name:'Adventure Problem',line:'Say what to do, then tap.',ask:'What should we do?',done:'Adventure saved!',w:270,h:460,fs:17,
   rounds:[['leo','rainy',"Suddenly, it rains. Let's find shelter."],['zoe','slippery',"It's slippery! Let's be careful."],['alex','cross the bridge',"Let's cross the bridge."],['isla','follow the path',"We're lost! Let's follow the path."],['leo','compass',"Let's check the compass."]].map(([c,k,say])=>({name:k,before:{comp:[[k,10,10,170],['q',140,140,56]]},after:{f:[[c,'surprised']],p:k},say,lab:say,reply:'Good idea! Let\'s go!',rc:c}))},
- talk:{line:'Tell the adventure! Pick two pictures.',max:2,strip:["We are ___.","Suddenly, ___.","Let's ___."],replies:[['zoe','Oh no! What happened next?'],['leo','What can you see?']],
-  items:[{k:'bridge'},{k:'path'},{k:'cave'},{k:'waterfall'},{k:'rainy',t:'rain'},{k:'slippery'},{k:'shelter'},{k:'lost key',t:'lost key'}]},
+ talk:{line:'Tell the adventure! Pick two pictures.',max:2,strip:["We can see ___.","Suddenly, ___.","Let's ___."],replies:[['zoe','Oh no! What happened next?'],['leo','What can you see?']],
+  items:[{k:'bridge',t:'a bridge'},{k:'path',t:'a path'},{k:'cave',t:'a cave'},{k:'waterfall',t:'a waterfall'},{k:'rainy',t:'it rains'},{k:'slippery',t:"it's slippery"},{k:'shelter',t:'a shelter'},{k:'lost key',t:'a lost key'}]},
  recap:{ask:'What can you see? What happens?',items:['bridge','path','shelter','slippery','cross the bridge','follow the path'],pills:["We can see ___. Suddenly, ___. Let's ___."],badges:['a bridge, a path, a shelter','slippery, cross, follow']},
- skills:['Says bridge, path, shelter, slippery, cross, follow','Says "We are ___. We can see ___."','Says "Suddenly, ___."','Suggests a next step with "Let\'s ___."'],
+ skills:['Says a bridge, a path, a shelter, slippery, cross, follow','Says "We are ___. We can see ___."','Says "Suddenly, ___."','Suggests a next step with "Let\'s ___."'],
  notes:{1:{say:'Ask: "What can you see?" Point to each place.',does:'Says "bridge" or "path".'},
   2:{say:'Say each word with an action: walk on a line (path), slide (slippery), cover your head (shelter).',goal:'a bridge, a path, a shelter, slippery, cross the bridge, follow the path'},
   4:{say:'Point left to right. The child says what is happening, then the next step.'},

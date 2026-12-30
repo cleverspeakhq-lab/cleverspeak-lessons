@@ -8,7 +8,7 @@
  y:{l:"Ask Nell about two things. She asks you, too!",b:"nell.happy: I love trying new things! Ask me!",r:["Yes, I have! It was great.","Not yet. Have you?","Did you like it?"],a:"🍣 sushi | ⛸️ skating | 🏕️ camping | 🏄 surfing",say:["Have you tried ___?","Yes, I have.","Not yet.","Did you like it?"]},
  x:"What do you want to try next?",bd:["Asked “Have you tried …?”","Answered “Yes, I have” or “Not yet”","Asked “Did you like it?”"],go:["Learn to ask friends what they have tried.","Practice “Have you tried sushi? Did you like it?”"]},
 {t:"It Was Really Fun!",o:"Describe a real or fictional event using two short details.",core:["I went to ___.","It was fun.","We ___ there.","I liked ___."],
- w:"🏟️ sports event | 🎨 art fair | 🎪 circus | 🎤 concert | 👀 saw | ❤️ liked",s:"Mark went to a big game. Lucy went to an art fair. Who had more fun?",
+ w:"🏟️ a sports event | 🎨 an art fair | 🎪 the circus | 🎤 a concert | 👀 saw | ❤️ liked",s:"Mark went to a big game. Lucy went to an art fair. Who had more fun?",
  s1:{bg:"cafe",cap:"Tell us about it!",l:"mark.excited: I went to a big game! ^🏟️ | lucy.happy: I went to an art fair. ^🎨 | nell.happy: What did you do there?",you:"Where did you go last month?"},
  s3:{l:"mark.excited: I went to a big game! ^🏟️ | nell.happy: What did you do there? | mark.laughing: We sang and ate popcorn! ^🍿 | you: I went to ___. I liked ___."},
  p:{l:"Where did you go? What did you do there?",m:"mark.excited: I went to a big game. We ate popcorn there!",f:"I went to ___. We ___ there.",a:"🏟️ a big game | 🎨 an art fair | 🎤 a concert | 🎪 the circus",b:"🍿 ate popcorn | 📸 took photos | 💃 danced | 🖌️ painted"},

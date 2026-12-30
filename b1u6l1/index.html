@@ -938,7 +938,7 @@ function recapStage(add,makeFig,cast,nm){
   add(bbFig(face(cast[0],'excited'),30,860,520));
   add(bbLit('whatsthis',30,160,{tx:80}));
   ANIS.forEach((k,i)=>add(zcard(k,520+(i%3)*300,160+Math.floor(i/3)*235,270,215,{on:S.rk===k,act:'rk:'+k,fs:38})));
-  add(bbSent(S.rk?`It's ${T(AW(S.rk))}. I like ${T(PLW(S.rk))}.`:`It's ${GAP}. I like ${GAP}.`));
+  add(bbSent(S.rk?`It's ${T(AW(S.rk))}. I like ${T(PLW(S.rk))}.`:`It's a / an ${GAP}. I like ${GAP}s.`));
 }
 const BUSH=ANIS.map((k,i)=>({x:60+(i%3)*390,y:170+Math.floor(i/3)*290}));
 function renderSlide(n,add,makeFig,cast,nm){
@@ -960,12 +960,12 @@ function renderSlide(n,add,makeFig,cast,nm){
     add(bbLitR('its_'+S.m,160));
     add(`<div class="encl on" style="left:520px;top:150px;width:560px;height:420px;cursor:pointer" data-act="mm"></div>`);
     add(ani(S.m,580,170,440,{pop:'m'+S.m}));
-    add(bbSent(`It's ${GAP}.`));
+    add(bbSent(`It's a / an ${GAP}.`));
   }else if(n===4){
     add(bbFig(face(cast[0],'happy'),1290,860,520));
     add(bbLitR('n_which',160,{fs:34,t:'Which one do you like?'}));
     S.pair.forEach((k,i)=>add(ani(k,160+i*460,170,380,{hl:S.hl===k,attr:`data-act="p:${k}"`,pop:'p'+k})));
-    add(bbSent(S.hl?`I like ${T(PLW(S.hl))}.`:`I like ${GAP}.`));
+    add(bbSent(S.hl?`I like ${T(PLW(S.hl))}.`:`I like ${GAP}s.`));
   }else if(n===5){
     const z=ZOOMS[S.gz],f=PEEK[S.gk];
     add(`<div class="peekw" id="peek" style="left:330px;top:150px;width:560px;height:560px" data-act="peek"><div class="in" style="transform:translate(${(50-f[0])*(z-1)}%,${(50-f[1])*(z-1)}%) scale(${z})">${ZOO.svg(S.gk)}</div></div>`);
@@ -977,7 +977,7 @@ function renderSlide(n,add,makeFig,cast,nm){
       if(k)add(ani(k,115+i*400,180,260,{ok:S.said.includes(k),hl:S.hl===k,pop:'dz'+k,attr:`data-act="rm:${k}"`}));
       else add(`<div style="position:absolute;left:${215+i*400}px;top:270px;z-index:4;font:700 90px Fredoka,system-ui,sans-serif;color:#9AA8C2">${i+1}</div>`);});
     ANIS.forEach((k,i)=>add(ani(k,90+i*190,690,150,{dim:S.dz.includes(k),attr:`data-act="add:${k}"`})));
-    add(bbPill(S.hl?`I like ${T(PLW(S.hl))}.`:`I like ${GAP}.`,515,46,60));
+    add(bbPill(S.hl?`I like ${T(PLW(S.hl))}.`:`I like ${GAP}s.`,515,46,60));
     add(bbFig(face(cast[0],'happy'),1330,860,400));
     add(bbLitR('n_tell',370,{fs:30,right:1570,t:'Your zoo? Tell me!'}));
   }

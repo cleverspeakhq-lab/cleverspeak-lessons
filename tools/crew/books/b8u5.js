@@ -24,11 +24,11 @@
  y:{l:"Show June your favorite thing. Then ask him!",b:"june.happy: Mine is my smiley shirt! What's your favorite thing?",r:["Why do you like it?","Who gave it to you?","It's really cool!"],a:"⭐ favorite | 🎁 gift | 💗 special | 👀 looks",say:["My favorite ___ is ___.","I like it because ___."]},
  x:"How long have you had it?",bd:["Named a favorite","Gave a reason","Added a detail"],go:["Learn to talk about your favorite thing.","Practice “I like it because it's special.”"]},
 {t:"Explain Your Idea",o:"Explain a simple idea in two connected sentences with support if needed.",core:["My idea is ___.","It can ___.","I think it will ___."],
- w:"💡 my idea | 🪧 sign | 🛋️ cozy corner | 🤖 robot helper | 👋 welcome | 😊 smile",s:"MJ has an idea to make the booth more friendly. Can she explain it?",
+ w:"💡 my idea | 🪧 a sign | 🛋️ a cozy corner | 🤖 a robot helper | 👋 welcome | 😊 smile",s:"MJ has an idea to make the booth more friendly. Can she explain it?",
  s1:{bg:"stage",cap:"MJ's idea",l:"mj.excited: My idea is a welcome robot! ^🤖 | june.surprised: What can it do? | mj.happy: It can say hello. I think it will make people smile! ^😊",you:"What can a robot do for you?"},
  s3:{l:"mj.excited: My idea is a welcome robot! ^🤖 | june.surprised: What can it do? | mj.happy: It can say hello. | lucy.happy: I think it will make people smile! ^😊"},
  p:{l:"Pick an idea. What can it do?",m:"mj.happy: My idea is a robot. It can say hello!",f:"My idea is ___. It can ___!",a:"🤖 a robot | 🪧 a big sign | 🎵 a music box | 🗺️ a giant map",b:"👋 say hello | 🧭 show the way | 😊 make people smile"},
  g:{k:"mix",n:"Idea Builder",l:"Build three ideas! Pick one card from each row.",f:"My idea is ___. It can ___. I think it will be ___!",a:"🤖 a robot | 🚲 a flying bike | 🎒 a smart bag",b:"🧹 clean my room | 🍕 make pizza | 📝 do homework",c:"😄 fun | 🛠️ useful | ⭐ popular"},
- y:{l:"Explain your own idea to Nell in two sentences.",b:"nell.happy: The booth needs one more thing. What's your idea?",r:["What can it do?","Will people like it?","Great idea! Let's make it."],a:"💡 my idea | 🤖 robot | 🪧 sign | 😊 smile",say:["My idea is ___.","It can ___.","I think it will ___."]},
+ y:{l:"Explain your own idea to Nell in two sentences.",b:"nell.happy: The booth needs one more thing. What's your idea?",r:["What can it do?","Will people like it?","Great idea! Let's make it."],a:"💡 my idea | 🤖 a robot | 🪧 a sign | 😊 smile",say:["My idea is ___.","It can ___.","I think it will ___."]},
  x:"What do you need to make it?",bd:["Said “My idea is …”","Said “It can …”","Said “I think it will …”"],go:["Learn to explain an idea clearly.","Practice “My idea is a robot. It can say hello.”"]}
 ]}
